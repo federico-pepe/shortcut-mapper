@@ -3,5 +3,6 @@ pub mod actions;
 pub mod chord;
 pub mod key;
 pub mod preset;
+pub mod resolver;
 pub mod schema;
 pub mod usermap;

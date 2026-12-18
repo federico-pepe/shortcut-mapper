@@ -1,0 +1,231 @@
+//! Pure key -> action -> native-key resolution. No OS access.
+
+use crate::chord::Chord;
+use crate::key::Key;
+use crate::preset::{Binding, Fallback};
+use crate::usermap::Profile;
+use std::collections::HashMap;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct KeyInput {
+    /// `None` for modifier-only events (Cmd, Shift pressed alone).
+    pub chord: Option<Chord>,
+    pub is_down: bool,
+    pub is_repeat: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Env {
+    /// Id of the frontmost supported DAW (a `Preset::daw`), if any.
+    pub daw: Option<String>,
+    pub context: Option<String>,
+    pub text_focus: bool,
+    pub paused: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Outcome {
+    PassThrough,
+    /// Swallow the original event, emit nothing.
+    Suppress,
+    /// Swallow the original event and emit this native chord (down or up, as the input).
+    Emit(Chord),
+    RunFallback(Fallback),
+}
+
+pub struct Resolver {
+    profiles: HashMap<String, Profile>,
+    /// Physical keys whose key-down we swallowed; value is the native chord to release.
+    suppressed: HashMap<Key, Option<Chord>>,
+}
+
+impl Resolver {
+    pub fn new(profiles: HashMap<String, Profile>) -> Resolver {
+        Resolver { profiles, suppressed: HashMap::new() }
+    }
+
+    pub fn resolve(&mut self, input: &KeyInput, env: &Env) -> Outcome {
+        let Some(chord) = input.chord else {
+            return Outcome::PassThrough;
+        };
+
+        // A key-up always follows its key-down, even if the user paused or switched
+        // apps mid-press; otherwise a native key would stay stuck down.
+        if !input.is_down {
+            return match self.suppressed.remove(&chord.key) {
+                Some(Some(native)) => Outcome::Emit(native),
+                Some(None) => Outcome::Suppress,
+                None => Outcome::PassThrough,
+            };
+        }
+
+        if env.paused || env.text_focus {
+            return Outcome::PassThrough;
+        }
+        let Some(profile) = env.daw.as_ref().and_then(|daw| self.profiles.get(daw)) else {
+            return Outcome::PassThrough;
+        };
+
+        let scoped = env.context.clone().and_then(|ctx| profile.user_keys.get(&(chord, Some(ctx))));
+        let Some(action) = scoped.or_else(|| profile.user_keys.get(&(chord, None))) else {
+            return Outcome::PassThrough;
+        };
+
+        match profile.preset.actions.get(action) {
+            Some(Binding::Keys { chord: native, .. }) => {
+                self.suppressed.insert(chord.key, Some(*native));
+                Outcome::Emit(*native)
+            }
+            Some(Binding::Fallback(f)) => {
+                self.suppressed.insert(chord.key, None);
+                if input.is_repeat {
+                    Outcome::Suppress
+                } else {
+                    Outcome::RunFallback(f.clone())
+                }
+            }
+            Some(Binding::Unsupported { .. }) | None => {
+                self.suppressed.insert(chord.key, None);
+                Outcome::Suppress
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::actions::ActionVocab;
+    use crate::preset::Preset;
+    use crate::usermap::UserMap;
+
+    fn chord(s: &str) -> Chord {
+        Chord::parse(s).unwrap()
+    }
+    fn down(s: &str) -> KeyInput {
+        KeyInput { chord: Some(chord(s)), is_down: true, is_repeat: false }
+    }
+    fn up(s: &str) -> KeyInput {
+        KeyInput { chord: Some(chord(s)), is_down: false, is_repeat: false }
+    }
+    fn env() -> Env {
+        Env { daw: Some("reaper".into()), ..Env::default() }
+    }
+
+    /// User starts from Live keys, overrides split to cmd+d, and targets Reaper.
+    fn resolver_with(live_json: &str, reaper_json: &str) -> Resolver {
+        let v = ActionVocab::bundled();
+        let live = Preset::load(live_json, &v).unwrap();
+        let reaper = Preset::load(reaper_json, &v).unwrap();
+        let um = UserMap::load(
+            r#"{"name":"m","base":"ableton-live","overrides":{"clip.split":"cmd+d"}}"#,
+            &v,
+        )
+        .unwrap();
+        let profile = Profile::build(&um, &live, reaper, &v).unwrap();
+        Resolver::new(HashMap::from([("reaper".to_string(), profile)]))
+    }
+    const LIVE: &str = r#"{"daw":"ableton-live","version":"12","platform":"macos","actions":{
+        "edit.undo":{"keys":"cmd+z"},"clip.split":{"keys":"cmd+e"},"track.new_audio":{"keys":"cmd+t"},
+        "view.toggle_browser":{"keys":"cmd+alt+b"},"clip.consolidate":{"keys":"cmd+j"}}}"#;
+    const REAPER: &str = r#"{"daw":"reaper","version":"7","platform":"macos","actions":{
+        "edit.undo":{"keys":"cmd+z"},"clip.split":{"keys":"s"},"track.new_audio":{"keys":"cmd+shift+t"},
+        "view.toggle_browser":{"fallback":{"type":"menu","path":["View","Media Explorer"]}},
+        "clip.consolidate":{"unsupported":true}}}"#;
+    fn resolver() -> Resolver {
+        resolver_with(LIVE, REAPER)
+    }
+
+    #[test]
+    fn passes_through_when_no_daw() {
+        let env = Env { daw: None, ..env() };
+        assert_eq!(resolver().resolve(&down("cmd+d"), &env), Outcome::PassThrough);
+    }
+
+    #[test]
+    fn passes_through_when_paused() {
+        let env = Env { paused: true, ..env() };
+        assert_eq!(resolver().resolve(&down("cmd+d"), &env), Outcome::PassThrough);
+    }
+
+    #[test]
+    fn passes_through_when_text_focus() {
+        let env = Env { text_focus: true, ..env() };
+        assert_eq!(resolver().resolve(&down("cmd+d"), &env), Outcome::PassThrough);
+    }
+
+    #[test]
+    fn emits_native_chord_for_mapped_key() {
+        assert_eq!(resolver().resolve(&down("cmd+d"), &env()), Outcome::Emit(chord("s")));
+    }
+
+    #[test]
+    fn repeat_emits_again() {
+        let mut r = resolver();
+        r.resolve(&down("cmd+d"), &env());
+        let rep = KeyInput { is_repeat: true, ..down("cmd+d") };
+        assert_eq!(r.resolve(&rep, &env()), Outcome::Emit(chord("s")));
+    }
+
+    #[test]
+    fn key_up_of_suppressed_down_is_suppressed() {
+        let mut r = resolver();
+        r.resolve(&down("cmd+d"), &env());
+        // User released Cmd first, so the key-up chord has different modifiers.
+        assert_eq!(r.resolve(&up("d"), &env()), Outcome::Emit(chord("s")));
+        // Swallowed-with-no-output keys also get their key-up swallowed.
+        r.resolve(&down("cmd+j"), &env());
+        assert_eq!(r.resolve(&up("cmd+j"), &env()), Outcome::Suppress);
+    }
+
+    #[test]
+    fn key_up_without_prior_down_passes_through() {
+        assert_eq!(resolver().resolve(&up("cmd+d"), &env()), Outcome::PassThrough);
+    }
+
+    #[test]
+    fn key_up_is_still_suppressed_after_pause_toggled_mid_press() {
+        let mut r = resolver();
+        r.resolve(&down("cmd+d"), &env());
+        let paused = Env { paused: true, ..env() };
+        assert_eq!(r.resolve(&up("cmd+d"), &paused), Outcome::Emit(chord("s")));
+    }
+
+    #[test]
+    fn unmapped_key_passes_through() {
+        assert_eq!(resolver().resolve(&down("cmd+shift+q"), &env()), Outcome::PassThrough);
+    }
+
+    #[test]
+    fn unsupported_action_suppresses_without_emit() {
+        assert_eq!(resolver().resolve(&down("cmd+j"), &env()), Outcome::Suppress);
+    }
+
+    #[test]
+    fn menu_fallback_returns_run_fallback_once_not_on_repeat() {
+        let mut r = resolver();
+        let want = Outcome::RunFallback(Fallback::Menu { path: vec!["View".into(), "Media Explorer".into()] });
+        assert_eq!(r.resolve(&down("cmd+alt+b"), &env()), want);
+        let rep = KeyInput { is_repeat: true, ..down("cmd+alt+b") };
+        assert_eq!(r.resolve(&rep, &env()), Outcome::Suppress);
+    }
+
+    #[test]
+    fn context_scoped_binding_only_matches_that_context() {
+        let live = LIVE.replace(r#""clip.split":{"keys":"cmd+e"}"#, r#""clip.split":{"keys":"cmd+e","context":"arrangement"}"#);
+        let mut r = resolver_with(&live, REAPER);
+        // The override cmd+d inherits the base binding's context.
+        let mut e = env();
+        assert_eq!(r.resolve(&down("cmd+d"), &e), Outcome::PassThrough);
+        e.context = Some("mixer".into());
+        assert_eq!(r.resolve(&down("cmd+d"), &e), Outcome::PassThrough);
+        e.context = Some("arrangement".into());
+        assert_eq!(r.resolve(&down("cmd+d"), &e), Outcome::Emit(chord("s")));
+    }
+
+    #[test]
+    fn lone_modifier_passes_through() {
+        let input = KeyInput { chord: None, is_down: true, is_repeat: false };
+        assert_eq!(resolver().resolve(&input, &env()), Outcome::PassThrough);
+    }
+}
