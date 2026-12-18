@@ -102,16 +102,6 @@ fn export_reaper_writes_key_lines_for_the_user_map() {
 }
 
 #[test]
-fn export_reaper_can_skip_clearing_defaults() {
-    let usermap = root().join("examples/usermap.json");
-    let out_path = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("export_keep.ReaperKeyMap");
-    let out = cli(&["export", "reaper", "--usermap", usermap.to_str().unwrap(), "--out", out_path.to_str().unwrap(), "--keep-defaults"]);
-    assert!(out.status.success(), "{}", text(&out.stderr));
-    let file = std::fs::read_to_string(&out_path).unwrap();
-    assert!(!file.lines().any(|l| l.ends_with(" 0 0")), "no clear lines with --keep-defaults");
-}
-
-#[test]
 fn export_with_missing_usermap_prints_actionable_error() {
     let out = cli(&["export", "reaper", "--usermap", "/nonexistent/usermap.json", "--out", "/tmp/x"]);
     assert_eq!(out.status.code(), Some(1));

@@ -53,9 +53,6 @@ enum ExportTarget {
         /// Where to write the keymap file.
         #[arg(long)]
         out: PathBuf,
-        /// Do not unbind REAPER's own default keys for actions you moved.
-        #[arg(long)]
-        keep_defaults: bool,
     },
 }
 
@@ -96,9 +93,9 @@ fn run(cli: Cli) -> Result<()> {
             println!("resumed");
             Ok(())
         }
-        Command::Export { daw: ExportTarget::Reaper { usermap, presets, out, keep_defaults } } => {
+        Command::Export { daw: ExportTarget::Reaper { usermap, presets, out } } => {
             let usermap = usermap.unwrap_or_else(|| config_dir().join("usermap.json"));
-            let export = export_reaper_for(&usermap, presets.as_deref(), !keep_defaults)?;
+            let export = export_reaper_for(&usermap, presets.as_deref())?;
             std::fs::write(&out, &export.text).with_context(|| format!("cannot write {}", out.display()))?;
             println!("wrote {} ({} lines)", out.display(), export.text.lines().count());
             for (action, why) in &export.skipped {

@@ -102,12 +102,11 @@ pub struct Export {
     pub skipped: Vec<(ActionId, String)>,
 }
 
-/// One `KEY` line per user key. With `clear_defaults`, also unbinds the target's own default
-/// key for each remapped action (the convention used by REAPER's sample keymaps).
-pub fn export_reaper(profile: &Profile, commands: &ReaperCommands, clear_defaults: bool) -> Export {
+/// One `KEY` line per user key. REAPER's own default keys stay active: a keymap file cannot
+/// unbind them (verified: neither `KEY m c 0 0` nor a no-op binding removes a default).
+pub fn export_reaper(profile: &Profile, commands: &ReaperCommands) -> Export {
     let mut lines: BTreeSet<(u32, u32, u32)> = BTreeSet::new(); // (command id, mod, code); id 0 = clear
     let mut skipped: BTreeMap<ActionId, String> = BTreeMap::new();
-    let mut user_chords: BTreeSet<(u32, u32)> = BTreeSet::new();
 
     for ((chord, context), action) in &profile.user_keys {
         if context.is_some() {
@@ -119,23 +118,7 @@ pub fn export_reaper(profile: &Profile, commands: &ReaperCommands, clear_default
             continue;
         };
         let (m, code) = reaper_key(*chord);
-        user_chords.insert((m, code));
         lines.insert((id, m, code));
-    }
-
-    if clear_defaults {
-        for (action, native) in &profile.preset.actions {
-            let Some((native_chord, _)) = profile.preset.chord_for(action) else {
-                let _ = native;
-                continue;
-            };
-            let user_key = profile.user_keys.iter().find(|(_, a)| *a == action).map(|((c, _), _)| *c);
-            let moved = user_key.is_some_and(|c| c != native_chord);
-            let key = reaper_key(native_chord);
-            if moved && !user_chords.contains(&key) {
-                lines.insert((0, key.0, key.1));
-            }
-        }
     }
 
     let text = lines.iter().map(|(id, m, code)| format!("KEY {m} {code} {id} 0\n")).collect();
@@ -217,7 +200,7 @@ mod tests {
 
     #[test]
     fn exports_one_key_line_per_user_key() {
-        let e = export_reaper(&profile(r#"{"clip.split":"cmd+shift+e"}"#), &ReaperCommands::bundled(), false);
+        let e = export_reaper(&profile(r#"{"clip.split":"cmd+shift+e"}"#), &ReaperCommands::bundled());
         assert!(e.text.lines().any(|l| l == "KEY 12 69 40012 0"), "{}", e.text);
         assert!(e.text.lines().any(|l| l == "KEY 8 90 40029 0"), "undo keeps cmd+z");
         assert!(e.text.lines().all(|l| l.starts_with("KEY ")));
@@ -226,8 +209,8 @@ mod tests {
     #[test]
     fn export_is_deterministic_and_sorted() {
         let p = profile(r#"{"clip.split":"cmd+shift+e"}"#);
-        let a = export_reaper(&p, &ReaperCommands::bundled(), true);
-        let b = export_reaper(&p, &ReaperCommands::bundled(), true);
+        let a = export_reaper(&p, &ReaperCommands::bundled());
+        let b = export_reaper(&p, &ReaperCommands::bundled());
         assert_eq!(a, b);
         let ids: Vec<u32> = a.text.lines().filter_map(|l| l.split(' ').nth(3)?.parse().ok()).collect();
         let mut sorted = ids.clone();
@@ -239,36 +222,24 @@ mod tests {
     fn actions_without_a_command_id_are_skipped_and_reported() {
         let v = ActionVocab::bundled();
         let cmds = ReaperCommands::load(r#"{"actions":{"edit.undo":40029}}"#, &v).unwrap();
-        let e = export_reaper(&profile("{}"), &cmds, false);
+        let e = export_reaper(&profile("{}"), &cmds);
         assert_eq!(e.text.lines().count(), 1);
         assert!(e.skipped.iter().any(|(id, why)| id.0 == "clip.split" && why.contains("command id")));
     }
 
     #[test]
-    fn clear_defaults_unbinds_the_old_native_key_unless_another_action_uses_it() {
-        let e = export_reaper(&profile(r#"{"clip.split":"cmd+shift+e"}"#), &ReaperCommands::bundled(), true);
-        // Reaper zooms in on Up; the Live-based user zooms with cmd+plus, so Up is cleared.
-        assert!(e.text.lines().any(|l| l == "KEY 1 63270 0 0"), "{}", e.text);
-        // Reaper's native split key `s` is the user's Solo key (as in Live): it must NOT be cleared.
-        assert!(!e.text.lines().any(|l| l == "KEY 0 83 0 0"), "{}", e.text);
-        assert!(e.text.lines().any(|l| l == "KEY 0 83 7 0"), "solo keeps s");
-        // Clear lines come before the bindings that may reuse a key.
-        let all: Vec<&str> = e.text.lines().collect();
-        let first_bind = all.iter().position(|l| !l.ends_with(" 0 0")).unwrap();
-        let last_clear = all.iter().rposition(|l| l.ends_with(" 0 0")).unwrap();
-        assert!(last_clear < first_bind);
+    fn export_never_writes_unbind_lines() {
+        // REAPER ignores `KEY m c 0 0` (and a no-op binding) for its own defaults, so we do not pretend.
+        for um in [r#"{"clip.split":"cmd+shift+e"}"#, r#"{"edit.undo":"cmd+shift+e","clip.split":"cmd+z"}"#] {
+            let e = export_reaper(&profile(um), &ReaperCommands::bundled());
+            assert!(!e.text.lines().any(|l| l.ends_with(" 0 0")), "{}", e.text);
+        }
     }
 
     #[test]
-    fn swapped_keys_are_never_cleared() {
-        let e = export_reaper(&profile(r#"{"edit.undo":"cmd+shift+e","clip.split":"cmd+z"}"#), &ReaperCommands::bundled(), true);
-        assert!(!e.text.lines().any(|l| l == "KEY 8 90 0 0"), "cmd+z is now split's key");
+    fn swapped_keys_are_both_exported() {
+        let e = export_reaper(&profile(r#"{"edit.undo":"cmd+shift+e","clip.split":"cmd+z"}"#), &ReaperCommands::bundled());
         assert!(e.text.lines().any(|l| l == "KEY 8 90 40012 0"));
-    }
-
-    #[test]
-    fn no_clear_lines_without_the_flag() {
-        let e = export_reaper(&profile(r#"{"clip.split":"cmd+shift+e"}"#), &ReaperCommands::bundled(), false);
-        assert!(!e.text.lines().any(|l| l.ends_with(" 0 0")));
+        assert!(e.text.lines().any(|l| l == "KEY 12 69 40029 0"));
     }
 }

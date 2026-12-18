@@ -139,7 +139,6 @@ mod tests {
 pub fn export_reaper_for(
     usermap_path: &Path,
     presets_dir: Option<&Path>,
-    clear_defaults: bool,
 ) -> Result<mapper_core::export::reaper::Export> {
     let vocab = ActionVocab::bundled();
     let json = std::fs::read_to_string(usermap_path)
@@ -155,6 +154,5 @@ pub fn export_reaper_for(
     Ok(mapper_core::export::reaper::export_reaper(
         &profile,
         &mapper_core::export::reaper::ReaperCommands::bundled(),
-        clear_defaults,
     ))
 }
