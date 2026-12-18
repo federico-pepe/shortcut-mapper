@@ -1,7 +1,8 @@
 """Record decisions in data/coverage/<daw>.json.
 
 Usage: python3 -I tools/coverage/decide.py reaper|live < lines.txt
-Each line:   <source key> => <action id> [also=a,b] [use=N] [cmd=N] [doubt=text...]
+Each line:   <source key> => <action id> [also=a,b] [use=N] [cmd=N] [ctx=view] [label=Text_with_underscores] [alias] [doubt=text...]
+             (alias = same function as another row in a different view; its key is not the binding)
        or:   <source key> => x <reason>
 For Reaper the source key is the command id. For Live it is "<section>|<function>".
 Re-recording a key replaces its earlier decision.
@@ -28,6 +29,12 @@ def parse_line(line):
             d["use"] = int(p[4:])
         elif p.startswith("cmd="):
             d["reaper_command"] = int(p[4:])
+        elif p.startswith("ctx="):
+            d["context"] = p[4:]
+        elif p.startswith("label="):
+            d["label"] = p[6:].replace("_", " ")
+        elif p == "alias":
+            d["alias"] = True
         elif p.startswith("doubt="):
             doubt.append(p[6:])
         elif doubt:

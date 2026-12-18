@@ -57,11 +57,11 @@
     },
     "clip.duplicate": {
       "keys": "cmd+d",
-      "note": "Generic Duplicate (Editing)"
+      "note": "43.5 Editing|Duplicate"
     },
     "clip.delete": {
       "keys": "backspace",
-      "note": "Generic Delete (Editing)"
+      "note": "43.5 Editing|Delete"
     },
     "clip.consolidate": {
       "keys": "cmd+j",
@@ -71,31 +71,40 @@
       "keys": "cmd+u"
     },
     "edit.undo": {
-      "keys": "cmd+z"
+      "keys": "cmd+z",
+      "note": "43.5 Editing|Undo"
     },
     "edit.redo": {
-      "keys": "cmd+shift+z"
+      "keys": "cmd+shift+z",
+      "note": "43.5 Editing|Redo"
     },
     "edit.cut": {
-      "keys": "cmd+x"
+      "keys": "cmd+x",
+      "note": "43.5 Editing|Cut"
     },
     "edit.copy": {
-      "keys": "cmd+c"
+      "keys": "cmd+c",
+      "note": "43.5 Editing|Copy"
     },
     "edit.paste": {
-      "keys": "cmd+v"
+      "keys": "cmd+v",
+      "note": "43.5 Editing|Paste"
     },
     "edit.select_all": {
-      "keys": "cmd+a"
+      "keys": "cmd+a",
+      "note": "43.5 Editing|Select All"
     },
     "file.save": {
-      "keys": "cmd+s"
+      "keys": "cmd+s",
+      "note": "43.3 Working with Sets and the Program|Save Live Set"
     },
     "file.new": {
-      "keys": "cmd+n"
+      "keys": "cmd+n",
+      "note": "43.3 Working with Sets and the Program|New Live Set"
     },
     "file.open": {
-      "keys": "cmd+o"
+      "keys": "cmd+o",
+      "note": "43.3 Working with Sets and the Program|Open Live Set"
     },
     "view.zoom_in": {
       "keys": "cmd+plus",
@@ -106,10 +115,12 @@
       "note": "Zoom Out Window (UI zoom); manual lists Cmd- (the minus character)"
     },
     "view.toggle_browser": {
-      "keys": "cmd+alt+b"
+      "keys": "cmd+alt+b",
+      "note": "43.1 Showing and Hiding Views|Hide/Show Browser; also cmd+alt+5"
     },
     "view.toggle_mixer": {
-      "keys": "cmd+alt+m"
+      "keys": "cmd+alt+m",
+      "note": "43.1 Showing and Hiding Views|Hide/Show Mixer"
     },
     "help.about_app": {
       "unsupported": true,
@@ -300,8 +311,8 @@
       "note": "not decided yet"
     },
     "window.toggle_video": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+alt+v",
+      "note": "43.1 Showing and Hiding Views|Hide/Show Video Window"
     },
     "time.clear_selection": {
       "unsupported": true,
@@ -644,16 +655,16 @@
       "note": "not decided yet"
     },
     "file.quit_app": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+q",
+      "note": "43.3 Working with Sets and the Program|Quit Live"
     },
     "file.render": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+shift+r",
+      "note": "43.3 Working with Sets and the Program|Export Audio/Video"
     },
     "options.show_preferences": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+comma",
+      "note": "43.1 Showing and Hiding Views|Open the Settings"
     },
     "file.bounce_live_output": {
       "unsupported": true,
@@ -668,8 +679,8 @@
       "note": "not decided yet"
     },
     "file.save_as": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+shift+s",
+      "note": "43.3 Working with Sets and the Program|Save Live Set As…"
     },
     "options.toggle_auto_crossfade": {
       "unsupported": true,
@@ -744,8 +755,8 @@
       "note": "not decided yet"
     },
     "view.toggle_fullscreen": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "ctrl+cmd+f",
+      "note": "43.1 Showing and Hiding Views|Toggle Full Screen Mode"
     },
     "options.next_color_theme": {
       "unsupported": true,
@@ -804,8 +815,8 @@
       "note": "not decided yet"
     },
     "window.minimize": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+h",
+      "note": "43.3 Working with Sets and the Program|Hide Live; Live hides the app; Reaper minimizes it"
     },
     "edit.copy_in_time_selection": {
       "unsupported": true,
@@ -826,6 +837,154 @@
     "take.switch_to_previous": {
       "unsupported": true,
       "note": "not decided yet"
+    },
+    "window.close_dialog": {
+      "keys": "escape",
+      "note": "43.1 Showing and Hiding Views|Close Window/Dialog"
+    },
+    "view.toggle_clip_view": {
+      "keys": "cmd+alt+3",
+      "note": "43.1 Showing and Hiding Views|Hide/Show Clip View"
+    },
+    "view.toggle_device_view": {
+      "keys": "cmd+alt+4",
+      "note": "43.1 Showing and Hiding Views|Hide/Show Device View"
+    },
+    "view.toggle_in_out": {
+      "keys": "cmd+alt+i",
+      "note": "43.1 Showing and Hiding Views|Hide/Show In/Out"
+    },
+    "view.toggle_overview": {
+      "keys": "cmd+alt+o",
+      "note": "43.1 Showing and Hiding Views|Hide/Show Overview"
+    },
+    "view.toggle_sends": {
+      "keys": "cmd+alt+s",
+      "note": "43.1 Showing and Hiding Views|Hide/Show Sends"
+    },
+    "view.toggle_groove_pool": {
+      "keys": "cmd+alt+6",
+      "note": "43.1 Showing and Hiding Views|Hide/Show the Groove Pool"
+    },
+    "view.toggle_learn_view": {
+      "keys": "cmd+alt+7",
+      "note": "43.1 Showing and Hiding Views|Hide/Show the Learn View"
+    },
+    "view.toggle_device_clip": {
+      "keys": "shift+tab",
+      "note": "43.1 Showing and Hiding Views|Toggle Between Device/Clip View; also f12"
+    },
+    "device.toggle_drum_rack_pad": {
+      "keys": "d",
+      "note": "43.1 Showing and Hiding Views|Toggle Drum Rack/Last Selected Pad"
+    },
+    "device.toggle_hot_swap": {
+      "keys": "q",
+      "note": "43.1 Showing and Hiding Views|Toggle Hot-Swap Mode; same function in another view: 43.4 Working with Devices and Plug-Ins|Hot-Swap Selected Device (Q)"
+    },
+    "window.toggle_second_window": {
+      "keys": "cmd+shift+w",
+      "note": "43.1 Showing and Hiding Views|Toggle Second Window"
+    },
+    "view.toggle_session_arrangement": {
+      "keys": "tab",
+      "note": "43.1 Showing and Hiding Views|Toggle Session/Arrangement View"
+    },
+    "focus.arrangement_view": {
+      "keys": "alt+2",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Arrangement View"
+    },
+    "focus.browser": {
+      "keys": "alt+5",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Browser"
+    },
+    "focus.clip_panels": {
+      "keys": "alt+shift+p",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Clip Panels"
+    },
+    "focus.clip_view": {
+      "keys": "alt+3",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Clip View"
+    },
+    "focus.control_bar": {
+      "keys": "alt+0",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Control Bar"
+    },
+    "focus.device_view": {
+      "keys": "alt+4",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Device View"
+    },
+    "focus.groove_pool": {
+      "keys": "alt+6",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Groove Pool"
+    },
+    "focus.learn_view": {
+      "keys": "alt+7",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Learn View"
+    },
+    "focus.selected_clip_panel": {
+      "keys": "alt+8",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Selected Clip Panel"
+    },
+    "focus.session_view": {
+      "keys": "alt+1",
+      "note": "43.2 Keyboard Focus and Navigation|Move Focus to the Session View"
+    },
+    "focus.next_control": {
+      "keys": "tab",
+      "note": "43.2 Keyboard Focus and Navigation|Move to Next Focusable Control; Tab also toggles Session/Arrangement View",
+      "context": "navigation"
+    },
+    "focus.next_neighbor": {
+      "keys": "alt+tab",
+      "note": "43.2 Keyboard Focus and Navigation|Move to Next Neighbor of Current Control"
+    },
+    "focus.previous_control": {
+      "keys": "shift+tab",
+      "note": "43.2 Keyboard Focus and Navigation|Move to Previous Focusable Control; Shift+Tab also toggles Device/Clip View",
+      "context": "navigation"
+    },
+    "focus.previous_neighbor": {
+      "keys": "alt+shift+tab",
+      "note": "43.2 Keyboard Focus and Navigation|Move to Previous Neighbor of Current Control"
+    },
+    "file.export_midi": {
+      "keys": "cmd+shift+e",
+      "note": "43.3 Working with Sets and the Program|Export MIDI File"
+    },
+    "device.compare_ab": {
+      "keys": "p",
+      "note": "43.4 Working with Devices and Plug-Ins|Compare A/B: Switch Device State"
+    },
+    "device.group": {
+      "keys": "cmd+g",
+      "note": "43.4 Working with Devices and Plug-Ins|Group Devices"
+    },
+    "window.toggle_plugin_windows": {
+      "keys": "cmd+alt+p",
+      "note": "43.4 Working with Devices and Plug-Ins|Hide/Show Open Plug-In Windows; Reaper's nearest default is \"Toggle show all floating windows\" (view.toggle_floating_windows); kept apart"
+    },
+    "browser.load_selected_device": {
+      "keys": "enter",
+      "note": "43.4 Working with Devices and Plug-Ins|Load Selected Device from Browser"
+    },
+    "device.reset_parameter": {
+      "keys": "backspace",
+      "note": "43.4 Working with Devices and Plug-Ins|Reset Parameter Value; Backspace also deletes (edit/clip delete)",
+      "context": "devices"
+    },
+    "device.ungroup": {
+      "keys": "cmd+shift+g",
+      "note": "43.4 Working with Devices and Plug-Ins|Ungroup Devices"
+    },
+    "edit.rename_next": {
+      "keys": "tab",
+      "note": "43.5 Editing|Move to Next Track/Scene When Renaming; Tab is also used for view toggling",
+      "context": "rename"
+    },
+    "edit.rename": {
+      "keys": "cmd+r",
+      "note": "43.5 Editing|Rename; Reaper's nearest command renames the last touched track only"
     }
   }
 }

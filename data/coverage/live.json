@@ -1,3 +1,227 @@
 {
-  "decisions": {}
+ "decisions": {
+  "43.1 Showing and Hiding Views|Close Window/Dialog": {
+   "action": "window.close_dialog"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Browser": {
+   "action": "view.toggle_browser",
+   "use": 0
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Clip View": {
+   "action": "view.toggle_clip_view"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Device View": {
+   "action": "view.toggle_device_view"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show In/Out": {
+   "action": "view.toggle_in_out"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Info View": {
+   "excluded": "shifted symbol (?); depends on the keyboard layout"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Mixer": {
+   "action": "view.toggle_mixer"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Overview": {
+   "action": "view.toggle_overview"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Sends": {
+   "action": "view.toggle_sends"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Video Window": {
+   "action": "window.toggle_video"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show the Groove Pool": {
+   "action": "view.toggle_groove_pool"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show the Learn View": {
+   "action": "view.toggle_learn_view"
+  },
+  "43.1 Showing and Hiding Views|Open the Settings": {
+   "action": "options.show_preferences"
+  },
+  "43.1 Showing and Hiding Views|Toggle Between Device/Clip View": {
+   "action": "view.toggle_device_clip",
+   "use": 0
+  },
+  "43.1 Showing and Hiding Views|Toggle Device and Clip View": {
+   "excluded": "mouse click on the view toggle"
+  },
+  "43.1 Showing and Hiding Views|Toggle Drum Rack/Last Selected Pad": {
+   "action": "device.toggle_drum_rack_pad"
+  },
+  "43.1 Showing and Hiding Views|Toggle Full Screen Mode": {
+   "action": "view.toggle_fullscreen"
+  },
+  "43.1 Showing and Hiding Views|Toggle Hot-Swap Mode": {
+   "action": "device.toggle_hot_swap"
+  },
+  "43.1 Showing and Hiding Views|Toggle Second Window": {
+   "action": "window.toggle_second_window"
+  },
+  "43.1 Showing and Hiding Views|Toggle Session/Arrangement View": {
+   "action": "view.toggle_session_arrangement"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Arrangement View": {
+   "action": "focus.arrangement_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Browser": {
+   "action": "focus.browser"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Clip Panels": {
+   "action": "focus.clip_panels"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Clip View": {
+   "action": "focus.clip_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Control Bar": {
+   "action": "focus.control_bar"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Device View": {
+   "action": "focus.device_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Groove Pool": {
+   "action": "focus.groove_pool"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Learn View": {
+   "action": "focus.learn_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Selected Clip Panel": {
+   "action": "focus.selected_clip_panel"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Session View": {
+   "action": "focus.session_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move to Next Focusable Control": {
+   "action": "focus.next_control",
+   "context": "navigation",
+   "doubt": "Tab also toggles Session/Arrangement View"
+  },
+  "43.2 Keyboard Focus and Navigation|Move to Next Neighbor of Current Control": {
+   "action": "focus.next_neighbor"
+  },
+  "43.2 Keyboard Focus and Navigation|Move to Previous Focusable Control": {
+   "action": "focus.previous_control",
+   "context": "navigation",
+   "doubt": "Shift+Tab also toggles Device/Clip View"
+  },
+  "43.2 Keyboard Focus and Navigation|Move to Previous Neighbor of Current Control": {
+   "action": "focus.previous_neighbor"
+  },
+  "43.3 Working with Sets and the Program|Export Audio/Video": {
+   "action": "file.render"
+  },
+  "43.3 Working with Sets and the Program|Export MIDI File": {
+   "action": "file.export_midi",
+   "reaper_command": 40849
+  },
+  "43.3 Working with Sets and the Program|Hide Live": {
+   "action": "window.minimize",
+   "doubt": "Live hides the app; Reaper minimizes it"
+  },
+  "43.3 Working with Sets and the Program|New Live Set": {
+   "action": "file.new"
+  },
+  "43.3 Working with Sets and the Program|Open Live Set": {
+   "action": "file.open"
+  },
+  "43.3 Working with Sets and the Program|Quit Live": {
+   "action": "file.quit_app"
+  },
+  "43.3 Working with Sets and the Program|Save Live Set": {
+   "action": "file.save"
+  },
+  "43.3 Working with Sets and the Program|Save Live Set As…": {
+   "action": "file.save_as"
+  },
+  "43.4 Working with Devices and Plug-Ins|Activate/Deactivate All Devices in Group": {
+   "excluded": "mouse click"
+  },
+  "43.4 Working with Devices and Plug-Ins|Add Device(s) to Selection": {
+   "excluded": "mouse click"
+  },
+  "43.4 Working with Devices and Plug-Ins|Compare A/B: Switch Device State": {
+   "action": "device.compare_ab"
+  },
+  "43.4 Working with Devices and Plug-Ins|Group Devices": {
+   "action": "device.group"
+  },
+  "43.4 Working with Devices and Plug-Ins|Hide/Show Open Plug-In Windows": {
+   "action": "window.toggle_plugin_windows",
+   "doubt": "Reaper's nearest default is \"Toggle show all floating windows\" (view.toggle_floating_windows); kept apart"
+  },
+  "43.4 Working with Devices and Plug-Ins|Hot-Swap Selected Device": {
+   "action": "device.toggle_hot_swap",
+   "alias": true
+  },
+  "43.4 Working with Devices and Plug-Ins|Load Selected Device from Browser": {
+   "action": "browser.load_selected_device"
+  },
+  "43.4 Working with Devices and Plug-Ins|Open Multiple Windows with Show/Hide Plug-In Window Button": {
+   "excluded": "modifier held while clicking"
+  },
+  "43.4 Working with Devices and Plug-Ins|Reset Parameter Value": {
+   "action": "device.reset_parameter",
+   "context": "devices",
+   "doubt": "Backspace also deletes (edit/clip delete)"
+  },
+  "43.4 Working with Devices and Plug-Ins|See List of Devices on a Track": {
+   "excluded": "mouse click"
+  },
+  "43.4 Working with Devices and Plug-Ins|Ungroup Devices": {
+   "action": "device.ungroup"
+  },
+  "43.5 Editing|Clips and Slots Across All Tracks": {
+   "excluded": "modifier held"
+  },
+  "43.5 Editing|Copy": {
+   "action": "edit.copy"
+  },
+  "43.5 Editing|Cut": {
+   "action": "edit.cut"
+  },
+  "43.5 Editing|Delete": {
+   "action": "clip.delete"
+  },
+  "43.5 Editing|Duplicate": {
+   "action": "clip.duplicate"
+  },
+  "43.5 Editing|Ignore Grid Quantization When Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.5 Editing|Move to Next Track/Scene When Renaming": {
+   "action": "edit.rename_next",
+   "context": "rename",
+   "doubt": "Tab is also used for view toggling"
+  },
+  "43.5 Editing|Paste": {
+   "action": "edit.paste"
+  },
+  "43.5 Editing|Redo": {
+   "action": "edit.redo"
+  },
+  "43.5 Editing|Rename": {
+   "action": "edit.rename",
+   "reaper_command": 40696,
+   "doubt": "Reaper's nearest command renames the last touched track only"
+  },
+  "43.5 Editing|Select All": {
+   "action": "edit.select_all"
+  },
+  "43.5 Editing|Select Multiple Items": {
+   "excluded": "mouse click"
+  },
+  "43.5 Editing|Select Multiple Items by First and Last Item": {
+   "excluded": "mouse click"
+  },
+  "43.5 Editing|The Selected Part of the Envelope": {
+   "excluded": "modifier held"
+  },
+  "43.5 Editing|Time Across All Tracks": {
+   "excluded": "modifier held"
+  },
+  "43.5 Editing|Undo": {
+   "action": "edit.undo"
+  }
+ }
 }

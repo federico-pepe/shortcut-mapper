@@ -843,6 +843,150 @@
     "take.switch_to_previous": {
       "keys": "shift+t",
       "note": "Move comp area at mouse up, or switch items to previous take (42612)"
+    },
+    "window.close_dialog": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_clip_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_device_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_in_out": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_overview": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_sends": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_groove_pool": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_learn_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_device_clip": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "device.toggle_drum_rack_pad": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "device.toggle_hot_swap": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "window.toggle_second_window": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_session_arrangement": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.arrangement_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.browser": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.clip_panels": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.clip_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.control_bar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.device_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.groove_pool": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.learn_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.selected_clip_panel": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.session_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.next_control": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.next_neighbor": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.previous_control": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.previous_neighbor": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "file.export_midi": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40849: File: Export project MIDI..."
+    },
+    "device.compare_ab": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "device.group": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "window.toggle_plugin_windows": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.load_selected_device": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "device.reset_parameter": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "device.ungroup": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "edit.rename_next": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "edit.rename": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40696: Track: Rename last touched track"
     }
   }
 }

@@ -162,6 +162,9 @@ fn decided_live_keys_match_the_preset() {
         .collect();
     for (key, d) in decisions("live") {
         let Some(action) = d["action"].as_str() else { continue };
+        if d["alias"] == true {
+            continue; // same function as another row in a different view; its key is not the binding
+        }
         let chords: Vec<Chord> =
             rows[&key]["chords"].as_array().unwrap().iter().map(|c| Chord::parse(c.as_str().unwrap()).unwrap()).collect();
         let also: Vec<&str> = d["also"].as_array().into_iter().flatten().map(|v| v.as_str().unwrap()).collect();

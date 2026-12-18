@@ -1045,6 +1045,186 @@
       "id": "take.switch_to_previous",
       "label": "Move comp area at mouse up, or switch items to previous take",
       "category": "take"
+    },
+    {
+      "id": "window.close_dialog",
+      "label": "Close Window/Dialog",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_clip_view",
+      "label": "Hide/Show Clip View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_device_view",
+      "label": "Hide/Show Device View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_in_out",
+      "label": "Hide/Show In/Out",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_overview",
+      "label": "Hide/Show Overview",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_sends",
+      "label": "Hide/Show Sends",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_groove_pool",
+      "label": "Hide/Show the Groove Pool",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_learn_view",
+      "label": "Hide/Show the Learn View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_device_clip",
+      "label": "Toggle Between Device/Clip View",
+      "category": "view"
+    },
+    {
+      "id": "device.toggle_drum_rack_pad",
+      "label": "Toggle Drum Rack/Last Selected Pad",
+      "category": "device"
+    },
+    {
+      "id": "device.toggle_hot_swap",
+      "label": "Toggle Hot-Swap Mode",
+      "category": "device"
+    },
+    {
+      "id": "window.toggle_second_window",
+      "label": "Toggle Second Window",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_session_arrangement",
+      "label": "Toggle Session/Arrangement View",
+      "category": "view"
+    },
+    {
+      "id": "focus.arrangement_view",
+      "label": "Move Focus to the Arrangement View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.browser",
+      "label": "Move Focus to the Browser",
+      "category": "focus"
+    },
+    {
+      "id": "focus.clip_panels",
+      "label": "Move Focus to the Clip Panels",
+      "category": "focus"
+    },
+    {
+      "id": "focus.clip_view",
+      "label": "Move Focus to the Clip View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.control_bar",
+      "label": "Move Focus to the Control Bar",
+      "category": "focus"
+    },
+    {
+      "id": "focus.device_view",
+      "label": "Move Focus to the Device View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.groove_pool",
+      "label": "Move Focus to the Groove Pool",
+      "category": "focus"
+    },
+    {
+      "id": "focus.learn_view",
+      "label": "Move Focus to the Learn View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.selected_clip_panel",
+      "label": "Move Focus to the Selected Clip Panel",
+      "category": "focus"
+    },
+    {
+      "id": "focus.session_view",
+      "label": "Move Focus to the Session View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.next_control",
+      "label": "Move to Next Focusable Control",
+      "category": "focus"
+    },
+    {
+      "id": "focus.next_neighbor",
+      "label": "Move to Next Neighbor of Current Control",
+      "category": "focus"
+    },
+    {
+      "id": "focus.previous_control",
+      "label": "Move to Previous Focusable Control",
+      "category": "focus"
+    },
+    {
+      "id": "focus.previous_neighbor",
+      "label": "Move to Previous Neighbor of Current Control",
+      "category": "focus"
+    },
+    {
+      "id": "file.export_midi",
+      "label": "Export MIDI File",
+      "category": "file"
+    },
+    {
+      "id": "device.compare_ab",
+      "label": "Compare A/B: Switch Device State",
+      "category": "device"
+    },
+    {
+      "id": "device.group",
+      "label": "Group Devices",
+      "category": "device"
+    },
+    {
+      "id": "window.toggle_plugin_windows",
+      "label": "Hide/Show Open Plug-In Windows",
+      "category": "window"
+    },
+    {
+      "id": "browser.load_selected_device",
+      "label": "Load Selected Device from Browser",
+      "category": "browser"
+    },
+    {
+      "id": "device.reset_parameter",
+      "label": "Reset Parameter Value",
+      "category": "device"
+    },
+    {
+      "id": "device.ungroup",
+      "label": "Ungroup Devices",
+      "category": "device"
+    },
+    {
+      "id": "edit.rename_next",
+      "label": "Move to Next Track/Scene When Renaming",
+      "category": "edit"
+    },
+    {
+      "id": "edit.rename",
+      "label": "Rename",
+      "category": "edit"
     }
   ]
 }

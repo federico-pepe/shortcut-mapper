@@ -92,10 +92,47 @@ def main():
             raise SystemExit(f"export table has {action} = {table['actions'][action]}, decision says {row['id']}")
         table["actions"][action] = row["id"]
 
-    # Live decisions are handled by the Live half (added with Task 5).
-    live_decisions = load("data/coverage/live.json")["decisions"]
-    if live_decisions:
-        raise SystemExit("Live decisions exist: this script has no Live half yet")
+    reaper_names = {str(r["id"]): r["name"] for r in src_r.values()}
+    live_claimed = {}
+    for key, d in load("data/coverage/live.json")["decisions"].items():
+        if "action" not in d:
+            continue
+        row = src_l[key]
+        ids = [d["action"]] + d.get("also", [])
+        if d.get("alias"):
+            entry = live["actions"].get(d["action"])
+            if not entry or "keys" not in entry:
+                raise SystemExit(f"alias row {key}: {d['action']} has no Live binding yet (decide the main row first)")
+            entry["note"] += f"; same function in another view: {key} ({row['mac_text']})"
+            continue
+        chords = row["chords"]
+        if len(chords) < len(ids) or d.get("use", 0) >= len(chords):
+            raise SystemExit(f"{key}: needs {len(ids)} chords, row has {chords}")
+        for i, action in enumerate(ids):
+            if action in live_claimed:
+                raise SystemExit(f"Live: action {action} is decided by two rows: {live_claimed[action]} and {key}")
+            live_claimed[action] = key
+            chord = chords[i] if len(ids) > 1 else chords[d.get("use", 0)]
+            others = [c for j, c in enumerate(chords) if len(ids) == 1 and j != d.get("use", 0)]
+            note = key + (f"; also {', '.join(others)}" if others else "") + (f"; {d['doubt']}" if d.get("doubt") else "")
+            label = d.get("label") or (row["function"] if i == 0 else f"{row['function']} ({action.split('.')[-1]})")
+            ensure_action(action, label)
+            entry = {"keys": chord, "note": note}
+            if d.get("context"):
+                entry["context"] = d["context"]
+            live["actions"][action] = entry
+            if action not in reaper["actions"]:
+                reaper["actions"][action] = {"unsupported": True, "note": "no equivalent in Reaper"}
+            if "reaper_command" in d and "keys" not in reaper["actions"][action]:
+                cmd = d["reaper_command"]
+                reaper["actions"][action] = {"unsupported": True,
+                    "note": f"no default key in Reaper; command {cmd}: {reaper_names[str(cmd)]}"}
+                table["actions"][action] = cmd
+
+    if "--final" in sys.argv:
+        for entry in live["actions"].values():
+            if entry.get("note") == "not decided yet":
+                entry["note"] = "no keyboard shortcut for this in the Live 12 manual"
 
     save("data/actions.json", vocab)
     save("data/presets/reaper/macos.json", reaper)

@@ -124,7 +124,7 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/usermap.json");
         let mut loaded = load_all(&path, None).unwrap();
         let input = KeyInput {
-            chord: Some(Chord::parse("cmd+shift+e").unwrap()),
+            chord: Some(Chord::parse("ctrl+shift+e").unwrap()),
             is_down: true,
             is_repeat: false,
             synthetic: false,
