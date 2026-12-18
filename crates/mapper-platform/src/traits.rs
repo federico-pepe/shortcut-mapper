@@ -1,0 +1,53 @@
+//! What each OS must provide. The core never touches the OS directly.
+
+use mapper_core::chord::Chord;
+use mapper_core::resolver::KeyInput;
+
+/// Opaque application identifier (bundle id on macOS, exe name on Windows).
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct AppId(pub String);
+
+pub trait ActiveApp {
+    fn frontmost(&self) -> Option<AppId>;
+}
+
+pub trait Focus {
+    /// True when a text input has keyboard focus. Best effort; false if unknown.
+    fn text_focused(&self) -> bool;
+}
+
+pub trait Emitter {
+    /// Post a synthetic key event, tagged so the hook reports it with `synthetic: true`.
+    fn emit(&self, chord: Chord, is_down: bool);
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum MenuError {
+    #[error("menu item not found: {0}")]
+    NotFound(String),
+    #[error("accessibility unavailable: {0}")]
+    Unavailable(String),
+}
+
+pub trait MenuInvoker {
+    fn invoke(&self, app: &AppId, path: &[String]) -> Result<(), MenuError>;
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HookDecision {
+    Pass,
+    Suppress,
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum HookError {
+    #[error("missing permission: {0}")]
+    MissingPermission(String),
+    #[error("{0}")]
+    Other(String),
+}
+
+pub trait InputHook {
+    /// Blocks, calling `handler` for every key event until the hook stops.
+    fn run(&mut self, handler: &mut dyn FnMut(KeyInput) -> HookDecision) -> Result<(), HookError>;
+}

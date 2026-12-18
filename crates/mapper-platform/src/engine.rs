@@ -1,0 +1,154 @@
+//! Glue between a platform and the pure resolver.
+
+use crate::traits::{ActiveApp, Emitter, Focus, HookDecision, MenuInvoker};
+use mapper_core::preset::{Fallback, Preset};
+use mapper_core::resolver::{Env, KeyInput, Outcome, Resolver};
+use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+
+pub struct Engine<P> {
+    resolver: Resolver,
+    platform: P,
+    app_to_daw: HashMap<String, String>,
+    paused: Arc<AtomicBool>,
+}
+
+/// Frontmost-app id -> DAW id, built from each preset's `app_ids`.
+pub fn app_to_daw(presets: &[Preset]) -> HashMap<String, String> {
+    presets
+        .iter()
+        .flat_map(|p| p.app_ids.iter().map(|a| (a.clone(), p.daw.clone())))
+        .collect()
+}
+
+impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
+    pub fn new(
+        resolver: Resolver,
+        platform: P,
+        app_to_daw: HashMap<String, String>,
+        paused: Arc<AtomicBool>,
+    ) -> Engine<P> {
+        Engine { resolver, platform, app_to_daw, paused }
+    }
+
+    pub fn platform(&self) -> &P {
+        &self.platform
+    }
+
+    pub fn handle(&mut self, input: KeyInput) -> HookDecision {
+        // Our own emitted events come back through the hook; never re-map them.
+        if input.synthetic {
+            return HookDecision::Pass;
+        }
+        let app = self.platform.frontmost();
+        let daw = app.as_ref().and_then(|a| self.app_to_daw.get(&a.0)).cloned();
+        // Focus detection can be slow, so only ask when a supported DAW is frontmost.
+        let text_focus = daw.is_some() && self.platform.text_focused();
+        let env = Env {
+            daw,
+            context: None,
+            text_focus,
+            paused: self.paused.load(Ordering::SeqCst),
+        };
+        match self.resolver.resolve(&input, &env) {
+            Outcome::PassThrough => HookDecision::Pass,
+            Outcome::Suppress => HookDecision::Suppress,
+            Outcome::Emit(chord) => {
+                self.platform.emit(chord, input.is_down);
+                HookDecision::Suppress
+            }
+            Outcome::RunFallback(Fallback::Menu { path }) => {
+                if let Some(app) = app {
+                    if let Err(e) = self.platform.invoke(&app, &path) {
+                        eprintln!("menu fallback failed: {e}");
+                    }
+                }
+                HookDecision::Suppress
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fake::FakePlatform;
+    use mapper_core::actions::ActionVocab;
+    use mapper_core::chord::Chord;
+    use mapper_core::usermap::{Profile, UserMap};
+
+    fn chord(s: &str) -> Chord {
+        Chord::parse(s).unwrap()
+    }
+    fn key(s: &str, is_down: bool) -> KeyInput {
+        KeyInput { chord: Some(chord(s)), is_down, is_repeat: false, synthetic: false }
+    }
+
+    fn engine(app: &str, live_json: &str, reaper_json: &str) -> (Engine<FakePlatform>, Arc<AtomicBool>) {
+        let v = ActionVocab::bundled();
+        let live = Preset::load(live_json, &v).unwrap();
+        let reaper = Preset::load(reaper_json, &v).unwrap();
+        let um = UserMap::load(r#"{"name":"m","base":"ableton-live"}"#, &v).unwrap();
+        let profile = Profile::build(&um, &live, reaper.clone(), &v).unwrap();
+        let resolver = Resolver::new(HashMap::from([("reaper".to_string(), profile)]));
+        let map = app_to_daw(&[live, reaper]);
+        let paused = Arc::new(AtomicBool::new(false));
+        (Engine::new(resolver, FakePlatform::with_frontmost(app), map, paused.clone()), paused)
+    }
+
+    const LIVE: &str = r#"{"daw":"ableton-live","version":"12","platform":"macos","app_ids":["com.ableton.live"],
+        "actions":{"clip.split":{"keys":"cmd+e"},"view.toggle_browser":{"keys":"cmd+alt+b"}}}"#;
+    const REAPER: &str = r#"{"daw":"reaper","version":"7","platform":"macos","app_ids":["com.cockos.reaper"],
+        "actions":{"clip.split":{"keys":"s"},
+          "view.toggle_browser":{"fallback":{"type":"menu","path":["View","Media Explorer"]}}}}"#;
+
+    #[test]
+    fn mapped_key_in_daw_emits_and_suppresses() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Suppress);
+        assert_eq!(e.handle(key("cmd+e", false)), HookDecision::Suppress);
+        assert_eq!(e.platform().emitted(), vec![(chord("s"), true), (chord("s"), false)]);
+    }
+
+    #[test]
+    fn key_outside_daw_passes() {
+        let (mut e, _) = engine("com.apple.TextEdit", LIVE, REAPER);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass);
+        assert!(e.platform().emitted().is_empty());
+    }
+
+    #[test]
+    fn text_focus_in_daw_passes() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        *e.platform().text_focus.lock().unwrap() = true;
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass);
+    }
+
+    #[test]
+    fn fallback_invokes_menu() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        assert_eq!(e.handle(key("cmd+alt+b", true)), HookDecision::Suppress);
+        let calls = e.platform().menu_calls.lock().unwrap().clone();
+        assert_eq!(calls.len(), 1);
+        assert_eq!(calls[0].0 .0, "com.cockos.reaper");
+        assert_eq!(calls[0].1, vec!["View", "Media Explorer"]);
+    }
+
+    #[test]
+    fn emitted_tagged_events_are_ignored() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        let input = KeyInput { synthetic: true, ..key("cmd+e", true) };
+        assert_eq!(e.handle(input), HookDecision::Pass);
+        assert!(e.platform().emitted().is_empty());
+    }
+
+    #[test]
+    fn pause_toggle_stops_remapping() {
+        let (mut e, paused) = engine("com.cockos.reaper", LIVE, REAPER);
+        paused.store(true, Ordering::SeqCst);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass);
+        paused.store(false, Ordering::SeqCst);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Suppress);
+    }
+}

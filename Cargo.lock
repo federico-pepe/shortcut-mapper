@@ -514,6 +514,10 @@ version = "0.1.0"
 [[package]]
 name = "mapper-platform"
 version = "0.1.0"
+dependencies = [
+ "mapper-core",
+ "thiserror",
+]
 
 [[package]]
 name = "mapper-tray"

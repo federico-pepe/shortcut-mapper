@@ -1,0 +1,46 @@
+//! In-memory platform for tests: scripted state in, recorded actions out.
+
+use crate::traits::{ActiveApp, AppId, Emitter, Focus, MenuError, MenuInvoker};
+use mapper_core::chord::Chord;
+use std::sync::Mutex;
+
+#[derive(Default)]
+pub struct FakePlatform {
+    pub frontmost: Mutex<Option<AppId>>,
+    pub text_focus: Mutex<bool>,
+    pub emitted: Mutex<Vec<(Chord, bool)>>,
+    pub menu_calls: Mutex<Vec<(AppId, Vec<String>)>>,
+}
+
+impl FakePlatform {
+    pub fn with_frontmost(app: &str) -> FakePlatform {
+        let f = FakePlatform::default();
+        *f.frontmost.lock().unwrap() = Some(AppId(app.to_string()));
+        f
+    }
+    pub fn emitted(&self) -> Vec<(Chord, bool)> {
+        self.emitted.lock().unwrap().clone()
+    }
+}
+
+impl ActiveApp for FakePlatform {
+    fn frontmost(&self) -> Option<AppId> {
+        self.frontmost.lock().unwrap().clone()
+    }
+}
+impl Focus for FakePlatform {
+    fn text_focused(&self) -> bool {
+        *self.text_focus.lock().unwrap()
+    }
+}
+impl Emitter for FakePlatform {
+    fn emit(&self, chord: Chord, is_down: bool) {
+        self.emitted.lock().unwrap().push((chord, is_down));
+    }
+}
+impl MenuInvoker for FakePlatform {
+    fn invoke(&self, app: &AppId, path: &[String]) -> Result<(), MenuError> {
+        self.menu_calls.lock().unwrap().push((app.clone(), path.to_vec()));
+        Ok(())
+    }
+}

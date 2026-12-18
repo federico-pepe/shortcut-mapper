@@ -12,6 +12,8 @@ pub struct KeyInput {
     pub chord: Option<Chord>,
     pub is_down: bool,
     pub is_repeat: bool,
+    /// True for events this tool emitted itself; the engine ignores them.
+    pub synthetic: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -103,10 +105,10 @@ mod tests {
         Chord::parse(s).unwrap()
     }
     fn down(s: &str) -> KeyInput {
-        KeyInput { chord: Some(chord(s)), is_down: true, is_repeat: false }
+        KeyInput { chord: Some(chord(s)), is_down: true, is_repeat: false, synthetic: false }
     }
     fn up(s: &str) -> KeyInput {
-        KeyInput { chord: Some(chord(s)), is_down: false, is_repeat: false }
+        KeyInput { chord: Some(chord(s)), is_down: false, is_repeat: false, synthetic: false }
     }
     fn env() -> Env {
         Env { daw: Some("reaper".into()), ..Env::default() }
@@ -225,7 +227,7 @@ mod tests {
 
     #[test]
     fn lone_modifier_passes_through() {
-        let input = KeyInput { chord: None, is_down: true, is_repeat: false };
+        let input = KeyInput { chord: None, is_down: true, is_repeat: false, synthetic: false };
         assert_eq!(resolver().resolve(&input, &env()), Outcome::PassThrough);
     }
 }
