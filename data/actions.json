@@ -1,0 +1,155 @@
+{
+  "$schema": "../schemas/actions.schema.json",
+  "actions": [
+    {
+      "id": "transport.play_stop",
+      "label": "Play / Stop",
+      "category": "transport"
+    },
+    {
+      "id": "transport.record",
+      "label": "Record",
+      "category": "transport"
+    },
+    {
+      "id": "transport.loop_toggle",
+      "label": "Toggle loop",
+      "category": "transport"
+    },
+    {
+      "id": "transport.rewind",
+      "label": "Return to start",
+      "category": "transport"
+    },
+    {
+      "id": "transport.metronome_toggle",
+      "label": "Toggle metronome",
+      "category": "transport"
+    },
+    {
+      "id": "track.new_audio",
+      "label": "New audio track",
+      "category": "track"
+    },
+    {
+      "id": "track.new_midi",
+      "label": "New MIDI track",
+      "category": "track"
+    },
+    {
+      "id": "track.delete",
+      "label": "Delete track",
+      "category": "track"
+    },
+    {
+      "id": "track.duplicate",
+      "label": "Duplicate track",
+      "category": "track"
+    },
+    {
+      "id": "track.mute",
+      "label": "Mute track",
+      "category": "track"
+    },
+    {
+      "id": "track.solo",
+      "label": "Solo track",
+      "category": "track"
+    },
+    {
+      "id": "track.arm",
+      "label": "Arm track for recording",
+      "category": "track"
+    },
+    {
+      "id": "clip.split",
+      "label": "Split clip",
+      "category": "clip"
+    },
+    {
+      "id": "clip.duplicate",
+      "label": "Duplicate clip",
+      "category": "clip"
+    },
+    {
+      "id": "clip.delete",
+      "label": "Delete clip",
+      "category": "clip"
+    },
+    {
+      "id": "clip.consolidate",
+      "label": "Consolidate clip",
+      "category": "clip"
+    },
+    {
+      "id": "clip.quantize",
+      "label": "Quantize clip",
+      "category": "clip"
+    },
+    {
+      "id": "edit.undo",
+      "label": "Undo",
+      "category": "edit"
+    },
+    {
+      "id": "edit.redo",
+      "label": "Redo",
+      "category": "edit"
+    },
+    {
+      "id": "edit.cut",
+      "label": "Cut",
+      "category": "edit"
+    },
+    {
+      "id": "edit.copy",
+      "label": "Copy",
+      "category": "edit"
+    },
+    {
+      "id": "edit.paste",
+      "label": "Paste",
+      "category": "edit"
+    },
+    {
+      "id": "edit.select_all",
+      "label": "Select all",
+      "category": "edit"
+    },
+    {
+      "id": "file.save",
+      "label": "Save",
+      "category": "file"
+    },
+    {
+      "id": "file.new",
+      "label": "New project",
+      "category": "file"
+    },
+    {
+      "id": "file.open",
+      "label": "Open project",
+      "category": "file"
+    },
+    {
+      "id": "view.zoom_in",
+      "label": "Zoom in",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_out",
+      "label": "Zoom out",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_browser",
+      "label": "Toggle browser",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_mixer",
+      "label": "Toggle mixer",
+      "category": "view"
+    }
+  ]
+}
