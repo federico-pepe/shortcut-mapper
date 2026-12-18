@@ -8,6 +8,10 @@
   ],
   "note": "Source: Ableton Live 12 manual, 'Live Keyboard Shortcuts' (https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/), Mac column. app_ids verified from installed Live betas.",
   "actions": {
+    "arrangement.cut_sections": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "arrangement.set_end_marker": {
       "keys": "cmd+f12",
       "note": "43.8 Loop Brace and Start/End Markers|Set End Marker"
@@ -21,6 +25,10 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "audio.apply_processing_again": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "audio.drum_replacement": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -56,9 +64,65 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "automation.create_one_point_at_every_border": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.create_one_point_at_region_borders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.create_two_points_at_every_border": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.create_two_points_at_region_borders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.cycle_parameters": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.delete_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "automation.delete_envelope": {
       "keys": "cmd+backspace",
       "note": "43.7 Commands for Breakpoint Envelopes|Delete Selected Breakpoint Envelope"
+    },
+    "automation.delete_orphaned": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.delete_redundant_points": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.delete_visible": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.display_off": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.move_all_region_to_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.move_all_track_to_region": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.move_visible_region_to_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.move_visible_track_to_region": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "automation.show_event_list": {
       "unsupported": true,
@@ -81,6 +145,10 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "automation.toggle_quick_access": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "automation.toggle_show": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -172,9 +240,61 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "clip.add_to_loop_library": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.apply_default_crossfade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.apply_last_fade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.apply_parameters_permanently": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.apply_quantization_permanently": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.bounce_in_place": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.color_by_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "clip.consolidate": {
       "keys": "cmd+j",
       "note": "43.16 Arrangement View|Consolidate Selection into Clip"
+    },
+    "clip.convert_alias": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.convert_loops_to_regions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.convert_to_midi": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.convert_to_new_audio_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.convert_to_new_regions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.convert_to_sampler_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.copy_loop_of_area": {
       "unsupported": true,
@@ -188,7 +308,15 @@
       "keys": "cmd+shift+j",
       "note": "43.16 Arrangement View|Crop Selected Clips"
     },
+    "clip.crop_to_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "clip.crossfade_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.crossfade_options": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -203,6 +331,10 @@
     "clip.delete_fades": {
       "keys": "cmd+alt+backspace",
       "note": "43.16 Arrangement View|Delete Fades/Crossfades in Selected Clip(s)"
+    },
+    "clip.dequantize": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.duplicate": {
       "keys": "cmd+d",
@@ -228,6 +360,14 @@
       "keys": "cmd+shift+v",
       "note": "43.16 Arrangement View|Paste Time"
     },
+    "clip.join_per_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.lock_smpte": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "clip.move_cursor_to_left_edge": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -244,7 +384,35 @@
       "keys": "shift+right",
       "note": "43.11 Clip View Sample Editor|Move Clip Region with Start Marker; pair order follows the manual's key order; same function in another view: 43.12 Clip View MIDI Note Editor|Move Clip Region with Start Marker (Shift right and left arrow keys)"
     },
+    "clip.move_to_focused_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.move_to_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.move_to_playhead_select_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.move_to_recorded_position": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.name_by_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "clip.normalize_each": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.normalize_gain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.normalize_gain_again": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -300,11 +468,47 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "clip.remove_overlaps": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.rename": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.repeat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "clip.reverse": {
       "keys": "r",
       "note": "43.16 Arrangement View|Reverse Audio Clip Selection"
     },
+    "clip.rotate_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.rotate_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.select_aliases": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "clip.select_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.set_end_to_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.set_optimal_lengths": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.set_start_to_playhead": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -313,6 +517,22 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.show_source_properties": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.shuffle_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.shuffle_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.slip_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.slip_right": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -337,6 +557,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "clip.time_stretch_to_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.time_stretch_to_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.toggle_flex": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.toggle_loop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "clip.toggle_mute": {
       "keys": "0",
       "note": "43.15 Session View|Deactivate Selected Clip; same function in another view: 43.16 Arrangement View|Deactivate Selection (0)"
@@ -353,7 +589,35 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "clip.trim_end_to_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.trim_end_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.trim_end_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.trim_start_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.trim_start_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.trim_to_fill_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "clip.ungroup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.unlock_smpte": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -450,7 +714,19 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "edit.extend_selection_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.extend_selection_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "edit.invert_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.next_chord": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -467,11 +743,19 @@
       "note": "43.18 Bounce to Audio|Paste Bounced Audio",
       "context": "arrangement"
     },
+    "edit.paste_replace": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "edit.plugin_redo": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "edit.plugin_undo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.previous_chord": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -496,6 +780,74 @@
       "keys": "cmd+a",
       "note": "43.5 Editing|Select All; same function in another view: 43.12 Clip View MIDI Note Editor|Select All Notes (Cmd A); same function in another view: 43.15 Session View|Select All Clips/Slots (Cmd A)"
     },
+    "edit.select_all_following": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_equal": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_first": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_following_same_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_inside_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_last": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_muted": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_next_on_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_overlapped": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_previous_on_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_same_articulation": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_same_channels": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_same_colored": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_same_subpositions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.select_similar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "edit.show_tool_menu": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -511,6 +863,30 @@
     "edit.toggle_draw_mode": {
       "keys": "b",
       "note": "43.13 Grid Snapping and Drawing|Toggle Draw Mode (Pitch Lock Off)"
+    },
+    "edit.transpose_chords_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.transpose_chords_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.transpose_down_octave": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.transpose_down_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.transpose_up_octave": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "edit.transpose_up_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "edit.undo": {
       "keys": "cmd+z",
@@ -548,6 +924,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "file.bounce_project": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "file.close_project": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -565,6 +945,10 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "file.export_track_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "file.import_audio": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -997,6 +1381,10 @@
       "keys": "cmd+alt+up",
       "note": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Chance; pair order follows the manual's key order"
     },
+    "midi.delete_duplicates": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "midi.fit_notes_to_range": {
       "keys": "cmd+alt+j",
       "note": "43.12 Clip View MIDI Note Editor|Fit Notes to Time Range"
@@ -1024,6 +1412,14 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "midi.panic": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "midi.select_highest": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "midi.select_lowest": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -1055,7 +1451,19 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "midi.toggle_position_format": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "midi.toggle_step_record": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "midi.trim_note_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "midi.trim_note_end_remove_overlaps": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -1081,6 +1489,90 @@
       "keys": "cmd+up",
       "note": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity; pair order follows the manual's key order",
       "context": "midi_editor"
+    },
+    "mixer.apply_default_configuration": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.configure_components": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.create_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.cycle_modes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.cycle_sends_on_faders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.new_auxiliary": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_auxiliary": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_instrument": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_midi": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_muted": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_next_strip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_output": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_previous_strip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.select_same_colored": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.toggle_grouping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.toggle_long_faders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.toggle_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.toggle_track_icon": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.toggle_track_number": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.toggle_vca": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "mode.learn_controller": {
       "unsupported": true,
@@ -1391,14 +1883,38 @@
       "note": "43.16 Arrangement View|Nudge Selection Left/Right; pair order follows the manual's key order",
       "context": "arrangement"
     },
+    "selection.nudge_length_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "selection.nudge_length_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "selection.nudge_right": {
       "keys": "right",
       "note": "43.16 Arrangement View|Nudge Selection Left/Right; pair order follows the manual's key order",
       "context": "arrangement"
     },
+    "session.copy_playing_cells": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "session.copy_to_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "session.create_follow_action_chain": {
       "keys": "cmd+shift+enter",
       "note": "43.15 Session View|Create Follow Action Chain"
+    },
+    "session.extend_selection_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "session.extend_selection_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "session.first_track": {
       "keys": "home",
@@ -1419,6 +1935,10 @@
       "note": "43.15 Session View|Insert Scene",
       "context": "session"
     },
+    "session.insert_scenes_at_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "session.last_track": {
       "keys": "end",
       "note": "43.15 Session View|Jump to the Last Track of the Current Scene; same function in another view: 43.15 Session View|Jump to the Current Scene from the Last Track (End or Function right arrow key)",
@@ -1429,6 +1949,10 @@
       "note": "43.15 Session View|Launch Selected Clip/Slot",
       "context": "session"
     },
+    "session.launch_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "session.move_scenes_down": {
       "keys": "cmd+down",
       "note": "43.15 Session View|Move Nonadjacent Scenes Without Collapsing; pair order follows the manual's key order",
@@ -1438,6 +1962,14 @@
       "keys": "cmd+up",
       "note": "43.15 Session View|Move Nonadjacent Scenes Without Collapsing; pair order follows the manual's key order",
       "context": "session"
+    },
+    "session.queue_cell": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "session.retrigger": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "session.scene_down": {
       "keys": "down",
@@ -1469,6 +2001,18 @@
       "note": "43.15 Session View|Select Neighboring Clip/Slot; order follows the manual's key order",
       "context": "session"
     },
+    "session.select_next_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "session.select_playing_cells": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "session.select_previous_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "session.select_right": {
       "keys": "right",
       "note": "43.15 Session View|Select Neighboring Clip/Slot; order follows the manual's key order",
@@ -1492,10 +2036,22 @@
       "keys": "shift+enter",
       "note": "43.15 Session View|Toggle Follow Actions for Selected Clips"
     },
+    "session.toggle_performance_recording": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "session.toggle_stop_button": {
       "keys": "cmd+e",
       "note": "43.15 Session View|Add/Remove Stop Button",
       "context": "session"
+    },
+    "session.unpack_take_to_existing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "session.unpack_take_to_new": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "take.activate_under_mouse": {
       "unsupported": true,
@@ -1522,10 +2078,30 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "take.delete_comp": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "take.duplicate_lane": {
       "keys": "cmd+d",
       "note": "43.17 Comping|Duplicate Selected Take Lane",
       "context": "comping"
+    },
+    "take.flatten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "take.flatten_and_merge": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "take.pack_folder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "take.rename": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "take.replace_main_next": {
       "keys": "cmd+up",
@@ -1545,6 +2121,30 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "take.toggle_folder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "take.toggle_quick_swipe": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "take.unpack_to_existing_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "take.unpack_to_new_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tempo.create_key_signature_change": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tempo.create_time_signature_change": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "tempo.free_recording": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -1561,21 +2161,37 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "time.cut_section": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "time.delete": {
       "keys": "cmd+shift+backspace",
       "note": "43.16 Arrangement View|Delete Time",
       "context": "arrangement"
+    },
+    "time.insert_section": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "time.insert_silence": {
       "keys": "cmd+i",
       "note": "43.16 Arrangement View|Insert Silence",
       "context": "arrangement"
     },
+    "time.insert_silence_between_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "time.nudge_left": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "time.nudge_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "time.repeat_section": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -1591,9 +2207,21 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "track.activate_next_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.activate_previous_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "track.arm": {
       "keys": "c",
       "note": "43.19 Commands for Tracks|Arm Selected Tracks"
+    },
+    "track.bounce_in_place": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.bounce_to_new_track": {
       "keys": "cmd+b",
@@ -1603,12 +2231,48 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "track.close_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.color_by_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.create_folder_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.create_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.create_summing_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "track.delete": {
       "keys": "backspace",
       "note": "43.19 Commands for Tracks|Delete Track from Track Title Bar; correction: was marked unsupported",
       "context": "track_title_bar"
     },
+    "track.delete_inactive_alternatives": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.delete_unused": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "track.duplicate": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.duplicate_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.duplicate_with_content": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -1617,6 +2281,10 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.extend_to_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.flatten_stack": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -1680,23 +2348,63 @@
       "note": "43.19 Commands for Tracks|Deactivate Selected Track; same Live function as Deactivate Selected Clip (key 0); the clip action holds the global key, this one is scoped",
       "context": "tracks"
     },
+    "track.name_by_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.new": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.new_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "track.new_audio": {
       "keys": "cmd+t",
       "note": "43.19 Commands for Tracks|Insert Audio Track"
+    },
+    "track.new_external_midi": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.new_midi": {
       "keys": "cmd+shift+t",
       "note": "43.19 Commands for Tracks|Insert MIDI Track"
     },
+    "track.new_next_channel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "track.new_return": {
       "keys": "cmd+alt+t",
       "note": "43.19 Commands for Tracks|Insert Return Track"
+    },
+    "track.new_same_channel_strip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.new_session_player": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.nudge_volume_down": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.nudge_volume_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.open_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.rename_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.search_and_select": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -1720,7 +2428,19 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "track.toggle_hide": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.toggle_inactive_alternatives": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "track.toggle_input_monitoring": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "track.toggle_on": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -1740,6 +2460,10 @@
       "keys": "cmd+shift+g",
       "note": "43.19 Commands for Tracks|Ungroup Tracks",
       "context": "tracks"
+    },
+    "track.unhide_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.unmute_all": {
       "unsupported": true,
@@ -1915,6 +2639,14 @@
       "keys": "f10",
       "note": "43.20 Transport|Back to Arrangement"
     },
+    "view.configure_global_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.configure_track_header": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "view.fit_content_height": {
       "keys": "h",
       "note": "43.11 Clip View Sample Editor|Fit Content to View Height; same function in another view: 43.12 Clip View MIDI Note Editor|Fit Content to View Height (H); same function in another view: 43.16 Arrangement View|Optimize Arrangement Height (H)"
@@ -1999,7 +2731,15 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "view.scroll_to_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "view.scroll_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.show_both_live_loops_tracks": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -2024,11 +2764,31 @@
       "note": "43.10 Clip View Editor View Modes|Switch Between Sample/Envelopes Tabs; same function in another view: 43.10 Clip View Editor View Modes|Switch Between Notes/Envelopes/MPE Tabs (Option Tab)",
       "context": "clip_view"
     },
+    "view.switch_live_loops_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_alignment_guides": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_arrangement_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_beat_mapping_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "view.toggle_browser": {
       "keys": "cmd+alt+b",
       "note": "43.1 Showing and Hiding Views|Hide/Show Browser; also cmd+alt+5; same function in another view: 43.22 Browser|Hide/Show Browser (Cmd Option B)"
     },
     "view.toggle_catch_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_chord_track": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -2048,6 +2808,10 @@
       "keys": "cmd+alt+g",
       "note": "43.22 Browser|Hide/Show Filter View"
     },
+    "view.toggle_flex": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "view.toggle_floating_windows": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -2064,9 +2828,21 @@
       "keys": "ctrl+cmd+f",
       "note": "43.1 Showing and Hiding Views|Toggle Full Screen Mode"
     },
+    "view.toggle_global_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_grid_zoom": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "view.toggle_groove_pool": {
       "keys": "cmd+alt+6",
       "note": "43.1 Showing and Hiding Views|Hide/Show the Groove Pool"
+    },
+    "view.toggle_hide_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_in_out": {
       "keys": "cmd+alt+i",
@@ -2076,6 +2852,14 @@
       "keys": "cmd+alt+7",
       "note": "43.1 Showing and Hiding Views|Hide/Show the Learn View"
     },
+    "view.toggle_marker_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_marker_track_only": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "view.toggle_master_track": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -2083,6 +2867,14 @@
     "view.toggle_mixer": {
       "keys": "cmd+alt+m",
       "note": "43.1 Showing and Hiding Views|Hide/Show Mixer"
+    },
+    "view.toggle_movie_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_output_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_overview": {
       "keys": "cmd+alt+o",
@@ -2092,6 +2884,14 @@
       "keys": "cmd+alt+r",
       "note": "43.19 Commands for Tracks|Hide/Show Return Tracks"
     },
+    "view.toggle_scroll_in_play": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_secondary_ruler": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "view.toggle_sends": {
       "keys": "cmd+alt+s",
       "note": "43.1 Showing and Hiding Views|Hide/Show Sends"
@@ -2099,6 +2899,10 @@
     "view.toggle_session_arrangement": {
       "keys": "tab",
       "note": "43.1 Showing and Hiding Views|Toggle Session/Arrangement View"
+    },
+    "view.toggle_single_global_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_tag_editor": {
       "keys": "cmd+shift+e",
@@ -2109,7 +2913,15 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "view.toggle_tempo_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "view.toggle_track_height_minimum": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.toggle_track_zoom": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -2132,6 +2944,30 @@
     "view.track_height_increase": {
       "keys": "alt+plus",
       "note": "43.16 Arrangement View|Adjust Height of Selected Tracks/Clips"
+    },
+    "view.track_zoom_in": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.track_zoom_out": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.track_zoom_reset": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.track_zoom_reset_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.waveform_zoom_in": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "view.waveform_zoom_out": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.zoom_back": {
       "keys": "x",
@@ -2366,6 +3202,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "window.toggle_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "window.toggle_event_float": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -2374,7 +3214,15 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "window.toggle_list_editors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "window.toggle_local_inspector": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.toggle_note_pad": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -2389,6 +3237,10 @@
     "window.toggle_plugin_windows": {
       "keys": "cmd+alt+p",
       "note": "43.4 Working with Devices and Plug-Ins|Hide/Show Open Plug-In Windows; Reaper's nearest default is \"Toggle show all floating windows\" (view.toggle_floating_windows); kept apart"
+    },
+    "window.toggle_project_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.toggle_score_editor": {
       "unsupported": true,
@@ -2415,6 +3267,10 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.toggle_step_input_keyboard": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.toggle_toolbar": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },

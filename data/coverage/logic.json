@@ -530,17 +530,458 @@
   "Global Control Surfaces Commands|Open Controller Assignments": {
    "action": "window.open_controller_assignments"
   },
+  "Live Loops Grid|Copy Playing Cells Here": {
+   "action": "session.copy_playing_cells",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Enable Performance Recording On/Off": {
+   "action": "session.toggle_performance_recording"
+  },
+  "Live Loops Grid|Extend Cell, or Track Selection Down": {
+   "action": "session.extend_selection_down",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Extend Cell, or Track Selection Up": {
+   "action": "session.extend_selection_up",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Insert Empty Scene": {
+   "action": "session.insert_scene",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Queue Cell/Scene Playback": {
+   "action": "session.queue_cell",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Retrigger Selected Cells or Focused Scene": {
+   "action": "session.retrigger"
+  },
+  "Live Loops Grid|Select Next Lower Cell, or Next Track": {
+   "action": "session.select_down",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Select Next Scene": {
+   "action": "session.select_next_scene",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Select Next Upper Cell, or Previous Track": {
+   "action": "session.select_up",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Select Playing Cells": {
+   "action": "session.select_playing_cells",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Select Previous Scene": {
+   "action": "session.select_previous_scene",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Toggle Grid Horizontal Zoom": {
+   "action": "view.toggle_grid_zoom"
+  },
+  "Live Loops Grid|Trigger Cells or Scene": {
+   "action": "session.launch_clip",
+   "context": "live_loops_grid"
+  },
+  "Live Loops Grid|Trigger Focused Scene": {
+   "action": "session.launch_scene"
+  },
+  "Live Loops Grid|Unpack Take Cell to Existing Scenes": {
+   "action": "session.unpack_take_to_existing"
+  },
+  "Live Loops Grid|Unpack Take Cell to New Scenes": {
+   "action": "session.unpack_take_to_new"
+  },
+  "Main Window Tracks|Activate Next Track Alternative": {
+   "action": "track.activate_next_alternative"
+  },
+  "Main Window Tracks|Activate Previous Track Alternative": {
+   "action": "track.activate_previous_alternative"
+  },
+  "Main Window Tracks|Add Region/Cell to Loop Library": {
+   "action": "clip.add_to_loop_library"
+  },
+  "Main Window Tracks|Apply All Region/Cell Parameters Permanently": {
+   "action": "clip.apply_parameters_permanently"
+  },
+  "Main Window Tracks|Apply Default Crossfade": {
+   "action": "clip.apply_default_crossfade"
+  },
+  "Main Window Tracks|Apply Last Edited Fade Again": {
+   "action": "clip.apply_last_fade"
+  },
+  "Main Window Tracks|Apply Normalize Region/Cell Gain Again": {
+   "action": "clip.normalize_gain_again"
+  },
+  "Main Window Tracks|Apply Quantization Permanently": {
+   "action": "clip.apply_quantization_permanently"
+  },
+  "Main Window Tracks|Audio Crossfade Options for Merge": {
+   "action": "clip.crossfade_options"
+  },
+  "Main Window Tracks|Bounce Regions/Cells in Place": {
+   "action": "clip.bounce_in_place"
+  },
+  "Main Window Tracks|Bounce Tracks in Place": {
+   "action": "track.bounce_in_place"
+  },
+  "Main Window Tracks|Color Regions/Cells by Track Color": {
+   "action": "clip.color_by_track"
+  },
+  "Main Window Tracks|Color Tracks by Region/Cell Color": {
+   "action": "track.color_by_clip"
+  },
+  "Main Window Tracks|Configure Track Header": {
+   "action": "view.configure_track_header"
+  },
+  "Main Window Tracks|Convert Alias to a Region Copy": {
+   "action": "clip.convert_alias"
+  },
+  "Main Window Tracks|Convert Loops to Regions": {
+   "action": "clip.convert_loops_to_regions"
+  },
+  "Main Window Tracks|Convert Regions to New Audio Files": {
+   "action": "clip.convert_to_new_audio_files"
+  },
+  "Main Window Tracks|Convert Regions to New Regions": {
+   "action": "clip.convert_to_new_regions"
+  },
+  "Main Window Tracks|Convert Regions to New Sampler Track": {
+   "action": "clip.convert_to_sampler_track"
+  },
+  "Main Window Tracks|Copy to Live Loops Scene": {
+   "action": "session.copy_to_scene"
+  },
+  "Main Window Tracks|Create 1 Track Automation Point at Every Region Border": {
+   "action": "automation.create_one_point_at_every_border"
+  },
+  "Main Window Tracks|Create 1 Track Automation Point at Region Borders": {
+   "action": "automation.create_one_point_at_region_borders"
+  },
+  "Main Window Tracks|Create 2 Track Automation Points at Every Region Border": {
+   "action": "automation.create_two_points_at_every_border"
+  },
+  "Main Window Tracks|Create 2 Track Automation Points at Region Borders": {
+   "action": "automation.create_two_points_at_region_borders"
+  },
+  "Main Window Tracks|Create Folder Stack": {
+   "action": "track.create_folder_stack"
+  },
+  "Main Window Tracks|Create Summing Stack": {
+   "action": "track.create_summing_stack"
+  },
+  "Main Window Tracks|Create Track Stack": {
+   "action": "track.create_stack"
+  },
+  "Main Window Tracks|Crop Regions/Cells outside Locators/Playable Range or Marquee Selection": {
+   "action": "clip.crop_to_locators"
+  },
+  "Main Window Tracks|Cut Section Between Locators (Global)": {
+   "action": "time.cut_section"
+  },
+  "Main Window Tracks|Cut Sections of Selected Arrangement Markers": {
+   "action": "arrangement.cut_sections"
+  },
+  "Main Window Tracks|Delete All Automation on Selected Track": {
+   "action": "automation.delete_all"
+  },
+  "Main Window Tracks|Delete Inactive Track Alternatives": {
+   "action": "track.delete_inactive_alternatives"
+  },
+  "Main Window Tracks|Delete Orphaned Automation on Selected Track": {
+   "action": "automation.delete_orphaned"
+  },
+  "Main Window Tracks|Delete Redundant Automation Points": {
+   "action": "automation.delete_redundant_points"
+  },
+  "Main Window Tracks|Delete Take or Comp": {
+   "action": "take.delete_comp"
+  },
+  "Main Window Tracks|Delete Visible Automation on Selected Track": {
+   "action": "automation.delete_visible"
+  },
+  "Main Window Tracks|Drum Replacement/Doubling": {
+   "action": "audio.drum_replacement"
+  },
+  "Main Window Tracks|Duplicate Track Alternative": {
+   "action": "track.duplicate_alternative"
+  },
+  "Main Window Tracks|Extend Track Selection Down": {
+   "action": "track.extend_to_next",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Extend Track Selection Up": {
+   "action": "track.extend_to_previous",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Flatten Stack": {
+   "action": "track.flatten_stack"
+  },
+  "Main Window Tracks|Flatten Take Folder/Cell": {
+   "action": "take.flatten"
+  },
+  "Main Window Tracks|Flatten and Merge Take Folder/Cell": {
+   "action": "take.flatten_and_merge"
+  },
+  "Main Window Tracks|Hide/Show Selected Tracks": {
+   "action": "track.toggle_hide"
+  },
+  "Main Window Tracks|Hide/Show Track Automation": {
+   "action": "automation.toggle_show",
+   "alias": true
+  },
+  "Main Window Tracks|Individual Track Zoom In": {
+   "action": "view.track_zoom_in"
+  },
+  "Main Window Tracks|Individual Track Zoom Out": {
+   "action": "view.track_zoom_out"
+  },
+  "Main Window Tracks|Individual Track Zoom Reset for All Tracks": {
+   "action": "view.track_zoom_reset_all"
+  },
+  "Main Window Tracks|Insert Scenes at Playhead": {
+   "action": "session.insert_scenes_at_playhead"
+  },
+  "Main Window Tracks|Insert Section at Playhead (Global)": {
+   "action": "time.insert_section"
+  },
+  "Main Window Tracks|Insert Silence Between Locators (Global)": {
+   "action": "time.insert_silence_between_locators"
+  },
+  "Main Window Tracks|Join Regions per Tracks / Fill Cell": {
+   "action": "clip.join_per_track"
+  },
+  "Main Window Tracks|Move All Region Data to Track Automation": {
+   "action": "automation.move_all_region_to_track"
+  },
+  "Main Window Tracks|Move All Track Automation to Region": {
+   "action": "automation.move_all_track_to_region"
+  },
+  "Main Window Tracks|Move Region to Recorded Position": {
+   "action": "clip.move_to_recorded_position"
+  },
+  "Main Window Tracks|Move Selected Regions to Focused Track": {
+   "action": "clip.move_to_focused_track"
+  },
+  "Main Window Tracks|Move Visible Region Data to Track Automation": {
+   "action": "automation.move_visible_region_to_track"
+  },
+  "Main Window Tracks|Move Visible Track Automation to Region": {
+   "action": "automation.move_visible_track_to_region"
+  },
+  "Main Window Tracks|Move to next chord in chord group or create new chord after the last chord": {
+   "action": "edit.next_chord",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Move to previous chord in chord group when Edit Chord dialog is open": {
+   "action": "edit.previous_chord",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Name Regions/Cells by Track Name": {
+   "action": "clip.name_by_track"
+  },
+  "Main Window Tracks|Name Tracks by Region/Cell Name": {
+   "action": "track.name_by_clip"
+  },
+  "Main Window Tracks|New Track Alternative": {
+   "action": "track.new_alternative"
+  },
+  "Main Window Tracks|Normalize Region/Cell Gain": {
+   "action": "clip.normalize_gain"
+  },
+  "Main Window Tracks|Pack Take Folder": {
+   "action": "take.pack_folder"
+  },
+  "Main Window Tracks|Remove Overlaps": {
+   "action": "clip.remove_overlaps",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Rename Regions/Cells/Scenes": {
+   "action": "clip.rename"
+  },
+  "Main Window Tracks|Rename Take or Comp": {
+   "action": "take.rename"
+  },
+  "Main Window Tracks|Rename Track": {
+   "action": "edit.rename"
+  },
+  "Main Window Tracks|Rename Track Alternative": {
+   "action": "track.rename_alternative"
+  },
+  "Main Window Tracks|Repeat Section Between Locators (Global)": {
+   "action": "time.repeat_section"
+  },
+  "Main Window Tracks|Reset Individual Track Zoom": {
+   "action": "view.track_zoom_reset",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Select All Aliases of Region": {
+   "action": "clip.select_aliases"
+  },
+  "Main Window Tracks|Select Next Region/Cell on Focused Track": {
+   "action": "edit.select_next_on_track",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Select Next Take or Comp": {
+   "action": "take.switch_to_next"
+  },
+  "Main Window Tracks|Select Previous Region/Cell on Focused Track": {
+   "action": "edit.select_previous_on_track",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Select Previous Take or Comp": {
+   "action": "take.switch_to_previous"
+  },
+  "Main Window Tracks|Show Both, Live Loops Grid and Tracks View": {
+   "action": "view.show_both_live_loops_tracks"
+  },
+  "Main Window Tracks|Show/Hide Editor": {
+   "action": "window.toggle_editor"
+  },
+  "Main Window Tracks|Show/Hide Flex Pitch/Time": {
+   "action": "view.toggle_flex"
+  },
+  "Main Window Tracks|Show/Hide Inactive Track Alternatives": {
+   "action": "track.toggle_inactive_alternatives"
+  },
+  "Main Window Tracks|Show/Hide List Editors": {
+   "action": "window.toggle_list_editors"
+  },
+  "Main Window Tracks|Show/Hide Note Pad": {
+   "action": "window.toggle_note_pad"
+  },
+  "Main Window Tracks|Show/Hide Output Track": {
+   "action": "view.toggle_output_track"
+  },
+  "Main Window Tracks|Show/Hide Project Files": {
+   "action": "window.toggle_project_files"
+  },
+  "Main Window Tracks|Show/Hide Toolbar": {
+   "action": "window.toggle_toolbar"
+  },
+  "Main Window Tracks|Switch between Live Loops Grid and Tracks View": {
+   "action": "view.switch_live_loops_tracks"
+  },
+  "Main Window Tracks|Time Stretch Region Length to Locators": {
+   "action": "clip.time_stretch_to_locators"
+  },
+  "Main Window Tracks|Time Stretch Region Length to Nearest Bar": {
+   "action": "clip.time_stretch_to_bar"
+  },
+  "Main Window Tracks|Toggle Alignment Guides": {
+   "action": "view.toggle_alignment_guides"
+  },
+  "Main Window Tracks|Toggle Hide View": {
+   "action": "view.toggle_hide_view"
+  },
+  "Main Window Tracks|Toggle Individual Track Zoom": {
+   "action": "view.toggle_track_zoom"
+  },
+  "Main Window Tracks|Toggle Take Folder Quick Swipe Comping Mode": {
+   "action": "take.toggle_quick_swipe"
+  },
+  "Main Window Tracks|Toggle Track On": {
+   "action": "track.toggle_on"
+  },
   "Main Window Tracks|Toggle Track Record Enable": {
    "action": "track.arm"
+  },
+  "Main Window Tracks|Trim Region End to Next Region": {
+   "action": "clip.trim_end_to_next",
+   "context": "main_window_tracks"
+  },
+  "Main Window Tracks|Trim Region End to Next Transient": {
+   "action": "clip.trim_end_to_next_transient"
+  },
+  "Main Window Tracks|Trim Region End to Previous Transient": {
+   "action": "clip.trim_end_to_previous_transient"
+  },
+  "Main Window Tracks|Trim Region Start to Next Transient": {
+   "action": "clip.trim_start_to_next_transient"
+  },
+  "Main Window Tracks|Trim Region Start to Previous Transient": {
+   "action": "clip.trim_start_to_previous_transient"
+  },
+  "Main Window Tracks|Trim Regions to Fill within Locators": {
+   "action": "clip.trim_to_fill_locators"
+  },
+  "Main Window Tracks|Un/disclose Take Folder": {
+   "action": "take.toggle_folder"
+  },
+  "Main Window Tracks|Unhide All Tracks": {
+   "action": "track.unhide_all"
+  },
+  "Main Window Tracks|Unpack Take Folder to Existing Tracks": {
+   "action": "take.unpack_to_existing_tracks"
+  },
+  "Main Window Tracks|Unpack Take Folder to New Tracks": {
+   "action": "take.unpack_to_new_tracks"
+  },
+  "Main Window Tracks|Waveform Vertical Zoom In": {
+   "action": "view.waveform_zoom_in"
+  },
+  "Main Window Tracks|Waveform Vertical Zoom Out": {
+   "action": "view.waveform_zoom_out"
+  },
+  "Main Windows Tracks and Various Editors|Bounce": {
+   "action": "file.bounce_project"
+  },
+  "Main Windows Tracks and Various Editors|Close Track Stack": {
+   "action": "track.close_stack"
+  },
+  "Main Windows Tracks and Various Editors|Convert to MIDI Region/Cell": {
+   "action": "clip.convert_to_midi"
+  },
+  "Main Windows Tracks and Various Editors|Create Key Signature Change": {
+   "action": "tempo.create_key_signature_change"
+  },
+  "Main Windows Tracks and Various Editors|Create Time Signature Change": {
+   "action": "tempo.create_time_signature_change"
+  },
+  "Main Windows Tracks and Various Editors|Delete Duplicated MIDI Events": {
+   "action": "midi.delete_duplicates"
   },
   "Main Windows Tracks and Various Editors|Delete Track": {
    "action": "track.delete"
   },
+  "Main Windows Tracks and Various Editors|Delete unused Tracks": {
+   "action": "track.delete_unused"
+  },
+  "Main Windows Tracks and Various Editors|Dequantize": {
+   "action": "clip.dequantize"
+  },
+  "Main Windows Tracks and Various Editors|Flex On/Off": {
+   "action": "clip.toggle_flex"
+  },
+  "Main Windows Tracks and Various Editors|Import Audio File": {
+   "action": "file.import_audio"
+  },
   "Main Windows Tracks and Various Editors|Join Regions/Notes": {
    "action": "clip.consolidate"
   },
+  "Main Windows Tracks and Various Editors|Lock SMPTE Position": {
+   "action": "clip.lock_smpte"
+  },
+  "Main Windows Tracks and Various Editors|Loop Regions/Cells/Folder On/Off": {
+   "action": "clip.toggle_loop"
+  },
+  "Main Windows Tracks and Various Editors|Move Region/Event to Playhead Position (Pickup Clock)": {
+   "action": "clip.move_to_playhead"
+  },
+  "Main Windows Tracks and Various Editors|Move Region/Event to Playhead Position and Select Next Region/Event (Pickup Clock+)": {
+   "action": "clip.move_to_playhead_select_next"
+  },
+  "Main Windows Tracks and Various Editors|Mute Notes/Regions/Cells/Folders On/Off": {
+   "action": "clip.toggle_mute"
+  },
   "Main Windows Tracks and Various Editors|New Audio Track": {
    "action": "track.new_audio"
+  },
+  "Main Windows Tracks and Various Editors|New External MIDI Track": {
+   "action": "track.new_external_midi"
+  },
+  "Main Windows Tracks and Various Editors|New Session Player SI Track": {
+   "action": "track.new_session_player"
   },
   "Main Windows Tracks and Various Editors|New Software Instrument Track": {
    "action": "track.new_midi"
@@ -548,11 +989,244 @@
   "Main Windows Tracks and Various Editors|New Track with Duplicate Settings": {
    "action": "track.duplicate"
   },
+  "Main Windows Tracks and Various Editors|New Track with Duplicate Settings and Content": {
+   "action": "track.duplicate_with_content"
+  },
+  "Main Windows Tracks and Various Editors|New Track with Next Channel / MIDI Channel": {
+   "action": "track.new_next_channel"
+  },
+  "Main Windows Tracks and Various Editors|New Track with Same Channel Strip/Instrument": {
+   "action": "track.new_same_channel_strip"
+  },
+  "Main Windows Tracks and Various Editors|New Tracks": {
+   "action": "track.new"
+  },
+  "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Length Left by Nudge Value": {
+   "action": "selection.nudge_length_left"
+  },
+  "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Length Right by Nudge Value": {
+   "action": "selection.nudge_length_right"
+  },
+  "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Position Left by Nudge Value": {
+   "action": "selection.nudge_left"
+  },
+  "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Position Right by Nudge Value": {
+   "action": "selection.nudge_right"
+  },
+  "Main Windows Tracks and Various Editors|Open Track Stack": {
+   "action": "track.open_stack"
+  },
+  "Main Windows Tracks and Various Editors|Paste Replace": {
+   "action": "edit.paste_replace"
+  },
   "Main Windows Tracks and Various Editors|Quantize Selected Regions/Cells/Events": {
    "action": "clip.quantize"
   },
+  "Main Windows Tracks and Various Editors|Repeat Regions/Cells/Events": {
+   "action": "clip.repeat"
+  },
+  "Main Windows Tracks and Various Editors|Reverse On/Off": {
+   "action": "clip.reverse"
+  },
+  "Main Windows Tracks and Various Editors|Rotate Left by Nudge Value": {
+   "action": "clip.rotate_left"
+  },
+  "Main Windows Tracks and Various Editors|Rotate Right by Nudge Value": {
+   "action": "clip.rotate_right"
+  },
+  "Main Windows Tracks and Various Editors|Scroll to Selection": {
+   "action": "view.scroll_to_selection"
+  },
+  "Main Windows Tracks and Various Editors|Search and Select Track": {
+   "action": "track.search_and_select"
+  },
+  "Main Windows Tracks and Various Editors|Select All Following": {
+   "action": "edit.select_all_following"
+  },
+  "Main Windows Tracks and Various Editors|Select All Following of Same Track/Pitch": {
+   "action": "edit.select_following_same_track"
+  },
+  "Main Windows Tracks and Various Editors|Select All Inside Locators": {
+   "action": "edit.select_inside_locators"
+  },
+  "Main Windows Tracks and Various Editors|Select Equal Regions/Events": {
+   "action": "edit.select_equal"
+  },
+  "Main Windows Tracks and Various Editors|Select First, or Shift Marquee Selection Left": {
+   "action": "edit.select_first"
+  },
+  "Main Windows Tracks and Various Editors|Select Last, or Shift Marquee Selection Right": {
+   "action": "edit.select_last"
+  },
+  "Main Windows Tracks and Various Editors|Select Muted Regions/Cells/Events": {
+   "action": "edit.select_muted"
+  },
+  "Main Windows Tracks and Various Editors|Select Next Region/Cell/Event or Move Marquee End (or Marquee Point) to Next Transient": {
+   "action": "edit.select_next"
+  },
+  "Main Windows Tracks and Various Editors|Select Overlapped Regions/Events": {
+   "action": "edit.select_overlapped"
+  },
+  "Main Windows Tracks and Various Editors|Select Previous Region/Cell/Event or Move Marquee End (or Marquee Point) to Previous Transient": {
+   "action": "edit.select_previous"
+  },
+  "Main Windows Tracks and Various Editors|Select Same Subpositions": {
+   "action": "edit.select_same_subpositions"
+  },
+  "Main Windows Tracks and Various Editors|Select Same-Colored Regions/Cells/Events": {
+   "action": "edit.select_same_colored"
+  },
+  "Main Windows Tracks and Various Editors|Select Similar Regions/Events": {
+   "action": "edit.select_similar"
+  },
+  "Main Windows Tracks and Various Editors|Set Optimal Region/Cell Lengths Rounded by Bar": {
+   "action": "clip.set_optimal_lengths"
+  },
+  "Main Windows Tracks and Various Editors|Set Region/Event/Marquee End to Playhead Position": {
+   "action": "clip.set_end_to_playhead"
+  },
+  "Main Windows Tracks and Various Editors|Set Region/Event/Marquee Start to Playhead Position": {
+   "action": "clip.set_start_to_playhead"
+  },
+  "Main Windows Tracks and Various Editors|Show/Hide Automation": {
+   "action": "automation.toggle_show"
+  },
+  "Main Windows Tracks and Various Editors|Shuffle Left": {
+   "action": "clip.shuffle_left"
+  },
+  "Main Windows Tracks and Various Editors|Shuffle Right": {
+   "action": "clip.shuffle_right"
+  },
+  "Main Windows Tracks and Various Editors|Slip Left by Nudge Value": {
+   "action": "clip.slip_left"
+  },
+  "Main Windows Tracks and Various Editors|Slip Right by Nudge Value": {
+   "action": "clip.slip_right"
+  },
+  "Main Windows Tracks and Various Editors|Split Regions/Events at Locators or Marquee Selection": {
+   "action": "clip.split_at_time_selection"
+  },
   "Main Windows Tracks and Various Editors|Split Regions/Events at Playhead Position": {
    "action": "clip.split"
+  },
+  "Main Windows Tracks and Various Editors|Toggle Next Region/Cell/Event or Move Marquee Start (or Extend Marquee Selection) to Next Transient": {
+   "action": "edit.extend_selection_next"
+  },
+  "Main Windows Tracks and Various Editors|Toggle Previous Region/Cell/Event or Move Marquee Start (or Extend Marquee Selection) to Previous Transient": {
+   "action": "edit.extend_selection_previous"
+  },
+  "Main Windows Tracks and Various Editors|Toggle Snap to Grid": {
+   "action": "grid.toggle_snap"
+  },
+  "Main Windows Tracks and Various Editors|Transpose KeySignature/Chord/Region/Event +1 Semitone, Nudge Automation Up 1 Step or Move Marquee Top Up 1 Track": {
+   "action": "edit.transpose_up_semitone"
+  },
+  "Main Windows Tracks and Various Editors|Transpose KeySignature/Chord/Region/Event -1 Semitone, Nudge Automation Down 1 Step or Move Marquee Top Down 1 Track": {
+   "action": "edit.transpose_down_semitone"
+  },
+  "Main Windows Tracks and Various Editors|Transpose Region/Event +12 Semitone, Nudge Automation Up 10 Steps or Move Marquee Bottom Up 1 Track": {
+   "action": "edit.transpose_up_octave"
+  },
+  "Main Windows Tracks and Various Editors|Transpose Region/Event -12 Semitone, Nudge Automation Down 10 Steps or Move Marquee Bottom Down 1 Track": {
+   "action": "edit.transpose_down_octave"
+  },
+  "Main Windows Tracks and Various Editors|Unlock SMPTE Position": {
+   "action": "clip.unlock_smpte"
+  },
+  "Mixer|Apply Channel Strip Configuration User Default": {
+   "action": "mixer.apply_default_configuration"
+  },
+  "Mixer|Configure Channel Strip Components": {
+   "action": "mixer.configure_components",
+   "context": "mixer"
+  },
+  "Mixer|Create New Auxiliary Channel Strip": {
+   "action": "mixer.new_auxiliary",
+   "context": "mixer"
+  },
+  "Mixer|Create Tracks for Selected Channel Strips": {
+   "action": "mixer.create_tracks"
+  },
+  "Mixer|Cycle Through Mixer Modes (Single, Track, All)": {
+   "action": "mixer.cycle_modes"
+  },
+  "Mixer|Select Audio Channel Strips": {
+   "action": "mixer.select_audio",
+   "context": "mixer"
+  },
+  "Mixer|Select Auxiliary Channel Strips": {
+   "action": "mixer.select_auxiliary",
+   "context": "mixer"
+  },
+  "Mixer|Select Instrument Channel Strips": {
+   "action": "mixer.select_instrument",
+   "context": "mixer"
+  },
+  "Mixer|Select MIDI Channel Strips": {
+   "action": "mixer.select_midi",
+   "context": "mixer"
+  },
+  "Mixer|Select Muted Channel Strips": {
+   "action": "mixer.select_muted",
+   "context": "mixer"
+  },
+  "Mixer|Select Next (Right) Channel Strip": {
+   "action": "mixer.select_next_strip",
+   "context": "mixer"
+  },
+  "Mixer|Select Output Channel Strips": {
+   "action": "mixer.select_output",
+   "context": "mixer"
+  },
+  "Mixer|Select Previous (Left) Channel Strip": {
+   "action": "mixer.select_previous_strip",
+   "context": "mixer"
+  },
+  "Mixer|Select Same-Colored Channel Strips": {
+   "action": "mixer.select_same_colored",
+   "context": "mixer"
+  },
+  "Mixer|Sends on Faders - Cycle Through Sends": {
+   "action": "mixer.cycle_sends_on_faders"
+  },
+  "Mixer|Show/Hide Grouping": {
+   "action": "mixer.toggle_grouping"
+  },
+  "Mixer|Show/Hide Long Faders": {
+   "action": "mixer.toggle_long_faders"
+  },
+  "Mixer|Show/Hide Notes": {
+   "action": "mixer.toggle_notes"
+  },
+  "Mixer|Show/Hide Track Icon": {
+   "action": "mixer.toggle_track_icon"
+  },
+  "Mixer|Show/Hide Track Number": {
+   "action": "mixer.toggle_track_number"
+  },
+  "Mixer|Show/Hide VCA": {
+   "action": "mixer.toggle_vca"
+  },
+  "Tables. Various Editors|Select Highest Notes": {
+   "action": "midi.select_highest"
+  },
+  "Tables. Various Editors|Select Lowest Notes": {
+   "action": "midi.select_lowest"
+  },
+  "Tables. Various Editors|Select Same Articulation": {
+   "action": "edit.select_same_articulation"
+  },
+  "Tables. Various Editors|Select Same Channels": {
+   "action": "edit.select_same_channels"
+  },
+  "Tables. Various Editors|Show Event Position and Length as Time or Bars/Beats": {
+   "action": "midi.toggle_position_format"
+  },
+  "Tables. Various Editors|Trim Note End to Following Notes (8 Ticks Gap)": {
+   "action": "midi.trim_note_end"
+  },
+  "Tables. Various Editors|Trim Note End to Remove Overlaps to Following Notes (8 Ticks Gap)": {
+   "action": "midi.trim_note_end_remove_overlaps"
   },
   "Various Windows|Catch Playhead Position": {
    "action": "view.toggle_catch_playhead"
@@ -680,6 +1354,54 @@
   },
   "Various Windows|Zoom to Fit Locators, Store Navigation Snapshot": {
    "action": "view.zoom_to_locators"
+  },
+  "Views Showing Automation|Automation: Cycle Through Used Parameters": {
+   "action": "automation.cycle_parameters"
+  },
+  "Views Showing Automation|Automation: Display Off": {
+   "action": "automation.display_off"
+  },
+  "Views Showing Time Ruler|Configure Global Tracks": {
+   "action": "view.configure_global_tracks"
+  },
+  "Views Showing Time Ruler|Scroll in Play": {
+   "action": "view.toggle_scroll_in_play"
+  },
+  "Views Showing Time Ruler|Secondary Ruler": {
+   "action": "view.toggle_secondary_ruler"
+  },
+  "Views Showing Time Ruler|Show Single Global Track On/Off": {
+   "action": "view.toggle_single_global_track"
+  },
+  "Views Showing Time Ruler|Show/Hide Arrangement Track": {
+   "action": "view.toggle_arrangement_track"
+  },
+  "Views Showing Time Ruler|Show/Hide Beat Mapping Track": {
+   "action": "view.toggle_beat_mapping_track"
+  },
+  "Views Showing Time Ruler|Show/Hide Chord Track": {
+   "action": "view.toggle_chord_track"
+  },
+  "Views Showing Time Ruler|Show/Hide Global Tracks": {
+   "action": "view.toggle_global_tracks"
+  },
+  "Views Showing Time Ruler|Show/Hide Marker Track": {
+   "action": "view.toggle_marker_track"
+  },
+  "Views Showing Time Ruler|Show/Hide Marker Track Only": {
+   "action": "view.toggle_marker_track_only"
+  },
+  "Views Showing Time Ruler|Show/Hide Movie Track": {
+   "action": "view.toggle_movie_track"
+  },
+  "Views Showing Time Ruler|Show/Hide Tempo Track": {
+   "action": "view.toggle_tempo_track"
+  },
+  "Views Showing Time Ruler|Transpose Chords +1 Semitone": {
+   "action": "edit.transpose_chords_up"
+  },
+  "Views Showing Time Ruler|Transpose Chords –1 Semitone": {
+   "action": "edit.transpose_chords_down"
   },
   "Windows Showing Audio Files|Add to Tracks": {
    "action": "audio.add_to_tracks"
