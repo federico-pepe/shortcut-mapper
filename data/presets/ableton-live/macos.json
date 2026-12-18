@@ -123,7 +123,7 @@
     },
     "view.toggle_browser": {
       "keys": "cmd+alt+b",
-      "note": "43.1 Showing and Hiding Views|Hide/Show Browser; also cmd+alt+5"
+      "note": "43.1 Showing and Hiding Views|Hide/Show Browser; also cmd+alt+5; same function in another view: 43.22 Browser|Hide/Show Browser (Cmd Option B)"
     },
     "view.toggle_mixer": {
       "keys": "cmd+alt+m",
@@ -131,191 +131,191 @@
     },
     "help.about_app": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.zoom_time_selection": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.jump_to_time": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_master_track": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_left_pixel": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_right_pixel": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_track_height_minimum": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.zoom_in_vertical": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.zoom_out_vertical": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.scroll_up": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.scroll_down": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.scroll_left": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.scroll_right": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.go_to_play_cursor": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.peaks_zoom_in": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.peaks_zoom_out": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_performance_meter": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_routing_matrix": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_transport": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_navigator": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_fx_browser": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_docker": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.zoom_out_project": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "help.mouse_modifiers": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_marker_manager": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_virtual_keyboard": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_big_clock": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_screensets": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.load_track_view_one": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.load_track_view_two": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.load_track_view_three": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.load_window_set_one": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.load_window_set_two": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.load_window_set_three": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.save_track_view_one": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.save_track_view_two": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.save_track_view_three": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.save_window_set_one": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.save_window_set_two": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "screenset.save_window_set_three": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_left_grid": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_right_grid": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_grouping_matrix": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_track_manager": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "toolbar.toggle_docker": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.show_project_bay": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "docker.next_tab": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.toggle_video": {
       "keys": "cmd+alt+v",
@@ -323,187 +323,187 @@
     },
     "time.clear_selection": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "time.nudge_left": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "time.nudge_right": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "time.select_left": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "time.select_right": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.insert": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_ten": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_one": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_two": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_three": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_four": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_five": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_six": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_seven": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_eight": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_nine": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.insert_and_edit": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_previous": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.go_to_next": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.insert_from_time_selection": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "tempo.insert_change_marker": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_ten": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_one": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_two": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_three": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_four": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_five": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_six": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_seven": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_eight": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.add_nine": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_one": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_two": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_three": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_four": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_five": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_six": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_seven": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_eight": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_nine": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "region.go_to_ten": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.show_source_properties": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.copy_loop_of_area": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.group": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.ungroup": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.select_group": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.split_at_time_selection": {
       "keys": "cmd+shift+e",
@@ -512,19 +512,19 @@
     },
     "clip.normalize_each": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.open_in_external_editor": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "take.delete_active": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "take.crop_to_active": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.toggle_mute": {
       "keys": "0",
@@ -533,95 +533,95 @@
     },
     "clip.split_ignore_grouping": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.split_at_play_cursor": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.pitch_up_semitone": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.pitch_down_semitone": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.pitch_up_cent": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.pitch_down_cent": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.normalize_to_loudest": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.cut_selected_area": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.move_cursor_to_left_edge": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.move_cursor_to_right_edge": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_to_next_transient": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_to_previous_transient": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.show_fx_chain": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.split_at_previous_zero_crossing": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.rate_up_semitone": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.rate_down_semitone": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.rate_up_ten_cents": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.rate_down_ten_cents": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.open_inline_editors": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.crossfade_in_time_selection": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.trim_behind": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "transient.adjust_sensitivity": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.toggle_nudge_dialog": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.duplicate_selected_area": {
       "keys": "cmd+shift+d",
@@ -629,11 +629,11 @@
     },
     "take.activate_under_mouse": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.toggle_properties": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.insert_time_and_paste": {
       "keys": "cmd+shift+v",
@@ -641,23 +641,23 @@
     },
     "clip.add_stretch_marker": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.glue_in_time_selection": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "options.toggle_locking": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "options.cycle_ripple_mode": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "options.toggle_grouping": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "grid.toggle_snap": {
       "keys": "cmd+4",
@@ -677,15 +677,15 @@
     },
     "file.bounce_live_output": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "file.insert_media": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "file.project_settings": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "file.save_as": {
       "keys": "cmd+shift+s",
@@ -693,7 +693,7 @@
     },
     "options.toggle_auto_crossfade": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "transport.go_to_end": {
       "keys": "end",
@@ -701,11 +701,11 @@
     },
     "grid.show_settings": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "edit.show_undo_history": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "transport.play_pause": {
       "keys": "shift+space",
@@ -713,55 +713,55 @@
     },
     "transport.rewind_bit": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "transport.fast_forward_bit": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.nudge_volume_up": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.nudge_volume_down": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "grid.toggle_lines": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "options.show_lock_settings": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.go_to_next": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.go_to_previous": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.extend_to_next": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.extend_to_previous": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "transport.play_skip_time_selection": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "time.create_measure_from_selection": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "midi.panic": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_fullscreen": {
       "keys": "ctrl+cmd+f",
@@ -769,19 +769,19 @@
     },
     "options.next_color_theme": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "options.previous_color_theme": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.toggle_volume_envelope": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.toggle_pan_envelope": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "options.show_all_takes": {
       "keys": "cmd+alt+u",
@@ -789,39 +789,39 @@
     },
     "clip.dynamic_split": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "track.set_grouping_parameters": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_to_previous_zero_crossing": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_to_next_zero_crossing": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "file.new_tab": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "file.close_tab": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_tempo_envelope": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.toggle_floating_windows": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "file.batch_converter": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.minimize": {
       "keys": "cmd+h",
@@ -837,15 +837,15 @@
     },
     "file.save_new_version": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "take.switch_to_next": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "take.switch_to_previous": {
       "unsupported": true,
-      "note": "not decided yet"
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.close_dialog": {
       "keys": "escape",
@@ -975,7 +975,7 @@
     },
     "browser.load_selected_device": {
       "keys": "enter",
-      "note": "43.4 Working with Devices and Plug-Ins|Load Selected Device from Browser; same function in another view: 43.19 Commands for Tracks|Add Device from Browser (Enter)"
+      "note": "43.4 Working with Devices and Plug-Ins|Load Selected Device from Browser; same function in another view: 43.19 Commands for Tracks|Add Device from Browser (Enter); same function in another view: 43.22 Browser|Load Selected Item from Browser (Enter)"
     },
     "device.reset_parameter": {
       "keys": "backspace",
@@ -1600,6 +1600,99 @@
     "view.back_to_arrangement": {
       "keys": "f10",
       "note": "43.20 Transport|Back to Arrangement"
+    },
+    "audio.toggle_engine": {
+      "keys": "cmd+alt+shift+e",
+      "note": "43.21 Audio Engine|Turn Audio Engine On/Off"
+    },
+    "browser.history_back": {
+      "keys": "cmd+bracketleft",
+      "note": "43.22 Browser|Browser History Back"
+    },
+    "browser.history_forward": {
+      "keys": "cmd+bracketright",
+      "note": "43.22 Browser|Browser History Forward"
+    },
+    "browser.open_folder": {
+      "keys": "right",
+      "note": "43.22 Browser|Close/Open Folders; pair order follows the key order (right opens, left closes)",
+      "context": "browser"
+    },
+    "browser.close_folder": {
+      "keys": "left",
+      "note": "43.22 Browser|Close/Open Folders; pair order follows the key order (right opens, left closes)",
+      "context": "browser"
+    },
+    "view.toggle_filter_view": {
+      "keys": "cmd+alt+g",
+      "note": "43.22 Browser|Hide/Show Filter View"
+    },
+    "view.toggle_tag_editor": {
+      "keys": "cmd+shift+e",
+      "note": "43.22 Browser|Hide/Show Tag Editor",
+      "context": "browser"
+    },
+    "browser.jump_to_results": {
+      "keys": "down",
+      "note": "43.22 Browser|Jump to Search Results; also enter",
+      "context": "browser_search"
+    },
+    "browser.preview_file": {
+      "keys": "shift+enter",
+      "note": "43.22 Browser|Preview Selected File; also right",
+      "context": "browser"
+    },
+    "browser.reset_colors": {
+      "keys": "0",
+      "note": "43.22 Browser|Reset Assigned Color(s) for Selected Browser Item(s)",
+      "context": "browser"
+    },
+    "browser.move_up": {
+      "keys": "up",
+      "note": "43.22 Browser|Scroll Down/Up; pair order follows the manual's key order (up, down)",
+      "context": "browser"
+    },
+    "browser.move_down": {
+      "keys": "down",
+      "note": "43.22 Browser|Scroll Down/Up; pair order follows the manual's key order (up, down)",
+      "context": "browser"
+    },
+    "browser.search": {
+      "keys": "cmd+f",
+      "note": "43.22 Browser|Search in Browser"
+    },
+    "browser.show_similar": {
+      "keys": "cmd+shift+f",
+      "note": "43.22 Browser|Show Similar Files Using Similarity Search",
+      "context": "browser"
+    },
+    "sample.return_to_reference": {
+      "keys": "cmd+down",
+      "note": "43.23 Similar Sample Swapping|Return to Reference",
+      "context": "similar_swap"
+    },
+    "sample.save_reference": {
+      "keys": "cmd+up",
+      "note": "43.23 Similar Sample Swapping|Save as Similarity Reference",
+      "context": "similar_swap"
+    },
+    "sample.swap_next": {
+      "keys": "cmd+right",
+      "note": "43.23 Similar Sample Swapping|Swap to Next Similar Sample",
+      "context": "similar_swap"
+    },
+    "sample.swap_previous": {
+      "keys": "cmd+left",
+      "note": "43.23 Similar Sample Swapping|Swap to Previous Similar Sample",
+      "context": "similar_swap"
+    },
+    "mode.toggle_key_map": {
+      "keys": "cmd+k",
+      "note": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Toggle Key Map Mode"
+    },
+    "mode.toggle_midi_map": {
+      "keys": "cmd+m",
+      "note": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Toggle MIDI Map Mode"
     }
   }
 }

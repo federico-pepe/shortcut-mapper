@@ -765,6 +765,104 @@
    "action": "transport.metronome_toggle",
    "reaper_command": 40364
   },
+  "43.21 Audio Engine|Turn Audio Engine On/Off": {
+   "action": "audio.toggle_engine"
+  },
+  "43.22 Browser|Assign Color(s) to Selected Browser Item(s)": {
+   "excluded": "range of digit keys, one per colour"
+  },
+  "43.22 Browser|Browser History Back": {
+   "action": "browser.history_back"
+  },
+  "43.22 Browser|Browser History Forward": {
+   "action": "browser.history_forward"
+  },
+  "43.22 Browser|Close/Open Folders": {
+   "action": "browser.open_folder",
+   "also": [
+    "browser.close_folder"
+   ],
+   "context": "browser",
+   "doubt": "pair order follows the key order (right opens, left closes)"
+  },
+  "43.22 Browser|Hide/Show Browser": {
+   "action": "view.toggle_browser",
+   "alias": true
+  },
+  "43.22 Browser|Hide/Show Filter View": {
+   "action": "view.toggle_filter_view"
+  },
+  "43.22 Browser|Hide/Show Tag Editor": {
+   "action": "view.toggle_tag_editor",
+   "context": "browser"
+  },
+  "43.22 Browser|Jump to Search Results": {
+   "action": "browser.jump_to_results",
+   "use": 0,
+   "context": "browser_search"
+  },
+  "43.22 Browser|Load Selected Item from Browser": {
+   "action": "browser.load_selected_device",
+   "alias": true
+  },
+  "43.22 Browser|Preview Selected File": {
+   "action": "browser.preview_file",
+   "use": 0,
+   "context": "browser"
+  },
+  "43.22 Browser|Reset Assigned Color(s) for Selected Browser Item(s)": {
+   "action": "browser.reset_colors",
+   "context": "browser"
+  },
+  "43.22 Browser|Scroll Down/Up": {
+   "action": "browser.move_up",
+   "also": [
+    "browser.move_down"
+   ],
+   "context": "browser",
+   "doubt": "pair order follows the manual's key order (up, down)"
+  },
+  "43.22 Browser|Search in Browser": {
+   "action": "browser.search"
+  },
+  "43.22 Browser|Show Similar Files Using Similarity Search": {
+   "action": "browser.show_similar",
+   "context": "browser"
+  },
+  "43.23 Similar Sample Swapping|Return to Reference": {
+   "action": "sample.return_to_reference",
+   "context": "similar_swap"
+  },
+  "43.23 Similar Sample Swapping|Save as Similarity Reference": {
+   "action": "sample.save_reference",
+   "context": "similar_swap"
+  },
+  "43.23 Similar Sample Swapping|Swap to Next Similar Sample": {
+   "action": "sample.swap_next",
+   "context": "similar_swap"
+  },
+  "43.23 Similar Sample Swapping|Swap to Previous Similar Sample": {
+   "action": "sample.swap_previous",
+   "context": "similar_swap"
+  },
+  "43.23 Similar Sample Swapping|Temporarily Toggle Similar Sample Swap Controls in Drum Racks": {
+   "excluded": "modifier held"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Adjust Computer MIDI Keyboard Incoming Note Velocity Up/Down": {
+   "excluded": "typing keys: would hijack typing in other DAWs"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Adjust Computer MIDI Keyboard Octave Range Up/Down": {
+   "excluded": "typing keys: would hijack typing in other DAWs"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Computer MIDI Keyboard": {
+   "excluded": "typing key: would hijack typing in other DAWs"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Toggle Key Map Mode": {
+   "action": "mode.toggle_key_map"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Toggle MIDI Map Mode": {
+   "action": "mode.toggle_midi_map"
+  },
   "43.3 Working with Sets and the Program|Export Audio/Video": {
    "action": "file.render"
   },

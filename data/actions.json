@@ -1920,6 +1920,106 @@
       "id": "view.back_to_arrangement",
       "label": "Back to Arrangement",
       "category": "view"
+    },
+    {
+      "id": "audio.toggle_engine",
+      "label": "Turn Audio Engine On/Off",
+      "category": "audio"
+    },
+    {
+      "id": "browser.history_back",
+      "label": "Browser History Back",
+      "category": "browser"
+    },
+    {
+      "id": "browser.history_forward",
+      "label": "Browser History Forward",
+      "category": "browser"
+    },
+    {
+      "id": "browser.open_folder",
+      "label": "Close/Open Folders",
+      "category": "browser"
+    },
+    {
+      "id": "browser.close_folder",
+      "label": "Close/Open Folders (close_folder)",
+      "category": "browser"
+    },
+    {
+      "id": "view.toggle_filter_view",
+      "label": "Hide/Show Filter View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_tag_editor",
+      "label": "Hide/Show Tag Editor",
+      "category": "view"
+    },
+    {
+      "id": "browser.jump_to_results",
+      "label": "Jump to Search Results",
+      "category": "browser"
+    },
+    {
+      "id": "browser.preview_file",
+      "label": "Preview Selected File",
+      "category": "browser"
+    },
+    {
+      "id": "browser.reset_colors",
+      "label": "Reset Assigned Color(s) for Selected Browser Item(s)",
+      "category": "browser"
+    },
+    {
+      "id": "browser.move_up",
+      "label": "Scroll Down/Up",
+      "category": "browser"
+    },
+    {
+      "id": "browser.move_down",
+      "label": "Scroll Down/Up (move_down)",
+      "category": "browser"
+    },
+    {
+      "id": "browser.search",
+      "label": "Search in Browser",
+      "category": "browser"
+    },
+    {
+      "id": "browser.show_similar",
+      "label": "Show Similar Files Using Similarity Search",
+      "category": "browser"
+    },
+    {
+      "id": "sample.return_to_reference",
+      "label": "Return to Reference",
+      "category": "sample"
+    },
+    {
+      "id": "sample.save_reference",
+      "label": "Save as Similarity Reference",
+      "category": "sample"
+    },
+    {
+      "id": "sample.swap_next",
+      "label": "Swap to Next Similar Sample",
+      "category": "sample"
+    },
+    {
+      "id": "sample.swap_previous",
+      "label": "Swap to Previous Similar Sample",
+      "category": "sample"
+    },
+    {
+      "id": "mode.toggle_key_map",
+      "label": "Toggle Key Map Mode",
+      "category": "mode"
+    },
+    {
+      "id": "mode.toggle_midi_map",
+      "label": "Toggle MIDI Map Mode",
+      "category": "mode"
     }
   ]
 }

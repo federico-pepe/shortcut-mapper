@@ -1543,6 +1543,86 @@
     "view.back_to_arrangement": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
+    },
+    "audio.toggle_engine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.history_back": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.history_forward": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.open_folder": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.close_folder": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_filter_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_tag_editor": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.jump_to_results": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.preview_file": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.reset_colors": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.move_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.move_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.search": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.show_similar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sample.return_to_reference": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sample.save_reference": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sample.swap_next": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sample.swap_previous": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "mode.toggle_key_map": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "mode.toggle_midi_map": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     }
   }
 }

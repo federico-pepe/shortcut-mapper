@@ -214,10 +214,22 @@ fn no_two_actions_share_a_chord_and_context() {
 }
 
 #[test]
-fn typing_section_is_never_mapped() {
+fn typing_keys_are_never_mapped() {
+    // The Computer MIDI Keyboard section uses plain letters to play notes. Mapping them would hijack typing
+    // in other DAWs. Rows there with a modifier (for example Cmd+M) are ordinary shortcuts and may be mapped.
+    let rows: HashMap<String, Value> = read("data/sources/live-12-mac.json")["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| (r["key"].as_str().unwrap().to_string(), r.clone()))
+        .collect();
     for (key, d) in decisions("live") {
-        if key.contains("Computer MIDI Keyboard") {
-            assert!(d.get("action").is_none(), "`{key}` is a typing-key row and must be excluded");
+        if !key.contains("Computer MIDI Keyboard") || d.get("action").is_none() {
+            continue;
+        }
+        for c in rows[&key]["chords"].as_array().unwrap() {
+            let chord = Chord::parse(c.as_str().unwrap()).unwrap();
+            assert!(chord.mods != mapper_core::chord::Mods::NONE, "`{key}` maps a plain typing key ({c})");
         }
     }
 }
@@ -254,5 +266,29 @@ fn every_reaper_key_action_has_a_command_id_that_exists() {
     }
     for (action, cmd) in table {
         assert!(ids.contains(&cmd.as_u64().unwrap()), "{action}: command {cmd} is not in the Reaper source");
+    }
+}
+
+#[test]
+fn every_live_row_is_decided() {
+    let decided = decisions("live");
+    let missing: Vec<String> = read("data/sources/live-12-mac.json")["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["key"].as_str().unwrap().to_string())
+        .filter(|k| !decided.contains_key(k))
+        .collect();
+    assert!(missing.is_empty(), "undecided Live rows: {missing:?}");
+}
+
+#[test]
+fn live_commands_are_in_the_export_table() {
+    let table = read("data/export/reaper_actions.json");
+    let table = table["actions"].as_object().unwrap();
+    for (key, d) in decisions("live") {
+        if let (Some(action), Some(cmd)) = (d["action"].as_str(), d.get("reaper_command")) {
+            assert_eq!(table.get(action), Some(cmd), "live `{key}`: export table entry for {action}");
+        }
     }
 }
