@@ -72,6 +72,8 @@ def main():
         if action not in known:
             vocab["actions"].append({"id": action, "label": label, "category": action.split(".")[0]})
             known.add(action)
+            return True
+        return False
 
     def claim(action, daw, key):
         if action in claimed.get(daw, {}):
@@ -126,15 +128,15 @@ def main():
                 others_txt = [c for j, c in enumerate(chords) if len(ids) == 1 and j != d.get("use", 0)]
                 note = key + (f"; also {', '.join(others_txt)}" if others_txt else "") + (f"; {d['doubt']}" if d.get("doubt") else "")
                 label = d.get("label") or (row["function"] if i == 0 else f"{row['function']} ({action.split('.')[-1]})")
-                ensure_action(action, label)
+                is_new = ensure_action(action, label)
                 entry = {"keys": chord, "note": note}
                 if d.get("context"):
                     entry["context"] = d["context"]
                 preset["actions"][action] = entry
                 for other, why in others:
-                    if action not in other["actions"]:
+                    if is_new and action not in other["actions"]:
                         other["actions"][action] = {"unsupported": True, "note": why}
-                if "reaper_command" in d and "keys" not in reaper["actions"][action]:
+                if "reaper_command" in d and "keys" not in reaper["actions"].get(action, {}):
                     cmd = d["reaper_command"]
                     if table["actions"].get(action, cmd) != cmd:
                         raise SystemExit(f"export table has {action} = {table['actions'][action]}, {daw} row {key} says {cmd}")
@@ -169,6 +171,8 @@ def main():
             if entry.get("note") == "not decided yet":
                 entry["note"] = "no keyboard shortcut for this in the Live 12 manual"
 
+    for preset in (reaper, live, logic):
+        preset["actions"] = dict(sorted(preset["actions"].items()))  # stable file order
     save("data/actions.json", vocab)
     save("data/presets/reaper/macos.json", reaper)
     save("data/presets/ableton-live/macos.json", live)

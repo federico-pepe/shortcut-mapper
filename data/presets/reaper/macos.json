@@ -8,701 +8,113 @@
   ],
   "note": "Source: REAPER 7.86 (macOS arm64) action list and shortcuts, read from the running app with a read-only ReaScript (kbd_enumerateActions / GetActionShortcutDesc), cross-checked against the REAPER User Guide v7.86. Numeric ids in notes are REAPER command ids. app_ids verified from the installed app (com.cockos.reaper).",
   "actions": {
-    "view.zoom_out": {
-      "keys": "down",
-      "note": "View: Zoom out horizontal (1011); also -, NumPad -"
+    "arrangement.set_end_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "view.zoom_in": {
-      "keys": "up",
-      "note": "View: Zoom in horizontal (1012); also +, =, NumPad +"
+    "arrangement.set_start_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "transport.record": {
-      "keys": "cmd+r",
-      "note": "Transport: Record (1013)"
+    "audio.toggle_engine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "transport.loop_toggle": {
-      "keys": "r",
-      "note": "Transport: Toggle repeat (1068)"
+    "automation.delete_envelope": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "options.toggle_locking": {
-      "keys": "l",
-      "note": "Options: Toggle locking (1135)"
+    "automation.toggle_fade_controls": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "options.cycle_ripple_mode": {
-      "keys": "alt+p",
-      "note": "Options: Cycle ripple editing mode (1155)"
+    "automation.toggle_mode": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "options.toggle_grouping": {
-      "keys": "alt+shift+g",
-      "note": "Options: Toggle item grouping and track media/razor edit grouping (1156)"
+    "browser.close_folder": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "grid.toggle_snap": {
-      "keys": "alt+s",
-      "note": "Options: Toggle snapping (1157)"
+    "browser.history_back": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "track.new_audio": {
-      "keys": "cmd+t",
-      "note": "Track: Insert new track (40001)"
+    "browser.history_forward": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "file.quit_app": {
-      "keys": "cmd+q",
-      "note": "File: Quit REAPER (40004)"
+    "browser.jump_to_results": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "help.about_app": {
-      "keys": "cmd+f1",
-      "note": "Help: About REAPER (40007)"
+    "browser.load_selected_device": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "clip.show_source_properties": {
-      "keys": "cmd+f2",
-      "note": "Item properties: Show media item source properties (40011)"
+    "browser.move_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
-    "clip.split": {
-      "keys": "s",
-      "note": "Item: Split items at edit or play cursor (select right) (40012)"
+    "browser.move_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.open_folder": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.preview_file": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.reset_colors": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.search": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.show_similar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.add_stretch_marker": {
+      "keys": "shift+w",
+      "note": "Item: Add stretch marker at cursor (41842)"
+    },
+    "clip.consolidate": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 41588: Item: Glue items, expanding to time selection if any"
     },
     "clip.copy_loop_of_area": {
       "keys": "cmd+alt+l",
       "note": "Item: Copy loop of selected area of audio items (40014)"
     },
-    "file.render": {
-      "keys": "cmd+alt+r",
-      "note": "File: Render project to disk... (40015)"
-    },
-    "options.show_preferences": {
-      "keys": "cmd+comma",
-      "note": "Options: Preferences... (40016)"
-    },
-    "file.bounce_live_output": {
-      "keys": "cmd+alt+b",
-      "note": "File: Save live output to disk (bounce)... (40017)"
-    },
-    "file.insert_media": {
-      "keys": "insert",
-      "note": "Insert/import media files... (40018)"
-    },
-    "time.clear_selection": {
-      "keys": "escape",
-      "note": "Time selection: Remove (unselect) time selection and loop points (40020)"
-    },
-    "file.project_settings": {
-      "keys": "alt+enter",
-      "note": "File: Project settings... (40021)"
-    },
-    "file.save_as": {
-      "keys": "cmd+alt+s",
-      "note": "File: Save project as... (40022)"
-    },
-    "file.new": {
-      "keys": "cmd+n",
-      "note": "File: New project (40023)"
-    },
-    "file.open": {
-      "keys": "cmd+o",
-      "note": "File: Open project (40025)"
-    },
-    "file.save": {
-      "keys": "cmd+s",
-      "note": "File: Save project (40026)"
-    },
-    "edit.undo": {
-      "keys": "cmd+z",
-      "note": "Edit: Undo (40029)"
-    },
-    "edit.redo": {
-      "keys": "cmd+shift+z",
-      "note": "Edit: Redo (40030)"
-    },
-    "view.zoom_time_selection": {
-      "keys": "cmd+pageup",
-      "note": "View: Zoom time selection (40031); also Cmd+NumPad +"
-    },
-    "clip.group": {
-      "keys": "g",
-      "note": "Item grouping: Group items (40032)"
-    },
-    "clip.ungroup": {
-      "keys": "u",
-      "note": "Item grouping: Remove items from group (40033)"
-    },
-    "clip.select_group": {
-      "keys": "cmd+g",
-      "note": "Item grouping: Select all items in groups (40034)"
-    },
-    "edit.select_all": {
-      "keys": "cmd+a",
-      "note": "Select all items/tracks/envelope points (depending on focus) (40035)"
-    },
-    "time.nudge_left": {
-      "keys": "comma",
-      "note": "Time selection: Nudge left (40039)"
-    },
-    "time.nudge_right": {
-      "keys": "period",
-      "note": "Time selection: Nudge right (40040)"
-    },
-    "options.toggle_auto_crossfade": {
-      "keys": "alt+x",
-      "note": "Options: Auto-crossfade media items when editing (40041)"
-    },
-    "transport.rewind": {
-      "keys": "w",
-      "note": "Transport: Go to start of project (40042); also Home"
-    },
-    "transport.go_to_end": {
-      "keys": "end",
-      "note": "Transport: Go to end of project (40043)"
-    },
-    "transport.play_stop": {
-      "keys": "space",
-      "note": "Transport: Play/stop (40044)"
-    },
-    "edit.copy": {
-      "keys": "cmd+c",
-      "note": "Edit: Copy items/tracks/envelope points (depending on focus) ignoring time selection (40057)"
-    },
-    "edit.cut": {
-      "keys": "cmd+x",
-      "note": "Edit: Cut items/tracks/envelope points (depending on focus) ignoring time selection (40059)"
-    },
-    "clip.split_at_time_selection": {
-      "keys": "shift+s",
-      "note": "Item: Split items at time selection or razor edit (40061)"
-    },
-    "view.jump_to_time": {
-      "keys": "cmd+j",
-      "note": "View: Jump (go) to time window (40069)"
-    },
-    "grid.show_settings": {
-      "keys": "alt+l",
-      "note": "Options: Show snap/grid settings (40071)"
-    },
-    "edit.show_undo_history": {
-      "keys": "cmd+alt+z",
-      "note": "Edit: Show undo history window (40072)"
-    },
-    "transport.play_pause": {
-      "keys": "enter",
-      "note": "Transport: Play/pause (40073); also Cmd+Space, Control+Space"
-    },
-    "view.toggle_master_track": {
-      "keys": "cmd+alt+m",
-      "note": "View: Toggle master track visible (40075)"
-    },
-    "view.toggle_mixer": {
-      "keys": "cmd+m",
-      "note": "View: Toggle mixer visible (40078)"
-    },
-    "transport.rewind_bit": {
-      "keys": "cmd+left",
-      "note": "Transport: Rewind a little bit (40084)"
-    },
-    "transport.fast_forward_bit": {
-      "keys": "cmd+right",
-      "note": "Transport: Fast forward a little bit (40085)"
-    },
-    "time.select_left": {
-      "keys": "shift+left",
-      "note": "Time selection: Move cursor left, creating time selection (40102)"
-    },
-    "time.select_right": {
-      "keys": "shift+right",
-      "note": "Time selection: Move cursor right, creating time selection (40103)"
-    },
-    "cursor.move_left_pixel": {
-      "keys": "left",
-      "note": "View: Move cursor left one pixel (40104)"
-    },
-    "cursor.move_right_pixel": {
-      "keys": "right",
-      "note": "View: Move cursor right one pixel (40105)"
-    },
-    "clip.normalize_each": {
-      "keys": "cmd+shift+n",
-      "note": "Item properties: Normalize items (each item separately) to +0dB peak (40108)"
-    },
-    "clip.open_in_external_editor": {
-      "keys": "cmd+alt+e",
-      "note": "Item: Open items in primary external editor (40109)"
-    },
-    "view.toggle_track_height_minimum": {
-      "keys": "backquote",
-      "note": "View: Toggle track zoom to minimum height (40110)"
-    },
-    "view.zoom_in_vertical": {
-      "keys": "pageup",
-      "note": "View: Zoom in vertical (40111); also Cmd+Shift+Up"
-    },
-    "view.zoom_out_vertical": {
-      "keys": "pagedown",
-      "note": "View: Zoom out vertical (40112); also Cmd+Shift+Down"
-    },
-    "track.nudge_volume_up": {
-      "keys": "cmd+up",
-      "note": "Track: Nudge track volume up (40115)"
-    },
-    "track.nudge_volume_down": {
-      "keys": "cmd+down",
-      "note": "Track: Nudge track volume down (40116)"
-    },
-    "take.delete_active": {
-      "keys": "cmd+shift+t",
-      "note": "Take: Delete active take from items (prompt to confirm) (40130)"
-    },
-    "take.crop_to_active": {
-      "keys": "alt+shift+t",
-      "note": "Take: Crop to active take in items (40131)"
-    },
-    "view.scroll_up": {
-      "keys": "alt+up",
-      "note": "View: Scroll view up (40138)"
-    },
-    "view.scroll_down": {
-      "keys": "alt+down",
-      "note": "View: Scroll view down (40139)"
-    },
-    "view.scroll_left": {
-      "keys": "alt+left",
-      "note": "View: Scroll view left (40140)"
-    },
-    "view.scroll_right": {
-      "keys": "alt+right",
-      "note": "View: Scroll view right (40141)"
-    },
-    "grid.toggle_lines": {
-      "keys": "alt+g",
-      "note": "Options: Toggle grid lines (40145)"
-    },
-    "view.go_to_play_cursor": {
-      "keys": "quote",
-      "note": "View: Go to play cursor/position (40150)"
-    },
-    "view.peaks_zoom_in": {
-      "keys": "shift+up",
-      "note": "Peaks: Increase peaks display zoom for project (40155)"
-    },
-    "view.peaks_zoom_out": {
-      "keys": "shift+down",
-      "note": "Peaks: Decrease peaks display zoom for project (40156)"
-    },
-    "marker.insert": {
-      "keys": "m",
-      "note": "Markers: Insert marker at current position (40157)"
-    },
-    "marker.go_to_ten": {
-      "keys": "0",
-      "note": "Markers: Go to marker 10 (40160)"
-    },
-    "marker.go_to_one": {
-      "keys": "1",
-      "note": "Markers: Go to marker 01 (40161)"
-    },
-    "marker.go_to_two": {
-      "keys": "2",
-      "note": "Markers: Go to marker 02 (40162)"
-    },
-    "marker.go_to_three": {
-      "keys": "3",
-      "note": "Markers: Go to marker 03 (40163)"
-    },
-    "marker.go_to_four": {
-      "keys": "4",
-      "note": "Markers: Go to marker 04 (40164)"
-    },
-    "marker.go_to_five": {
-      "keys": "5",
-      "note": "Markers: Go to marker 05 (40165)"
-    },
-    "marker.go_to_six": {
-      "keys": "6",
-      "note": "Markers: Go to marker 06 (40166)"
-    },
-    "marker.go_to_seven": {
-      "keys": "7",
-      "note": "Markers: Go to marker 07 (40167)"
-    },
-    "marker.go_to_eight": {
-      "keys": "8",
-      "note": "Markers: Go to marker 08 (40168)"
-    },
-    "marker.go_to_nine": {
-      "keys": "9",
-      "note": "Markers: Go to marker 09 (40169)"
-    },
-    "marker.insert_and_edit": {
-      "keys": "shift+m",
-      "note": "Markers: Insert and/or edit marker at current position (40171)"
-    },
-    "marker.go_to_previous": {
-      "keys": "bracketleft",
-      "note": "Markers: Go to previous marker/project start (40172)"
-    },
-    "marker.go_to_next": {
-      "keys": "bracketright",
-      "note": "Markers: Go to next marker/project end (40173)"
-    },
-    "region.insert_from_time_selection": {
-      "keys": "shift+r",
-      "note": "Markers: Insert region from time selection (40174)"
-    },
-    "clip.toggle_mute": {
-      "keys": "alt+m",
-      "note": "Item properties: Toggle items/tracks mute (depending on focus) (40183)"
-    },
-    "clip.split_ignore_grouping": {
-      "keys": "cmd+shift+s",
-      "note": "Item: Split items at edit or play cursor (ignore grouping, select right) (40186)"
-    },
-    "clip.split_at_play_cursor": {
-      "keys": "alt+shift+s",
-      "note": "Item: Split items at play cursor (select right) (40196)"
-    },
-    "clip.pitch_up_semitone": {
-      "keys": "shift+0",
-      "note": "Item properties: Pitch item up one semitone (40204)"
-    },
-    "clip.pitch_down_semitone": {
-      "keys": "shift+9",
-      "note": "Item properties: Pitch item down one semitone (40205)"
-    },
-    "clip.pitch_up_cent": {
-      "keys": "shift+8",
-      "note": "Item properties: Pitch item up one cent (40206)"
-    },
-    "clip.pitch_down_cent": {
-      "keys": "shift+7",
-      "note": "Item properties: Pitch item down one cent (40207)"
-    },
-    "window.show_performance_meter": {
-      "keys": "cmd+alt+p",
-      "note": "View: Show performance meter window (40240)"
-    },
-    "window.show_routing_matrix": {
-      "keys": "alt+r",
-      "note": "View: Show routing matrix window (40251)"
-    },
-    "clip.normalize_to_loudest": {
-      "keys": "shift+n",
-      "note": "Item properties: Normalize items (to loudest item) to +0dB peak (40254)"
-    },
-    "tempo.insert_change_marker": {
-      "keys": "shift+c",
-      "note": "Tempo envelope: Insert tempo/time signature change marker at edit cursor... (40256)"
-    },
-    "view.toggle_transport": {
-      "keys": "cmd+alt+t",
-      "note": "View: Toggle transport visible (Play/Record/Stop...) (40259)"
-    },
-    "window.show_navigator": {
-      "keys": "cmd+alt+v",
-      "note": "View: Show navigator window (40268)"
-    },
-    "window.show_fx_browser": {
-      "keys": "shift+f",
-      "note": "View: Show FX browser window (40271)"
-    },
-    "options.show_lock_settings": {
-      "keys": "shift+l",
-      "note": "Options: Show lock settings (40277)"
-    },
-    "window.show_docker": {
-      "keys": "alt+d",
-      "note": "View: Show docker (40279)"
-    },
-    "track.go_to_next": {
-      "keys": "cmd+alt+down",
-      "note": "Track: Go to next track (40285)"
-    },
-    "track.go_to_previous": {
-      "keys": "cmd+alt+up",
-      "note": "Track: Go to previous track (40286)"
-    },
-    "track.extend_to_next": {
-      "keys": "cmd+alt+shift+down",
-      "note": "Track: Go to next track (leaving other tracks selected) (40287)"
-    },
-    "track.extend_to_previous": {
-      "keys": "cmd+alt+shift+up",
-      "note": "Track: Go to previous track (leaving other tracks selected) (40288)"
-    },
-    "view.zoom_out_project": {
-      "keys": "cmd+pagedown",
-      "note": "View: Zoom out project (40295)"
-    },
-    "clip.cut_selected_area": {
-      "keys": "cmd+backspace",
-      "note": "Item: Cut selected area of items (40307); also Cmd+Delete"
-    },
-    "help.mouse_modifiers": {
-      "keys": "shift+f1",
-      "note": "Help: Mouse modifier keys and action shortcuts (40308)"
-    },
-    "transport.play_skip_time_selection": {
-      "keys": "alt+space",
-      "note": "Transport: Play (skip time selection) (40317)"
-    },
-    "clip.move_cursor_to_left_edge": {
-      "keys": "cmd+bracketleft",
-      "note": "Item navigation: Move cursor left to edge of item (40318)"
-    },
-    "clip.move_cursor_to_right_edge": {
-      "keys": "cmd+bracketright",
-      "note": "Item navigation: Move cursor right to edge of item (40319)"
-    },
-    "window.show_marker_manager": {
-      "keys": "cmd+alt+shift+r",
-      "note": "View: Show region/marker manager window (40326)"
-    },
-    "time.create_measure_from_selection": {
-      "keys": "alt+shift+c",
-      "note": "Create measure from time selection (detect tempo, detect number of measures) (40338)"
-    },
-    "midi.panic": {
-      "keys": "f3",
-      "note": "Send all-notes-off and all-sounds-off to all MIDI outputs/plug-ins (40345)"
-    },
-    "view.toggle_fullscreen": {
-      "keys": "cmd+f11",
-      "note": "Toggle fullscreen (40346)"
-    },
-    "cursor.move_to_next_transient": {
-      "keys": "tab",
-      "note": "Item navigation: Move cursor to next transient in items (40375)"
-    },
-    "cursor.move_to_previous_transient": {
-      "keys": "shift+tab",
-      "note": "Item navigation: Move cursor to previous transient in items (40376)"
-    },
-    "window.show_virtual_keyboard": {
-      "keys": "alt+b",
-      "note": "View: Show virtual MIDI keyboard (40377)"
-    },
-    "window.show_big_clock": {
-      "keys": "alt+c",
-      "note": "View: Show big clock plus window (40378)"
-    },
-    "options.next_color_theme": {
-      "keys": "cmd+alt+pagedown",
-      "note": "Options: Switch to next color theme (40381)"
-    },
-    "options.previous_color_theme": {
-      "keys": "cmd+alt+pageup",
-      "note": "Options: Switch to previous color theme (40382)"
-    },
-    "track.toggle_volume_envelope": {
-      "keys": "v",
-      "note": "Track: Toggle track volume envelope visible (40406)"
-    },
-    "track.toggle_pan_envelope": {
-      "keys": "p",
-      "note": "Track: Toggle track pan envelope visible (40407)"
-    },
-    "window.show_screensets": {
-      "keys": "cmd+e",
-      "note": "View: Show screensets/layouts window (40422)"
-    },
-    "options.show_all_takes": {
-      "keys": "cmd+l",
-      "note": "Options: Show all takes (when room) (40435)"
-    },
-    "screenset.load_track_view_one": {
-      "keys": "f4",
-      "note": "Screenset: Load track view #01 (40444)"
-    },
-    "screenset.load_track_view_two": {
-      "keys": "f5",
-      "note": "Screenset: Load track view #02 (40445)"
-    },
-    "screenset.load_track_view_three": {
-      "keys": "f6",
-      "note": "Screenset: Load track view #03 (40446)"
-    },
-    "screenset.load_window_set_one": {
-      "keys": "f7",
-      "note": "Screenset: Load window set #01 (40454)"
-    },
-    "screenset.load_window_set_two": {
-      "keys": "f8",
-      "note": "Screenset: Load window set #02 (40455)"
-    },
-    "screenset.load_window_set_three": {
-      "keys": "f9",
-      "note": "Screenset: Load window set #03 (40456)"
-    },
-    "screenset.save_track_view_one": {
-      "keys": "shift+f4",
-      "note": "Screenset: Save track view #01 (40464)"
-    },
-    "screenset.save_track_view_two": {
-      "keys": "shift+f5",
-      "note": "Screenset: Save track view #02 (40465)"
-    },
-    "screenset.save_track_view_three": {
-      "keys": "shift+f6",
-      "note": "Screenset: Save track view #03 (40466)"
-    },
-    "screenset.save_window_set_one": {
-      "keys": "shift+f7",
-      "note": "Screenset: Save window set #01 (40474)"
-    },
-    "screenset.save_window_set_two": {
-      "keys": "shift+f8",
-      "note": "Screenset: Save window set #02 (40475)"
-    },
-    "screenset.save_window_set_three": {
-      "keys": "shift+f9",
-      "note": "Screenset: Save window set #03 (40476)"
-    },
-    "clip.show_fx_chain": {
-      "keys": "shift+e",
-      "note": "Item: Show FX chain for item take (40638)"
-    },
-    "cursor.move_left_grid": {
-      "keys": "cmd+shift+left",
-      "note": "View: Move cursor left to grid division (40646)"
-    },
-    "cursor.move_right_grid": {
-      "keys": "cmd+shift+right",
-      "note": "View: Move cursor right to grid division (40647)"
-    },
-    "marker.add_ten": {
-      "keys": "cmd+0",
-      "note": "Markers: Add/move marker 10 to play/edit cursor (40656)"
-    },
-    "marker.add_one": {
-      "keys": "cmd+1",
-      "note": "Markers: Add/move marker 1 to play/edit cursor (40657)"
-    },
-    "marker.add_two": {
-      "keys": "cmd+2",
-      "note": "Markers: Add/move marker 2 to play/edit cursor (40658)"
-    },
-    "marker.add_three": {
-      "keys": "cmd+3",
-      "note": "Markers: Add/move marker 3 to play/edit cursor (40659)"
-    },
-    "marker.add_four": {
-      "keys": "cmd+4",
-      "note": "Markers: Add/move marker 4 to play/edit cursor (40660)"
-    },
-    "marker.add_five": {
-      "keys": "cmd+5",
-      "note": "Markers: Add/move marker 5 to play/edit cursor (40661)"
-    },
-    "marker.add_six": {
-      "keys": "cmd+6",
-      "note": "Markers: Add/move marker 6 to play/edit cursor (40662)"
-    },
-    "marker.add_seven": {
-      "keys": "cmd+7",
-      "note": "Markers: Add/move marker 7 to play/edit cursor (40663)"
-    },
-    "marker.add_eight": {
-      "keys": "cmd+8",
-      "note": "Markers: Add/move marker 8 to play/edit cursor (40664)"
-    },
-    "marker.add_nine": {
-      "keys": "cmd+9",
-      "note": "Markers: Add/move marker 9 to play/edit cursor (40665)"
-    },
-    "clip.delete": {
-      "keys": "backspace",
-      "note": "Remove items/tracks/envelope points (depending on focus) (40697); also Delete"
-    },
-    "clip.dynamic_split": {
-      "keys": "d",
-      "note": "Edit: Dynamic split items... (40760)"
-    },
-    "window.show_grouping_matrix": {
-      "keys": "cmd+alt+g",
-      "note": "View: Show track grouping matrix window (40768)"
-    },
-    "track.set_grouping_parameters": {
-      "keys": "shift+g",
-      "note": "Track: Set track grouping parameters... (40772)"
-    },
-    "cursor.move_to_previous_zero_crossing": {
-      "keys": "shift+z",
-      "note": "Move edit cursor to previous zero crossing in items (40790)"
-    },
-    "cursor.move_to_next_zero_crossing": {
-      "keys": "z",
-      "note": "Move edit cursor to next zero crossing in items (40791)"
-    },
-    "clip.split_at_previous_zero_crossing": {
-      "keys": "alt+z",
-      "note": "Item: Split at previous zero crossing (40792)"
-    },
-    "clip.rate_up_semitone": {
-      "keys": "shift+6",
-      "note": "Item properties: Increase item rate by ~6% (one semitone), clear 'preserve pitch' (40797)"
-    },
-    "clip.rate_down_semitone": {
-      "keys": "shift+5",
-      "note": "Item properties: Decrease item rate by ~6% (one semitone), clear 'preserve pitch' (40798)"
-    },
-    "clip.rate_up_ten_cents": {
-      "keys": "shift+4",
-      "note": "Item properties: Increase item rate by ~0.6% (10 cents), clear 'preserve pitch' (40799)"
-    },
-    "clip.rate_down_ten_cents": {
-      "keys": "shift+3",
-      "note": "Item properties: Decrease item rate by ~0.6% (10 cents), clear 'preserve pitch' (40800)"
-    },
-    "clip.open_inline_editors": {
-      "keys": "e",
-      "note": "Item: Open item inline editors (40847)"
-    },
-    "file.new_tab": {
-      "keys": "cmd+alt+n",
-      "note": "New project tab (40859)"
-    },
-    "file.close_tab": {
-      "keys": "cmd+f4",
-      "note": "Close current project tab (40860)"
-    },
-    "window.show_track_manager": {
-      "keys": "cmd+shift+m",
-      "note": "View: Show track manager window (40906)"
+    "clip.create_fade": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.crop": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40508: Item: Trim items to selected area"
     },
     "clip.crossfade_in_time_selection": {
       "keys": "x",
       "note": "Item: Crossfade items within time selection (40916)"
     },
-    "clip.trim_behind": {
-      "keys": "shift+x",
-      "note": "Item: Remove content (trim) behind items (40930)"
+    "clip.cut_selected_area": {
+      "keys": "cmd+backspace",
+      "note": "Item: Cut selected area of items (40307); also Cmd+Delete"
     },
-    "view.toggle_tempo_envelope": {
-      "keys": "alt+t",
-      "note": "Toggle show master tempo envelope (41046)"
+    "clip.delete": {
+      "keys": "backspace",
+      "note": "Remove items/tracks/envelope points (depending on focus) (40697); also Delete"
     },
-    "view.toggle_floating_windows": {
-      "keys": "cmd+alt+f",
-      "note": "Toggle show all floating windows (41074)"
-    },
-    "file.batch_converter": {
-      "keys": "cmd+shift+f",
-      "note": "File: Batch file converter (41076)"
-    },
-    "toolbar.toggle_docker": {
-      "keys": "f",
-      "note": "Toolbar: Show/hide toolbar docker (41084)"
-    },
-    "window.show_project_bay": {
-      "keys": "cmd+b",
-      "note": "View: Show project bay window (41157)"
-    },
-    "window.minimize": {
-      "keys": "cmd+h",
-      "note": "Minimize REAPER (41171)"
-    },
-    "transient.adjust_sensitivity": {
-      "keys": "cmd+alt+shift+t",
-      "note": "Transient detection sensitivity/threshold: Adjust... (41208)"
-    },
-    "clip.toggle_nudge_dialog": {
-      "keys": "n",
-      "note": "Item edit: Toggle nudge/Set dialog (41228)"
+    "clip.delete_fades": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
     "clip.duplicate": {
       "keys": "cmd+d",
@@ -712,135 +124,195 @@
       "keys": "cmd+shift+d",
       "note": "Item: Duplicate selected area of items (41296)"
     },
-    "take.activate_under_mouse": {
-      "keys": "y",
-      "note": "Take: Activate take under mouse (41342)"
-    },
-    "edit.copy_in_time_selection": {
-      "keys": "cmd+shift+c",
-      "note": "Edit: Copy items/tracks/envelope points (depending on focus) within time selection, if any (smart copy) (41383)"
-    },
-    "edit.cut_in_time_selection": {
-      "keys": "cmd+shift+x",
-      "note": "Edit: Cut items/tracks/envelope points (depending on focus) within time selection, if any (smart cut) (41384)"
-    },
-    "clip.toggle_properties": {
-      "keys": "f2",
-      "note": "Item properties: Toggle show media item/take properties (41589)"
-    },
-    "docker.next_tab": {
-      "keys": "cmd+shift+tab",
-      "note": "Docker: Activate next tab (41624)"
-    },
-    "clip.insert_time_and_paste": {
-      "keys": "shift+v",
-      "note": "Item: Insert time on tracks and paste items (41748)"
-    },
-    "region.go_to_one": {
-      "keys": "alt+1",
-      "note": "Regions: Go to region 01 after current region finishes playing (smooth seek) (41761)"
-    },
-    "region.go_to_two": {
-      "keys": "alt+2",
-      "note": "Regions: Go to region 02 after current region finishes playing (smooth seek) (41762)"
-    },
-    "region.go_to_three": {
-      "keys": "alt+3",
-      "note": "Regions: Go to region 03 after current region finishes playing (smooth seek) (41763)"
-    },
-    "region.go_to_four": {
-      "keys": "alt+4",
-      "note": "Regions: Go to region 04 after current region finishes playing (smooth seek) (41764)"
-    },
-    "region.go_to_five": {
-      "keys": "alt+5",
-      "note": "Regions: Go to region 05 after current region finishes playing (smooth seek) (41765)"
-    },
-    "region.go_to_six": {
-      "keys": "alt+6",
-      "note": "Regions: Go to region 06 after current region finishes playing (smooth seek) (41766)"
-    },
-    "region.go_to_seven": {
-      "keys": "alt+7",
-      "note": "Regions: Go to region 07 after current region finishes playing (smooth seek) (41767)"
-    },
-    "region.go_to_eight": {
-      "keys": "alt+8",
-      "note": "Regions: Go to region 08 after current region finishes playing (smooth seek) (41768)"
-    },
-    "region.go_to_nine": {
-      "keys": "alt+9",
-      "note": "Regions: Go to region 09 after current region finishes playing (smooth seek) (41769)"
-    },
-    "region.go_to_ten": {
-      "keys": "alt+0",
-      "note": "Regions: Go to region 10 after current region finishes playing (smooth seek) (41770)"
-    },
-    "clip.add_stretch_marker": {
-      "keys": "shift+w",
-      "note": "Item: Add stretch marker at cursor (41842)"
-    },
-    "file.save_new_version": {
-      "keys": "cmd+alt+shift+s",
-      "note": "File: Save new version of project (automatically increment project name) (41895)"
-    },
-    "edit.paste": {
-      "keys": "cmd+v",
-      "note": "Item: Paste items/tracks (42398)"
+    "clip.dynamic_split": {
+      "keys": "d",
+      "note": "Edit: Dynamic split items... (40760)"
     },
     "clip.glue_in_time_selection": {
       "keys": "cmd+shift+g",
       "note": "Item: Glue items within time selection (42432)"
     },
-    "take.switch_to_next": {
-      "keys": "t",
-      "note": "Move comp area at mouse down, or switch items to next take (42611)"
+    "clip.group": {
+      "keys": "g",
+      "note": "Item grouping: Group items (40032)"
     },
-    "take.switch_to_previous": {
-      "keys": "shift+t",
-      "note": "Move comp area at mouse up, or switch items to previous take (42612)"
+    "clip.insert_time_and_paste": {
+      "keys": "shift+v",
+      "note": "Item: Insert time on tracks and paste items (41748)"
     },
-    "view.toggle_browser": {
-      "keys": "cmd+alt+x",
-      "note": "Media explorer: Show/hide media explorer (50124)"
+    "clip.move_cursor_to_left_edge": {
+      "keys": "cmd+bracketleft",
+      "note": "Item navigation: Move cursor left to edge of item (40318)"
     },
-    "window.toggle_video": {
-      "keys": "cmd+shift+v",
-      "note": "Video: Show/hide video window (50125)"
+    "clip.move_cursor_to_right_edge": {
+      "keys": "cmd+bracketright",
+      "note": "Item navigation: Move cursor right to edge of item (40319)"
     },
-    "window.close_dialog": {
+    "clip.move_region_left": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_clip_view": {
+    "clip.move_region_right": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_device_view": {
+    "clip.normalize_each": {
+      "keys": "cmd+shift+n",
+      "note": "Item properties: Normalize items (each item separately) to +0dB peak (40108)"
+    },
+    "clip.normalize_to_loudest": {
+      "keys": "shift+n",
+      "note": "Item properties: Normalize items (to loudest item) to +0dB peak (40254)"
+    },
+    "clip.open_in_external_editor": {
+      "keys": "cmd+alt+e",
+      "note": "Item: Open items in primary external editor (40109)"
+    },
+    "clip.open_inline_editors": {
+      "keys": "e",
+      "note": "Item: Open item inline editors (40847)"
+    },
+    "clip.pitch_down_cent": {
+      "keys": "shift+7",
+      "note": "Item properties: Pitch item down one cent (40207)"
+    },
+    "clip.pitch_down_semitone": {
+      "keys": "shift+9",
+      "note": "Item properties: Pitch item down one semitone (40205)"
+    },
+    "clip.pitch_up_cent": {
+      "keys": "shift+8",
+      "note": "Item properties: Pitch item up one cent (40206)"
+    },
+    "clip.pitch_up_semitone": {
+      "keys": "shift+0",
+      "note": "Item properties: Pitch item up one semitone (40204)"
+    },
+    "clip.quantize": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40316: Item: Quantize item positions to grid..."
+    },
+    "clip.quantize_settings": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_in_out": {
+    "clip.rate_down_semitone": {
+      "keys": "shift+5",
+      "note": "Item properties: Decrease item rate by ~6% (one semitone), clear 'preserve pitch' (40798)"
+    },
+    "clip.rate_down_ten_cents": {
+      "keys": "shift+3",
+      "note": "Item properties: Decrease item rate by ~0.6% (10 cents), clear 'preserve pitch' (40800)"
+    },
+    "clip.rate_up_semitone": {
+      "keys": "shift+6",
+      "note": "Item properties: Increase item rate by ~6% (one semitone), clear 'preserve pitch' (40797)"
+    },
+    "clip.rate_up_ten_cents": {
+      "keys": "shift+4",
+      "note": "Item properties: Increase item rate by ~0.6% (10 cents), clear 'preserve pitch' (40799)"
+    },
+    "clip.reverse": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_overview": {
+    "clip.select_group": {
+      "keys": "cmd+g",
+      "note": "Item grouping: Select all items in groups (40034)"
+    },
+    "clip.show_fx_chain": {
+      "keys": "shift+e",
+      "note": "Item: Show FX chain for item take (40638)"
+    },
+    "clip.show_source_properties": {
+      "keys": "cmd+f2",
+      "note": "Item properties: Show media item source properties (40011)"
+    },
+    "clip.split": {
+      "keys": "s",
+      "note": "Item: Split items at edit or play cursor (select right) (40012)"
+    },
+    "clip.split_at_play_cursor": {
+      "keys": "alt+shift+s",
+      "note": "Item: Split items at play cursor (select right) (40196)"
+    },
+    "clip.split_at_previous_zero_crossing": {
+      "keys": "alt+z",
+      "note": "Item: Split at previous zero crossing (40792)"
+    },
+    "clip.split_at_time_selection": {
+      "keys": "shift+s",
+      "note": "Item: Split items at time selection or razor edit (40061)"
+    },
+    "clip.split_ignore_grouping": {
+      "keys": "cmd+shift+s",
+      "note": "Item: Split items at edit or play cursor (ignore grouping, select right) (40186)"
+    },
+    "clip.toggle_mute": {
+      "keys": "alt+m",
+      "note": "Item properties: Toggle items/tracks mute (depending on focus) (40183)"
+    },
+    "clip.toggle_nudge_dialog": {
+      "keys": "n",
+      "note": "Item edit: Toggle nudge/Set dialog (41228)"
+    },
+    "clip.toggle_properties": {
+      "keys": "f2",
+      "note": "Item properties: Toggle show media item/take properties (41589)"
+    },
+    "clip.trim_behind": {
+      "keys": "shift+x",
+      "note": "Item: Remove content (trim) behind items (40930)"
+    },
+    "clip.ungroup": {
+      "keys": "u",
+      "note": "Item grouping: Remove items from group (40033)"
+    },
+    "comping.show_take_lanes": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_sends": {
+    "cursor.move_left_grid": {
+      "keys": "cmd+shift+left",
+      "note": "View: Move cursor left to grid division (40646)"
+    },
+    "cursor.move_left_pixel": {
+      "keys": "left",
+      "note": "View: Move cursor left one pixel (40104)"
+    },
+    "cursor.move_right_grid": {
+      "keys": "cmd+shift+right",
+      "note": "View: Move cursor right to grid division (40647)"
+    },
+    "cursor.move_right_pixel": {
+      "keys": "right",
+      "note": "View: Move cursor right one pixel (40105)"
+    },
+    "cursor.move_to_next_transient": {
+      "keys": "tab",
+      "note": "Item navigation: Move cursor to next transient in items (40375)"
+    },
+    "cursor.move_to_next_zero_crossing": {
+      "keys": "z",
+      "note": "Move edit cursor to next zero crossing in items (40791)"
+    },
+    "cursor.move_to_previous_transient": {
+      "keys": "shift+tab",
+      "note": "Item navigation: Move cursor to previous transient in items (40376)"
+    },
+    "cursor.move_to_previous_zero_crossing": {
+      "keys": "shift+z",
+      "note": "Move edit cursor to previous zero crossing in items (40790)"
+    },
+    "device.compare_ab": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_groove_pool": {
+    "device.group": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_learn_view": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.toggle_device_clip": {
+    "device.reset_parameter": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -852,139 +324,71 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "window.toggle_second_window": {
+    "device.ungroup": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_session_arrangement": {
+    "docker.next_tab": {
+      "keys": "cmd+shift+tab",
+      "note": "Docker: Activate next tab (41624)"
+    },
+    "edit.copy": {
+      "keys": "cmd+c",
+      "note": "Edit: Copy items/tracks/envelope points (depending on focus) ignoring time selection (40057)"
+    },
+    "edit.copy_in_time_selection": {
+      "keys": "cmd+shift+c",
+      "note": "Edit: Copy items/tracks/envelope points (depending on focus) within time selection, if any (smart copy) (41383)"
+    },
+    "edit.cut": {
+      "keys": "cmd+x",
+      "note": "Edit: Cut items/tracks/envelope points (depending on focus) ignoring time selection (40059)"
+    },
+    "edit.cut_in_time_selection": {
+      "keys": "cmd+shift+x",
+      "note": "Edit: Cut items/tracks/envelope points (depending on focus) within time selection, if any (smart cut) (41384)"
+    },
+    "edit.paste": {
+      "keys": "cmd+v",
+      "note": "Item: Paste items/tracks (42398)"
+    },
+    "edit.paste_bounced_audio": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.switch_editor_tab": {
+    "edit.redo": {
+      "keys": "cmd+shift+z",
+      "note": "Edit: Redo (40030)"
+    },
+    "edit.rename": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.show_envelopes_tab": {
+    "edit.rename_next": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.show_mpe_tab": {
+    "edit.select_all": {
+      "keys": "cmd+a",
+      "note": "Select all items/tracks/envelope points (depending on focus) (40035)"
+    },
+    "edit.show_undo_history": {
+      "keys": "cmd+alt+z",
+      "note": "Edit: Show undo history window (40072)"
+    },
+    "edit.toggle_draw_mode": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.show_sample_notes_tab": {
+    "edit.undo": {
+      "keys": "cmd+z",
+      "note": "Edit: Undo (40029)"
+    },
+    "editor.scroll_down": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "transient.delete": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "warp.delete_marker": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.fit_content_height": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.fit_content_width": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "transient.insert": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "warp.insert_marker": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "clip.move_region_right": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "clip.move_region_left": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "warp.move_marker_right": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "warp.move_marker_left": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "clip.quantize": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40316: Item: Quantize item positions to grid..."
-    },
-    "clip.quantize_settings": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "warp.select_marker_right": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "warp.select_marker_left": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.zoom_back": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.zoom_to_clip_selection": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.chance_up": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.chance_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.velocity_up": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.velocity_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.velocity_deviation_up": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.velocity_deviation_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.apply_tool": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.fit_notes_to_range": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.group_notes": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.highlight_scale": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.invert_selection": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.join_notes": {
+    "editor.scroll_down_fine": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -1000,345 +404,65 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "editor.scroll_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
     "editor.scroll_up_fine": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "editor.scroll_down_fine": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.select_next_note": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.select_previous_note": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.select_next_note_same_key": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.select_previous_note_same_key": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.toggle_note_filters": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.toggle_full_size_clip_view": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "midi.ungroup_notes": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "grid.toggle_fixed": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "grid.narrow": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "edit.toggle_draw_mode": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "grid.toggle_triplet": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "grid.widen": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "quantize.bar": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "quantize.eighth": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "quantize.off": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "quantize.quarter": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "quantize.sixteenth": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.toggle_stop_button": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.create_follow_action_chain": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.insert_captured_scene": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.insert_midi_clip": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.insert_scene": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "focus.track_title_bar": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.first_track": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.last_track": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.launch_clip": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.move_scenes_up": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.move_scenes_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "track.move_left": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "track.move_right": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.scenes_page_up": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.scenes_page_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.scene_up": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.scene_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "transport.record_session": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.select_left": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.batch_converter": {
+      "keys": "cmd+shift+f",
+      "note": "File: Batch file converter (41076)"
     },
-    "session.select_right": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.select_up": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.select_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.stop_track_clips": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "session.toggle_follow_actions": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.track_height_increase": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.track_height_decrease": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "clip.consolidate": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 41588: Item: Glue items, expanding to time selection if any"
-    },
-    "clip.create_fade": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "clip.crop": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40508: Item: Trim items to selected area"
-    },
-    "clip.delete_fades": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "time.delete": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40201: Time selection: Remove contents of time selection (moving later items)"
-    },
-    "track.fold_toggle": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "time.insert_silence": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40200: Time selection: Insert empty space at time selection (moving later items)"
-    },
-    "focus.mixer": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "transport.move_insert_marker_to_playhead": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "selection.nudge_right": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "selection.nudge_left": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "transport.play_from_insert_marker": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "clip.reverse": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.bounce_live_output": {
+      "keys": "cmd+alt+b",
+      "note": "File: Save live output to disk (bounce)... (40017)"
     },
-    "track.unfold_all": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "take.add_area_to_main_lane": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "take.add_lane": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 42647: Track lanes: Add empty lane at bottom of track"
-    },
-    "take.audition_lane": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "take.duplicate_lane": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "take.replace_main_next": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "take.replace_main_previous": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "comping.show_take_lanes": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "track.bounce_to_new_track": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40788: Track: Render tracks to stereo stem tracks (and mute originals)"
-    },
-    "edit.paste_bounced_audio": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "track.arm": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 9: Track: Toggle record arm for selected tracks"
-    },
-    "track.mute": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 6: Track: Toggle mute for selected tracks"
-    },
-    "track.delete": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40005: Track: Remove tracks"
-    },
-    "track.freeze": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 41223: Track: Freeze to stereo (render pre-fader, save/remove items and online FX)"
+    "file.close_tab": {
+      "keys": "cmd+f4",
+      "note": "Close current project tab (40860)"
     },
-    "track.group": {
+    "file.export_midi": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "track.hide_grouped": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.toggle_return_tracks": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.insert_media": {
+      "keys": "insert",
+      "note": "Insert/import media files... (40018)"
     },
-    "track.new_midi": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40701: Insert virtual instrument on new track..."
+    "file.new": {
+      "keys": "cmd+n",
+      "note": "File: New project (40023)"
     },
-    "track.new_return": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.new_tab": {
+      "keys": "cmd+alt+n",
+      "note": "New project tab (40859)"
     },
-    "track.move_nonadjacent_left": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.open": {
+      "keys": "cmd+o",
+      "note": "File: Open project (40025)"
     },
-    "track.move_nonadjacent_right": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.project_settings": {
+      "keys": "alt+enter",
+      "note": "File: Project settings... (40021)"
     },
-    "track.move_nonadjacent_up": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.quit_app": {
+      "keys": "cmd+q",
+      "note": "File: Quit REAPER (40004)"
     },
-    "track.move_nonadjacent_down": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.render": {
+      "keys": "cmd+alt+r",
+      "note": "File: Render project to disk... (40015)"
     },
-    "track.show_grouped": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.save": {
+      "keys": "cmd+s",
+      "note": "File: Save project (40026)"
     },
-    "track.solo": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 7: Track: Toggle solo for selected tracks"
+    "file.save_as": {
+      "keys": "cmd+alt+s",
+      "note": "File: Save project as... (40022)"
     },
-    "track.ungroup": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "file.save_new_version": {
+      "keys": "cmd+alt+shift+s",
+      "note": "File: Save new version of project (automatically increment project name) (41895)"
     },
     "focus.arrangement_view": {
       "unsupported": true,
@@ -1372,11 +496,7 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "focus.selected_clip_panel": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "focus.session_view": {
+    "focus.mixer": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -1396,77 +516,377 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "transport.arm_arrangement_recording": {
+    "focus.selected_clip_panel": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.back_to_arrangement": {
+    "focus.session_view": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "transport.continue_play": {
+    "focus.track_title_bar": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "transport.metronome_toggle": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40364: Options: Toggle metronome"
-    },
-    "audio.toggle_engine": {
+    "grid.narrow": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.history_back": {
+    "grid.show_settings": {
+      "keys": "alt+l",
+      "note": "Options: Show snap/grid settings (40071)"
+    },
+    "grid.toggle_fixed": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.history_forward": {
+    "grid.toggle_lines": {
+      "keys": "alt+g",
+      "note": "Options: Toggle grid lines (40145)"
+    },
+    "grid.toggle_snap": {
+      "keys": "alt+s",
+      "note": "Options: Toggle snapping (1157)"
+    },
+    "grid.toggle_triplet": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.open_folder": {
+    "grid.widen": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.close_folder": {
+    "help.about_app": {
+      "keys": "cmd+f1",
+      "note": "Help: About REAPER (40007)"
+    },
+    "help.mouse_modifiers": {
+      "keys": "shift+f1",
+      "note": "Help: Mouse modifier keys and action shortcuts (40308)"
+    },
+    "loop.length_double": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_filter_view": {
+    "loop.length_halve": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.toggle_tag_editor": {
+    "loop.lengthen": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.jump_to_results": {
+    "loop.move_down": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.preview_file": {
+    "loop.move_up": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.reset_colors": {
+    "loop.nudge_left": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.move_up": {
+    "loop.nudge_right": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.move_down": {
+    "loop.select_material": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.search": {
+    "loop.set_end": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40223: Loop points: Set end point"
+    },
+    "loop.set_start": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40222: Loop points: Set start point"
+    },
+    "loop.shorten": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.show_similar": {
+    "marker.add_eight": {
+      "keys": "cmd+8",
+      "note": "Markers: Add/move marker 8 to play/edit cursor (40664)"
+    },
+    "marker.add_five": {
+      "keys": "cmd+5",
+      "note": "Markers: Add/move marker 5 to play/edit cursor (40661)"
+    },
+    "marker.add_four": {
+      "keys": "cmd+4",
+      "note": "Markers: Add/move marker 4 to play/edit cursor (40660)"
+    },
+    "marker.add_nine": {
+      "keys": "cmd+9",
+      "note": "Markers: Add/move marker 9 to play/edit cursor (40665)"
+    },
+    "marker.add_one": {
+      "keys": "cmd+1",
+      "note": "Markers: Add/move marker 1 to play/edit cursor (40657)"
+    },
+    "marker.add_seven": {
+      "keys": "cmd+7",
+      "note": "Markers: Add/move marker 7 to play/edit cursor (40663)"
+    },
+    "marker.add_six": {
+      "keys": "cmd+6",
+      "note": "Markers: Add/move marker 6 to play/edit cursor (40662)"
+    },
+    "marker.add_ten": {
+      "keys": "cmd+0",
+      "note": "Markers: Add/move marker 10 to play/edit cursor (40656)"
+    },
+    "marker.add_three": {
+      "keys": "cmd+3",
+      "note": "Markers: Add/move marker 3 to play/edit cursor (40659)"
+    },
+    "marker.add_two": {
+      "keys": "cmd+2",
+      "note": "Markers: Add/move marker 2 to play/edit cursor (40658)"
+    },
+    "marker.go_to_eight": {
+      "keys": "8",
+      "note": "Markers: Go to marker 08 (40168)"
+    },
+    "marker.go_to_five": {
+      "keys": "5",
+      "note": "Markers: Go to marker 05 (40165)"
+    },
+    "marker.go_to_four": {
+      "keys": "4",
+      "note": "Markers: Go to marker 04 (40164)"
+    },
+    "marker.go_to_next": {
+      "keys": "bracketright",
+      "note": "Markers: Go to next marker/project end (40173)"
+    },
+    "marker.go_to_nine": {
+      "keys": "9",
+      "note": "Markers: Go to marker 09 (40169)"
+    },
+    "marker.go_to_one": {
+      "keys": "1",
+      "note": "Markers: Go to marker 01 (40161)"
+    },
+    "marker.go_to_previous": {
+      "keys": "bracketleft",
+      "note": "Markers: Go to previous marker/project start (40172)"
+    },
+    "marker.go_to_seven": {
+      "keys": "7",
+      "note": "Markers: Go to marker 07 (40167)"
+    },
+    "marker.go_to_six": {
+      "keys": "6",
+      "note": "Markers: Go to marker 06 (40166)"
+    },
+    "marker.go_to_ten": {
+      "keys": "0",
+      "note": "Markers: Go to marker 10 (40160)"
+    },
+    "marker.go_to_three": {
+      "keys": "3",
+      "note": "Markers: Go to marker 03 (40163)"
+    },
+    "marker.go_to_two": {
+      "keys": "2",
+      "note": "Markers: Go to marker 02 (40162)"
+    },
+    "marker.insert": {
+      "keys": "m",
+      "note": "Markers: Insert marker at current position (40157)"
+    },
+    "marker.insert_and_edit": {
+      "keys": "shift+m",
+      "note": "Markers: Insert and/or edit marker at current position (40171)"
+    },
+    "midi.apply_tool": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
+    },
+    "midi.chance_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.chance_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.fit_notes_to_range": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.group_notes": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.highlight_scale": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.invert_selection": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.join_notes": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.panic": {
+      "keys": "f3",
+      "note": "Send all-notes-off and all-sounds-off to all MIDI outputs/plug-ins (40345)"
+    },
+    "midi.select_next_note": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.select_next_note_same_key": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.select_previous_note": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.select_previous_note_same_key": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.toggle_note_filters": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.ungroup_notes": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.velocity_deviation_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.velocity_deviation_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.velocity_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.velocity_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "mode.toggle_key_map": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "mode.toggle_midi_map": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "options.cycle_ripple_mode": {
+      "keys": "alt+p",
+      "note": "Options: Cycle ripple editing mode (1155)"
+    },
+    "options.next_color_theme": {
+      "keys": "cmd+alt+pagedown",
+      "note": "Options: Switch to next color theme (40381)"
+    },
+    "options.previous_color_theme": {
+      "keys": "cmd+alt+pageup",
+      "note": "Options: Switch to previous color theme (40382)"
+    },
+    "options.show_all_takes": {
+      "keys": "cmd+l",
+      "note": "Options: Show all takes (when room) (40435)"
+    },
+    "options.show_lock_settings": {
+      "keys": "shift+l",
+      "note": "Options: Show lock settings (40277)"
+    },
+    "options.show_preferences": {
+      "keys": "cmd+comma",
+      "note": "Options: Preferences... (40016)"
+    },
+    "options.toggle_auto_crossfade": {
+      "keys": "alt+x",
+      "note": "Options: Auto-crossfade media items when editing (40041)"
+    },
+    "options.toggle_grouping": {
+      "keys": "alt+shift+g",
+      "note": "Options: Toggle item grouping and track media/razor edit grouping (1156)"
+    },
+    "options.toggle_locking": {
+      "keys": "l",
+      "note": "Options: Toggle locking (1135)"
+    },
+    "quantize.bar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.eighth": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.off": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.quarter": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.sixteenth": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "region.go_to_eight": {
+      "keys": "alt+8",
+      "note": "Regions: Go to region 08 after current region finishes playing (smooth seek) (41768)"
+    },
+    "region.go_to_five": {
+      "keys": "alt+5",
+      "note": "Regions: Go to region 05 after current region finishes playing (smooth seek) (41765)"
+    },
+    "region.go_to_four": {
+      "keys": "alt+4",
+      "note": "Regions: Go to region 04 after current region finishes playing (smooth seek) (41764)"
+    },
+    "region.go_to_nine": {
+      "keys": "alt+9",
+      "note": "Regions: Go to region 09 after current region finishes playing (smooth seek) (41769)"
+    },
+    "region.go_to_one": {
+      "keys": "alt+1",
+      "note": "Regions: Go to region 01 after current region finishes playing (smooth seek) (41761)"
+    },
+    "region.go_to_seven": {
+      "keys": "alt+7",
+      "note": "Regions: Go to region 07 after current region finishes playing (smooth seek) (41767)"
+    },
+    "region.go_to_six": {
+      "keys": "alt+6",
+      "note": "Regions: Go to region 06 after current region finishes playing (smooth seek) (41766)"
+    },
+    "region.go_to_ten": {
+      "keys": "alt+0",
+      "note": "Regions: Go to region 10 after current region finishes playing (smooth seek) (41770)"
+    },
+    "region.go_to_three": {
+      "keys": "alt+3",
+      "note": "Regions: Go to region 03 after current region finishes playing (smooth seek) (41763)"
+    },
+    "region.go_to_two": {
+      "keys": "alt+2",
+      "note": "Regions: Go to region 02 after current region finishes playing (smooth seek) (41762)"
+    },
+    "region.insert_from_time_selection": {
+      "keys": "shift+r",
+      "note": "Markers: Insert region from time selection (40174)"
     },
     "sample.return_to_reference": {
       "unsupported": true,
@@ -1484,45 +904,421 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "mode.toggle_key_map": {
+    "screenset.load_track_view_one": {
+      "keys": "f4",
+      "note": "Screenset: Load track view #01 (40444)"
+    },
+    "screenset.load_track_view_three": {
+      "keys": "f6",
+      "note": "Screenset: Load track view #03 (40446)"
+    },
+    "screenset.load_track_view_two": {
+      "keys": "f5",
+      "note": "Screenset: Load track view #02 (40445)"
+    },
+    "screenset.load_window_set_one": {
+      "keys": "f7",
+      "note": "Screenset: Load window set #01 (40454)"
+    },
+    "screenset.load_window_set_three": {
+      "keys": "f9",
+      "note": "Screenset: Load window set #03 (40456)"
+    },
+    "screenset.load_window_set_two": {
+      "keys": "f8",
+      "note": "Screenset: Load window set #02 (40455)"
+    },
+    "screenset.save_track_view_one": {
+      "keys": "shift+f4",
+      "note": "Screenset: Save track view #01 (40464)"
+    },
+    "screenset.save_track_view_three": {
+      "keys": "shift+f6",
+      "note": "Screenset: Save track view #03 (40466)"
+    },
+    "screenset.save_track_view_two": {
+      "keys": "shift+f5",
+      "note": "Screenset: Save track view #02 (40465)"
+    },
+    "screenset.save_window_set_one": {
+      "keys": "shift+f7",
+      "note": "Screenset: Save window set #01 (40474)"
+    },
+    "screenset.save_window_set_three": {
+      "keys": "shift+f9",
+      "note": "Screenset: Save window set #03 (40476)"
+    },
+    "screenset.save_window_set_two": {
+      "keys": "shift+f8",
+      "note": "Screenset: Save window set #02 (40475)"
+    },
+    "selection.nudge_left": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "mode.toggle_midi_map": {
+    "selection.nudge_right": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "device.compare_ab": {
+    "session.create_follow_action_chain": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "device.group": {
+    "session.first_track": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "window.toggle_plugin_windows": {
+    "session.insert_captured_scene": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "browser.load_selected_device": {
+    "session.insert_midi_clip": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "device.reset_parameter": {
+    "session.insert_scene": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "device.ungroup": {
+    "session.last_track": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "edit.rename_next": {
+    "session.launch_clip": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "edit.rename": {
+    "session.move_scenes_down": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
+    },
+    "session.move_scenes_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.scene_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.scene_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.scenes_page_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.scenes_page_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.select_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.select_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.select_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.select_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.stop_track_clips": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.toggle_follow_actions": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.toggle_stop_button": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.activate_under_mouse": {
+      "keys": "y",
+      "note": "Take: Activate take under mouse (41342)"
+    },
+    "take.add_area_to_main_lane": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.add_lane": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 42647: Track lanes: Add empty lane at bottom of track"
+    },
+    "take.audition_lane": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.crop_to_active": {
+      "keys": "alt+shift+t",
+      "note": "Take: Crop to active take in items (40131)"
+    },
+    "take.delete_active": {
+      "keys": "cmd+shift+t",
+      "note": "Take: Delete active take from items (prompt to confirm) (40130)"
+    },
+    "take.duplicate_lane": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.replace_main_next": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.replace_main_previous": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.switch_to_next": {
+      "keys": "t",
+      "note": "Move comp area at mouse down, or switch items to next take (42611)"
+    },
+    "take.switch_to_previous": {
+      "keys": "shift+t",
+      "note": "Move comp area at mouse up, or switch items to previous take (42612)"
+    },
+    "tempo.insert_change_marker": {
+      "keys": "shift+c",
+      "note": "Tempo envelope: Insert tempo/time signature change marker at edit cursor... (40256)"
+    },
+    "time.clear_selection": {
+      "keys": "escape",
+      "note": "Time selection: Remove (unselect) time selection and loop points (40020)"
+    },
+    "time.create_measure_from_selection": {
+      "keys": "alt+shift+c",
+      "note": "Create measure from time selection (detect tempo, detect number of measures) (40338)"
+    },
+    "time.delete": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40201: Time selection: Remove contents of time selection (moving later items)"
+    },
+    "time.insert_silence": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40200: Time selection: Insert empty space at time selection (moving later items)"
+    },
+    "time.nudge_left": {
+      "keys": "comma",
+      "note": "Time selection: Nudge left (40039)"
+    },
+    "time.nudge_right": {
+      "keys": "period",
+      "note": "Time selection: Nudge right (40040)"
+    },
+    "time.select_left": {
+      "keys": "shift+left",
+      "note": "Time selection: Move cursor left, creating time selection (40102)"
+    },
+    "time.select_right": {
+      "keys": "shift+right",
+      "note": "Time selection: Move cursor right, creating time selection (40103)"
+    },
+    "toolbar.toggle_docker": {
+      "keys": "f",
+      "note": "Toolbar: Show/hide toolbar docker (41084)"
+    },
+    "track.arm": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 9: Track: Toggle record arm for selected tracks"
+    },
+    "track.bounce_to_new_track": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40788: Track: Render tracks to stereo stem tracks (and mute originals)"
+    },
+    "track.delete": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40005: Track: Remove tracks"
+    },
+    "track.duplicate": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40062: Track: Duplicate tracks"
+    },
+    "track.extend_to_next": {
+      "keys": "cmd+alt+shift+down",
+      "note": "Track: Go to next track (leaving other tracks selected) (40287)"
+    },
+    "track.extend_to_previous": {
+      "keys": "cmd+alt+shift+up",
+      "note": "Track: Go to previous track (leaving other tracks selected) (40288)"
+    },
+    "track.fold_toggle": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.freeze": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 41223: Track: Freeze to stereo (render pre-fader, save/remove items and online FX)"
+    },
+    "track.go_to_next": {
+      "keys": "cmd+alt+down",
+      "note": "Track: Go to next track (40285)"
+    },
+    "track.go_to_previous": {
+      "keys": "cmd+alt+up",
+      "note": "Track: Go to previous track (40286)"
+    },
+    "track.group": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.hide_grouped": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_nonadjacent_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_nonadjacent_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_nonadjacent_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_nonadjacent_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.mute": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 6: Track: Toggle mute for selected tracks"
+    },
+    "track.new_audio": {
+      "keys": "cmd+t",
+      "note": "Track: Insert new track (40001)"
+    },
+    "track.new_midi": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40701: Insert virtual instrument on new track..."
+    },
+    "track.new_return": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.nudge_volume_down": {
+      "keys": "cmd+down",
+      "note": "Track: Nudge track volume down (40116)"
+    },
+    "track.nudge_volume_up": {
+      "keys": "cmd+up",
+      "note": "Track: Nudge track volume up (40115)"
+    },
+    "track.set_grouping_parameters": {
+      "keys": "shift+g",
+      "note": "Track: Set track grouping parameters... (40772)"
+    },
+    "track.show_grouped": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.solo": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 7: Track: Toggle solo for selected tracks"
+    },
+    "track.toggle_pan_envelope": {
+      "keys": "p",
+      "note": "Track: Toggle track pan envelope visible (40407)"
+    },
+    "track.toggle_volume_envelope": {
+      "keys": "v",
+      "note": "Track: Toggle track volume envelope visible (40406)"
+    },
+    "track.unfold_all": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.ungroup": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transient.adjust_sensitivity": {
+      "keys": "cmd+alt+shift+t",
+      "note": "Transient detection sensitivity/threshold: Adjust... (41208)"
+    },
+    "transient.delete": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transient.insert": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.arm_arrangement_recording": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.continue_play": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.fast_forward_bit": {
+      "keys": "cmd+right",
+      "note": "Transport: Fast forward a little bit (40085)"
+    },
+    "transport.go_to_end": {
+      "keys": "end",
+      "note": "Transport: Go to end of project (40043)"
+    },
+    "transport.loop_toggle": {
+      "keys": "r",
+      "note": "Transport: Toggle repeat (1068)"
+    },
+    "transport.metronome_toggle": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40364: Options: Toggle metronome"
+    },
+    "transport.move_insert_marker_to_playhead": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.play_from_insert_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.play_pause": {
+      "keys": "enter",
+      "note": "Transport: Play/pause (40073); also Cmd+Space, Control+Space"
+    },
+    "transport.play_skip_time_selection": {
+      "keys": "alt+space",
+      "note": "Transport: Play (skip time selection) (40317)"
+    },
+    "transport.play_stop": {
+      "keys": "space",
+      "note": "Transport: Play/stop (40044)"
+    },
+    "transport.record": {
+      "keys": "cmd+r",
+      "note": "Transport: Record (1013)"
+    },
+    "transport.record_session": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.rewind": {
+      "keys": "w",
+      "note": "Transport: Go to start of project (40042); also Home"
+    },
+    "transport.rewind_bit": {
+      "keys": "cmd+left",
+      "note": "Transport: Rewind a little bit (40084)"
     },
     "value.cancel_entry": {
       "unsupported": true,
@@ -1532,19 +1328,19 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "value.increment": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
     "value.decrement": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "value.increment_fine": {
+    "value.decrement_fine": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "value.decrement_fine": {
+    "value.increment": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.increment_fine": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -1556,81 +1352,285 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "automation.delete_envelope": {
+    "view.back_to_arrangement": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "automation.toggle_fade_controls": {
+    "view.fit_content_height": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "automation.toggle_mode": {
+    "view.fit_content_width": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "loop.length_halve": {
+    "view.go_to_play_cursor": {
+      "keys": "quote",
+      "note": "View: Go to play cursor/position (40150)"
+    },
+    "view.jump_to_time": {
+      "keys": "cmd+j",
+      "note": "View: Jump (go) to time window (40069)"
+    },
+    "view.peaks_zoom_in": {
+      "keys": "shift+up",
+      "note": "Peaks: Increase peaks display zoom for project (40155)"
+    },
+    "view.peaks_zoom_out": {
+      "keys": "shift+down",
+      "note": "Peaks: Decrease peaks display zoom for project (40156)"
+    },
+    "view.scroll_down": {
+      "keys": "alt+down",
+      "note": "View: Scroll view down (40139)"
+    },
+    "view.scroll_left": {
+      "keys": "alt+left",
+      "note": "View: Scroll view left (40140)"
+    },
+    "view.scroll_right": {
+      "keys": "alt+right",
+      "note": "View: Scroll view right (40141)"
+    },
+    "view.scroll_up": {
+      "keys": "alt+up",
+      "note": "View: Scroll view up (40138)"
+    },
+    "view.show_envelopes_tab": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "loop.length_double": {
+    "view.show_mpe_tab": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "loop.move_up": {
+    "view.show_sample_notes_tab": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "loop.move_down": {
+    "view.switch_editor_tab": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "loop.nudge_right": {
+    "view.toggle_browser": {
+      "keys": "cmd+alt+x",
+      "note": "Media explorer: Show/hide media explorer (50124)"
+    },
+    "view.toggle_clip_view": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "loop.nudge_left": {
+    "view.toggle_device_clip": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "loop.select_material": {
+    "view.toggle_device_view": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "arrangement.set_end_marker": {
+    "view.toggle_filter_view": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "loop.set_end": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40223: Loop points: Set end point"
-    },
-    "loop.set_start": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40222: Loop points: Set start point"
-    },
-    "arrangement.set_start_marker": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "loop.shorten": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "loop.lengthen": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
+    "view.toggle_floating_windows": {
+      "keys": "cmd+alt+f",
+      "note": "Toggle show all floating windows (41074)"
     },
     "view.toggle_follow": {
       "unsupported": true,
       "note": "no default key in Reaper; command 40036: View: Toggle auto-view-scroll during playback"
     },
-    "track.duplicate": {
-      "unsupported": true,
-      "note": "no default key in Reaper; command 40062: Track: Duplicate tracks"
-    },
-    "file.export_midi": {
+    "view.toggle_full_size_clip_view": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
+    },
+    "view.toggle_fullscreen": {
+      "keys": "cmd+f11",
+      "note": "Toggle fullscreen (40346)"
+    },
+    "view.toggle_groove_pool": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_in_out": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_learn_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_master_track": {
+      "keys": "cmd+alt+m",
+      "note": "View: Toggle master track visible (40075)"
+    },
+    "view.toggle_mixer": {
+      "keys": "cmd+m",
+      "note": "View: Toggle mixer visible (40078)"
+    },
+    "view.toggle_overview": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_return_tracks": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_sends": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_session_arrangement": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_tag_editor": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_tempo_envelope": {
+      "keys": "alt+t",
+      "note": "Toggle show master tempo envelope (41046)"
+    },
+    "view.toggle_track_height_minimum": {
+      "keys": "backquote",
+      "note": "View: Toggle track zoom to minimum height (40110)"
+    },
+    "view.toggle_transport": {
+      "keys": "cmd+alt+t",
+      "note": "View: Toggle transport visible (Play/Record/Stop...) (40259)"
+    },
+    "view.track_height_decrease": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.track_height_increase": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.zoom_back": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.zoom_in": {
+      "keys": "up",
+      "note": "View: Zoom in horizontal (1012); also +, =, NumPad +"
+    },
+    "view.zoom_in_vertical": {
+      "keys": "pageup",
+      "note": "View: Zoom in vertical (40111); also Cmd+Shift+Up"
+    },
+    "view.zoom_out": {
+      "keys": "down",
+      "note": "View: Zoom out horizontal (1011); also -, NumPad -"
+    },
+    "view.zoom_out_project": {
+      "keys": "cmd+pagedown",
+      "note": "View: Zoom out project (40295)"
+    },
+    "view.zoom_out_vertical": {
+      "keys": "pagedown",
+      "note": "View: Zoom out vertical (40112); also Cmd+Shift+Down"
+    },
+    "view.zoom_time_selection": {
+      "keys": "cmd+pageup",
+      "note": "View: Zoom time selection (40031); also Cmd+NumPad +"
+    },
+    "view.zoom_to_clip_selection": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.delete_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.insert_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.move_marker_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.move_marker_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.select_marker_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.select_marker_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "window.close_dialog": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "window.minimize": {
+      "keys": "cmd+h",
+      "note": "Minimize REAPER (41171)"
+    },
+    "window.show_big_clock": {
+      "keys": "alt+c",
+      "note": "View: Show big clock plus window (40378)"
+    },
+    "window.show_docker": {
+      "keys": "alt+d",
+      "note": "View: Show docker (40279)"
+    },
+    "window.show_fx_browser": {
+      "keys": "shift+f",
+      "note": "View: Show FX browser window (40271)"
+    },
+    "window.show_grouping_matrix": {
+      "keys": "cmd+alt+g",
+      "note": "View: Show track grouping matrix window (40768)"
+    },
+    "window.show_marker_manager": {
+      "keys": "cmd+alt+shift+r",
+      "note": "View: Show region/marker manager window (40326)"
+    },
+    "window.show_navigator": {
+      "keys": "cmd+alt+v",
+      "note": "View: Show navigator window (40268)"
+    },
+    "window.show_performance_meter": {
+      "keys": "cmd+alt+p",
+      "note": "View: Show performance meter window (40240)"
+    },
+    "window.show_project_bay": {
+      "keys": "cmd+b",
+      "note": "View: Show project bay window (41157)"
+    },
+    "window.show_routing_matrix": {
+      "keys": "alt+r",
+      "note": "View: Show routing matrix window (40251)"
+    },
+    "window.show_screensets": {
+      "keys": "cmd+e",
+      "note": "View: Show screensets/layouts window (40422)"
+    },
+    "window.show_track_manager": {
+      "keys": "cmd+shift+m",
+      "note": "View: Show track manager window (40906)"
+    },
+    "window.show_virtual_keyboard": {
+      "keys": "alt+b",
+      "note": "View: Show virtual MIDI keyboard (40377)"
+    },
+    "window.toggle_plugin_windows": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "window.toggle_second_window": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "window.toggle_video": {
+      "keys": "cmd+shift+v",
+      "note": "Video: Show/hide video window (50125)"
     }
   }
 }
