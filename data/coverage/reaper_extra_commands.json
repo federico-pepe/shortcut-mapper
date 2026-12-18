@@ -1,0 +1,6 @@
+{
+ "_about": "Reaper commands for actions that have no source row with a key (no Live manual row, no Reaper default). sync.py binds them in the export table only.",
+ "commands": {
+  "track.duplicate": 40062
+ }
+}

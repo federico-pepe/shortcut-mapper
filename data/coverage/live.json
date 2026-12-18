@@ -346,8 +346,7 @@
    "action": "session.create_follow_action_chain"
   },
   "43.15 Session View|Deactivate Selected Clip": {
-   "action": "clip.toggle_mute",
-   "context": "session"
+   "action": "clip.toggle_mute"
   },
   "43.15 Session View|Drop Browser Clips as a Scene": {
    "excluded": "modifier held while dropping"
@@ -453,7 +452,8 @@
    "alias": true
   },
   "43.16 Arrangement View|Consolidate Selection into Clip": {
-   "action": "clip.consolidate"
+   "action": "clip.consolidate",
+   "reaper_command": 41588
   },
   "43.16 Arrangement View|Copy Time": {
    "action": "edit.copy_in_time_selection"
@@ -477,7 +477,7 @@
   },
   "43.16 Arrangement View|Delete Time": {
    "action": "time.delete",
-   "reaper_command": 40312,
+   "reaper_command": 40201,
    "context": "arrangement"
   },
   "43.16 Arrangement View|Duplicate Time": {
@@ -594,8 +594,8 @@
    "context": "comping"
   },
   "43.17 Comping|Show Take Lanes": {
-   "action": "options.show_all_takes",
-   "doubt": "Reaper's nearest default is \"Show all takes\""
+   "action": "comping.show_take_lanes",
+   "doubt": "per-track take lanes; Reaper's Show all takes is a global option, so kept apart"
   },
   "43.18 Bounce to Audio|Bounce to New Track": {
    "action": "track.bounce_to_new_track",
@@ -620,7 +620,8 @@
   "43.19 Commands for Tracks|Deactivate Selected Track": {
    "action": "track.mute",
    "reaper_command": 6,
-   "doubt": "correction: Live's Track Activator off is the mute (was marked unsupported)"
+   "doubt": "same Live function as Deactivate Selected Clip (key 0); the clip action holds the global key, this one is scoped",
+   "context": "tracks"
   },
   "43.19 Commands for Tracks|Delete Track from Track Title Bar": {
    "action": "track.delete",
@@ -737,8 +738,8 @@
    "action": "view.back_to_arrangement"
   },
   "43.20 Transport|Continue Play from Stop Point": {
-   "action": "transport.play_pause",
-   "doubt": "Reaper's nearest default is Play/pause"
+   "action": "transport.continue_play",
+   "doubt": "Reaper's Play/pause is not the same: kept apart"
   },
   "43.20 Transport|Move Insert Marker to Beginning": {
    "action": "transport.rewind"
@@ -867,8 +868,7 @@
    "action": "file.render"
   },
   "43.3 Working with Sets and the Program|Export MIDI File": {
-   "action": "file.export_midi",
-   "reaper_command": 40849
+   "excluded": "the manual lists Cmd+Shift+E, but it does nothing in the user's Live 12 (manual is outdated, checked by the user 2026-12-18)"
   },
   "43.3 Working with Sets and the Program|Hide Live": {
    "action": "window.minimize",
@@ -957,8 +957,7 @@
   },
   "43.5 Editing|Rename": {
    "action": "edit.rename",
-   "reaper_command": 40696,
-   "doubt": "Reaper's nearest command renames the last touched track only"
+   "doubt": "Reaper's rename command renames only the last touched track, Live renames the selection: no Reaper command bound"
   },
   "43.5 Editing|Select All": {
    "action": "edit.select_all"
@@ -1101,8 +1100,7 @@
   },
   "43.9 Zooming, Display and Selections|Scroll Display to Follow Playback": {
    "action": "view.toggle_follow",
-   "reaper_command": 41817,
-   "doubt": "Reaper's nearest command is continuous scrolling during playback"
+   "reaper_command": 40036
   },
   "43.9 Zooming, Display and Selections|Scroll Left/Right": {
    "excluded": "mouse scroll"

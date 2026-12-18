@@ -90,3 +90,22 @@ fn a_reaper_user_can_target_live_and_every_pair_builds() {
         Profile::build(&um, base, target.clone(), &v).unwrap_or_else(|e| panic!("{} -> {}: {e}", base.daw, target.daw));
     }
 }
+
+#[test]
+fn review_fixes_pin_the_right_reaper_commands_and_keys() {
+    let table: serde_json::Value =
+        serde_json::from_str(include_str!("../../../data/export/reaper_actions.json")).unwrap();
+    let cmd = |a: &str| table["actions"][a].as_u64();
+    // Live's Follow = Reaper "Toggle auto-view-scroll during playback"; Delete Time closes the gap.
+    assert_eq!(cmd("view.toggle_follow"), Some(40036));
+    assert_eq!(cmd("time.delete"), Some(40201));
+    // Different scope or meaning: never share an ID (or a Reaper command) with a near match.
+    assert_eq!(cmd("edit.rename"), None);
+    let (live, _) = presets();
+    for a in ["comping.show_take_lanes", "transport.continue_play"] {
+        assert!(live.actions.contains_key(&ActionId::new(a)), "{a} should be its own action");
+    }
+    // `0` is Live's one "deactivate" function: the global key belongs to the item action.
+    assert!(matches!(live.actions.get(&ActionId::new("clip.toggle_mute")), Some(Binding::Keys { context: None, .. })));
+    assert!(matches!(live.actions.get(&ActionId::new("track.mute")), Some(Binding::Keys { context: Some(_), .. })));
+}

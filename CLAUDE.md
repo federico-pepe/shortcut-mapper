@@ -51,7 +51,7 @@ The presets for Live and Reaper are **generated** from decisions. Do not hand-ed
 
 1. A source row is a Live manual row (`data/sources/live-12-mac.json`) or a Reaper action (`data/sources/reaper-7-86-main.json`).
 2. Record a decision for it: `python3 -I tools/coverage/decide.py live|reaper < lines.txt`. Line format is in the script's docstring (`row => action [also=..] [use=N] [cmd=N] [ctx=view] [alias]` or `row => x reason`).
-3. Run `python3 -I tools/coverage/sync.py`. It updates `data/actions.json`, both presets and the Reaper export table, and prints any key conflict.
+3. Run `python3 -I tools/coverage/sync.py --final`. It rebuilds from the decisions (a changed decision leaves nothing behind), exits non-zero on a key conflict, and updates `data/actions.json`, both presets and the Reaper export table, and prints any key conflict.
 4. Run `python3 -I tools/coverage/report.py` to refresh `docs/coverage.md`.
 5. Run `cargo test --workspace`. The coverage tests check that every row is decided, that presets match the sources, and that no two actions share a key and view.
 

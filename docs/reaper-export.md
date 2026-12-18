@@ -50,7 +50,7 @@ KEY <modifiers> <key code> <command id> <section>
 
 ### The marker value (1)
 
-The marker is set for special keys (space, enter, tab, escape, backspace, home, delete, arrows, F-keys). It must **also** be set for any chord that uses Shift, Option or Control.
+The marker is set for special keys (space, enter, tab, escape, backspace, home, end, page up, page down, insert, delete, arrows, F-keys). It must **also** be set for any chord that uses Shift, Option or Control.
 
 Reaper shows both forms the same way, for example "Cmd+Shift+E". But only the form with the marker works when you press the keys:
 
@@ -72,7 +72,9 @@ Shift, Option and Control with punctuation keys are set the same way, but we hav
 | Punctuation | ASCII of the character (`-` = 45, `=` = 61, `[` = 91, …) |
 | F1 … F20 | 112 … 131 |
 | Space, Enter, Tab, Escape, Backspace | 32, 13, 9, 27, 8 |
-| Home | 63268 |
+| Home, End | 63268, 63267 |
+| Page Up, Page Down | 63265, 63266 |
+| Insert | 63277 |
 | Left, Up, Right, Down | 63269, 63270, 63271, 63272 |
 | Delete (forward) | 63278 |
 

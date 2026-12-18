@@ -65,6 +65,8 @@ def main():
     src_r = {str(r["id"]): r for r in load("data/sources/reaper-7-86-main.json")["rows"]}
     src_l = {r["key"]: r for r in load("data/sources/live-12-mac.json")["rows"]}
     claimed = {}
+    # Rebuild from the decisions alone, so a changed or removed decision never leaves an old key behind.
+    live["actions"], reaper["actions"], table["actions"] = {}, {}, {}
 
     def ensure_action(action, label):
         if action not in known:
@@ -82,6 +84,8 @@ def main():
         row, action = src_r[key], d["action"]
         claim(action, "reaper", key)
         parsed = [(s, reaper_chord(s)) for s in row["shortcuts"] if reaper_chord(s)]
+        if d.get("use", 0) >= len(parsed):
+            raise SystemExit(f"reaper {key}: use={d.get('use', 0)} but only {len(parsed)} parseable shortcut(s)")
         used, chord = parsed[d.get("use", 0)]
         others = [s for s in row["shortcuts"] if s != used]
         note = f"{row['name']} ({row['id']})" + (f"; also {', '.join(others)}" if others else "")
@@ -131,6 +135,18 @@ def main():
                     "note": f"no default key in Reaper; command {cmd}: {reaper_names[str(cmd)]}"}
                 table["actions"][action] = cmd
 
+    for action, cmd in load("data/coverage/reaper_extra_commands.json")["commands"].items():
+        if action not in known:
+            raise SystemExit(f"reaper_extra_commands.json: unknown action {action}")
+        if "keys" not in reaper["actions"].get(action, {}) and action not in table["actions"]:
+            reaper["actions"][action] = {"unsupported": True,
+                "note": f"no default key in Reaper; command {cmd}: {reaper_names[str(cmd)]}"}
+            table["actions"][action] = cmd
+
+    for action in sorted(known):
+        live["actions"].setdefault(action, {"unsupported": True, "note": "not decided yet"})
+        reaper["actions"].setdefault(action, {"unsupported": True, "note": "no equivalent in Reaper"})
+
     if "--final" in sys.argv:
         for entry in live["actions"].values():
             if entry.get("note") == "not decided yet":
@@ -142,6 +158,7 @@ def main():
     table["actions"] = dict(sorted(table["actions"].items()))
     save("data/export/reaper_actions.json", table)
     print(f"{len(vocab['actions'])} actions in the vocabulary")
+    conflicts = 0
     for name, preset in (("live", live), ("reaper", reaper)):
         by_chord = {}
         for action, e in preset["actions"].items():
@@ -150,6 +167,9 @@ def main():
         for (chord, ctx), actions in sorted(by_chord.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
             if len(actions) > 1:
                 print(f"CONFLICT {name} {chord} [{ctx or 'global'}]: {', '.join(actions)}")
+                conflicts += 1
+    if conflicts:
+        raise SystemExit(f"{conflicts} key conflict(s): give one action of each pair a context")
 
 
 if __name__ == "__main__":

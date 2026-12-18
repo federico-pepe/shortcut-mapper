@@ -2020,6 +2020,16 @@
       "id": "mode.toggle_midi_map",
       "label": "Toggle MIDI Map Mode",
       "category": "mode"
+    },
+    {
+      "id": "comping.show_take_lanes",
+      "label": "Show Take Lanes",
+      "category": "comping"
+    },
+    {
+      "id": "transport.continue_play",
+      "label": "Continue Play from Stop Point",
+      "category": "transport"
     }
   ]
 }
