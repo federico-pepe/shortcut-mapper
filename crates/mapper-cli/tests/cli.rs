@@ -96,7 +96,7 @@ fn export_reaper_writes_key_lines_for_the_user_map() {
     let out = cli(&["export", "reaper", "--usermap", usermap.to_str().unwrap(), "--out", out_path.to_str().unwrap()]);
     assert!(out.status.success(), "{}", text(&out.stderr));
     let file = std::fs::read_to_string(&out_path).unwrap();
-    assert!(file.lines().any(|l| l == "KEY 12 69 40012 0"), "{file}"); // cmd+shift+e -> split
+    assert!(file.lines().any(|l| l == "KEY 13 69 40012 0"), "{file}"); // cmd+shift+e -> split
     assert!(file.lines().all(|l| l.starts_with("KEY ")));
     assert!(text(&out.stdout).contains("export_test.ReaperKeyMap"));
 }

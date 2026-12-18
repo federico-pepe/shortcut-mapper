@@ -1,7 +1,8 @@
 //! Export a user's keys as a REAPER `.ReaperKeyMap` file (Main section).
 //!
 //! Line format `KEY <mod> <code> <command id> 0`, decoded from REAPER 7.86 itself:
-//! mod bits 4=Shift 8=Cmd 16=Opt 32=Control, plus bit 1 for "virtual key" codes (special keys).
+//! mod bits 4=Shift 8=Cmd 16=Opt 32=Control, plus bit 1 for "virtual key" codes (special keys, and any
+//! chord using Shift, Opt or Control).
 //! Printable keys are ASCII character codes, so the file does not depend on the keyboard layout.
 
 use crate::actions::{ActionId, ActionVocab};
@@ -92,7 +93,10 @@ pub fn reaper_key(chord: Chord) -> (u32, u32) {
             }
         }
     };
-    (m | virtual_key as u32, code)
+    // Verified in REAPER: a Shift chord only matches when bit 1 is set (REAPER wrote 13, not 12, for a
+    // hand-added Cmd+Shift+E). Opt and Ctrl change the typed character too, so they get it as well.
+    let changes_character = chord.mods.contains(Mods::SHIFT) || chord.mods.contains(Mods::ALT) || chord.mods.contains(Mods::CTRL);
+    (m | (virtual_key || changes_character) as u32, code)
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -154,8 +158,9 @@ mod tests {
     fn key_encoding_matches_what_reaper_decoded() {
         // (chord, mod, code) — each pair was read back from a running REAPER 7.86.
         for (c, m, code) in [
-            ("cmd+shift+s", 12, 83),
-            ("ctrl+alt+a", 48, 65),
+            ("cmd+shift+s", 13, 83),
+            ("ctrl+alt+a", 49, 65),
+            ("cmd+alt+b", 25, 66),
             ("cmd+z", 8, 90),
             ("5", 0, 53),
             ("plus", 0, 43),
@@ -201,7 +206,7 @@ mod tests {
     #[test]
     fn exports_one_key_line_per_user_key() {
         let e = export_reaper(&profile(r#"{"clip.split":"cmd+shift+e"}"#), &ReaperCommands::bundled());
-        assert!(e.text.lines().any(|l| l == "KEY 12 69 40012 0"), "{}", e.text);
+        assert!(e.text.lines().any(|l| l == "KEY 13 69 40012 0"), "{}", e.text);
         assert!(e.text.lines().any(|l| l == "KEY 8 90 40029 0"), "undo keeps cmd+z");
         assert!(e.text.lines().all(|l| l.starts_with("KEY ")));
     }
@@ -240,6 +245,6 @@ mod tests {
     fn swapped_keys_are_both_exported() {
         let e = export_reaper(&profile(r#"{"edit.undo":"cmd+shift+e","clip.split":"cmd+z"}"#), &ReaperCommands::bundled());
         assert!(e.text.lines().any(|l| l == "KEY 8 90 40012 0"));
-        assert!(e.text.lines().any(|l| l == "KEY 12 69 40029 0"));
+        assert!(e.text.lines().any(|l| l == "KEY 13 69 40029 0"));
     }
 }
