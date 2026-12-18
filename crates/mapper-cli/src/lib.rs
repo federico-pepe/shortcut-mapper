@@ -134,3 +134,27 @@ mod tests {
         assert_eq!(loaded.app_to_daw["com.cockos.reaper"], "reaper");
     }
 }
+
+/// Build the REAPER keymap export for a user map (all other presets come from `presets_dir` or the bundled set).
+pub fn export_reaper_for(
+    usermap_path: &Path,
+    presets_dir: Option<&Path>,
+    clear_defaults: bool,
+) -> Result<mapper_core::export::reaper::Export> {
+    let vocab = ActionVocab::bundled();
+    let json = std::fs::read_to_string(usermap_path)
+        .with_context(|| format!("cannot read user map {}", usermap_path.display()))?;
+    let um = UserMap::load(&json, &vocab).with_context(|| format!("invalid user map {}", usermap_path.display()))?;
+    let presets = load_presets(presets_dir, &vocab)?;
+    let find = |name: &str| {
+        presets.iter().find(|p| p.daw == name).ok_or_else(|| anyhow!("no preset named `{name}`"))
+    };
+    let base = find(&um.base)?;
+    let target = find("reaper")?;
+    let profile = Profile::build(&um, base, target.clone(), &vocab).context("building the mapping for reaper")?;
+    Ok(mapper_core::export::reaper::export_reaper(
+        &profile,
+        &mapper_core::export::reaper::ReaperCommands::bundled(),
+        clear_defaults,
+    ))
+}

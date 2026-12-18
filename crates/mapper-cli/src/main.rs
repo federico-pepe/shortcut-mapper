@@ -1,6 +1,6 @@
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
-use mapper_cli::{config_dir, load_all, pause_file, validate_file};
+use mapper_cli::{config_dir, export_reaper_for, load_all, pause_file, validate_file};
 use mapper_core::actions::ActionVocab;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -29,10 +29,34 @@ enum Command {
     },
     /// Show which physical key types each printable key on the active keyboard layout.
     Layout,
+    /// Write a DAW's native keymap file for your shortcuts, so the DAW works without the remapper.
+    Export {
+        #[command(subcommand)]
+        daw: ExportTarget,
+    },
     /// Pause a running remapper.
     Pause,
     /// Resume a paused remapper.
     Resume,
+}
+
+#[derive(Subcommand)]
+enum ExportTarget {
+    /// REAPER: writes a .ReaperKeyMap you import via Actions > Show action list > Key map > Import.
+    Reaper {
+        /// User map JSON (default: <config dir>/usermap.json).
+        #[arg(long)]
+        usermap: Option<PathBuf>,
+        /// Directory of preset overrides: <dir>/<name>/<platform>.json.
+        #[arg(long)]
+        presets: Option<PathBuf>,
+        /// Where to write the keymap file.
+        #[arg(long)]
+        out: PathBuf,
+        /// Do not unbind REAPER's own default keys for actions you moved.
+        #[arg(long)]
+        keep_defaults: bool,
+    },
 }
 
 fn main() -> ExitCode {
@@ -70,6 +94,16 @@ fn run(cli: Cli) -> Result<()> {
                 Err(e) => return Err(e).context("cannot remove pause file"),
             }
             println!("resumed");
+            Ok(())
+        }
+        Command::Export { daw: ExportTarget::Reaper { usermap, presets, out, keep_defaults } } => {
+            let usermap = usermap.unwrap_or_else(|| config_dir().join("usermap.json"));
+            let export = export_reaper_for(&usermap, presets.as_deref(), !keep_defaults)?;
+            std::fs::write(&out, &export.text).with_context(|| format!("cannot write {}", out.display()))?;
+            println!("wrote {} ({} lines)", out.display(), export.text.lines().count());
+            for (action, why) in &export.skipped {
+                eprintln!("skipped {action}: {why}");
+            }
             Ok(())
         }
         Command::Layout => print_layout(),
