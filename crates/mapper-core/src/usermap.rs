@@ -1,0 +1,196 @@
+//! The user's personal map and its layering over DAW presets.
+
+use crate::actions::{ActionId, ActionVocab};
+use crate::chord::{Chord, ChordError};
+use crate::preset::Preset;
+use std::collections::{BTreeMap, HashMap};
+
+const USERMAP_SCHEMA: &str = include_str!("../../../schemas/usermap.schema.json");
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UserMap {
+    pub name: String,
+    /// Preset id (its `daw` field) whose default keys the user starts from.
+    pub base: String,
+    pub overrides: BTreeMap<ActionId, Chord>,
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum UserMapError {
+    #[error("invalid JSON: {0}")]
+    Json(#[from] serde_json::Error),
+    #[error("schema violation at {path}: {message}")]
+    Schema { path: String, message: String },
+    #[error("unknown action id `{0}`")]
+    UnknownAction(ActionId),
+    #[error("bad chord for `{action}`: {source}")]
+    BadChord { action: ActionId, source: ChordError },
+}
+
+impl UserMap {
+    pub fn load(json: &str, vocab: &ActionVocab) -> Result<UserMap, UserMapError> {
+        #[derive(serde::Deserialize)]
+        struct Raw {
+            name: String,
+            base: String,
+            #[serde(default)]
+            overrides: BTreeMap<String, String>,
+        }
+        let value: serde_json::Value = serde_json::from_str(json)?;
+        crate::schema::validate(USERMAP_SCHEMA, &value)
+            .map_err(|v| UserMapError::Schema { path: v.path, message: v.message })?;
+        let raw: Raw = serde_json::from_value(value)?;
+        let mut overrides = BTreeMap::new();
+        for (name, keys) in raw.overrides {
+            let id = ActionId(name);
+            if !vocab.contains(&id) {
+                return Err(UserMapError::UnknownAction(id));
+            }
+            let chord = Chord::parse(&keys)
+                .map_err(|source| UserMapError::BadChord { action: id.clone(), source })?;
+            overrides.insert(id, chord);
+        }
+        Ok(UserMap { name: raw.name, base: raw.base, overrides })
+    }
+}
+
+#[derive(Debug, thiserror::Error, PartialEq, Eq)]
+pub enum ProfileError {
+    #[error("key `{chord}` is mapped to both `{first}` and `{second}`")]
+    Conflict { chord: Chord, first: ActionId, second: ActionId },
+    #[error("user map base `{wanted}` does not match base preset `{got}`")]
+    BaseMismatch { wanted: String, got: String },
+}
+
+/// What the user presses -> action, plus the target DAW's preset that performs it.
+#[derive(Debug, Clone)]
+pub struct Profile {
+    pub user_keys: HashMap<(Chord, Option<String>), ActionId>,
+    pub preset: Preset,
+}
+
+impl Profile {
+    /// `base` supplies the user's starting keys (it must be the preset named by
+    /// `user.base`); `target` is the DAW that will perform the actions.
+    pub fn build(
+        user: &UserMap,
+        base: &Preset,
+        target: Preset,
+        _vocab: &ActionVocab,
+    ) -> Result<Profile, ProfileError> {
+        if user.base != base.daw {
+            return Err(ProfileError::BaseMismatch { wanted: user.base.clone(), got: base.daw.clone() });
+        }
+        // Effective user key per action: override if present, else the base preset's own key.
+        // Overrides keep the context of the base binding so a context-scoped key stays scoped.
+        let mut effective: BTreeMap<ActionId, (Chord, Option<String>)> = BTreeMap::new();
+        for id in base.actions.keys() {
+            if let Some(entry) = base.chord_for(id) {
+                effective.insert(id.clone(), entry);
+            }
+        }
+        for (id, chord) in &user.overrides {
+            let context = base.chord_for(id).and_then(|(_, ctx)| ctx);
+            effective.insert(id.clone(), (*chord, context));
+        }
+        let mut user_keys: HashMap<(Chord, Option<String>), ActionId> = HashMap::new();
+        for (id, (chord, context)) in effective {
+            if let Some(first) = user_keys.insert((chord, context), id.clone()) {
+                return Err(ProfileError::Conflict { chord, first, second: id });
+            }
+        }
+        Ok(Profile { user_keys, preset: target })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn vocab() -> ActionVocab {
+        ActionVocab::bundled()
+    }
+    fn live() -> Preset {
+        Preset::load(
+            r#"{"daw":"ableton-live","version":"12","platform":"macos","actions":{
+                "edit.undo":{"keys":"cmd+z"},"clip.split":{"keys":"cmd+e"},"track.new_audio":{"keys":"cmd+t"}}}"#,
+            &vocab(),
+        )
+        .unwrap()
+    }
+    fn reaper() -> Preset {
+        Preset::load(
+            r#"{"daw":"reaper","version":"7","platform":"macos","actions":{
+                "edit.undo":{"keys":"cmd+z"},"clip.split":{"keys":"s"},"track.new_audio":{"keys":"cmd+shift+t"}}}"#,
+            &vocab(),
+        )
+        .unwrap()
+    }
+    fn usermap(overrides: &str) -> UserMap {
+        UserMap::load(&format!(r#"{{"name":"mine","base":"ableton-live","overrides":{overrides}}}"#), &vocab()).unwrap()
+    }
+    fn key(s: &str) -> (Chord, Option<String>) {
+        (Chord::parse(s).unwrap(), None)
+    }
+
+    #[test]
+    fn usermap_rejects_unknown_action() {
+        let json = r#"{"name":"m","base":"ableton-live","overrides":{"transport.teleport":"cmd+t"}}"#;
+        assert!(matches!(UserMap::load(json, &vocab()), Err(UserMapError::UnknownAction(_))));
+    }
+
+    #[test]
+    fn unmodified_usermap_maps_each_key_to_itself() {
+        let p = Profile::build(&usermap("{}"), &live(), live(), &vocab()).unwrap();
+        assert_eq!(p.user_keys[&key("cmd+e")], ActionId::new("clip.split"));
+        assert_eq!(p.user_keys[&key("cmd+z")], ActionId::new("edit.undo"));
+        assert_eq!(p.user_keys.len(), 3);
+    }
+
+    #[test]
+    fn usermap_override_replaces_base_key() {
+        let p = Profile::build(&usermap(r#"{"clip.split":"cmd+d"}"#), &live(), reaper(), &vocab()).unwrap();
+        assert_eq!(p.user_keys[&key("cmd+d")], ActionId::new("clip.split"));
+        assert!(!p.user_keys.contains_key(&key("cmd+e")));
+        assert_eq!(p.preset.daw, "reaper");
+    }
+
+    #[test]
+    fn duplicate_user_key_is_conflict_error_naming_both_actions() {
+        let um = usermap(r#"{"clip.split":"cmd+d","track.new_audio":"cmd+d"}"#);
+        match Profile::build(&um, &live(), reaper(), &vocab()).unwrap_err() {
+            ProfileError::Conflict { first, second, .. } => {
+                let mut names = [first.0, second.0];
+                names.sort();
+                assert_eq!(names, ["clip.split", "track.new_audio"]);
+            }
+            e => panic!("wrong error {e:?}"),
+        }
+    }
+
+    #[test]
+    fn override_colliding_with_other_actions_base_key_is_conflict() {
+        let um = usermap(r#"{"edit.undo":"cmd+e"}"#); // cmd+e still belongs to clip.split
+        assert!(matches!(
+            Profile::build(&um, &live(), reaper(), &vocab()),
+            Err(ProfileError::Conflict { .. })
+        ));
+    }
+
+    #[test]
+    fn swapping_two_keys_is_not_a_conflict() {
+        let um = usermap(r#"{"edit.undo":"cmd+e","clip.split":"cmd+z"}"#);
+        let p = Profile::build(&um, &live(), reaper(), &vocab()).unwrap();
+        assert_eq!(p.user_keys[&key("cmd+e")], ActionId::new("edit.undo"));
+        assert_eq!(p.user_keys[&key("cmd+z")], ActionId::new("clip.split"));
+    }
+
+    #[test]
+    fn base_mismatch_is_an_error() {
+        let um = UserMap::load(r#"{"name":"m","base":"logic-pro"}"#, &vocab()).unwrap();
+        assert!(matches!(
+            Profile::build(&um, &live(), reaper(), &vocab()),
+            Err(ProfileError::BaseMismatch { .. })
+        ));
+    }
+}
