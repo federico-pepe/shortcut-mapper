@@ -144,10 +144,14 @@ mod tests {
     }
 
     #[test]
-    fn bundled_commands_cover_the_whole_vocabulary() {
+    fn every_action_with_a_reaper_key_has_a_command_id() {
+        let v = ActionVocab::bundled();
+        let reaper = Preset::load(include_str!("../../../../data/presets/reaper/macos.json"), &v).unwrap();
         let cmds = ReaperCommands::bundled();
-        for def in ActionVocab::bundled().all() {
-            assert!(cmds.get(&def.id).is_some(), "no REAPER command id for {}", def.id);
+        for (id, binding) in &reaper.actions {
+            if matches!(binding, crate::preset::Binding::Keys { .. }) {
+                assert!(cmds.get(id).is_some(), "no REAPER command id for {id}");
+            }
         }
         assert_eq!(cmds.get(&ActionId::new("clip.split")), Some(40012));
     }

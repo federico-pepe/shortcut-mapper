@@ -3,6 +3,9 @@
   "972": {
    "excluded": "mouse wheel / MIDI CC only, no key"
   },
+  "974": {
+   "excluded": "MIDI CC relative only, no key"
+  },
   "976": {
    "excluded": "mouse wheel / MIDI CC only, no key"
   },
@@ -21,6 +24,9 @@
   "990": {
    "excluded": "mouse wheel / MIDI CC only, no key"
   },
+  "992": {
+   "excluded": "MIDI CC relative only, no key"
+  },
   "998": {
    "excluded": "mouse wheel / MIDI CC only, no key"
   },
@@ -35,6 +41,30 @@
    "action": "view.zoom_in",
    "use": 2
   },
+  "1013": {
+   "action": "transport.record"
+  },
+  "1068": {
+   "action": "transport.loop_toggle"
+  },
+  "1135": {
+   "action": "options.toggle_locking"
+  },
+  "1155": {
+   "action": "options.cycle_ripple_mode"
+  },
+  "1156": {
+   "action": "options.toggle_grouping"
+  },
+  "1157": {
+   "action": "grid.toggle_snap"
+  },
+  "40001": {
+   "action": "track.new_audio"
+  },
+  "40004": {
+   "action": "file.quit_app"
+  },
   "40007": {
    "action": "help.about_app"
   },
@@ -47,8 +77,41 @@
   "40014": {
    "action": "clip.copy_loop_of_area"
   },
+  "40015": {
+   "action": "file.render"
+  },
+  "40016": {
+   "action": "options.show_preferences"
+  },
+  "40017": {
+   "action": "file.bounce_live_output"
+  },
+  "40018": {
+   "action": "file.insert_media"
+  },
   "40020": {
    "action": "time.clear_selection"
+  },
+  "40021": {
+   "action": "file.project_settings"
+  },
+  "40022": {
+   "action": "file.save_as"
+  },
+  "40023": {
+   "action": "file.new"
+  },
+  "40025": {
+   "action": "file.open"
+  },
+  "40026": {
+   "action": "file.save"
+  },
+  "40029": {
+   "action": "edit.undo"
+  },
+  "40030": {
+   "action": "edit.redo"
   },
   "40031": {
    "action": "view.zoom_time_selection",
@@ -63,6 +126,9 @@
   "40034": {
    "action": "clip.select_group"
   },
+  "40035": {
+   "action": "edit.select_all"
+  },
   "40037": {
    "excluded": "shifted symbol (<); depends on the keyboard layout"
   },
@@ -75,17 +141,52 @@
   "40040": {
    "action": "time.nudge_right"
   },
+  "40041": {
+   "action": "options.toggle_auto_crossfade"
+  },
+  "40042": {
+   "action": "transport.rewind",
+   "use": 0
+  },
+  "40043": {
+   "action": "transport.go_to_end"
+  },
+  "40044": {
+   "action": "transport.play_stop"
+  },
+  "40057": {
+   "action": "edit.copy"
+  },
+  "40059": {
+   "action": "edit.cut"
+  },
   "40061": {
    "action": "clip.split_at_time_selection"
   },
   "40069": {
    "action": "view.jump_to_time"
   },
+  "40071": {
+   "action": "grid.show_settings"
+  },
+  "40072": {
+   "action": "edit.show_undo_history"
+  },
+  "40073": {
+   "action": "transport.play_pause",
+   "use": 0
+  },
   "40075": {
    "action": "view.toggle_master_track"
   },
   "40078": {
    "action": "view.toggle_mixer"
+  },
+  "40084": {
+   "action": "transport.rewind_bit"
+  },
+  "40085": {
+   "action": "transport.fast_forward_bit"
   },
   "40102": {
    "action": "time.select_left"
@@ -118,6 +219,12 @@
   },
   "40113": {
    "excluded": "shifted symbol (~); depends on the keyboard layout"
+  },
+  "40115": {
+   "action": "track.nudge_volume_up"
+  },
+  "40116": {
+   "action": "track.nudge_volume_down"
   },
   "40117": {
    "excluded": "numpad key; not supported"
@@ -160,6 +267,9 @@
   },
   "40141": {
    "action": "view.scroll_right"
+  },
+  "40145": {
+   "action": "grid.toggle_lines"
   },
   "40150": {
    "action": "view.go_to_play_cursor"
@@ -279,8 +389,23 @@
   "40271": {
    "action": "window.show_fx_browser"
   },
+  "40277": {
+   "action": "options.show_lock_settings"
+  },
   "40279": {
    "action": "window.show_docker"
+  },
+  "40285": {
+   "action": "track.go_to_next"
+  },
+  "40286": {
+   "action": "track.go_to_previous"
+  },
+  "40287": {
+   "action": "track.extend_to_next"
+  },
+  "40288": {
+   "action": "track.extend_to_previous"
   },
   "40295": {
    "action": "view.zoom_out_project"
@@ -291,6 +416,9 @@
   },
   "40308": {
    "action": "help.mouse_modifiers"
+  },
+  "40317": {
+   "action": "transport.play_skip_time_selection"
   },
   "40318": {
    "action": "clip.move_cursor_to_left_edge"
@@ -313,6 +441,15 @@
   "40326": {
    "action": "window.show_marker_manager"
   },
+  "40338": {
+   "action": "time.create_measure_from_selection"
+  },
+  "40345": {
+   "action": "midi.panic"
+  },
+  "40346": {
+   "action": "view.toggle_fullscreen"
+  },
   "40375": {
    "action": "cursor.move_to_next_transient"
   },
@@ -325,8 +462,23 @@
   "40378": {
    "action": "window.show_big_clock"
   },
+  "40381": {
+   "action": "options.next_color_theme"
+  },
+  "40382": {
+   "action": "options.previous_color_theme"
+  },
+  "40406": {
+   "action": "track.toggle_volume_envelope"
+  },
+  "40407": {
+   "action": "track.toggle_pan_envelope"
+  },
   "40422": {
    "action": "window.show_screensets"
+  },
+  "40435": {
+   "action": "options.show_all_takes"
   },
   "40444": {
    "action": "screenset.load_track_view_one"
@@ -363,6 +515,9 @@
   },
   "40476": {
    "action": "screenset.save_window_set_three"
+  },
+  "40605": {
+   "excluded": "shifted symbol (?); depends on the keyboard layout"
   },
   "40638": {
    "action": "clip.show_fx_chain"
@@ -403,14 +558,30 @@
   "40665": {
    "action": "marker.add_nine"
   },
+  "40697": {
+   "action": "clip.delete",
+   "use": 1
+  },
   "40723": {
    "excluded": "shifted symbol (!); depends on the keyboard layout"
   },
   "40727": {
    "excluded": "shifted symbol (@); depends on the keyboard layout"
   },
+  "40760": {
+   "action": "clip.dynamic_split"
+  },
   "40768": {
    "action": "window.show_grouping_matrix"
+  },
+  "40772": {
+   "action": "track.set_grouping_parameters"
+  },
+  "40790": {
+   "action": "cursor.move_to_previous_zero_crossing"
+  },
+  "40791": {
+   "action": "cursor.move_to_next_zero_crossing"
   },
   "40792": {
    "action": "clip.split_at_previous_zero_crossing"
@@ -433,6 +604,12 @@
   "40847": {
    "action": "clip.open_inline_editors"
   },
+  "40859": {
+   "action": "file.new_tab"
+  },
+  "40860": {
+   "action": "file.close_tab"
+  },
   "40906": {
    "action": "window.show_track_manager"
   },
@@ -442,11 +619,23 @@
   "40930": {
    "action": "clip.trim_behind"
   },
+  "41046": {
+   "action": "view.toggle_tempo_envelope"
+  },
+  "41074": {
+   "action": "view.toggle_floating_windows"
+  },
+  "41076": {
+   "action": "file.batch_converter"
+  },
   "41084": {
    "action": "toolbar.toggle_docker"
   },
   "41157": {
    "action": "window.show_project_bay"
+  },
+  "41171": {
+   "action": "window.minimize"
   },
   "41208": {
    "action": "transient.adjust_sensitivity"
@@ -462,6 +651,12 @@
   },
   "41342": {
    "action": "take.activate_under_mouse"
+  },
+  "41383": {
+   "action": "edit.copy_in_time_selection"
+  },
+  "41384": {
+   "action": "edit.cut_in_time_selection"
   },
   "41589": {
    "action": "clip.toggle_properties"
@@ -508,12 +703,21 @@
   "41842": {
    "action": "clip.add_stretch_marker"
   },
+  "41895": {
+   "action": "file.save_new_version"
+  },
   "42398": {
    "action": "edit.paste"
   },
   "42432": {
    "action": "clip.glue_in_time_selection",
    "doubt": "Glue within time selection; kept apart from clip.consolidate"
+  },
+  "42611": {
+   "action": "take.switch_to_next"
+  },
+  "42612": {
+   "action": "take.switch_to_previous"
   },
   "50124": {
    "action": "view.toggle_browser"

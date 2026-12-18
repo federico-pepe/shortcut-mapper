@@ -217,3 +217,38 @@ fn typing_section_is_never_mapped() {
         }
     }
 }
+
+#[test]
+fn every_reaper_default_row_is_decided() {
+    let decided = decisions("reaper");
+    let missing: Vec<String> = read("data/sources/reaper-7-86-main.json")["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|r| !r["shortcuts"].as_array().unwrap().is_empty())
+        .map(|r| r["id"].to_string())
+        .filter(|id| !decided.contains_key(id))
+        .collect();
+    assert!(missing.is_empty(), "undecided Reaper rows with a default shortcut: {missing:?}");
+}
+
+#[test]
+fn every_reaper_key_action_has_a_command_id_that_exists() {
+    let (_, reaper) = presets();
+    let table = read("data/export/reaper_actions.json");
+    let table = table["actions"].as_object().unwrap();
+    let ids: std::collections::HashSet<u64> = read("data/sources/reaper-7-86-main.json")["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["id"].as_u64().unwrap())
+        .collect();
+    for (id, b) in &reaper.actions {
+        if matches!(b, Binding::Keys { .. }) {
+            assert!(table.contains_key(&id.0), "no Reaper command id for {id}");
+        }
+    }
+    for (action, cmd) in table {
+        assert!(ids.contains(&cmd.as_u64().unwrap()), "{action}: command {cmd} is not in the Reaper source");
+    }
+}

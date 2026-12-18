@@ -626,6 +626,206 @@
     "clip.glue_in_time_selection": {
       "unsupported": true,
       "note": "not decided yet"
+    },
+    "options.toggle_locking": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "options.cycle_ripple_mode": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "options.toggle_grouping": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "grid.toggle_snap": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.quit_app": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.render": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "options.show_preferences": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.bounce_live_output": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.insert_media": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.project_settings": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.save_as": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "options.toggle_auto_crossfade": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "transport.go_to_end": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "grid.show_settings": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "edit.show_undo_history": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "transport.play_pause": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "transport.rewind_bit": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "transport.fast_forward_bit": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.nudge_volume_up": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.nudge_volume_down": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "grid.toggle_lines": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "options.show_lock_settings": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.go_to_next": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.go_to_previous": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.extend_to_next": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.extend_to_previous": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "transport.play_skip_time_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "time.create_measure_from_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "midi.panic": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.toggle_fullscreen": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "options.next_color_theme": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "options.previous_color_theme": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.toggle_volume_envelope": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.toggle_pan_envelope": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "options.show_all_takes": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.dynamic_split": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "track.set_grouping_parameters": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "cursor.move_to_previous_zero_crossing": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "cursor.move_to_next_zero_crossing": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.new_tab": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.close_tab": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.toggle_tempo_envelope": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.toggle_floating_windows": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.batch_converter": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.minimize": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "edit.copy_in_time_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "edit.cut_in_time_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "file.save_new_version": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "take.switch_to_next": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "take.switch_to_previous": {
+      "unsupported": true,
+      "note": "not decided yet"
     }
   }
 }

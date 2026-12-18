@@ -9,10 +9,12 @@
   "note": "Source: REAPER 7.86 (macOS arm64) action list and shortcuts, read from the running app with a read-only ReaScript (kbd_enumerateActions / GetActionShortcutDesc), cross-checked against the REAPER User Guide v7.86. Numeric ids in notes are REAPER command ids. app_ids verified from the installed app (com.cockos.reaper).",
   "actions": {
     "transport.play_stop": {
-      "keys": "space"
+      "keys": "space",
+      "note": "Transport: Play/stop (40044)"
     },
     "transport.record": {
-      "keys": "cmd+r"
+      "keys": "cmd+r",
+      "note": "Transport: Record (1013)"
     },
     "transport.loop_toggle": {
       "keys": "r",
@@ -64,7 +66,7 @@
     },
     "clip.delete": {
       "keys": "backspace",
-      "note": "Remove items/tracks/envelope points (depending on focus) (40697); Delete and Backspace"
+      "note": "Remove items/tracks/envelope points (depending on focus) (40697); also Delete"
     },
     "clip.consolidate": {
       "unsupported": true,
@@ -75,18 +77,20 @@
       "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Item: Quantize item positions to grid... (40316)"
     },
     "edit.undo": {
-      "keys": "cmd+z"
+      "keys": "cmd+z",
+      "note": "Edit: Undo (40029)"
     },
     "edit.redo": {
-      "keys": "cmd+shift+z"
+      "keys": "cmd+shift+z",
+      "note": "Edit: Redo (40030)"
     },
     "edit.cut": {
       "keys": "cmd+x",
-      "note": "(40059)"
+      "note": "Edit: Cut items/tracks/envelope points (depending on focus) ignoring time selection (40059)"
     },
     "edit.copy": {
       "keys": "cmd+c",
-      "note": "(40057)"
+      "note": "Edit: Copy items/tracks/envelope points (depending on focus) ignoring time selection (40057)"
     },
     "edit.paste": {
       "keys": "cmd+v",
@@ -97,10 +101,12 @@
       "note": "Select all items/tracks/envelope points (depending on focus) (40035)"
     },
     "file.save": {
-      "keys": "cmd+s"
+      "keys": "cmd+s",
+      "note": "File: Save project (40026)"
     },
     "file.new": {
-      "keys": "cmd+n"
+      "keys": "cmd+n",
+      "note": "File: New project (40023)"
     },
     "file.open": {
       "keys": "cmd+o",
@@ -637,6 +643,206 @@
     "clip.glue_in_time_selection": {
       "keys": "cmd+shift+g",
       "note": "Item: Glue items within time selection (42432)"
+    },
+    "options.toggle_locking": {
+      "keys": "l",
+      "note": "Options: Toggle locking (1135)"
+    },
+    "options.cycle_ripple_mode": {
+      "keys": "alt+p",
+      "note": "Options: Cycle ripple editing mode (1155)"
+    },
+    "options.toggle_grouping": {
+      "keys": "alt+shift+g",
+      "note": "Options: Toggle item grouping and track media/razor edit grouping (1156)"
+    },
+    "grid.toggle_snap": {
+      "keys": "alt+s",
+      "note": "Options: Toggle snapping (1157)"
+    },
+    "file.quit_app": {
+      "keys": "cmd+q",
+      "note": "File: Quit REAPER (40004)"
+    },
+    "file.render": {
+      "keys": "cmd+alt+r",
+      "note": "File: Render project to disk... (40015)"
+    },
+    "options.show_preferences": {
+      "keys": "cmd+comma",
+      "note": "Options: Preferences... (40016)"
+    },
+    "file.bounce_live_output": {
+      "keys": "cmd+alt+b",
+      "note": "File: Save live output to disk (bounce)... (40017)"
+    },
+    "file.insert_media": {
+      "keys": "insert",
+      "note": "Insert/import media files... (40018)"
+    },
+    "file.project_settings": {
+      "keys": "alt+enter",
+      "note": "File: Project settings... (40021)"
+    },
+    "file.save_as": {
+      "keys": "cmd+alt+s",
+      "note": "File: Save project as... (40022)"
+    },
+    "options.toggle_auto_crossfade": {
+      "keys": "alt+x",
+      "note": "Options: Auto-crossfade media items when editing (40041)"
+    },
+    "transport.go_to_end": {
+      "keys": "end",
+      "note": "Transport: Go to end of project (40043)"
+    },
+    "grid.show_settings": {
+      "keys": "alt+l",
+      "note": "Options: Show snap/grid settings (40071)"
+    },
+    "edit.show_undo_history": {
+      "keys": "cmd+alt+z",
+      "note": "Edit: Show undo history window (40072)"
+    },
+    "transport.play_pause": {
+      "keys": "enter",
+      "note": "Transport: Play/pause (40073); also Cmd+Space, Control+Space"
+    },
+    "transport.rewind_bit": {
+      "keys": "cmd+left",
+      "note": "Transport: Rewind a little bit (40084)"
+    },
+    "transport.fast_forward_bit": {
+      "keys": "cmd+right",
+      "note": "Transport: Fast forward a little bit (40085)"
+    },
+    "track.nudge_volume_up": {
+      "keys": "cmd+up",
+      "note": "Track: Nudge track volume up (40115)"
+    },
+    "track.nudge_volume_down": {
+      "keys": "cmd+down",
+      "note": "Track: Nudge track volume down (40116)"
+    },
+    "grid.toggle_lines": {
+      "keys": "alt+g",
+      "note": "Options: Toggle grid lines (40145)"
+    },
+    "options.show_lock_settings": {
+      "keys": "shift+l",
+      "note": "Options: Show lock settings (40277)"
+    },
+    "track.go_to_next": {
+      "keys": "cmd+alt+down",
+      "note": "Track: Go to next track (40285)"
+    },
+    "track.go_to_previous": {
+      "keys": "cmd+alt+up",
+      "note": "Track: Go to previous track (40286)"
+    },
+    "track.extend_to_next": {
+      "keys": "cmd+alt+shift+down",
+      "note": "Track: Go to next track (leaving other tracks selected) (40287)"
+    },
+    "track.extend_to_previous": {
+      "keys": "cmd+alt+shift+up",
+      "note": "Track: Go to previous track (leaving other tracks selected) (40288)"
+    },
+    "transport.play_skip_time_selection": {
+      "keys": "alt+space",
+      "note": "Transport: Play (skip time selection) (40317)"
+    },
+    "time.create_measure_from_selection": {
+      "keys": "alt+shift+c",
+      "note": "Create measure from time selection (detect tempo, detect number of measures) (40338)"
+    },
+    "midi.panic": {
+      "keys": "f3",
+      "note": "Send all-notes-off and all-sounds-off to all MIDI outputs/plug-ins (40345)"
+    },
+    "view.toggle_fullscreen": {
+      "keys": "cmd+f11",
+      "note": "Toggle fullscreen (40346)"
+    },
+    "options.next_color_theme": {
+      "keys": "cmd+alt+pagedown",
+      "note": "Options: Switch to next color theme (40381)"
+    },
+    "options.previous_color_theme": {
+      "keys": "cmd+alt+pageup",
+      "note": "Options: Switch to previous color theme (40382)"
+    },
+    "track.toggle_volume_envelope": {
+      "keys": "v",
+      "note": "Track: Toggle track volume envelope visible (40406)"
+    },
+    "track.toggle_pan_envelope": {
+      "keys": "p",
+      "note": "Track: Toggle track pan envelope visible (40407)"
+    },
+    "options.show_all_takes": {
+      "keys": "cmd+l",
+      "note": "Options: Show all takes (when room) (40435)"
+    },
+    "clip.dynamic_split": {
+      "keys": "d",
+      "note": "Edit: Dynamic split items... (40760)"
+    },
+    "track.set_grouping_parameters": {
+      "keys": "shift+g",
+      "note": "Track: Set track grouping parameters... (40772)"
+    },
+    "cursor.move_to_previous_zero_crossing": {
+      "keys": "shift+z",
+      "note": "Move edit cursor to previous zero crossing in items (40790)"
+    },
+    "cursor.move_to_next_zero_crossing": {
+      "keys": "z",
+      "note": "Move edit cursor to next zero crossing in items (40791)"
+    },
+    "file.new_tab": {
+      "keys": "cmd+alt+n",
+      "note": "New project tab (40859)"
+    },
+    "file.close_tab": {
+      "keys": "cmd+f4",
+      "note": "Close current project tab (40860)"
+    },
+    "view.toggle_tempo_envelope": {
+      "keys": "alt+t",
+      "note": "Toggle show master tempo envelope (41046)"
+    },
+    "view.toggle_floating_windows": {
+      "keys": "cmd+alt+f",
+      "note": "Toggle show all floating windows (41074)"
+    },
+    "file.batch_converter": {
+      "keys": "cmd+shift+f",
+      "note": "File: Batch file converter (41076)"
+    },
+    "window.minimize": {
+      "keys": "cmd+h",
+      "note": "Minimize REAPER (41171)"
+    },
+    "edit.copy_in_time_selection": {
+      "keys": "cmd+shift+c",
+      "note": "Edit: Copy items/tracks/envelope points (depending on focus) within time selection, if any (smart copy) (41383)"
+    },
+    "edit.cut_in_time_selection": {
+      "keys": "cmd+shift+x",
+      "note": "Edit: Cut items/tracks/envelope points (depending on focus) within time selection, if any (smart cut) (41384)"
+    },
+    "file.save_new_version": {
+      "keys": "cmd+alt+shift+s",
+      "note": "File: Save new version of project (automatically increment project name) (41895)"
+    },
+    "take.switch_to_next": {
+      "keys": "t",
+      "note": "Move comp area at mouse down, or switch items to next take (42611)"
+    },
+    "take.switch_to_previous": {
+      "keys": "shift+t",
+      "note": "Move comp area at mouse up, or switch items to previous take (42612)"
     }
   }
 }

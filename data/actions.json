@@ -795,6 +795,256 @@
       "id": "clip.glue_in_time_selection",
       "label": "Glue items within time selection",
       "category": "clip"
+    },
+    {
+      "id": "options.toggle_locking",
+      "label": "Toggle locking",
+      "category": "options"
+    },
+    {
+      "id": "options.cycle_ripple_mode",
+      "label": "Cycle ripple editing mode",
+      "category": "options"
+    },
+    {
+      "id": "options.toggle_grouping",
+      "label": "Toggle item grouping and track media/razor edit grouping",
+      "category": "options"
+    },
+    {
+      "id": "grid.toggle_snap",
+      "label": "Toggle snapping",
+      "category": "grid"
+    },
+    {
+      "id": "file.quit_app",
+      "label": "Quit REAPER",
+      "category": "file"
+    },
+    {
+      "id": "file.render",
+      "label": "Render project to disk...",
+      "category": "file"
+    },
+    {
+      "id": "options.show_preferences",
+      "label": "Preferences...",
+      "category": "options"
+    },
+    {
+      "id": "file.bounce_live_output",
+      "label": "Save live output to disk (bounce)...",
+      "category": "file"
+    },
+    {
+      "id": "file.insert_media",
+      "label": "Insert/import media files...",
+      "category": "file"
+    },
+    {
+      "id": "file.project_settings",
+      "label": "Project settings...",
+      "category": "file"
+    },
+    {
+      "id": "file.save_as",
+      "label": "Save project as...",
+      "category": "file"
+    },
+    {
+      "id": "options.toggle_auto_crossfade",
+      "label": "Auto-crossfade media items when editing",
+      "category": "options"
+    },
+    {
+      "id": "transport.go_to_end",
+      "label": "Go to end of project",
+      "category": "transport"
+    },
+    {
+      "id": "grid.show_settings",
+      "label": "Show snap/grid settings",
+      "category": "grid"
+    },
+    {
+      "id": "edit.show_undo_history",
+      "label": "Show undo history window",
+      "category": "edit"
+    },
+    {
+      "id": "transport.play_pause",
+      "label": "Play/pause",
+      "category": "transport"
+    },
+    {
+      "id": "transport.rewind_bit",
+      "label": "Rewind a little bit",
+      "category": "transport"
+    },
+    {
+      "id": "transport.fast_forward_bit",
+      "label": "Fast forward a little bit",
+      "category": "transport"
+    },
+    {
+      "id": "track.nudge_volume_up",
+      "label": "Nudge track volume up",
+      "category": "track"
+    },
+    {
+      "id": "track.nudge_volume_down",
+      "label": "Nudge track volume down",
+      "category": "track"
+    },
+    {
+      "id": "grid.toggle_lines",
+      "label": "Toggle grid lines",
+      "category": "grid"
+    },
+    {
+      "id": "options.show_lock_settings",
+      "label": "Show lock settings",
+      "category": "options"
+    },
+    {
+      "id": "track.go_to_next",
+      "label": "Go to next track",
+      "category": "track"
+    },
+    {
+      "id": "track.go_to_previous",
+      "label": "Go to previous track",
+      "category": "track"
+    },
+    {
+      "id": "track.extend_to_next",
+      "label": "Go to next track (leaving other tracks selected)",
+      "category": "track"
+    },
+    {
+      "id": "track.extend_to_previous",
+      "label": "Go to previous track (leaving other tracks selected)",
+      "category": "track"
+    },
+    {
+      "id": "transport.play_skip_time_selection",
+      "label": "Play (skip time selection)",
+      "category": "transport"
+    },
+    {
+      "id": "time.create_measure_from_selection",
+      "label": "Create measure from time selection (detect tempo, detect number of measures)",
+      "category": "time"
+    },
+    {
+      "id": "midi.panic",
+      "label": "Send all-notes-off and all-sounds-off to all MIDI outputs/plug-ins",
+      "category": "midi"
+    },
+    {
+      "id": "view.toggle_fullscreen",
+      "label": "Toggle fullscreen",
+      "category": "view"
+    },
+    {
+      "id": "options.next_color_theme",
+      "label": "Switch to next color theme",
+      "category": "options"
+    },
+    {
+      "id": "options.previous_color_theme",
+      "label": "Switch to previous color theme",
+      "category": "options"
+    },
+    {
+      "id": "track.toggle_volume_envelope",
+      "label": "Toggle track volume envelope visible",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_pan_envelope",
+      "label": "Toggle track pan envelope visible",
+      "category": "track"
+    },
+    {
+      "id": "options.show_all_takes",
+      "label": "Show all takes (when room)",
+      "category": "options"
+    },
+    {
+      "id": "clip.dynamic_split",
+      "label": "Dynamic split items...",
+      "category": "clip"
+    },
+    {
+      "id": "track.set_grouping_parameters",
+      "label": "Set track grouping parameters...",
+      "category": "track"
+    },
+    {
+      "id": "cursor.move_to_previous_zero_crossing",
+      "label": "Move edit cursor to previous zero crossing in items",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_to_next_zero_crossing",
+      "label": "Move edit cursor to next zero crossing in items",
+      "category": "cursor"
+    },
+    {
+      "id": "file.new_tab",
+      "label": "New project tab",
+      "category": "file"
+    },
+    {
+      "id": "file.close_tab",
+      "label": "Close current project tab",
+      "category": "file"
+    },
+    {
+      "id": "view.toggle_tempo_envelope",
+      "label": "Toggle show master tempo envelope",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_floating_windows",
+      "label": "Toggle show all floating windows",
+      "category": "view"
+    },
+    {
+      "id": "file.batch_converter",
+      "label": "Batch file converter",
+      "category": "file"
+    },
+    {
+      "id": "window.minimize",
+      "label": "Minimize REAPER",
+      "category": "window"
+    },
+    {
+      "id": "edit.copy_in_time_selection",
+      "label": "Copy items/tracks/envelope points (depending on focus) within time selection, if any (smart copy)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.cut_in_time_selection",
+      "label": "Cut items/tracks/envelope points (depending on focus) within time selection, if any (smart cut)",
+      "category": "edit"
+    },
+    {
+      "id": "file.save_new_version",
+      "label": "Save new version of project (automatically increment project name)",
+      "category": "file"
+    },
+    {
+      "id": "take.switch_to_next",
+      "label": "Move comp area at mouse down, or switch items to next take",
+      "category": "take"
+    },
+    {
+      "id": "take.switch_to_previous",
+      "label": "Move comp area at mouse up, or switch items to previous take",
+      "category": "take"
     }
   ]
 }
