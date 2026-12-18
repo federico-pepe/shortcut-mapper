@@ -66,6 +66,10 @@ pub fn reaper_key(chord: Chord) -> (u32, u32) {
         Escape => (true, 27),
         Backspace => (true, 8),
         Home => (true, 63268),
+        End => (true, 63267),
+        PageUp => (true, 63265),
+        PageDown => (true, 63266),
+        Insert => (true, 63277),
         Delete => (true, 63278),
         ArrowLeft => (true, 63269),
         ArrowUp => (true, 63270),
@@ -140,10 +144,14 @@ mod tests {
     }
 
     #[test]
-    fn bundled_commands_cover_the_whole_vocabulary() {
+    fn every_action_with_a_reaper_key_has_a_command_id() {
+        let v = ActionVocab::bundled();
+        let reaper = Preset::load(include_str!("../../../../data/presets/reaper/macos.json"), &v).unwrap();
         let cmds = ReaperCommands::bundled();
-        for def in ActionVocab::bundled().all() {
-            assert!(cmds.get(&def.id).is_some(), "no REAPER command id for {}", def.id);
+        for (id, binding) in &reaper.actions {
+            if matches!(binding, crate::preset::Binding::Keys { .. }) {
+                assert!(cmds.get(id).is_some(), "no REAPER command id for {id}");
+            }
         }
         assert_eq!(cmds.get(&ActionId::new("clip.split")), Some(40012));
     }
@@ -181,6 +189,10 @@ mod tests {
             ("right", 1, 63271),
             ("down", 1, 63272),
             ("home", 1, 63268),
+            ("pageup", 1, 63265),
+            ("pagedown", 1, 63266),
+            ("end", 1, 63267),
+            ("insert", 1, 63277),
             ("delete", 1, 63278),
         ] {
             assert_eq!(reaper_key(chord(c)), (m, code), "{c}");
@@ -205,15 +217,15 @@ mod tests {
 
     #[test]
     fn exports_one_key_line_per_user_key() {
-        let e = export_reaper(&profile(r#"{"clip.split":"cmd+shift+e"}"#), &ReaperCommands::bundled());
-        assert!(e.text.lines().any(|l| l == "KEY 13 69 40012 0"), "{}", e.text);
+        let e = export_reaper(&profile(r#"{"clip.split":"ctrl+shift+e"}"#), &ReaperCommands::bundled());
+        assert!(e.text.lines().any(|l| l == "KEY 37 69 40012 0"), "{}", e.text);
         assert!(e.text.lines().any(|l| l == "KEY 8 90 40029 0"), "undo keeps cmd+z");
         assert!(e.text.lines().all(|l| l.starts_with("KEY ")));
     }
 
     #[test]
     fn export_is_deterministic_and_sorted() {
-        let p = profile(r#"{"clip.split":"cmd+shift+e"}"#);
+        let p = profile(r#"{"clip.split":"ctrl+shift+e"}"#);
         let a = export_reaper(&p, &ReaperCommands::bundled());
         let b = export_reaper(&p, &ReaperCommands::bundled());
         assert_eq!(a, b);
@@ -235,7 +247,7 @@ mod tests {
     #[test]
     fn export_never_writes_unbind_lines() {
         // REAPER ignores `KEY m c 0 0` (and a no-op binding) for its own defaults, so we do not pretend.
-        for um in [r#"{"clip.split":"cmd+shift+e"}"#, r#"{"edit.undo":"cmd+shift+e","clip.split":"cmd+z"}"#] {
+        for um in [r#"{"clip.split":"ctrl+shift+e"}"#, r#"{"edit.undo":"ctrl+shift+e","clip.split":"cmd+z"}"#] {
             let e = export_reaper(&profile(um), &ReaperCommands::bundled());
             assert!(!e.text.lines().any(|l| l.ends_with(" 0 0")), "{}", e.text);
         }
@@ -243,8 +255,8 @@ mod tests {
 
     #[test]
     fn swapped_keys_are_both_exported() {
-        let e = export_reaper(&profile(r#"{"edit.undo":"cmd+shift+e","clip.split":"cmd+z"}"#), &ReaperCommands::bundled());
+        let e = export_reaper(&profile(r#"{"edit.undo":"ctrl+shift+e","clip.split":"cmd+z"}"#), &ReaperCommands::bundled());
         assert!(e.text.lines().any(|l| l == "KEY 8 90 40012 0"));
-        assert!(e.text.lines().any(|l| l == "KEY 13 69 40029 0"));
+        assert!(e.text.lines().any(|l| l == "KEY 37 69 40029 0"));
     }
 }

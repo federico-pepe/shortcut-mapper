@@ -150,6 +150,1886 @@
       "id": "view.toggle_mixer",
       "label": "Toggle mixer",
       "category": "view"
+    },
+    {
+      "id": "help.about_app",
+      "label": "About REAPER",
+      "category": "help"
+    },
+    {
+      "id": "view.zoom_time_selection",
+      "label": "Zoom time selection",
+      "category": "view"
+    },
+    {
+      "id": "view.jump_to_time",
+      "label": "Jump (go) to time window",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_master_track",
+      "label": "Toggle master track visible",
+      "category": "view"
+    },
+    {
+      "id": "cursor.move_left_pixel",
+      "label": "Move cursor left one pixel",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_right_pixel",
+      "label": "Move cursor right one pixel",
+      "category": "cursor"
+    },
+    {
+      "id": "view.toggle_track_height_minimum",
+      "label": "Toggle track zoom to minimum height",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_in_vertical",
+      "label": "Zoom in vertical",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_out_vertical",
+      "label": "Zoom out vertical",
+      "category": "view"
+    },
+    {
+      "id": "view.scroll_up",
+      "label": "Scroll view up",
+      "category": "view"
+    },
+    {
+      "id": "view.scroll_down",
+      "label": "Scroll view down",
+      "category": "view"
+    },
+    {
+      "id": "view.scroll_left",
+      "label": "Scroll view left",
+      "category": "view"
+    },
+    {
+      "id": "view.scroll_right",
+      "label": "Scroll view right",
+      "category": "view"
+    },
+    {
+      "id": "view.go_to_play_cursor",
+      "label": "Go to play cursor/position",
+      "category": "view"
+    },
+    {
+      "id": "view.peaks_zoom_in",
+      "label": "Increase peaks display zoom for project",
+      "category": "view"
+    },
+    {
+      "id": "view.peaks_zoom_out",
+      "label": "Decrease peaks display zoom for project",
+      "category": "view"
+    },
+    {
+      "id": "window.show_performance_meter",
+      "label": "Show performance meter window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_routing_matrix",
+      "label": "Show routing matrix window",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_transport",
+      "label": "Toggle transport visible (Play/Record/Stop...)",
+      "category": "view"
+    },
+    {
+      "id": "window.show_navigator",
+      "label": "Show navigator window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_fx_browser",
+      "label": "Show FX browser window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_docker",
+      "label": "Show docker",
+      "category": "window"
+    },
+    {
+      "id": "view.zoom_out_project",
+      "label": "Zoom out project",
+      "category": "view"
+    },
+    {
+      "id": "help.mouse_modifiers",
+      "label": "Mouse modifier keys and action shortcuts",
+      "category": "help"
+    },
+    {
+      "id": "window.show_marker_manager",
+      "label": "Show region/marker manager window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_virtual_keyboard",
+      "label": "Show virtual MIDI keyboard",
+      "category": "window"
+    },
+    {
+      "id": "window.show_big_clock",
+      "label": "Show big clock plus window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_screensets",
+      "label": "Show screensets/layouts window",
+      "category": "window"
+    },
+    {
+      "id": "screenset.load_track_view_one",
+      "label": "Load track view #01",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_track_view_two",
+      "label": "Load track view #02",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_track_view_three",
+      "label": "Load track view #03",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_window_set_one",
+      "label": "Load window set #01",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_window_set_two",
+      "label": "Load window set #02",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_window_set_three",
+      "label": "Load window set #03",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_track_view_one",
+      "label": "Save track view #01",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_track_view_two",
+      "label": "Save track view #02",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_track_view_three",
+      "label": "Save track view #03",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_window_set_one",
+      "label": "Save window set #01",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_window_set_two",
+      "label": "Save window set #02",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_window_set_three",
+      "label": "Save window set #03",
+      "category": "screenset"
+    },
+    {
+      "id": "cursor.move_left_grid",
+      "label": "Move cursor left to grid division",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_right_grid",
+      "label": "Move cursor right to grid division",
+      "category": "cursor"
+    },
+    {
+      "id": "window.show_grouping_matrix",
+      "label": "Show track grouping matrix window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_track_manager",
+      "label": "Show track manager window",
+      "category": "window"
+    },
+    {
+      "id": "toolbar.toggle_docker",
+      "label": "Show/hide toolbar docker",
+      "category": "toolbar"
+    },
+    {
+      "id": "window.show_project_bay",
+      "label": "Show project bay window",
+      "category": "window"
+    },
+    {
+      "id": "docker.next_tab",
+      "label": "Activate next tab",
+      "category": "docker"
+    },
+    {
+      "id": "window.toggle_video",
+      "label": "Show/hide video window",
+      "category": "window"
+    },
+    {
+      "id": "time.clear_selection",
+      "label": "Remove (unselect) time selection and loop points",
+      "category": "time"
+    },
+    {
+      "id": "time.nudge_left",
+      "label": "Nudge left",
+      "category": "time"
+    },
+    {
+      "id": "time.nudge_right",
+      "label": "Nudge right",
+      "category": "time"
+    },
+    {
+      "id": "time.select_left",
+      "label": "Move cursor left, creating time selection",
+      "category": "time"
+    },
+    {
+      "id": "time.select_right",
+      "label": "Move cursor right, creating time selection",
+      "category": "time"
+    },
+    {
+      "id": "marker.insert",
+      "label": "Insert marker at current position",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_ten",
+      "label": "Go to marker 10",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_one",
+      "label": "Go to marker 01",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_two",
+      "label": "Go to marker 02",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_three",
+      "label": "Go to marker 03",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_four",
+      "label": "Go to marker 04",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_five",
+      "label": "Go to marker 05",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_six",
+      "label": "Go to marker 06",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_seven",
+      "label": "Go to marker 07",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_eight",
+      "label": "Go to marker 08",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_nine",
+      "label": "Go to marker 09",
+      "category": "marker"
+    },
+    {
+      "id": "marker.insert_and_edit",
+      "label": "Insert and/or edit marker at current position",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_previous",
+      "label": "Go to previous marker/project start",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_next",
+      "label": "Go to next marker/project end",
+      "category": "marker"
+    },
+    {
+      "id": "region.insert_from_time_selection",
+      "label": "Insert region from time selection",
+      "category": "region"
+    },
+    {
+      "id": "tempo.insert_change_marker",
+      "label": "Insert tempo/time signature change marker at edit cursor...",
+      "category": "tempo"
+    },
+    {
+      "id": "marker.add_ten",
+      "label": "Add/move marker 10 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_one",
+      "label": "Add/move marker 1 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_two",
+      "label": "Add/move marker 2 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_three",
+      "label": "Add/move marker 3 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_four",
+      "label": "Add/move marker 4 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_five",
+      "label": "Add/move marker 5 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_six",
+      "label": "Add/move marker 6 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_seven",
+      "label": "Add/move marker 7 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_eight",
+      "label": "Add/move marker 8 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_nine",
+      "label": "Add/move marker 9 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "region.go_to_one",
+      "label": "Go to region 01 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_two",
+      "label": "Go to region 02 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_three",
+      "label": "Go to region 03 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_four",
+      "label": "Go to region 04 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_five",
+      "label": "Go to region 05 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_six",
+      "label": "Go to region 06 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_seven",
+      "label": "Go to region 07 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_eight",
+      "label": "Go to region 08 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_nine",
+      "label": "Go to region 09 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_ten",
+      "label": "Go to region 10 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "clip.show_source_properties",
+      "label": "Show media item source properties",
+      "category": "clip"
+    },
+    {
+      "id": "clip.copy_loop_of_area",
+      "label": "Copy loop of selected area of audio items",
+      "category": "clip"
+    },
+    {
+      "id": "clip.group",
+      "label": "Group items",
+      "category": "clip"
+    },
+    {
+      "id": "clip.ungroup",
+      "label": "Remove items from group",
+      "category": "clip"
+    },
+    {
+      "id": "clip.select_group",
+      "label": "Select all items in groups",
+      "category": "clip"
+    },
+    {
+      "id": "clip.split_at_time_selection",
+      "label": "Split items at time selection or razor edit",
+      "category": "clip"
+    },
+    {
+      "id": "clip.normalize_each",
+      "label": "Normalize items (each item separately) to +0dB peak",
+      "category": "clip"
+    },
+    {
+      "id": "clip.open_in_external_editor",
+      "label": "Open items in primary external editor",
+      "category": "clip"
+    },
+    {
+      "id": "take.delete_active",
+      "label": "Delete active take from items (prompt to confirm)",
+      "category": "take"
+    },
+    {
+      "id": "take.crop_to_active",
+      "label": "Crop to active take in items",
+      "category": "take"
+    },
+    {
+      "id": "clip.toggle_mute",
+      "label": "Toggle items/tracks mute (depending on focus)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.split_ignore_grouping",
+      "label": "Split items at edit or play cursor (ignore grouping, select right)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.split_at_play_cursor",
+      "label": "Split items at play cursor (select right)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.pitch_up_semitone",
+      "label": "Pitch item up one semitone",
+      "category": "clip"
+    },
+    {
+      "id": "clip.pitch_down_semitone",
+      "label": "Pitch item down one semitone",
+      "category": "clip"
+    },
+    {
+      "id": "clip.pitch_up_cent",
+      "label": "Pitch item up one cent",
+      "category": "clip"
+    },
+    {
+      "id": "clip.pitch_down_cent",
+      "label": "Pitch item down one cent",
+      "category": "clip"
+    },
+    {
+      "id": "clip.normalize_to_loudest",
+      "label": "Normalize items (to loudest item) to +0dB peak",
+      "category": "clip"
+    },
+    {
+      "id": "clip.cut_selected_area",
+      "label": "Cut selected area of items",
+      "category": "clip"
+    },
+    {
+      "id": "clip.move_cursor_to_left_edge",
+      "label": "Move cursor left to edge of item",
+      "category": "clip"
+    },
+    {
+      "id": "clip.move_cursor_to_right_edge",
+      "label": "Move cursor right to edge of item",
+      "category": "clip"
+    },
+    {
+      "id": "cursor.move_to_next_transient",
+      "label": "Move cursor to next transient in items",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_to_previous_transient",
+      "label": "Move cursor to previous transient in items",
+      "category": "cursor"
+    },
+    {
+      "id": "clip.show_fx_chain",
+      "label": "Show FX chain for item take",
+      "category": "clip"
+    },
+    {
+      "id": "clip.split_at_previous_zero_crossing",
+      "label": "Split at previous zero crossing",
+      "category": "clip"
+    },
+    {
+      "id": "clip.rate_up_semitone",
+      "label": "Increase item rate by ~6% (one semitone), clear 'preserve pitch'",
+      "category": "clip"
+    },
+    {
+      "id": "clip.rate_down_semitone",
+      "label": "Decrease item rate by ~6% (one semitone), clear 'preserve pitch'",
+      "category": "clip"
+    },
+    {
+      "id": "clip.rate_up_ten_cents",
+      "label": "Increase item rate by ~0.6% (10 cents), clear 'preserve pitch'",
+      "category": "clip"
+    },
+    {
+      "id": "clip.rate_down_ten_cents",
+      "label": "Decrease item rate by ~0.6% (10 cents), clear 'preserve pitch'",
+      "category": "clip"
+    },
+    {
+      "id": "clip.open_inline_editors",
+      "label": "Open item inline editors",
+      "category": "clip"
+    },
+    {
+      "id": "clip.crossfade_in_time_selection",
+      "label": "Crossfade items within time selection",
+      "category": "clip"
+    },
+    {
+      "id": "clip.trim_behind",
+      "label": "Remove content (trim) behind items",
+      "category": "clip"
+    },
+    {
+      "id": "transient.adjust_sensitivity",
+      "label": "Adjust...",
+      "category": "transient"
+    },
+    {
+      "id": "clip.toggle_nudge_dialog",
+      "label": "Toggle nudge/Set dialog",
+      "category": "clip"
+    },
+    {
+      "id": "clip.duplicate_selected_area",
+      "label": "Duplicate selected area of items",
+      "category": "clip"
+    },
+    {
+      "id": "take.activate_under_mouse",
+      "label": "Activate take under mouse",
+      "category": "take"
+    },
+    {
+      "id": "clip.toggle_properties",
+      "label": "Toggle show media item/take properties",
+      "category": "clip"
+    },
+    {
+      "id": "clip.insert_time_and_paste",
+      "label": "Insert time on tracks and paste items",
+      "category": "clip"
+    },
+    {
+      "id": "clip.add_stretch_marker",
+      "label": "Add stretch marker at cursor",
+      "category": "clip"
+    },
+    {
+      "id": "clip.glue_in_time_selection",
+      "label": "Glue items within time selection",
+      "category": "clip"
+    },
+    {
+      "id": "options.toggle_locking",
+      "label": "Toggle locking",
+      "category": "options"
+    },
+    {
+      "id": "options.cycle_ripple_mode",
+      "label": "Cycle ripple editing mode",
+      "category": "options"
+    },
+    {
+      "id": "options.toggle_grouping",
+      "label": "Toggle item grouping and track media/razor edit grouping",
+      "category": "options"
+    },
+    {
+      "id": "grid.toggle_snap",
+      "label": "Toggle snapping",
+      "category": "grid"
+    },
+    {
+      "id": "file.quit_app",
+      "label": "Quit REAPER",
+      "category": "file"
+    },
+    {
+      "id": "file.render",
+      "label": "Render project to disk...",
+      "category": "file"
+    },
+    {
+      "id": "options.show_preferences",
+      "label": "Preferences...",
+      "category": "options"
+    },
+    {
+      "id": "file.bounce_live_output",
+      "label": "Save live output to disk (bounce)...",
+      "category": "file"
+    },
+    {
+      "id": "file.insert_media",
+      "label": "Insert/import media files...",
+      "category": "file"
+    },
+    {
+      "id": "file.project_settings",
+      "label": "Project settings...",
+      "category": "file"
+    },
+    {
+      "id": "file.save_as",
+      "label": "Save project as...",
+      "category": "file"
+    },
+    {
+      "id": "options.toggle_auto_crossfade",
+      "label": "Auto-crossfade media items when editing",
+      "category": "options"
+    },
+    {
+      "id": "transport.go_to_end",
+      "label": "Go to end of project",
+      "category": "transport"
+    },
+    {
+      "id": "grid.show_settings",
+      "label": "Show snap/grid settings",
+      "category": "grid"
+    },
+    {
+      "id": "edit.show_undo_history",
+      "label": "Show undo history window",
+      "category": "edit"
+    },
+    {
+      "id": "transport.play_pause",
+      "label": "Play/pause",
+      "category": "transport"
+    },
+    {
+      "id": "transport.rewind_bit",
+      "label": "Rewind a little bit",
+      "category": "transport"
+    },
+    {
+      "id": "transport.fast_forward_bit",
+      "label": "Fast forward a little bit",
+      "category": "transport"
+    },
+    {
+      "id": "track.nudge_volume_up",
+      "label": "Nudge track volume up",
+      "category": "track"
+    },
+    {
+      "id": "track.nudge_volume_down",
+      "label": "Nudge track volume down",
+      "category": "track"
+    },
+    {
+      "id": "grid.toggle_lines",
+      "label": "Toggle grid lines",
+      "category": "grid"
+    },
+    {
+      "id": "options.show_lock_settings",
+      "label": "Show lock settings",
+      "category": "options"
+    },
+    {
+      "id": "track.go_to_next",
+      "label": "Go to next track",
+      "category": "track"
+    },
+    {
+      "id": "track.go_to_previous",
+      "label": "Go to previous track",
+      "category": "track"
+    },
+    {
+      "id": "track.extend_to_next",
+      "label": "Go to next track (leaving other tracks selected)",
+      "category": "track"
+    },
+    {
+      "id": "track.extend_to_previous",
+      "label": "Go to previous track (leaving other tracks selected)",
+      "category": "track"
+    },
+    {
+      "id": "transport.play_skip_time_selection",
+      "label": "Play (skip time selection)",
+      "category": "transport"
+    },
+    {
+      "id": "time.create_measure_from_selection",
+      "label": "Create measure from time selection (detect tempo, detect number of measures)",
+      "category": "time"
+    },
+    {
+      "id": "midi.panic",
+      "label": "Send all-notes-off and all-sounds-off to all MIDI outputs/plug-ins",
+      "category": "midi"
+    },
+    {
+      "id": "view.toggle_fullscreen",
+      "label": "Toggle fullscreen",
+      "category": "view"
+    },
+    {
+      "id": "options.next_color_theme",
+      "label": "Switch to next color theme",
+      "category": "options"
+    },
+    {
+      "id": "options.previous_color_theme",
+      "label": "Switch to previous color theme",
+      "category": "options"
+    },
+    {
+      "id": "track.toggle_volume_envelope",
+      "label": "Toggle track volume envelope visible",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_pan_envelope",
+      "label": "Toggle track pan envelope visible",
+      "category": "track"
+    },
+    {
+      "id": "options.show_all_takes",
+      "label": "Show all takes (when room)",
+      "category": "options"
+    },
+    {
+      "id": "clip.dynamic_split",
+      "label": "Dynamic split items...",
+      "category": "clip"
+    },
+    {
+      "id": "track.set_grouping_parameters",
+      "label": "Set track grouping parameters...",
+      "category": "track"
+    },
+    {
+      "id": "cursor.move_to_previous_zero_crossing",
+      "label": "Move edit cursor to previous zero crossing in items",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_to_next_zero_crossing",
+      "label": "Move edit cursor to next zero crossing in items",
+      "category": "cursor"
+    },
+    {
+      "id": "file.new_tab",
+      "label": "New project tab",
+      "category": "file"
+    },
+    {
+      "id": "file.close_tab",
+      "label": "Close current project tab",
+      "category": "file"
+    },
+    {
+      "id": "view.toggle_tempo_envelope",
+      "label": "Toggle show master tempo envelope",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_floating_windows",
+      "label": "Toggle show all floating windows",
+      "category": "view"
+    },
+    {
+      "id": "file.batch_converter",
+      "label": "Batch file converter",
+      "category": "file"
+    },
+    {
+      "id": "window.minimize",
+      "label": "Minimize REAPER",
+      "category": "window"
+    },
+    {
+      "id": "edit.copy_in_time_selection",
+      "label": "Copy items/tracks/envelope points (depending on focus) within time selection, if any (smart copy)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.cut_in_time_selection",
+      "label": "Cut items/tracks/envelope points (depending on focus) within time selection, if any (smart cut)",
+      "category": "edit"
+    },
+    {
+      "id": "file.save_new_version",
+      "label": "Save new version of project (automatically increment project name)",
+      "category": "file"
+    },
+    {
+      "id": "take.switch_to_next",
+      "label": "Move comp area at mouse down, or switch items to next take",
+      "category": "take"
+    },
+    {
+      "id": "take.switch_to_previous",
+      "label": "Move comp area at mouse up, or switch items to previous take",
+      "category": "take"
+    },
+    {
+      "id": "window.close_dialog",
+      "label": "Close Window/Dialog",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_clip_view",
+      "label": "Hide/Show Clip View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_device_view",
+      "label": "Hide/Show Device View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_in_out",
+      "label": "Hide/Show In/Out",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_overview",
+      "label": "Hide/Show Overview",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_sends",
+      "label": "Hide/Show Sends",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_groove_pool",
+      "label": "Hide/Show the Groove Pool",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_learn_view",
+      "label": "Hide/Show the Learn View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_device_clip",
+      "label": "Toggle Between Device/Clip View",
+      "category": "view"
+    },
+    {
+      "id": "device.toggle_drum_rack_pad",
+      "label": "Toggle Drum Rack/Last Selected Pad",
+      "category": "device"
+    },
+    {
+      "id": "device.toggle_hot_swap",
+      "label": "Toggle Hot-Swap Mode",
+      "category": "device"
+    },
+    {
+      "id": "window.toggle_second_window",
+      "label": "Toggle Second Window",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_session_arrangement",
+      "label": "Toggle Session/Arrangement View",
+      "category": "view"
+    },
+    {
+      "id": "focus.arrangement_view",
+      "label": "Move Focus to the Arrangement View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.browser",
+      "label": "Move Focus to the Browser",
+      "category": "focus"
+    },
+    {
+      "id": "focus.clip_panels",
+      "label": "Move Focus to the Clip Panels",
+      "category": "focus"
+    },
+    {
+      "id": "focus.clip_view",
+      "label": "Move Focus to the Clip View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.control_bar",
+      "label": "Move Focus to the Control Bar",
+      "category": "focus"
+    },
+    {
+      "id": "focus.device_view",
+      "label": "Move Focus to the Device View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.groove_pool",
+      "label": "Move Focus to the Groove Pool",
+      "category": "focus"
+    },
+    {
+      "id": "focus.learn_view",
+      "label": "Move Focus to the Learn View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.selected_clip_panel",
+      "label": "Move Focus to the Selected Clip Panel",
+      "category": "focus"
+    },
+    {
+      "id": "focus.session_view",
+      "label": "Move Focus to the Session View",
+      "category": "focus"
+    },
+    {
+      "id": "focus.next_control",
+      "label": "Move to Next Focusable Control",
+      "category": "focus"
+    },
+    {
+      "id": "focus.next_neighbor",
+      "label": "Move to Next Neighbor of Current Control",
+      "category": "focus"
+    },
+    {
+      "id": "focus.previous_control",
+      "label": "Move to Previous Focusable Control",
+      "category": "focus"
+    },
+    {
+      "id": "focus.previous_neighbor",
+      "label": "Move to Previous Neighbor of Current Control",
+      "category": "focus"
+    },
+    {
+      "id": "file.export_midi",
+      "label": "Export MIDI File",
+      "category": "file"
+    },
+    {
+      "id": "device.compare_ab",
+      "label": "Compare A/B: Switch Device State",
+      "category": "device"
+    },
+    {
+      "id": "device.group",
+      "label": "Group Devices",
+      "category": "device"
+    },
+    {
+      "id": "window.toggle_plugin_windows",
+      "label": "Hide/Show Open Plug-In Windows",
+      "category": "window"
+    },
+    {
+      "id": "browser.load_selected_device",
+      "label": "Load Selected Device from Browser",
+      "category": "browser"
+    },
+    {
+      "id": "device.reset_parameter",
+      "label": "Reset Parameter Value",
+      "category": "device"
+    },
+    {
+      "id": "device.ungroup",
+      "label": "Ungroup Devices",
+      "category": "device"
+    },
+    {
+      "id": "edit.rename_next",
+      "label": "Move to Next Track/Scene When Renaming",
+      "category": "edit"
+    },
+    {
+      "id": "edit.rename",
+      "label": "Rename",
+      "category": "edit"
+    },
+    {
+      "id": "view.switch_editor_tab",
+      "label": "Switch Between Sample/Envelopes Tabs",
+      "category": "view"
+    },
+    {
+      "id": "view.show_envelopes_tab",
+      "label": "Switch to Envelopes Tab",
+      "category": "view"
+    },
+    {
+      "id": "view.show_mpe_tab",
+      "label": "Switch to MPE Tab",
+      "category": "view"
+    },
+    {
+      "id": "view.show_sample_notes_tab",
+      "label": "Switch to Sample/Notes Tab",
+      "category": "view"
+    },
+    {
+      "id": "transient.delete",
+      "label": "Delete Transient",
+      "category": "transient"
+    },
+    {
+      "id": "warp.delete_marker",
+      "label": "Delete Warp Marker",
+      "category": "warp"
+    },
+    {
+      "id": "view.fit_content_height",
+      "label": "Fit Content to View Height",
+      "category": "view"
+    },
+    {
+      "id": "view.fit_content_width",
+      "label": "Fit Content to View Width",
+      "category": "view"
+    },
+    {
+      "id": "transient.insert",
+      "label": "Insert Transient",
+      "category": "transient"
+    },
+    {
+      "id": "warp.insert_marker",
+      "label": "Insert Warp Marker",
+      "category": "warp"
+    },
+    {
+      "id": "clip.move_region_right",
+      "label": "Move Clip Region with Start Marker",
+      "category": "clip"
+    },
+    {
+      "id": "clip.move_region_left",
+      "label": "Move Clip Region with Start Marker (move_region_left)",
+      "category": "clip"
+    },
+    {
+      "id": "warp.move_marker_right",
+      "label": "Move Selected Warp Marker",
+      "category": "warp"
+    },
+    {
+      "id": "warp.move_marker_left",
+      "label": "Move Selected Warp Marker (move_marker_left)",
+      "category": "warp"
+    },
+    {
+      "id": "clip.quantize_settings",
+      "label": "Quantize Settings…",
+      "category": "clip"
+    },
+    {
+      "id": "warp.select_marker_right",
+      "label": "Select Warp Marker",
+      "category": "warp"
+    },
+    {
+      "id": "warp.select_marker_left",
+      "label": "Select Warp Marker (select_marker_left)",
+      "category": "warp"
+    },
+    {
+      "id": "view.zoom_back",
+      "label": "Zoom Back from Clip Selection",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_to_clip_selection",
+      "label": "Zoom to Clip Selection",
+      "category": "view"
+    },
+    {
+      "id": "midi.chance_up",
+      "label": "Adjust Note Selection Chance",
+      "category": "midi"
+    },
+    {
+      "id": "midi.chance_down",
+      "label": "Adjust Note Selection Chance (chance_down)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_up",
+      "label": "Adjust Note Selection Velocity",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_down",
+      "label": "Adjust Note Selection Velocity (velocity_down)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_deviation_up",
+      "label": "Adjust Note Selection Velocity Deviation",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_deviation_down",
+      "label": "Adjust Note Selection Velocity Deviation (velocity_deviation_down)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.apply_tool",
+      "label": "Apply Current MIDI Tool Settings",
+      "category": "midi"
+    },
+    {
+      "id": "midi.fit_notes_to_range",
+      "label": "Fit Notes to Time Range",
+      "category": "midi"
+    },
+    {
+      "id": "midi.group_notes",
+      "label": "Group Notes (Play All)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.highlight_scale",
+      "label": "Highlight Scale",
+      "category": "midi"
+    },
+    {
+      "id": "midi.invert_selection",
+      "label": "Invert Note Selection",
+      "category": "midi"
+    },
+    {
+      "id": "midi.join_notes",
+      "label": "Join Notes",
+      "category": "midi"
+    },
+    {
+      "id": "editor.scroll_left",
+      "label": "Scroll Editor Horizontally",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_right",
+      "label": "Scroll Editor Horizontally (scroll_right)",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_up",
+      "label": "Scroll Editor Vertically",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_down",
+      "label": "Scroll Editor Vertically (scroll_down)",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_up_fine",
+      "label": "Scroll Editor Vertically in Fine Increments",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_down_fine",
+      "label": "Scroll Editor Vertically in Fine Increments (scroll_down_fine)",
+      "category": "editor"
+    },
+    {
+      "id": "midi.select_next_note",
+      "label": "Select Next/Previous Note",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_previous_note",
+      "label": "Select Next/Previous Note (select_previous_note)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_next_note_same_key",
+      "label": "Select Next/Previous Note in Same Key Track",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_previous_note_same_key",
+      "label": "Select Next/Previous Note in Same Key Track (select_previous_note_same_key)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_note_filters",
+      "label": "Show/Hide MIDI Note Filters",
+      "category": "midi"
+    },
+    {
+      "id": "view.toggle_full_size_clip_view",
+      "label": "Toggle Full-Size Clip View",
+      "category": "view"
+    },
+    {
+      "id": "midi.ungroup_notes",
+      "label": "Ungroup Notes",
+      "category": "midi"
+    },
+    {
+      "id": "grid.toggle_fixed",
+      "label": "Fixed/Zoom-Adaptive Grid",
+      "category": "grid"
+    },
+    {
+      "id": "grid.narrow",
+      "label": "Narrow Grid",
+      "category": "grid"
+    },
+    {
+      "id": "edit.toggle_draw_mode",
+      "label": "Toggle Draw Mode (Pitch Lock Off)",
+      "category": "edit"
+    },
+    {
+      "id": "grid.toggle_triplet",
+      "label": "Triplet Grid",
+      "category": "grid"
+    },
+    {
+      "id": "grid.widen",
+      "label": "Widen Grid",
+      "category": "grid"
+    },
+    {
+      "id": "quantize.bar",
+      "label": "1-Bar Quantization",
+      "category": "quantize"
+    },
+    {
+      "id": "quantize.eighth",
+      "label": "Eighth-Note Quantization",
+      "category": "quantize"
+    },
+    {
+      "id": "quantize.off",
+      "label": "Quantization Off",
+      "category": "quantize"
+    },
+    {
+      "id": "quantize.quarter",
+      "label": "Quarter-Note Quantization",
+      "category": "quantize"
+    },
+    {
+      "id": "quantize.sixteenth",
+      "label": "Sixteenth-Note Quantization",
+      "category": "quantize"
+    },
+    {
+      "id": "value.cancel_entry",
+      "label": "Cancel Value Entry",
+      "category": "value"
+    },
+    {
+      "id": "value.confirm_entry",
+      "label": "Confirm Value Entry",
+      "category": "value"
+    },
+    {
+      "id": "value.increment",
+      "label": "Decrement/Increment",
+      "category": "value"
+    },
+    {
+      "id": "value.decrement",
+      "label": "Decrement/Increment (decrement)",
+      "category": "value"
+    },
+    {
+      "id": "value.increment_fine",
+      "label": "Decrement/Increment in Octaves or Fine Adjustments",
+      "category": "value"
+    },
+    {
+      "id": "value.decrement_fine",
+      "label": "Decrement/Increment in Octaves or Fine Adjustments (decrement_fine)",
+      "category": "value"
+    },
+    {
+      "id": "value.next_field",
+      "label": "Go to Next Field (Bar/Beat/16th)",
+      "category": "value"
+    },
+    {
+      "id": "value.previous_field",
+      "label": "Go to Next Field (Bar/Beat/16th) (previous_field)",
+      "category": "value"
+    },
+    {
+      "id": "automation.delete_envelope",
+      "label": "Delete Selected Breakpoint Envelope",
+      "category": "automation"
+    },
+    {
+      "id": "automation.toggle_fade_controls",
+      "label": "Momentarily Toggle Fade Controls",
+      "category": "automation"
+    },
+    {
+      "id": "automation.toggle_mode",
+      "label": "Toggle Automation Mode",
+      "category": "automation"
+    },
+    {
+      "id": "loop.length_halve",
+      "label": "Halve/Double Loop Length",
+      "category": "loop"
+    },
+    {
+      "id": "loop.length_double",
+      "label": "Halve/Double Loop Length (length_double)",
+      "category": "loop"
+    },
+    {
+      "id": "loop.move_up",
+      "label": "Move Loop by Loop Length",
+      "category": "loop"
+    },
+    {
+      "id": "loop.move_down",
+      "label": "Move Loop by Loop Length (move_down)",
+      "category": "loop"
+    },
+    {
+      "id": "loop.nudge_right",
+      "label": "Nudge Loop Brace Left/Right",
+      "category": "loop"
+    },
+    {
+      "id": "loop.nudge_left",
+      "label": "Nudge Loop Brace Left/Right (nudge_left)",
+      "category": "loop"
+    },
+    {
+      "id": "loop.select_material",
+      "label": "Select Material in Loop",
+      "category": "loop"
+    },
+    {
+      "id": "arrangement.set_end_marker",
+      "label": "Set End Marker",
+      "category": "arrangement"
+    },
+    {
+      "id": "loop.set_end",
+      "label": "Set Loop Brace End",
+      "category": "loop"
+    },
+    {
+      "id": "loop.set_start",
+      "label": "Set Loop Brace Start",
+      "category": "loop"
+    },
+    {
+      "id": "arrangement.set_start_marker",
+      "label": "Set Start Marker",
+      "category": "arrangement"
+    },
+    {
+      "id": "loop.shorten",
+      "label": "Shorten/Lengthen Loop",
+      "category": "loop"
+    },
+    {
+      "id": "loop.lengthen",
+      "label": "Shorten/Lengthen Loop (lengthen)",
+      "category": "loop"
+    },
+    {
+      "id": "view.toggle_follow",
+      "label": "Scroll Display to Follow Playback",
+      "category": "view"
+    },
+    {
+      "id": "session.toggle_stop_button",
+      "label": "Add/Remove Stop Button",
+      "category": "session"
+    },
+    {
+      "id": "session.create_follow_action_chain",
+      "label": "Create Follow Action Chain",
+      "category": "session"
+    },
+    {
+      "id": "session.insert_captured_scene",
+      "label": "Insert Captured Scene",
+      "category": "session"
+    },
+    {
+      "id": "session.insert_midi_clip",
+      "label": "Insert MIDI clip",
+      "category": "session"
+    },
+    {
+      "id": "session.insert_scene",
+      "label": "Insert Scene",
+      "category": "session"
+    },
+    {
+      "id": "focus.track_title_bar",
+      "label": "Jump to Highlighted Track Title Bar",
+      "category": "focus"
+    },
+    {
+      "id": "session.first_track",
+      "label": "Jump to the First Track of the Current Scene",
+      "category": "session"
+    },
+    {
+      "id": "session.last_track",
+      "label": "Jump to the Last Track of the Current Scene",
+      "category": "session"
+    },
+    {
+      "id": "session.launch_clip",
+      "label": "Launch Selected Clip/Slot",
+      "category": "session"
+    },
+    {
+      "id": "session.move_scenes_up",
+      "label": "Move Nonadjacent Scenes Without Collapsing",
+      "category": "session"
+    },
+    {
+      "id": "session.move_scenes_down",
+      "label": "Move Nonadjacent Scenes Without Collapsing (move_scenes_down)",
+      "category": "session"
+    },
+    {
+      "id": "track.move_left",
+      "label": "Move Selected Track Left/Right",
+      "category": "track"
+    },
+    {
+      "id": "track.move_right",
+      "label": "Move Selected Track Left/Right (move_right)",
+      "category": "track"
+    },
+    {
+      "id": "session.scenes_page_up",
+      "label": "Move Up/Down Between Scenes (Eight at a Time)",
+      "category": "session"
+    },
+    {
+      "id": "session.scenes_page_down",
+      "label": "Move Up/Down Between Scenes (Eight at a Time) (scenes_page_down)",
+      "category": "session"
+    },
+    {
+      "id": "session.scene_up",
+      "label": "Move Up/Down Between Scenes (One at a Time)",
+      "category": "session"
+    },
+    {
+      "id": "session.scene_down",
+      "label": "Move Up/Down Between Scenes (One at a Time) (scene_down)",
+      "category": "session"
+    },
+    {
+      "id": "transport.record_session",
+      "label": "Record to Session View",
+      "category": "transport"
+    },
+    {
+      "id": "session.select_left",
+      "label": "Select Neighboring Clip/Slot",
+      "category": "session"
+    },
+    {
+      "id": "session.select_right",
+      "label": "Select Neighboring Clip/Slot (select_right)",
+      "category": "session"
+    },
+    {
+      "id": "session.select_up",
+      "label": "Select Neighboring Clip/Slot (select_up)",
+      "category": "session"
+    },
+    {
+      "id": "session.select_down",
+      "label": "Select Neighboring Clip/Slot (select_down)",
+      "category": "session"
+    },
+    {
+      "id": "session.stop_track_clips",
+      "label": "Stop Clips in Track with Slot Selection",
+      "category": "session"
+    },
+    {
+      "id": "session.toggle_follow_actions",
+      "label": "Toggle Follow Actions for Selected Clips",
+      "category": "session"
+    },
+    {
+      "id": "view.track_height_increase",
+      "label": "Adjust Height of Selected Tracks/Clips",
+      "category": "view"
+    },
+    {
+      "id": "view.track_height_decrease",
+      "label": "Adjust Height of Selected Tracks/Clips (track_height_decrease)",
+      "category": "view"
+    },
+    {
+      "id": "clip.create_fade",
+      "label": "Create Fade/Crossfade",
+      "category": "clip"
+    },
+    {
+      "id": "clip.crop",
+      "label": "Crop Selected Clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.delete_fades",
+      "label": "Delete Fades/Crossfades in Selected Clip(s)",
+      "category": "clip"
+    },
+    {
+      "id": "time.delete",
+      "label": "Delete Time",
+      "category": "time"
+    },
+    {
+      "id": "track.fold_toggle",
+      "label": "Fold/Unfold Selected Tracks",
+      "category": "track"
+    },
+    {
+      "id": "time.insert_silence",
+      "label": "Insert Silence",
+      "category": "time"
+    },
+    {
+      "id": "focus.mixer",
+      "label": "Move Focus to Mixer",
+      "category": "focus"
+    },
+    {
+      "id": "transport.move_insert_marker_to_playhead",
+      "label": "Move Insert Marker to Playhead Position",
+      "category": "transport"
+    },
+    {
+      "id": "selection.nudge_right",
+      "label": "Nudge Selection Left/Right",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_left",
+      "label": "Nudge Selection Left/Right (nudge_left)",
+      "category": "selection"
+    },
+    {
+      "id": "transport.play_from_insert_marker",
+      "label": "Play from Insert Marker in Selected Clip",
+      "category": "transport"
+    },
+    {
+      "id": "clip.reverse",
+      "label": "Reverse Audio Clip Selection",
+      "category": "clip"
+    },
+    {
+      "id": "track.unfold_all",
+      "label": "Unfold All Tracks",
+      "category": "track"
+    },
+    {
+      "id": "take.add_area_to_main_lane",
+      "label": "Add Selected Take Lane Area to Main Track Lane",
+      "category": "take"
+    },
+    {
+      "id": "take.add_lane",
+      "label": "Add Take Lane",
+      "category": "take"
+    },
+    {
+      "id": "take.audition_lane",
+      "label": "Audition Selected Take Lane",
+      "category": "take"
+    },
+    {
+      "id": "take.duplicate_lane",
+      "label": "Duplicate Selected Take Lane",
+      "category": "take"
+    },
+    {
+      "id": "take.replace_main_next",
+      "label": "Replace Main Take Clip with Next/Previous Take",
+      "category": "take"
+    },
+    {
+      "id": "take.replace_main_previous",
+      "label": "Replace Main Take Clip with Next/Previous Take (replace_main_previous)",
+      "category": "take"
+    },
+    {
+      "id": "track.bounce_to_new_track",
+      "label": "Bounce to New Track",
+      "category": "track"
+    },
+    {
+      "id": "edit.paste_bounced_audio",
+      "label": "Paste Bounced Audio",
+      "category": "edit"
+    },
+    {
+      "id": "track.freeze",
+      "label": "Freeze/Unfreeze Tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.group",
+      "label": "Group Selected Tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.hide_grouped",
+      "label": "Hide Grouped Tracks",
+      "category": "track"
+    },
+    {
+      "id": "view.toggle_return_tracks",
+      "label": "Hide/Show Return Tracks",
+      "category": "view"
+    },
+    {
+      "id": "track.new_return",
+      "label": "Insert Return Track",
+      "category": "track"
+    },
+    {
+      "id": "track.move_nonadjacent_left",
+      "label": "Move Nonadjacent Tracks Without Collapsing",
+      "category": "track"
+    },
+    {
+      "id": "track.move_nonadjacent_right",
+      "label": "Move Nonadjacent Tracks Without Collapsing (move_nonadjacent_right)",
+      "category": "track"
+    },
+    {
+      "id": "track.move_nonadjacent_up",
+      "label": "Move Nonadjacent Tracks Without Collapsing (move_nonadjacent_up)",
+      "category": "track"
+    },
+    {
+      "id": "track.move_nonadjacent_down",
+      "label": "Move Nonadjacent Tracks Without Collapsing (move_nonadjacent_down)",
+      "category": "track"
+    },
+    {
+      "id": "track.show_grouped",
+      "label": "Show Grouped Tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.ungroup",
+      "label": "Ungroup Tracks",
+      "category": "track"
+    },
+    {
+      "id": "transport.arm_arrangement_recording",
+      "label": "Arm Recording in Arrangement View",
+      "category": "transport"
+    },
+    {
+      "id": "view.back_to_arrangement",
+      "label": "Back to Arrangement",
+      "category": "view"
+    },
+    {
+      "id": "audio.toggle_engine",
+      "label": "Turn Audio Engine On/Off",
+      "category": "audio"
+    },
+    {
+      "id": "browser.history_back",
+      "label": "Browser History Back",
+      "category": "browser"
+    },
+    {
+      "id": "browser.history_forward",
+      "label": "Browser History Forward",
+      "category": "browser"
+    },
+    {
+      "id": "browser.open_folder",
+      "label": "Close/Open Folders",
+      "category": "browser"
+    },
+    {
+      "id": "browser.close_folder",
+      "label": "Close/Open Folders (close_folder)",
+      "category": "browser"
+    },
+    {
+      "id": "view.toggle_filter_view",
+      "label": "Hide/Show Filter View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_tag_editor",
+      "label": "Hide/Show Tag Editor",
+      "category": "view"
+    },
+    {
+      "id": "browser.jump_to_results",
+      "label": "Jump to Search Results",
+      "category": "browser"
+    },
+    {
+      "id": "browser.preview_file",
+      "label": "Preview Selected File",
+      "category": "browser"
+    },
+    {
+      "id": "browser.reset_colors",
+      "label": "Reset Assigned Color(s) for Selected Browser Item(s)",
+      "category": "browser"
+    },
+    {
+      "id": "browser.move_up",
+      "label": "Scroll Down/Up",
+      "category": "browser"
+    },
+    {
+      "id": "browser.move_down",
+      "label": "Scroll Down/Up (move_down)",
+      "category": "browser"
+    },
+    {
+      "id": "browser.search",
+      "label": "Search in Browser",
+      "category": "browser"
+    },
+    {
+      "id": "browser.show_similar",
+      "label": "Show Similar Files Using Similarity Search",
+      "category": "browser"
+    },
+    {
+      "id": "sample.return_to_reference",
+      "label": "Return to Reference",
+      "category": "sample"
+    },
+    {
+      "id": "sample.save_reference",
+      "label": "Save as Similarity Reference",
+      "category": "sample"
+    },
+    {
+      "id": "sample.swap_next",
+      "label": "Swap to Next Similar Sample",
+      "category": "sample"
+    },
+    {
+      "id": "sample.swap_previous",
+      "label": "Swap to Previous Similar Sample",
+      "category": "sample"
+    },
+    {
+      "id": "mode.toggle_key_map",
+      "label": "Toggle Key Map Mode",
+      "category": "mode"
+    },
+    {
+      "id": "mode.toggle_midi_map",
+      "label": "Toggle MIDI Map Mode",
+      "category": "mode"
+    },
+    {
+      "id": "comping.show_take_lanes",
+      "label": "Show Take Lanes",
+      "category": "comping"
+    },
+    {
+      "id": "transport.continue_play",
+      "label": "Continue Play from Stop Point",
+      "category": "transport"
     }
   ]
 }

@@ -61,7 +61,7 @@ MIDI controller mapping, multi-key chord sequences, a preset marketplace, releas
 
 ### Data
 
-- **Action vocabulary:** one JSON file of about 100-150 IDs (`transport.play_stop`, `clip.split`, ...). The MVP implements about 30.
+- **Action vocabulary:** one JSON file of about 100-150 IDs (`transport.play_stop`, `clip.split`, ...). The MVP implemented about 30; the full-coverage work grew it to 400+ (see `docs/coverage.md`).
 - **Built-in presets:** one JSON file per DAW, per platform, per DAW version range, shipped as data separate from the binary so they can be updated without a code release.
 - **User layer:** a separate JSON file that names a base preset and overrides individual actions. It is never merged into the built-in file on disk.
 - **Resolution order:** user override, then the base preset for the frontmost DAW, then pass-through.
@@ -109,7 +109,7 @@ For DAWs that import keymaps, generate the native file from the user map instead
 ### MVP scope
 
 - macOS only; Live, Logic Pro, Reaper.
-- About 30 actions: transport, track create/delete, basic edit (split, duplicate, undo/redo, save), zoom.
+- About 30 actions in the MVP (later grown, see above): transport, track create/delete, basic edit (split, duplicate, undo/redo, save), zoom.
 - CLI first, then tray with on/off and pause.
 - Reaper keymap export.
 - Resolver tests driven by fixtures (key -> action -> output).

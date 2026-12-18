@@ -17,9 +17,9 @@ Use `--usermap FILE` to load a map from somewhere else. Set `SHORTCUT_MAPPER_HOM
 {
   "name": "my-live-style",
   "base": "ableton-live",
-  "note": "Start from Live's keys. Split is Cmd+Shift+E everywhere.",
+  "note": "Start from Live's keys. Split is Ctrl+Shift+E everywhere.",
   "overrides": {
-    "clip.split": "cmd+shift+e"
+    "clip.split": "ctrl+shift+e"
   }
 }
 ```
@@ -41,7 +41,7 @@ The shortcut the tool **sends** comes from the DAW that is in front. In Reaper t
 
 ### Rules
 
-- Two actions cannot share one key. The tool stops with an error that names both actions.
+- Two actions cannot share one key. The tool stops with an error that names both actions. Live already uses many keys, so check the [coverage report](coverage.md) before you choose one. If your override hits a key Live uses for something else, you get this error and can pick another key.
 - You may **swap** two keys. For example, give `edit.undo` the key that `clip.split` had, and the other way round.
 - If the DAW in front already uses your key for the same action, the key passes straight through.
 - If the DAW in front has no shortcut for an action, you see a notice once and the key is ignored.
@@ -59,7 +59,7 @@ It checks the file against `schemas/usermap.schema.json`. Editors that understan
 A key is written as modifiers and a key, joined with `+`:
 
 ```
-cmd+shift+e
+ctrl+shift+e
 ctrl+alt+a
 space
 f9
@@ -75,7 +75,7 @@ Case does not matter.
 | --- | --- |
 | Letters and digits | `a` to `z`, `0` to `9` |
 | Punctuation | `minus` `plus` `equal` `comma` `period` `slash` `backslash` `semicolon` `quote` `backquote` `bracketleft` `bracketright` |
-| Other keys | `space` `enter` `tab` `backspace` `delete` `escape` `home` `left` `right` `up` `down` |
+| Other keys | `space` `enter` `tab` `backspace` `delete` `escape` `home` `end` `pageup` `pagedown` `insert` `left` `right` `up` `down` |
 | Function keys | `f1` to `f20` |
 
 ### Letters and punctuation are characters
@@ -84,20 +84,17 @@ Case does not matter.
 
 If a character cannot be typed on your layout (even with Shift), the action is reported as unavailable. Run `mapper-cli layout` to see what your layout can type.
 
-Space, enter, tab, backspace, delete, escape, home, the arrows and the function keys are physical keys. They do not change with the layout.
+Space, enter, tab, backspace, delete, escape, home, end, page up, page down, insert, the arrows and the function keys are physical keys. They do not change with the layout.
 
 ## Actions
 
-Run `mapper-cli list-actions` for the live list. The names come from `data/actions.json`.
+There are **404 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
 
-| Group | Actions |
-| --- | --- |
-| Transport | `transport.play_stop` `transport.record` `transport.loop_toggle` `transport.rewind` `transport.metronome_toggle` |
-| Track | `track.new_audio` `track.new_midi` `track.delete` `track.duplicate` `track.mute` `track.solo` `track.arm` |
-| Clip | `clip.split` `clip.duplicate` `clip.delete` `clip.consolidate` `clip.quantize` |
-| Edit | `edit.undo` `edit.redo` `edit.cut` `edit.copy` `edit.paste` `edit.select_all` |
-| File | `file.save` `file.new` `file.open` |
-| View | `view.zoom_in` `view.zoom_out` `view.toggle_browser` `view.toggle_mixer` |
+`arrangement` (2), `audio` (1), `automation` (3), `browser` (12), `clip` (47), `cursor` (8), `device` (6), `docker` (1), `edit` (13), `editor` (6), `file` (14), `focus` (16), `grid` (7), `help` (2), `loop` (11), `marker` (24), `midi` (19), `mode` (2), `options` (9), `quantize` (5), `region` (11), `sample` (4), `screenset` (12), `selection` (2), `session` (20), `take` (11), `tempo` (1), `time` (8), `toolbar` (1), `track` (31), `transient` (3), `transport` (14), `value` (8), `view` (47), `warp` (6), `window` (17).
+
+Examples: `clip.split`, `transport.play_stop`, `track.new_audio`, `edit.undo`, `view.toggle_mixer`, `marker.go_to_one`, `session.launch_clip`.
+
+Each action has a label in `data/actions.json`. The [coverage report](coverage.md) lists which actions exist in only one DAW and which have a key in both.
 
 ## Presets
 

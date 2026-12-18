@@ -15,12 +15,12 @@ Then in Reaper:
 
 Tip: export your current keymap first (**Key map… → Export**), so you can go back.
 
-The command prints one line per skipped action. An action is skipped if it has no Reaper command ID. All 30 current actions have one.
+The command prints one line telling you how many actions it skipped. An action is skipped if Reaper has no command for it (many Live-only functions) or if its key only applies in one Live view. Add `--verbose` to list them.
 
 ## What the export does and does not do
 
 - It **adds** your keys. It writes one `KEY` line for each action in your map.
-- It does **not** remove Reaper's own default keys. A keymap file cannot do that. If you moved split from `S` to `Cmd+Shift+E`, then `S` still splits too. Delete the old key in the action list if you want it gone.
+- It does **not** remove Reaper's own default keys. A keymap file cannot do that. If you moved split from `S` to `Ctrl+Shift+E`, then `S` still splits too. Delete the old key in the action list if you want it gone.
 - Do not run the remapper in Reaper at the same time. Reaper already handles your keys.
 
 ## The file format
@@ -50,7 +50,7 @@ KEY <modifiers> <key code> <command id> <section>
 
 ### The marker value (1)
 
-The marker is set for special keys (space, enter, tab, escape, backspace, home, delete, arrows, F-keys). It must **also** be set for any chord that uses Shift, Option or Control.
+The marker is set for special keys (space, enter, tab, escape, backspace, home, end, page up, page down, insert, delete, arrows, F-keys). It must **also** be set for any chord that uses Shift, Option or Control.
 
 Reaper shows both forms the same way, for example "Cmd+Shift+E". But only the form with the marker works when you press the keys:
 
@@ -72,7 +72,9 @@ Shift, Option and Control with punctuation keys are set the same way, but we hav
 | Punctuation | ASCII of the character (`-` = 45, `=` = 61, `[` = 91, …) |
 | F1 … F20 | 112 … 131 |
 | Space, Enter, Tab, Escape, Backspace | 32, 13, 9, 27, 8 |
-| Home | 63268 |
+| Home, End | 63268, 63267 |
+| Page Up, Page Down | 63265, 63266 |
+| Insert | 63277 |
 | Left, Up, Right, Down | 63269, 63270, 63271, 63272 |
 | Delete (forward) | 63278 |
 
@@ -80,7 +82,7 @@ Because characters use ASCII, the file does not depend on your keyboard layout.
 
 ## Command IDs
 
-The IDs are in `data/export/reaper_actions.json`, matched by name to our 30 actions. They come from Reaper 7.86's own action list. Some examples:
+The IDs are in `data/export/reaper_actions.json`, matched by name to our actions. Every action with a Reaper key has one, and so does every Live function that Reaper has a command for, even without a default key. They come from Reaper 7.86's own action list. Some examples:
 
 | Action | ID | Reaper name |
 | --- | --- | --- |

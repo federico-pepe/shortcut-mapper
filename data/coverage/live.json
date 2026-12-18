@@ -1,0 +1,1125 @@
+{
+ "decisions": {
+  "43.1 Showing and Hiding Views|Close Window/Dialog": {
+   "action": "window.close_dialog"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Browser": {
+   "action": "view.toggle_browser",
+   "use": 0
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Clip View": {
+   "action": "view.toggle_clip_view"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Device View": {
+   "action": "view.toggle_device_view"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show In/Out": {
+   "action": "view.toggle_in_out"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Info View": {
+   "excluded": "shifted symbol (?); depends on the keyboard layout"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Mixer": {
+   "action": "view.toggle_mixer"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Overview": {
+   "action": "view.toggle_overview"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Sends": {
+   "action": "view.toggle_sends"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show Video Window": {
+   "action": "window.toggle_video"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show the Groove Pool": {
+   "action": "view.toggle_groove_pool"
+  },
+  "43.1 Showing and Hiding Views|Hide/Show the Learn View": {
+   "action": "view.toggle_learn_view"
+  },
+  "43.1 Showing and Hiding Views|Open the Settings": {
+   "action": "options.show_preferences"
+  },
+  "43.1 Showing and Hiding Views|Toggle Between Device/Clip View": {
+   "action": "view.toggle_device_clip",
+   "use": 0
+  },
+  "43.1 Showing and Hiding Views|Toggle Device and Clip View": {
+   "excluded": "mouse click on the view toggle"
+  },
+  "43.1 Showing and Hiding Views|Toggle Drum Rack/Last Selected Pad": {
+   "action": "device.toggle_drum_rack_pad"
+  },
+  "43.1 Showing and Hiding Views|Toggle Full Screen Mode": {
+   "action": "view.toggle_fullscreen"
+  },
+  "43.1 Showing and Hiding Views|Toggle Hot-Swap Mode": {
+   "action": "device.toggle_hot_swap"
+  },
+  "43.1 Showing and Hiding Views|Toggle Second Window": {
+   "action": "window.toggle_second_window"
+  },
+  "43.1 Showing and Hiding Views|Toggle Session/Arrangement View": {
+   "action": "view.toggle_session_arrangement"
+  },
+  "43.10 Clip View Editor View Modes|Switch Between Notes/Envelopes/MPE Tabs": {
+   "action": "view.switch_editor_tab",
+   "alias": true
+  },
+  "43.10 Clip View Editor View Modes|Switch Between Sample/Envelopes Tabs": {
+   "action": "view.switch_editor_tab",
+   "context": "clip_view"
+  },
+  "43.10 Clip View Editor View Modes|Switch to Envelopes Tab": {
+   "action": "view.show_envelopes_tab"
+  },
+  "43.10 Clip View Editor View Modes|Switch to MPE Tab": {
+   "action": "view.show_mpe_tab"
+  },
+  "43.10 Clip View Editor View Modes|Switch to Sample/Notes Tab": {
+   "action": "view.show_sample_notes_tab"
+  },
+  "43.11 Clip View Sample Editor|Delete Transient": {
+   "action": "transient.delete"
+  },
+  "43.11 Clip View Sample Editor|Delete Warp Marker": {
+   "action": "warp.delete_marker",
+   "context": "sample_editor"
+  },
+  "43.11 Clip View Sample Editor|Fit Content to View Height": {
+   "action": "view.fit_content_height"
+  },
+  "43.11 Clip View Sample Editor|Fit Content to View Width": {
+   "action": "view.fit_content_width"
+  },
+  "43.11 Clip View Sample Editor|Insert Transient": {
+   "action": "transient.insert"
+  },
+  "43.11 Clip View Sample Editor|Insert Warp Marker": {
+   "action": "warp.insert_marker"
+  },
+  "43.11 Clip View Sample Editor|Move Clip Region with Start Marker": {
+   "action": "clip.move_region_right",
+   "also": [
+    "clip.move_region_left"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.11 Clip View Sample Editor|Move Selected Warp Marker": {
+   "action": "warp.move_marker_right",
+   "also": [
+    "warp.move_marker_left"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "sample_editor"
+  },
+  "43.11 Clip View Sample Editor|Quantize": {
+   "action": "clip.quantize",
+   "reaper_command": 40316
+  },
+  "43.11 Clip View Sample Editor|Quantize Settings…": {
+   "action": "clip.quantize_settings"
+  },
+  "43.11 Clip View Sample Editor|Scroll Display to Follow Playback": {
+   "action": "view.toggle_follow",
+   "alias": true
+  },
+  "43.11 Clip View Sample Editor|Select Warp Marker": {
+   "action": "warp.select_marker_right",
+   "also": [
+    "warp.select_marker_left"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "sample_editor"
+  },
+  "43.11 Clip View Sample Editor|Zoom Back from Clip Selection": {
+   "action": "view.zoom_back"
+  },
+  "43.11 Clip View Sample Editor|Zoom to Clip Selection": {
+   "action": "view.zoom_to_clip_selection"
+  },
+  "43.12 Clip View MIDI Note Editor|Adjust Note Selection Chance": {
+   "action": "midi.chance_up",
+   "also": [
+    "midi.chance_down"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity": {
+   "action": "midi.velocity_up",
+   "also": [
+    "midi.velocity_down"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "midi_editor"
+  },
+  "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity Deviation": {
+   "action": "midi.velocity_deviation_up",
+   "also": [
+    "midi.velocity_deviation_down"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Apply Current MIDI Tool Settings": {
+   "action": "midi.apply_tool"
+  },
+  "43.12 Clip View MIDI Note Editor|Change Velocity from MIDI Note Editor": {
+   "excluded": "mouse drag"
+  },
+  "43.12 Clip View MIDI Note Editor|Chop Notes in Increments of 1": {
+   "excluded": "mouse drag"
+  },
+  "43.12 Clip View MIDI Note Editor|Chop Notes in Increments of 2": {
+   "excluded": "mouse drag"
+  },
+  "43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End": {
+   "action": "clip.split",
+   "alias": true,
+   "doubt": "chops or splits notes; same key as Split Clip"
+  },
+  "43.12 Clip View MIDI Note Editor|Copy Notes": {
+   "excluded": "mouse drag"
+  },
+  "43.12 Clip View MIDI Note Editor|Fit Content to View Height": {
+   "action": "view.fit_content_height",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Fit Content to View Width": {
+   "action": "view.fit_content_width",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Fit Notes to Time Range": {
+   "action": "midi.fit_notes_to_range"
+  },
+  "43.12 Clip View MIDI Note Editor|Group Notes (Play All)": {
+   "action": "midi.group_notes",
+   "context": "midi_editor"
+  },
+  "43.12 Clip View MIDI Note Editor|Highlight Scale": {
+   "action": "midi.highlight_scale"
+  },
+  "43.12 Clip View MIDI Note Editor|Invert Note Selection": {
+   "action": "midi.invert_selection"
+  },
+  "43.12 Clip View MIDI Note Editor|Join Notes": {
+   "action": "midi.join_notes",
+   "context": "midi_editor"
+  },
+  "43.12 Clip View MIDI Note Editor|Move Clip Region with Start Marker": {
+   "action": "clip.move_region_right",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning": {
+   "action": "transport.rewind",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Move Insert Marker to End": {
+   "action": "transport.go_to_end"
+  },
+  "43.12 Clip View MIDI Note Editor|Quantize": {
+   "action": "clip.quantize",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Quantize Settings…": {
+   "action": "clip.quantize_settings",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Scroll Display to Follow Playback": {
+   "action": "view.toggle_follow",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Scroll Editor Horizontally": {
+   "action": "editor.scroll_left",
+   "also": [
+    "editor.scroll_right"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically": {
+   "action": "editor.scroll_up",
+   "also": [
+    "editor.scroll_down"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically in Fine Increments": {
+   "action": "editor.scroll_up_fine",
+   "also": [
+    "editor.scroll_down_fine"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Select All Notes": {
+   "action": "edit.select_all",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Select Next/Previous Note": {
+   "action": "midi.select_next_note",
+   "also": [
+    "midi.select_previous_note"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Select Next/Previous Note in Same Key Track": {
+   "action": "midi.select_next_note_same_key",
+   "also": [
+    "midi.select_previous_note_same_key"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Set Note Selection Velocity": {
+   "excluded": "typing a number then Enter"
+  },
+  "43.12 Clip View MIDI Note Editor|Show/Hide MIDI Note Filters": {
+   "action": "midi.toggle_note_filters"
+  },
+  "43.12 Clip View MIDI Note Editor|Split Arrangement Clip Based on Time Selection": {
+   "action": "clip.split_at_time_selection",
+   "context": "arrangement"
+  },
+  "43.12 Clip View MIDI Note Editor|Split Notes at Exact Location": {
+   "excluded": "mouse click"
+  },
+  "43.12 Clip View MIDI Note Editor|Toggle Full-Size Clip View": {
+   "action": "view.toggle_full_size_clip_view"
+  },
+  "43.12 Clip View MIDI Note Editor|Ungroup Notes": {
+   "action": "midi.ungroup_notes",
+   "context": "midi_editor"
+  },
+  "43.12 Clip View MIDI Note Editor|Zoom Back from Clip Selection": {
+   "action": "view.zoom_back",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Zoom In/Out Horizontally": {
+   "action": "view.zoom_in",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Zoom to Clip Selection": {
+   "action": "view.zoom_to_clip_selection",
+   "alias": true
+  },
+  "43.13 Grid Snapping and Drawing|Bypass Snapping While Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.13 Grid Snapping and Drawing|Fixed/Zoom-Adaptive Grid": {
+   "action": "grid.toggle_fixed"
+  },
+  "43.13 Grid Snapping and Drawing|Narrow Grid": {
+   "action": "grid.narrow"
+  },
+  "43.13 Grid Snapping and Drawing|Snap to Grid": {
+   "action": "grid.toggle_snap"
+  },
+  "43.13 Grid Snapping and Drawing|Toggle Draw Mode (Pitch Lock Off)": {
+   "action": "edit.toggle_draw_mode"
+  },
+  "43.13 Grid Snapping and Drawing|Triplet Grid": {
+   "action": "grid.toggle_triplet"
+  },
+  "43.13 Grid Snapping and Drawing|Widen Grid": {
+   "action": "grid.widen"
+  },
+  "43.14 Global Quantization|1-Bar Quantization": {
+   "action": "quantize.bar"
+  },
+  "43.14 Global Quantization|Eighth-Note Quantization": {
+   "action": "quantize.eighth"
+  },
+  "43.14 Global Quantization|Quantization Off": {
+   "action": "quantize.off"
+  },
+  "43.14 Global Quantization|Quarter-Note Quantization": {
+   "action": "quantize.quarter"
+  },
+  "43.14 Global Quantization|Sixteenth-Note Quantization": {
+   "action": "quantize.sixteenth"
+  },
+  "43.15 Session View|Add/Remove Stop Button": {
+   "action": "session.toggle_stop_button",
+   "context": "session"
+  },
+  "43.15 Session View|Copy Clips": {
+   "excluded": "mouse drag"
+  },
+  "43.15 Session View|Create Follow Action Chain": {
+   "action": "session.create_follow_action_chain"
+  },
+  "43.15 Session View|Deactivate Selected Clip": {
+   "action": "clip.toggle_mute"
+  },
+  "43.15 Session View|Drop Browser Clips as a Scene": {
+   "excluded": "modifier held while dropping"
+  },
+  "43.15 Session View|Insert Captured Scene": {
+   "action": "session.insert_captured_scene",
+   "context": "session"
+  },
+  "43.15 Session View|Insert MIDI clip": {
+   "action": "session.insert_midi_clip"
+  },
+  "43.15 Session View|Insert Scene": {
+   "action": "session.insert_scene",
+   "context": "session"
+  },
+  "43.15 Session View|Jump to Highlighted Track Title Bar": {
+   "action": "focus.track_title_bar",
+   "context": "track_title_bar"
+  },
+  "43.15 Session View|Jump to the Current Scene from the Last Track": {
+   "action": "session.last_track",
+   "alias": true
+  },
+  "43.15 Session View|Jump to the First Track of the Current Scene": {
+   "action": "session.first_track",
+   "context": "session"
+  },
+  "43.15 Session View|Jump to the Last Track of the Current Scene": {
+   "action": "session.last_track",
+   "context": "session"
+  },
+  "43.15 Session View|Launch Selected Clip/Slot": {
+   "action": "session.launch_clip",
+   "context": "session"
+  },
+  "43.15 Session View|Move Nonadjacent Scenes Without Collapsing": {
+   "action": "session.move_scenes_up",
+   "also": [
+    "session.move_scenes_down"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "session"
+  },
+  "43.15 Session View|Move Selected Track Left/Right": {
+   "action": "track.move_left",
+   "also": [
+    "track.move_right"
+   ],
+   "context": "session"
+  },
+  "43.15 Session View|Move Up/Down Between Scenes (Eight at a Time)": {
+   "action": "session.scenes_page_up",
+   "also": [
+    "session.scenes_page_down"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "session"
+  },
+  "43.15 Session View|Move Up/Down Between Scenes (One at a Time)": {
+   "action": "session.scene_up",
+   "also": [
+    "session.scene_down"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "session_scenes"
+  },
+  "43.15 Session View|Record to Session View": {
+   "action": "transport.record_session"
+  },
+  "43.15 Session View|Select All Clips/Slots": {
+   "action": "edit.select_all",
+   "alias": true
+  },
+  "43.15 Session View|Select Neighboring Clip/Slot": {
+   "action": "session.select_left",
+   "also": [
+    "session.select_right",
+    "session.select_up",
+    "session.select_down"
+   ],
+   "doubt": "order follows the manual's key order",
+   "context": "session"
+  },
+  "43.15 Session View|Solo Selected Chain": {
+   "action": "track.solo",
+   "alias": true
+  },
+  "43.15 Session View|Stop Clips in Track with Slot Selection": {
+   "action": "session.stop_track_clips",
+   "context": "session"
+  },
+  "43.15 Session View|Toggle Follow Actions for Selected Clips": {
+   "action": "session.toggle_follow_actions"
+  },
+  "43.16 Arrangement View|Adjust Height of Selected Tracks/Clips": {
+   "action": "view.track_height_increase",
+   "also": [
+    "view.track_height_decrease"
+   ]
+  },
+  "43.16 Arrangement View|Adjust Loop Brace Length": {
+   "action": "loop.shorten",
+   "alias": true
+  },
+  "43.16 Arrangement View|Consolidate Selection into Clip": {
+   "action": "clip.consolidate",
+   "reaper_command": 41588
+  },
+  "43.16 Arrangement View|Copy Time": {
+   "action": "edit.copy_in_time_selection"
+  },
+  "43.16 Arrangement View|Create Fade/Crossfade": {
+   "action": "clip.create_fade"
+  },
+  "43.16 Arrangement View|Crop Selected Clips": {
+   "action": "clip.crop",
+   "reaper_command": 40508
+  },
+  "43.16 Arrangement View|Cut Time": {
+   "action": "edit.cut_in_time_selection"
+  },
+  "43.16 Arrangement View|Deactivate Selection": {
+   "action": "clip.toggle_mute",
+   "alias": true
+  },
+  "43.16 Arrangement View|Delete Fades/Crossfades in Selected Clip(s)": {
+   "action": "clip.delete_fades"
+  },
+  "43.16 Arrangement View|Delete Time": {
+   "action": "time.delete",
+   "reaper_command": 40201,
+   "context": "arrangement"
+  },
+  "43.16 Arrangement View|Duplicate Time": {
+   "action": "clip.duplicate_selected_area"
+  },
+  "43.16 Arrangement View|Fold/Unfold Selected Tracks": {
+   "action": "track.fold_toggle"
+  },
+  "43.16 Arrangement View|Insert Silence": {
+   "action": "time.insert_silence",
+   "reaper_command": 40200,
+   "context": "arrangement"
+  },
+  "43.16 Arrangement View|Jump to Highlighted Track Title Bar": {
+   "action": "focus.track_title_bar",
+   "alias": true
+  },
+  "43.16 Arrangement View|Momentarily Toggle Fade Handles": {
+   "action": "automation.toggle_fade_controls",
+   "alias": true
+  },
+  "43.16 Arrangement View|Move Focus to Mixer": {
+   "action": "focus.mixer"
+  },
+  "43.16 Arrangement View|Move Insert Marker to Playhead Position": {
+   "action": "transport.move_insert_marker_to_playhead"
+  },
+  "43.16 Arrangement View|Nudge Selection Left/Right": {
+   "action": "selection.nudge_right",
+   "also": [
+    "selection.nudge_left"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "arrangement"
+  },
+  "43.16 Arrangement View|Optimize Arrangement Height": {
+   "action": "view.fit_content_height",
+   "alias": true
+  },
+  "43.16 Arrangement View|Optimize Arrangement Width": {
+   "action": "view.fit_content_width",
+   "alias": true
+  },
+  "43.16 Arrangement View|Paste Time": {
+   "action": "clip.insert_time_and_paste"
+  },
+  "43.16 Arrangement View|Play from Insert Marker in Selected Clip": {
+   "action": "transport.play_from_insert_marker"
+  },
+  "43.16 Arrangement View|Resize Clip When Insert Marker is at Clip Edge": {
+   "excluded": "unclear key text in the manual (Enter then arrows)"
+  },
+  "43.16 Arrangement View|Reverse Audio Clip Selection": {
+   "action": "clip.reverse"
+  },
+  "43.16 Arrangement View|Scroll Display Left/Right of Selection": {
+   "excluded": "mouse drag"
+  },
+  "43.16 Arrangement View|Scroll Display to Follow Playback": {
+   "action": "view.toggle_follow",
+   "alias": true
+  },
+  "43.16 Arrangement View|Select Loop Brace Contents": {
+   "action": "loop.select_material",
+   "alias": true
+  },
+  "43.16 Arrangement View|Select Time Within Clip": {
+   "excluded": "mouse drag"
+  },
+  "43.16 Arrangement View|Slide Waveform": {
+   "excluded": "mouse drag"
+  },
+  "43.16 Arrangement View|Split Clip at Selection": {
+   "action": "clip.split"
+  },
+  "43.16 Arrangement View|Stretch Warped Clip": {
+   "excluded": "mouse drag"
+  },
+  "43.16 Arrangement View|Toggle Loop Brace": {
+   "action": "transport.loop_toggle"
+  },
+  "43.16 Arrangement View|Unfold All Tracks": {
+   "action": "track.unfold_all"
+  },
+  "43.16 Arrangement View|Zoom Back from Arrangement Time Selection": {
+   "action": "view.zoom_back",
+   "alias": true
+  },
+  "43.16 Arrangement View|Zoom to Arrangement Time Selection": {
+   "action": "view.zoom_to_clip_selection",
+   "alias": true
+  },
+  "43.17 Comping|Add Selected Take Lane Area to Main Track Lane": {
+   "action": "take.add_area_to_main_lane",
+   "context": "comping"
+  },
+  "43.17 Comping|Add Take Lane": {
+   "action": "take.add_lane",
+   "reaper_command": 42647
+  },
+  "43.17 Comping|Audition Selected Take Lane": {
+   "action": "take.audition_lane"
+  },
+  "43.17 Comping|Duplicate Selected Take Lane": {
+   "action": "take.duplicate_lane",
+   "context": "comping"
+  },
+  "43.17 Comping|Replace Main Take Clip with Next/Previous Take": {
+   "action": "take.replace_main_next",
+   "also": [
+    "take.replace_main_previous"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "comping"
+  },
+  "43.17 Comping|Show Take Lanes": {
+   "action": "comping.show_take_lanes",
+   "doubt": "per-track take lanes; Reaper's Show all takes is a global option, so kept apart"
+  },
+  "43.18 Bounce to Audio|Bounce to New Track": {
+   "action": "track.bounce_to_new_track",
+   "reaper_command": 40788
+  },
+  "43.18 Bounce to Audio|Paste Bounced Audio": {
+   "action": "edit.paste_bounced_audio",
+   "context": "arrangement"
+  },
+  "43.19 Commands for Tracks|Add Device from Browser": {
+   "action": "browser.load_selected_device",
+   "alias": true
+  },
+  "43.19 Commands for Tracks|Arm Selected Tracks": {
+   "action": "track.arm",
+   "reaper_command": 9
+  },
+  "43.19 Commands for Tracks|Collapse/Expand Grouped Tracks": {
+   "action": "track.fold_toggle",
+   "alias": true
+  },
+  "43.19 Commands for Tracks|Deactivate Selected Track": {
+   "action": "track.mute",
+   "reaper_command": 6,
+   "doubt": "same Live function as Deactivate Selected Clip (key 0); the clip action holds the global key, this one is scoped",
+   "context": "tracks"
+  },
+  "43.19 Commands for Tracks|Delete Track from Track Title Bar": {
+   "action": "track.delete",
+   "reaper_command": 40005,
+   "doubt": "correction: was marked unsupported",
+   "context": "track_title_bar"
+  },
+  "43.19 Commands for Tracks|Freeze/Unfreeze Tracks": {
+   "action": "track.freeze",
+   "reaper_command": 41223
+  },
+  "43.19 Commands for Tracks|Go to Next Track When Renaming": {
+   "action": "edit.rename_next",
+   "alias": true
+  },
+  "43.19 Commands for Tracks|Group Selected Tracks": {
+   "action": "track.group",
+   "context": "tracks"
+  },
+  "43.19 Commands for Tracks|Hide Grouped Tracks": {
+   "action": "track.hide_grouped"
+  },
+  "43.19 Commands for Tracks|Hide/Show Return Tracks": {
+   "action": "view.toggle_return_tracks"
+  },
+  "43.19 Commands for Tracks|Insert Audio Track": {
+   "action": "track.new_audio"
+  },
+  "43.19 Commands for Tracks|Insert MIDI Track": {
+   "action": "track.new_midi",
+   "reaper_command": 40701
+  },
+  "43.19 Commands for Tracks|Insert Return Track": {
+   "action": "track.new_return"
+  },
+  "43.19 Commands for Tracks|Move Nonadjacent Tracks Without Collapsing": {
+   "action": "track.move_nonadjacent_left",
+   "also": [
+    "track.move_nonadjacent_right",
+    "track.move_nonadjacent_up",
+    "track.move_nonadjacent_down"
+   ],
+   "doubt": "order follows the manual's key order",
+   "context": "tracks"
+  },
+  "43.19 Commands for Tracks|Rename Selected Track": {
+   "action": "edit.rename",
+   "alias": true
+  },
+  "43.19 Commands for Tracks|Show Grouped Tracks": {
+   "action": "track.show_grouped"
+  },
+  "43.19 Commands for Tracks|Solo Selected Tracks": {
+   "action": "track.solo",
+   "reaper_command": 7
+  },
+  "43.19 Commands for Tracks|Ungroup Tracks": {
+   "action": "track.ungroup",
+   "context": "tracks"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Arrangement View": {
+   "action": "focus.arrangement_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Browser": {
+   "action": "focus.browser"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Clip Panels": {
+   "action": "focus.clip_panels"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Clip View": {
+   "action": "focus.clip_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Control Bar": {
+   "action": "focus.control_bar"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Device View": {
+   "action": "focus.device_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Groove Pool": {
+   "action": "focus.groove_pool"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Learn View": {
+   "action": "focus.learn_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Selected Clip Panel": {
+   "action": "focus.selected_clip_panel"
+  },
+  "43.2 Keyboard Focus and Navigation|Move Focus to the Session View": {
+   "action": "focus.session_view"
+  },
+  "43.2 Keyboard Focus and Navigation|Move to Next Focusable Control": {
+   "action": "focus.next_control",
+   "context": "navigation",
+   "doubt": "Tab also toggles Session/Arrangement View"
+  },
+  "43.2 Keyboard Focus and Navigation|Move to Next Neighbor of Current Control": {
+   "action": "focus.next_neighbor"
+  },
+  "43.2 Keyboard Focus and Navigation|Move to Previous Focusable Control": {
+   "action": "focus.previous_control",
+   "context": "navigation",
+   "doubt": "Shift+Tab also toggles Device/Clip View"
+  },
+  "43.2 Keyboard Focus and Navigation|Move to Previous Neighbor of Current Control": {
+   "action": "focus.previous_neighbor"
+  },
+  "43.20 Transport|Activate/Deactivate Track 1…8": {
+   "excluded": "range of function keys, one per track"
+  },
+  "43.20 Transport|Arm Recording in Arrangement View": {
+   "action": "transport.arm_arrangement_recording"
+  },
+  "43.20 Transport|Back to Arrangement": {
+   "action": "view.back_to_arrangement"
+  },
+  "43.20 Transport|Continue Play from Stop Point": {
+   "action": "transport.continue_play",
+   "doubt": "Reaper's Play/pause is not the same: kept apart"
+  },
+  "43.20 Transport|Move Insert Marker to Beginning": {
+   "action": "transport.rewind"
+  },
+  "43.20 Transport|Play Arrangement View Selection": {
+   "action": "transport.play_stop",
+   "alias": true
+  },
+  "43.20 Transport|Play from Start Marker/Stop": {
+   "action": "transport.play_stop"
+  },
+  "43.20 Transport|Record": {
+   "action": "transport.record"
+  },
+  "43.20 Transport|Record to Session View": {
+   "action": "transport.record_session",
+   "alias": true
+  },
+  "43.20 Transport|Stop Playback at End of Selection": {
+   "action": "transport.play_from_insert_marker",
+   "alias": true
+  },
+  "43.20 Transport|Toggle Metronome": {
+   "action": "transport.metronome_toggle",
+   "reaper_command": 40364
+  },
+  "43.21 Audio Engine|Turn Audio Engine On/Off": {
+   "action": "audio.toggle_engine"
+  },
+  "43.22 Browser|Assign Color(s) to Selected Browser Item(s)": {
+   "excluded": "range of digit keys, one per colour"
+  },
+  "43.22 Browser|Browser History Back": {
+   "action": "browser.history_back"
+  },
+  "43.22 Browser|Browser History Forward": {
+   "action": "browser.history_forward"
+  },
+  "43.22 Browser|Close/Open Folders": {
+   "action": "browser.open_folder",
+   "also": [
+    "browser.close_folder"
+   ],
+   "context": "browser",
+   "doubt": "pair order follows the key order (right opens, left closes)"
+  },
+  "43.22 Browser|Hide/Show Browser": {
+   "action": "view.toggle_browser",
+   "alias": true
+  },
+  "43.22 Browser|Hide/Show Filter View": {
+   "action": "view.toggle_filter_view"
+  },
+  "43.22 Browser|Hide/Show Tag Editor": {
+   "action": "view.toggle_tag_editor",
+   "context": "browser"
+  },
+  "43.22 Browser|Jump to Search Results": {
+   "action": "browser.jump_to_results",
+   "use": 0,
+   "context": "browser_search"
+  },
+  "43.22 Browser|Load Selected Item from Browser": {
+   "action": "browser.load_selected_device",
+   "alias": true
+  },
+  "43.22 Browser|Preview Selected File": {
+   "action": "browser.preview_file",
+   "use": 0,
+   "context": "browser"
+  },
+  "43.22 Browser|Reset Assigned Color(s) for Selected Browser Item(s)": {
+   "action": "browser.reset_colors",
+   "context": "browser"
+  },
+  "43.22 Browser|Scroll Down/Up": {
+   "action": "browser.move_up",
+   "also": [
+    "browser.move_down"
+   ],
+   "context": "browser",
+   "doubt": "pair order follows the manual's key order (up, down)"
+  },
+  "43.22 Browser|Search in Browser": {
+   "action": "browser.search"
+  },
+  "43.22 Browser|Show Similar Files Using Similarity Search": {
+   "action": "browser.show_similar",
+   "context": "browser"
+  },
+  "43.23 Similar Sample Swapping|Return to Reference": {
+   "action": "sample.return_to_reference",
+   "context": "similar_swap"
+  },
+  "43.23 Similar Sample Swapping|Save as Similarity Reference": {
+   "action": "sample.save_reference",
+   "context": "similar_swap"
+  },
+  "43.23 Similar Sample Swapping|Swap to Next Similar Sample": {
+   "action": "sample.swap_next",
+   "context": "similar_swap"
+  },
+  "43.23 Similar Sample Swapping|Swap to Previous Similar Sample": {
+   "action": "sample.swap_previous",
+   "context": "similar_swap"
+  },
+  "43.23 Similar Sample Swapping|Temporarily Toggle Similar Sample Swap Controls in Drum Racks": {
+   "excluded": "modifier held"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Adjust Computer MIDI Keyboard Incoming Note Velocity Up/Down": {
+   "excluded": "typing keys: would hijack typing in other DAWs"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Adjust Computer MIDI Keyboard Octave Range Up/Down": {
+   "excluded": "typing keys: would hijack typing in other DAWs"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Computer MIDI Keyboard": {
+   "excluded": "typing key: would hijack typing in other DAWs"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Toggle Key Map Mode": {
+   "action": "mode.toggle_key_map"
+  },
+  "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Toggle MIDI Map Mode": {
+   "action": "mode.toggle_midi_map"
+  },
+  "43.3 Working with Sets and the Program|Export Audio/Video": {
+   "action": "file.render"
+  },
+  "43.3 Working with Sets and the Program|Export MIDI File": {
+   "excluded": "the manual lists Cmd+Shift+E, but it does nothing in the user's Live 12 (manual is outdated, checked by the user 2026-12-18)"
+  },
+  "43.3 Working with Sets and the Program|Hide Live": {
+   "action": "window.minimize",
+   "doubt": "Live hides the app; Reaper minimizes it"
+  },
+  "43.3 Working with Sets and the Program|New Live Set": {
+   "action": "file.new"
+  },
+  "43.3 Working with Sets and the Program|Open Live Set": {
+   "action": "file.open"
+  },
+  "43.3 Working with Sets and the Program|Quit Live": {
+   "action": "file.quit_app"
+  },
+  "43.3 Working with Sets and the Program|Save Live Set": {
+   "action": "file.save"
+  },
+  "43.3 Working with Sets and the Program|Save Live Set As…": {
+   "action": "file.save_as"
+  },
+  "43.4 Working with Devices and Plug-Ins|Activate/Deactivate All Devices in Group": {
+   "excluded": "mouse click"
+  },
+  "43.4 Working with Devices and Plug-Ins|Add Device(s) to Selection": {
+   "excluded": "mouse click"
+  },
+  "43.4 Working with Devices and Plug-Ins|Compare A/B: Switch Device State": {
+   "action": "device.compare_ab"
+  },
+  "43.4 Working with Devices and Plug-Ins|Group Devices": {
+   "action": "device.group"
+  },
+  "43.4 Working with Devices and Plug-Ins|Hide/Show Open Plug-In Windows": {
+   "action": "window.toggle_plugin_windows",
+   "doubt": "Reaper's nearest default is \"Toggle show all floating windows\" (view.toggle_floating_windows); kept apart"
+  },
+  "43.4 Working with Devices and Plug-Ins|Hot-Swap Selected Device": {
+   "action": "device.toggle_hot_swap",
+   "alias": true
+  },
+  "43.4 Working with Devices and Plug-Ins|Load Selected Device from Browser": {
+   "action": "browser.load_selected_device"
+  },
+  "43.4 Working with Devices and Plug-Ins|Open Multiple Windows with Show/Hide Plug-In Window Button": {
+   "excluded": "modifier held while clicking"
+  },
+  "43.4 Working with Devices and Plug-Ins|Reset Parameter Value": {
+   "action": "device.reset_parameter",
+   "context": "devices",
+   "doubt": "Backspace also deletes (edit/clip delete)"
+  },
+  "43.4 Working with Devices and Plug-Ins|See List of Devices on a Track": {
+   "excluded": "mouse click"
+  },
+  "43.4 Working with Devices and Plug-Ins|Ungroup Devices": {
+   "action": "device.ungroup"
+  },
+  "43.5 Editing|Clips and Slots Across All Tracks": {
+   "excluded": "modifier held"
+  },
+  "43.5 Editing|Copy": {
+   "action": "edit.copy"
+  },
+  "43.5 Editing|Cut": {
+   "action": "edit.cut"
+  },
+  "43.5 Editing|Delete": {
+   "action": "clip.delete"
+  },
+  "43.5 Editing|Duplicate": {
+   "action": "clip.duplicate"
+  },
+  "43.5 Editing|Ignore Grid Quantization When Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.5 Editing|Move to Next Track/Scene When Renaming": {
+   "action": "edit.rename_next",
+   "context": "rename",
+   "doubt": "Tab is also used for view toggling"
+  },
+  "43.5 Editing|Paste": {
+   "action": "edit.paste"
+  },
+  "43.5 Editing|Redo": {
+   "action": "edit.redo"
+  },
+  "43.5 Editing|Rename": {
+   "action": "edit.rename",
+   "doubt": "Reaper's rename command renames only the last touched track, Live renames the selection: no Reaper command bound"
+  },
+  "43.5 Editing|Select All": {
+   "action": "edit.select_all"
+  },
+  "43.5 Editing|Select Multiple Items": {
+   "excluded": "mouse click"
+  },
+  "43.5 Editing|Select Multiple Items by First and Last Item": {
+   "excluded": "mouse click"
+  },
+  "43.5 Editing|The Selected Part of the Envelope": {
+   "excluded": "modifier held"
+  },
+  "43.5 Editing|Time Across All Tracks": {
+   "excluded": "modifier held"
+  },
+  "43.5 Editing|Undo": {
+   "action": "edit.undo"
+  },
+  "43.6 Adjusting Values|Cancel Value Entry": {
+   "action": "value.cancel_entry",
+   "context": "value_entry"
+  },
+  "43.6 Adjusting Values|Confirm Value Entry": {
+   "action": "value.confirm_entry",
+   "context": "value_entry"
+  },
+  "43.6 Adjusting Values|Decrement/Increment": {
+   "action": "value.increment",
+   "also": [
+    "value.decrement"
+   ],
+   "doubt": "pair order follows the manual's key order (up, down)"
+  },
+  "43.6 Adjusting Values|Decrement/Increment in Octaves or Fine Adjustments": {
+   "action": "value.increment_fine",
+   "also": [
+    "value.decrement_fine"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.6 Adjusting Values|Finer Resolution When Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.6 Adjusting Values|Go to Next Field (Bar/Beat/16th)": {
+   "action": "value.next_field",
+   "also": [
+    "value.previous_field"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.6 Adjusting Values|Return to Default": {
+   "action": "device.reset_parameter",
+   "alias": true
+  },
+  "43.6 Adjusting Values|Type In Value": {
+   "excluded": "range of digit keys (0 to 9) for typing a number"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Create Curved Automation Segment": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Delete Selected Breakpoint Envelope": {
+   "action": "automation.delete_envelope"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Finer Resolution When Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Ignore Grid Quantization When Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Momentarily Toggle Fade Controls": {
+   "action": "automation.toggle_fade_controls"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Toggle Automation Mode": {
+   "action": "automation.toggle_mode"
+  },
+  "43.8 Loop Brace and Start/End Markers|Halve/Double Loop Length": {
+   "action": "loop.length_halve",
+   "also": [
+    "loop.length_double"
+   ],
+   "doubt": "pair order follows the manual's key order (cmd+up, cmd+down)"
+  },
+  "43.8 Loop Brace and Start/End Markers|Move End Marker to Position": {
+   "excluded": "mouse click"
+  },
+  "43.8 Loop Brace and Start/End Markers|Move Loop by Loop Length": {
+   "action": "loop.move_up",
+   "also": [
+    "loop.move_down"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "loop_brace"
+  },
+  "43.8 Loop Brace and Start/End Markers|Move Start Marker to Position": {
+   "excluded": "mouse click"
+  },
+  "43.8 Loop Brace and Start/End Markers|Nudge Loop Brace Left/Right": {
+   "action": "loop.nudge_right",
+   "also": [
+    "loop.nudge_left"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.8 Loop Brace and Start/End Markers|Select Material in Loop": {
+   "action": "loop.select_material"
+  },
+  "43.8 Loop Brace and Start/End Markers|Set End Marker": {
+   "action": "arrangement.set_end_marker"
+  },
+  "43.8 Loop Brace and Start/End Markers|Set Loop Brace End": {
+   "action": "loop.set_end",
+   "reaper_command": 40223
+  },
+  "43.8 Loop Brace and Start/End Markers|Set Loop Brace Start": {
+   "action": "loop.set_start",
+   "reaper_command": 40222
+  },
+  "43.8 Loop Brace and Start/End Markers|Set Start Marker": {
+   "action": "arrangement.set_start_marker"
+  },
+  "43.8 Loop Brace and Start/End Markers|Shorten/Lengthen Loop": {
+   "action": "loop.shorten",
+   "also": [
+    "loop.lengthen"
+   ],
+   "doubt": "pair order follows the manual's key order (cmd+right, cmd+left)"
+  },
+  "43.9 Zooming, Display and Selections|Add Adjacent Clips/Tracks/Scenes to Multi-Selection": {
+   "excluded": "mouse click"
+  },
+  "43.9 Zooming, Display and Selections|Add Items to a Selection": {
+   "excluded": "mouse click"
+  },
+  "43.9 Zooming, Display and Selections|Add Nonadjacent Clips/Tracks/Scenes to a Multi-Selection": {
+   "excluded": "mouse click"
+  },
+  "43.9 Zooming, Display and Selections|Pan Left/Right of Selection": {
+   "excluded": "modifiers held while dragging"
+  },
+  "43.9 Zooming, Display and Selections|Scroll Display to Follow Playback": {
+   "action": "view.toggle_follow",
+   "reaper_command": 40036
+  },
+  "43.9 Zooming, Display and Selections|Scroll Left/Right": {
+   "excluded": "mouse scroll"
+  },
+  "43.9 Zooming, Display and Selections|Zoom In Time Ruler": {
+   "action": "view.zoom_in",
+   "alias": true
+  },
+  "43.9 Zooming, Display and Selections|Zoom In Window": {
+   "action": "view.zoom_in",
+   "use": 0
+  },
+  "43.9 Zooming, Display and Selections|Zoom Out Time Ruler": {
+   "action": "view.zoom_out",
+   "alias": true
+  },
+  "43.9 Zooming, Display and Selections|Zoom Out Window": {
+   "action": "view.zoom_out",
+   "use": 0
+  }
+ }
+}

@@ -15,8 +15,12 @@ fn bundled_presets_load_and_cover_vocab() {
         let p = Preset::load(json, &vocab).unwrap_or_else(|e| panic!("{daw}: {e}"));
         assert_eq!(p.daw, daw);
         assert_eq!(p.platform, "macos");
-        for def in vocab.all() {
-            assert!(p.actions.contains_key(&def.id), "{daw} is missing {}", def.id);
+        // Live and Reaper must list every action. Logic is a partial preset: an action it does not
+        // list resolves to `Unavailable`.
+        if daw != "logic-pro" {
+            for def in vocab.all() {
+                assert!(p.actions.contains_key(&def.id), "{daw} is missing {}", def.id);
+            }
         }
     }
 }

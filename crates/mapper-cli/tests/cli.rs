@@ -51,12 +51,15 @@ fn validate_rejects_bad_preset_with_path() {
 }
 
 #[test]
-fn list_actions_prints_30_ids() {
+fn list_actions_prints_every_vocabulary_id() {
     let out = cli(&["list-actions"]);
     assert!(out.status.success());
     let s = text(&out.stdout);
-    assert_eq!(s.lines().count(), 30);
+    let vocab = mapper_core::actions::ActionVocab::bundled();
+    assert_eq!(s.lines().count(), vocab.all().count());
+    assert!(s.lines().count() >= 30);
     assert!(s.lines().any(|l| l == "transport.play_stop"));
+    assert!(s.lines().any(|l| l == "view.toggle_mixer"));
 }
 
 #[test]
@@ -96,7 +99,7 @@ fn export_reaper_writes_key_lines_for_the_user_map() {
     let out = cli(&["export", "reaper", "--usermap", usermap.to_str().unwrap(), "--out", out_path.to_str().unwrap()]);
     assert!(out.status.success(), "{}", text(&out.stderr));
     let file = std::fs::read_to_string(&out_path).unwrap();
-    assert!(file.lines().any(|l| l == "KEY 13 69 40012 0"), "{file}"); // cmd+shift+e -> split
+    assert!(file.lines().any(|l| l == "KEY 37 69 40012 0"), "{file}"); // ctrl+shift+e -> split
     assert!(file.lines().all(|l| l.starts_with("KEY ")));
     assert!(text(&out.stdout).contains("export_test.ReaperKeyMap"));
 }
@@ -106,4 +109,19 @@ fn export_with_missing_usermap_prints_actionable_error() {
     let out = cli(&["export", "reaper", "--usermap", "/nonexistent/usermap.json", "--out", "/tmp/x"]);
     assert_eq!(out.status.code(), Some(1));
     assert!(text(&out.stderr).contains("/nonexistent/usermap.json"));
+}
+
+#[test]
+fn export_summarises_skipped_actions_and_lists_them_with_verbose() {
+    let usermap = root().join("examples/usermap.json");
+    let out_path = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("export_verbose.ReaperKeyMap");
+    let quiet = cli(&["export", "reaper", "--usermap", usermap.to_str().unwrap(), "--out", out_path.to_str().unwrap()]);
+    assert!(quiet.status.success());
+    let err = text(&quiet.stderr);
+    assert_eq!(err.lines().count(), 1, "one summary line, got: {err}");
+    assert!(err.contains("skipped") && err.contains("--verbose"), "{err}");
+    let loud = cli(&["export", "reaper", "--usermap", usermap.to_str().unwrap(), "--out", out_path.to_str().unwrap(), "--verbose"]);
+    let err = text(&loud.stderr);
+    assert!(err.lines().count() > 10, "{err}");
+    assert!(err.lines().any(|l| l.starts_with("skipped audio.toggle_engine: ")), "{err}");
 }

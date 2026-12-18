@@ -1,0 +1,2882 @@
+{
+ "source": "https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/ (Mac column)",
+ "taken": "2026-12-18",
+ "rows": [
+  {
+   "key": "43.1 Showing and Hiding Views|Toggle Full Screen Mode",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Toggle Full Screen Mode",
+   "mac_text": "Ctrl Cmd F",
+   "kind": "keys",
+   "chords": [
+    "ctrl+cmd+f"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Toggle Second Window",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Toggle Second Window",
+   "mac_text": "Cmd Shift W",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+w"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Toggle Session/Arrangement View",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Toggle Session/Arrangement View",
+   "mac_text": "Tab",
+   "kind": "keys",
+   "chords": [
+    "tab"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Toggle Between Device/Clip View",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Toggle Between Device/Clip View",
+   "mac_text": "Shift Tab or F12",
+   "kind": "keys",
+   "chords": [
+    "shift+tab",
+    "f12"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Toggle Device and Clip View",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Toggle Device and Clip View",
+   "mac_text": "Option click view toggle",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Toggle Hot-Swap Mode",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Toggle Hot-Swap Mode",
+   "mac_text": "Q",
+   "kind": "keys",
+   "chords": [
+    "q"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Toggle Drum Rack/Last Selected Pad",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Toggle Drum Rack/Last Selected Pad",
+   "mac_text": "D",
+   "kind": "keys",
+   "chords": [
+    "d"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show Info View",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show Info View",
+   "mac_text": "Shift ?",
+   "kind": "other",
+   "chords": []
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show Video Window",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show Video Window",
+   "mac_text": "Cmd Option V",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+v"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show Browser",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show Browser",
+   "mac_text": "Cmd Option B or Cmd Option 5",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+b",
+    "cmd+alt+5"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show Overview",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show Overview",
+   "mac_text": "Cmd Option O",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+o"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show In/Out",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show In/Out",
+   "mac_text": "Cmd Option I",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+i"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show Sends",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show Sends",
+   "mac_text": "Cmd Option S",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+s"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show Mixer",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show Mixer",
+   "mac_text": "Cmd Option M",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+m"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show Clip View",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show Clip View",
+   "mac_text": "Cmd Option 3",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+3"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show Device View",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show Device View",
+   "mac_text": "Cmd Option 4",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+4"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show the Groove Pool",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show the Groove Pool",
+   "mac_text": "Cmd Option 6",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+6"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Hide/Show the Learn View",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Hide/Show the Learn View",
+   "mac_text": "Cmd Option 7",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+7"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Open the Settings",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Open the Settings",
+   "mac_text": "Cmd ,",
+   "kind": "keys",
+   "chords": [
+    "cmd+comma"
+   ]
+  },
+  {
+   "key": "43.1 Showing and Hiding Views|Close Window/Dialog",
+   "section": "43.1 Showing and Hiding Views",
+   "function": "Close Window/Dialog",
+   "mac_text": "Esc",
+   "kind": "keys",
+   "chords": [
+    "escape"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Control Bar",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Control Bar",
+   "mac_text": "Option 0",
+   "kind": "keys",
+   "chords": [
+    "alt+0"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Session View",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Session View",
+   "mac_text": "Option 1",
+   "kind": "keys",
+   "chords": [
+    "alt+1"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Arrangement View",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Arrangement View",
+   "mac_text": "Option 2",
+   "kind": "keys",
+   "chords": [
+    "alt+2"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Clip View",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Clip View",
+   "mac_text": "Option 3",
+   "kind": "keys",
+   "chords": [
+    "alt+3"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Device View",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Device View",
+   "mac_text": "Option 4",
+   "kind": "keys",
+   "chords": [
+    "alt+4"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Browser",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Browser",
+   "mac_text": "Option 5",
+   "kind": "keys",
+   "chords": [
+    "alt+5"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Groove Pool",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Groove Pool",
+   "mac_text": "Option 6",
+   "kind": "keys",
+   "chords": [
+    "alt+6"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Learn View",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Learn View",
+   "mac_text": "Option 7",
+   "kind": "keys",
+   "chords": [
+    "alt+7"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Selected Clip Panel",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Selected Clip Panel",
+   "mac_text": "Option 8",
+   "kind": "keys",
+   "chords": [
+    "alt+8"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move Focus to the Clip Panels",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move Focus to the Clip Panels",
+   "mac_text": "Option Shift P",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+p"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move to Next Focusable Control",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move to Next Focusable Control",
+   "mac_text": "Tab",
+   "kind": "keys",
+   "chords": [
+    "tab"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move to Previous Focusable Control",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move to Previous Focusable Control",
+   "mac_text": "Shift Tab",
+   "kind": "keys",
+   "chords": [
+    "shift+tab"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move to Next Neighbor of Current Control",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move to Next Neighbor of Current Control",
+   "mac_text": "Option Tab",
+   "kind": "keys",
+   "chords": [
+    "alt+tab"
+   ]
+  },
+  {
+   "key": "43.2 Keyboard Focus and Navigation|Move to Previous Neighbor of Current Control",
+   "section": "43.2 Keyboard Focus and Navigation",
+   "function": "Move to Previous Neighbor of Current Control",
+   "mac_text": "Option Shift Tab",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+tab"
+   ]
+  },
+  {
+   "key": "43.3 Working with Sets and the Program|New Live Set",
+   "section": "43.3 Working with Sets and the Program",
+   "function": "New Live Set",
+   "mac_text": "Cmd N",
+   "kind": "keys",
+   "chords": [
+    "cmd+n"
+   ]
+  },
+  {
+   "key": "43.3 Working with Sets and the Program|Open Live Set",
+   "section": "43.3 Working with Sets and the Program",
+   "function": "Open Live Set",
+   "mac_text": "Cmd O",
+   "kind": "keys",
+   "chords": [
+    "cmd+o"
+   ]
+  },
+  {
+   "key": "43.3 Working with Sets and the Program|Save Live Set",
+   "section": "43.3 Working with Sets and the Program",
+   "function": "Save Live Set",
+   "mac_text": "Cmd S",
+   "kind": "keys",
+   "chords": [
+    "cmd+s"
+   ]
+  },
+  {
+   "key": "43.3 Working with Sets and the Program|Save Live Set As…",
+   "section": "43.3 Working with Sets and the Program",
+   "function": "Save Live Set As…",
+   "mac_text": "Cmd Shift S",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+s"
+   ]
+  },
+  {
+   "key": "43.3 Working with Sets and the Program|Quit Live",
+   "section": "43.3 Working with Sets and the Program",
+   "function": "Quit Live",
+   "mac_text": "Cmd Q",
+   "kind": "keys",
+   "chords": [
+    "cmd+q"
+   ]
+  },
+  {
+   "key": "43.3 Working with Sets and the Program|Hide Live",
+   "section": "43.3 Working with Sets and the Program",
+   "function": "Hide Live",
+   "mac_text": "Cmd H",
+   "kind": "keys",
+   "chords": [
+    "cmd+h"
+   ]
+  },
+  {
+   "key": "43.3 Working with Sets and the Program|Export Audio/Video",
+   "section": "43.3 Working with Sets and the Program",
+   "function": "Export Audio/Video",
+   "mac_text": "Cmd Shift R",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+r"
+   ]
+  },
+  {
+   "key": "43.3 Working with Sets and the Program|Export MIDI File",
+   "section": "43.3 Working with Sets and the Program",
+   "function": "Export MIDI File",
+   "mac_text": "Cmd Shift E",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+e"
+   ]
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Group Devices",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Group Devices",
+   "mac_text": "Cmd G",
+   "kind": "keys",
+   "chords": [
+    "cmd+g"
+   ]
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Ungroup Devices",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Ungroup Devices",
+   "mac_text": "Cmd Shift G",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+g"
+   ]
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Activate/Deactivate All Devices in Group",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Activate/Deactivate All Devices in Group",
+   "mac_text": "Hold Option and click on device activator",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Add Device(s) to Selection",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Add Device(s) to Selection",
+   "mac_text": "Shift click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|See List of Devices on a Track",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "See List of Devices on a Track",
+   "mac_text": "right-click on Device View selector",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Reset Parameter Value",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Reset Parameter Value",
+   "mac_text": "Delete or double-click",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Load Selected Device from Browser",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Load Selected Device from Browser",
+   "mac_text": "Enter",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Hot-Swap Selected Device",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Hot-Swap Selected Device",
+   "mac_text": "Q",
+   "kind": "keys",
+   "chords": [
+    "q"
+   ]
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Hide/Show Open Plug-In Windows",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Hide/Show Open Plug-In Windows",
+   "mac_text": "Cmd Option P",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+p"
+   ]
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Open Multiple Windows with Show/Hide Plug-In Window Button",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Open Multiple Windows with Show/Hide Plug-In Window Button",
+   "mac_text": "Cmd",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.4 Working with Devices and Plug-Ins|Compare A/B: Switch Device State",
+   "section": "43.4 Working with Devices and Plug-Ins",
+   "function": "Compare A/B: Switch Device State",
+   "mac_text": "P",
+   "kind": "keys",
+   "chords": [
+    "p"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Cut",
+   "section": "43.5 Editing",
+   "function": "Cut",
+   "mac_text": "Cmd X",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Copy",
+   "section": "43.5 Editing",
+   "function": "Copy",
+   "mac_text": "Cmd C",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Paste",
+   "section": "43.5 Editing",
+   "function": "Paste",
+   "mac_text": "Cmd V",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Duplicate",
+   "section": "43.5 Editing",
+   "function": "Duplicate",
+   "mac_text": "Cmd D",
+   "kind": "keys",
+   "chords": [
+    "cmd+d"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Delete",
+   "section": "43.5 Editing",
+   "function": "Delete",
+   "mac_text": "Delete",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Undo",
+   "section": "43.5 Editing",
+   "function": "Undo",
+   "mac_text": "Cmd Z",
+   "kind": "keys",
+   "chords": [
+    "cmd+z"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Redo",
+   "section": "43.5 Editing",
+   "function": "Redo",
+   "mac_text": "Cmd Shift Z",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+z"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Rename",
+   "section": "43.5 Editing",
+   "function": "Rename",
+   "mac_text": "Cmd R",
+   "kind": "keys",
+   "chords": [
+    "cmd+r"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Select All",
+   "section": "43.5 Editing",
+   "function": "Select All",
+   "mac_text": "Cmd A",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Select Multiple Items",
+   "section": "43.5 Editing",
+   "function": "Select Multiple Items",
+   "mac_text": "Cmd click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.5 Editing|Select Multiple Items by First and Last Item",
+   "section": "43.5 Editing",
+   "function": "Select Multiple Items by First and Last Item",
+   "mac_text": "Shift click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.5 Editing|Move to Next Track/Scene When Renaming",
+   "section": "43.5 Editing",
+   "function": "Move to Next Track/Scene When Renaming",
+   "mac_text": "Tab",
+   "kind": "keys",
+   "chords": [
+    "tab"
+   ]
+  },
+  {
+   "key": "43.5 Editing|Ignore Grid Quantization When Dragging",
+   "section": "43.5 Editing",
+   "function": "Ignore Grid Quantization When Dragging",
+   "mac_text": "Cmd",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.5 Editing|Clips and Slots Across All Tracks",
+   "section": "43.5 Editing",
+   "function": "Clips and Slots Across All Tracks",
+   "mac_text": "Shift",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.5 Editing|Time Across All Tracks",
+   "section": "43.5 Editing",
+   "function": "Time Across All Tracks",
+   "mac_text": "Shift",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.5 Editing|The Selected Part of the Envelope",
+   "section": "43.5 Editing",
+   "function": "The Selected Part of the Envelope",
+   "mac_text": "Option",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.6 Adjusting Values|Decrement/Increment",
+   "section": "43.6 Adjusting Values",
+   "function": "Decrement/Increment",
+   "mac_text": "up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "up",
+    "down"
+   ]
+  },
+  {
+   "key": "43.6 Adjusting Values|Decrement/Increment in Octaves or Fine Adjustments",
+   "section": "43.6 Adjusting Values",
+   "function": "Decrement/Increment in Octaves or Fine Adjustments",
+   "mac_text": "Shift up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "shift+up",
+    "shift+down"
+   ]
+  },
+  {
+   "key": "43.6 Adjusting Values|Finer Resolution When Dragging",
+   "section": "43.6 Adjusting Values",
+   "function": "Finer Resolution When Dragging",
+   "mac_text": "Shift",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.6 Adjusting Values|Return to Default",
+   "section": "43.6 Adjusting Values",
+   "function": "Return to Default",
+   "mac_text": "Delete",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "43.6 Adjusting Values|Type In Value",
+   "section": "43.6 Adjusting Values",
+   "function": "Type In Value",
+   "mac_text": "0 … 9",
+   "kind": "range",
+   "chords": []
+  },
+  {
+   "key": "43.6 Adjusting Values|Go to Next Field (Bar/Beat/16th)",
+   "section": "43.6 Adjusting Values",
+   "function": "Go to Next Field (Bar/Beat/16th)",
+   "mac_text": ". ,",
+   "kind": "keys",
+   "chords": [
+    "period",
+    "comma"
+   ]
+  },
+  {
+   "key": "43.6 Adjusting Values|Cancel Value Entry",
+   "section": "43.6 Adjusting Values",
+   "function": "Cancel Value Entry",
+   "mac_text": "Esc",
+   "kind": "keys",
+   "chords": [
+    "escape"
+   ]
+  },
+  {
+   "key": "43.6 Adjusting Values|Confirm Value Entry",
+   "section": "43.6 Adjusting Values",
+   "function": "Confirm Value Entry",
+   "mac_text": "Enter",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "43.7 Commands for Breakpoint Envelopes|Toggle Automation Mode",
+   "section": "43.7 Commands for Breakpoint Envelopes",
+   "function": "Toggle Automation Mode",
+   "mac_text": "A",
+   "kind": "keys",
+   "chords": [
+    "a"
+   ]
+  },
+  {
+   "key": "43.7 Commands for Breakpoint Envelopes|Finer Resolution When Dragging",
+   "section": "43.7 Commands for Breakpoint Envelopes",
+   "function": "Finer Resolution When Dragging",
+   "mac_text": "Shift",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.7 Commands for Breakpoint Envelopes|Create Curved Automation Segment",
+   "section": "43.7 Commands for Breakpoint Envelopes",
+   "function": "Create Curved Automation Segment",
+   "mac_text": "Option",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.7 Commands for Breakpoint Envelopes|Momentarily Toggle Fade Controls",
+   "section": "43.7 Commands for Breakpoint Envelopes",
+   "function": "Momentarily Toggle Fade Controls",
+   "mac_text": "F",
+   "kind": "keys",
+   "chords": [
+    "f"
+   ]
+  },
+  {
+   "key": "43.7 Commands for Breakpoint Envelopes|Delete Selected Breakpoint Envelope",
+   "section": "43.7 Commands for Breakpoint Envelopes",
+   "function": "Delete Selected Breakpoint Envelope",
+   "mac_text": "Cmd Delete",
+   "kind": "keys",
+   "chords": [
+    "cmd+backspace"
+   ]
+  },
+  {
+   "key": "43.7 Commands for Breakpoint Envelopes|Ignore Grid Quantization When Dragging",
+   "section": "43.7 Commands for Breakpoint Envelopes",
+   "function": "Ignore Grid Quantization When Dragging",
+   "mac_text": "Cmd",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Set Start Marker",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Set Start Marker",
+   "mac_text": "Cmd F9",
+   "kind": "keys",
+   "chords": [
+    "cmd+f9"
+   ]
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Set Loop Brace Start",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Set Loop Brace Start",
+   "mac_text": "Cmd F10",
+   "kind": "keys",
+   "chords": [
+    "cmd+f10"
+   ]
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Set Loop Brace End",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Set Loop Brace End",
+   "mac_text": "Cmd F11",
+   "kind": "keys",
+   "chords": [
+    "cmd+f11"
+   ]
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Set End Marker",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Set End Marker",
+   "mac_text": "Cmd F12",
+   "kind": "keys",
+   "chords": [
+    "cmd+f12"
+   ]
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Move Start Marker to Position",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Move Start Marker to Position",
+   "mac_text": "Cmd click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Move End Marker to Position",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Move End Marker to Position",
+   "mac_text": "Cmd Shift click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Nudge Loop Brace Left/Right",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Nudge Loop Brace Left/Right",
+   "mac_text": "right and left arrow keys",
+   "kind": "keys",
+   "chords": [
+    "right",
+    "left"
+   ]
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Move Loop by Loop Length",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Move Loop by Loop Length",
+   "mac_text": "up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "up",
+    "down"
+   ]
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Halve/Double Loop Length",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Halve/Double Loop Length",
+   "mac_text": "Cmd up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+up",
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Shorten/Lengthen Loop",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Shorten/Lengthen Loop",
+   "mac_text": "Cmd right and left arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+right",
+    "cmd+left"
+   ]
+  },
+  {
+   "key": "43.8 Loop Brace and Start/End Markers|Select Material in Loop",
+   "section": "43.8 Loop Brace and Start/End Markers",
+   "function": "Select Material in Loop",
+   "mac_text": "Cmd Shift L",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+l"
+   ]
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Zoom In Window",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Zoom In Window",
+   "mac_text": "Cmd +",
+   "kind": "keys",
+   "chords": [
+    "cmd+plus"
+   ]
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Zoom Out Window",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Zoom Out Window",
+   "mac_text": "Cmd -",
+   "kind": "keys",
+   "chords": [
+    "cmd+minus"
+   ]
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Zoom In Time Ruler",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Zoom In Time Ruler",
+   "mac_text": "+",
+   "kind": "keys",
+   "chords": [
+    "plus"
+   ]
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Zoom Out Time Ruler",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Zoom Out Time Ruler",
+   "mac_text": "-",
+   "kind": "keys",
+   "chords": [
+    "minus"
+   ]
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Scroll Display to Follow Playback",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Scroll Display to Follow Playback",
+   "mac_text": "Option Shift F",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+f"
+   ]
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Scroll Left/Right",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Scroll Left/Right",
+   "mac_text": "Shift scroll",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Pan Left/Right of Selection",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Pan Left/Right of Selection",
+   "mac_text": "Cmd Option",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Add Items to a Selection",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Add Items to a Selection",
+   "mac_text": "Shift click or drag",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Add Adjacent Clips/Tracks/Scenes to Multi-Selection",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Add Adjacent Clips/Tracks/Scenes to Multi-Selection",
+   "mac_text": "Shift click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.9 Zooming, Display and Selections|Add Nonadjacent Clips/Tracks/Scenes to a Multi-Selection",
+   "section": "43.9 Zooming, Display and Selections",
+   "function": "Add Nonadjacent Clips/Tracks/Scenes to a Multi-Selection",
+   "mac_text": "Cmd click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.10 Clip View Editor View Modes|Switch Between Sample/Envelopes Tabs",
+   "section": "43.10 Clip View Editor View Modes",
+   "function": "Switch Between Sample/Envelopes Tabs",
+   "mac_text": "Option Tab",
+   "kind": "keys",
+   "chords": [
+    "alt+tab"
+   ]
+  },
+  {
+   "key": "43.10 Clip View Editor View Modes|Switch Between Notes/Envelopes/MPE Tabs",
+   "section": "43.10 Clip View Editor View Modes",
+   "function": "Switch Between Notes/Envelopes/MPE Tabs",
+   "mac_text": "Option Tab",
+   "kind": "keys",
+   "chords": [
+    "alt+tab"
+   ]
+  },
+  {
+   "key": "43.10 Clip View Editor View Modes|Switch to Sample/Notes Tab",
+   "section": "43.10 Clip View Editor View Modes",
+   "function": "Switch to Sample/Notes Tab",
+   "mac_text": "Option Shift 1",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+1"
+   ]
+  },
+  {
+   "key": "43.10 Clip View Editor View Modes|Switch to Envelopes Tab",
+   "section": "43.10 Clip View Editor View Modes",
+   "function": "Switch to Envelopes Tab",
+   "mac_text": "Option Shift 2",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+2"
+   ]
+  },
+  {
+   "key": "43.10 Clip View Editor View Modes|Switch to MPE Tab",
+   "section": "43.10 Clip View Editor View Modes",
+   "function": "Switch to MPE Tab",
+   "mac_text": "Option Shift 3",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+3"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Quantize",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Quantize",
+   "mac_text": "Cmd U",
+   "kind": "keys",
+   "chords": [
+    "cmd+u"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Quantize Settings…",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Quantize Settings…",
+   "mac_text": "Cmd Shift U",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+u"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Move Selected Warp Marker",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Move Selected Warp Marker",
+   "mac_text": "right and left arrow keys",
+   "kind": "keys",
+   "chords": [
+    "right",
+    "left"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Select Warp Marker",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Select Warp Marker",
+   "mac_text": "Cmd right and left arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+right",
+    "cmd+left"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Scroll Display to Follow Playback",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Scroll Display to Follow Playback",
+   "mac_text": "Option Shift F",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+f"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Move Clip Region with Start Marker",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Move Clip Region with Start Marker",
+   "mac_text": "Shift right and left arrow keys",
+   "kind": "keys",
+   "chords": [
+    "shift+right",
+    "shift+left"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Zoom to Clip Selection",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Zoom to Clip Selection",
+   "mac_text": "Z",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Zoom Back from Clip Selection",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Zoom Back from Clip Selection",
+   "mac_text": "X",
+   "kind": "keys",
+   "chords": [
+    "x"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Insert Warp Marker",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Insert Warp Marker",
+   "mac_text": "Cmd I",
+   "kind": "keys",
+   "chords": [
+    "cmd+i"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Delete Warp Marker",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Delete Warp Marker",
+   "mac_text": "Delete",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Insert Transient",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Insert Transient",
+   "mac_text": "Cmd Shift I",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+i"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Delete Transient",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Delete Transient",
+   "mac_text": "Cmd Shift Delete",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+backspace"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Fit Content to View Width",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Fit Content to View Width",
+   "mac_text": "W",
+   "kind": "keys",
+   "chords": [
+    "w"
+   ]
+  },
+  {
+   "key": "43.11 Clip View Sample Editor|Fit Content to View Height",
+   "section": "43.11 Clip View Sample Editor",
+   "function": "Fit Content to View Height",
+   "mac_text": "H",
+   "kind": "keys",
+   "chords": [
+    "h"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Select All Notes",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Select All Notes",
+   "mac_text": "Cmd A",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Copy Notes",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Copy Notes",
+   "mac_text": "Option drag",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Chop Selected Notes on Grid or Split Notes at Time Selection Start/End",
+   "mac_text": "Cmd E",
+   "kind": "keys",
+   "chords": [
+    "cmd+e"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Chop Notes in Increments of 1",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Chop Notes in Increments of 1",
+   "mac_text": "Cmd E drag up/down",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Chop Notes in Increments of 2",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Chop Notes in Increments of 2",
+   "mac_text": "Cmd Shift E drag up/down",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Split Notes at Exact Location",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Split Notes at Exact Location",
+   "mac_text": "Hold E then click to split, drag to move",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Join Notes",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Join Notes",
+   "mac_text": "Cmd J",
+   "kind": "keys",
+   "chords": [
+    "cmd+j"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Fit Notes to Time Range",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Fit Notes to Time Range",
+   "mac_text": "Cmd Option J",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+j"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Fit Content to View Width",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Fit Content to View Width",
+   "mac_text": "W",
+   "kind": "keys",
+   "chords": [
+    "w"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Fit Content to View Height",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Fit Content to View Height",
+   "mac_text": "H",
+   "kind": "keys",
+   "chords": [
+    "h"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Quantize",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Quantize",
+   "mac_text": "Cmd U",
+   "kind": "keys",
+   "chords": [
+    "cmd+u"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Quantize Settings…",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Quantize Settings…",
+   "mac_text": "Cmd Shift U",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+u"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Scroll Editor Vertically",
+   "mac_text": "Page Up/Down keys",
+   "kind": "keys",
+   "chords": [
+    "pageup",
+    "pagedown"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically in Fine Increments",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Scroll Editor Vertically in Fine Increments",
+   "mac_text": "Shift Page Up/Down keys",
+   "kind": "keys",
+   "chords": [
+    "shift+pageup",
+    "shift+pagedown"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Scroll Editor Horizontally",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Scroll Editor Horizontally",
+   "mac_text": "Cmd Page Up/Down keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+pageup",
+    "cmd+pagedown"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Change Velocity from MIDI Note Editor",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Change Velocity from MIDI Note Editor",
+   "mac_text": "Cmd drag",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Move Insert Marker to Beginning",
+   "mac_text": "Home or Function left arrow key",
+   "kind": "keys",
+   "chords": [
+    "home"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Move Insert Marker to End",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Move Insert Marker to End",
+   "mac_text": "End or Function right arrow",
+   "kind": "keys",
+   "chords": [
+    "end"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Select Next/Previous Note",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Select Next/Previous Note",
+   "mac_text": "Option up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "alt+up",
+    "alt+down"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Select Next/Previous Note in Same Key Track",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Select Next/Previous Note in Same Key Track",
+   "mac_text": "Option left and right arrow keys",
+   "kind": "keys",
+   "chords": [
+    "alt+left",
+    "alt+right"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Scroll Display to Follow Playback",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Scroll Display to Follow Playback",
+   "mac_text": "Option Shift F",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+f"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Move Clip Region with Start Marker",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Move Clip Region with Start Marker",
+   "mac_text": "Shift right and left arrow keys",
+   "kind": "keys",
+   "chords": [
+    "shift+right",
+    "shift+left"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Zoom to Clip Selection",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Zoom to Clip Selection",
+   "mac_text": "Z",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Zoom Back from Clip Selection",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Zoom Back from Clip Selection",
+   "mac_text": "X",
+   "kind": "keys",
+   "chords": [
+    "x"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Zoom In/Out Horizontally",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Zoom In/Out Horizontally",
+   "mac_text": "+ -",
+   "kind": "keys",
+   "chords": [
+    "plus",
+    "minus"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Set Note Selection Velocity",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Set Note Selection Velocity",
+   "mac_text": "Type a value between 0-127 and press Enter",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Adjust Note Selection Velocity",
+   "mac_text": "Cmd up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+up",
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity Deviation",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Adjust Note Selection Velocity Deviation",
+   "mac_text": "Cmd Shift up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+up",
+    "cmd+shift+down"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Chance",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Adjust Note Selection Chance",
+   "mac_text": "Cmd Option up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+up",
+    "cmd+alt+down"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Toggle Full-Size Clip View",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Toggle Full-Size Clip View",
+   "mac_text": "Cmd Option E",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+e"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Group Notes (Play All)",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Group Notes (Play All)",
+   "mac_text": "Cmd G",
+   "kind": "keys",
+   "chords": [
+    "cmd+g"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Ungroup Notes",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Ungroup Notes",
+   "mac_text": "Cmd Shift G",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+g"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Apply Current MIDI Tool Settings",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Apply Current MIDI Tool Settings",
+   "mac_text": "Cmd Enter",
+   "kind": "keys",
+   "chords": [
+    "cmd+enter"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Invert Note Selection",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Invert Note Selection",
+   "mac_text": "Cmd Shift A",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+a"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Highlight Scale",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Highlight Scale",
+   "mac_text": "K",
+   "kind": "keys",
+   "chords": [
+    "k"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Split Arrangement Clip Based on Time Selection",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Split Arrangement Clip Based on Time Selection",
+   "mac_text": "Cmd Shift E",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+e"
+   ]
+  },
+  {
+   "key": "43.12 Clip View MIDI Note Editor|Show/Hide MIDI Note Filters",
+   "section": "43.12 Clip View MIDI Note Editor",
+   "function": "Show/Hide MIDI Note Filters",
+   "mac_text": "Cmd Shift F",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+f"
+   ]
+  },
+  {
+   "key": "43.13 Grid Snapping and Drawing|Toggle Draw Mode (Pitch Lock Off)",
+   "section": "43.13 Grid Snapping and Drawing",
+   "function": "Toggle Draw Mode (Pitch Lock Off)",
+   "mac_text": "B",
+   "kind": "keys",
+   "chords": [
+    "b"
+   ]
+  },
+  {
+   "key": "43.13 Grid Snapping and Drawing|Narrow Grid",
+   "section": "43.13 Grid Snapping and Drawing",
+   "function": "Narrow Grid",
+   "mac_text": "Cmd 1",
+   "kind": "keys",
+   "chords": [
+    "cmd+1"
+   ]
+  },
+  {
+   "key": "43.13 Grid Snapping and Drawing|Widen Grid",
+   "section": "43.13 Grid Snapping and Drawing",
+   "function": "Widen Grid",
+   "mac_text": "Cmd 2",
+   "kind": "keys",
+   "chords": [
+    "cmd+2"
+   ]
+  },
+  {
+   "key": "43.13 Grid Snapping and Drawing|Triplet Grid",
+   "section": "43.13 Grid Snapping and Drawing",
+   "function": "Triplet Grid",
+   "mac_text": "Cmd 3",
+   "kind": "keys",
+   "chords": [
+    "cmd+3"
+   ]
+  },
+  {
+   "key": "43.13 Grid Snapping and Drawing|Snap to Grid",
+   "section": "43.13 Grid Snapping and Drawing",
+   "function": "Snap to Grid",
+   "mac_text": "Cmd 4",
+   "kind": "keys",
+   "chords": [
+    "cmd+4"
+   ]
+  },
+  {
+   "key": "43.13 Grid Snapping and Drawing|Fixed/Zoom-Adaptive Grid",
+   "section": "43.13 Grid Snapping and Drawing",
+   "function": "Fixed/Zoom-Adaptive Grid",
+   "mac_text": "Cmd 5",
+   "kind": "keys",
+   "chords": [
+    "cmd+5"
+   ]
+  },
+  {
+   "key": "43.13 Grid Snapping and Drawing|Bypass Snapping While Dragging",
+   "section": "43.13 Grid Snapping and Drawing",
+   "function": "Bypass Snapping While Dragging",
+   "mac_text": "Cmd",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.14 Global Quantization|Sixteenth-Note Quantization",
+   "section": "43.14 Global Quantization",
+   "function": "Sixteenth-Note Quantization",
+   "mac_text": "Cmd 6",
+   "kind": "keys",
+   "chords": [
+    "cmd+6"
+   ]
+  },
+  {
+   "key": "43.14 Global Quantization|Eighth-Note Quantization",
+   "section": "43.14 Global Quantization",
+   "function": "Eighth-Note Quantization",
+   "mac_text": "Cmd 7",
+   "kind": "keys",
+   "chords": [
+    "cmd+7"
+   ]
+  },
+  {
+   "key": "43.14 Global Quantization|Quarter-Note Quantization",
+   "section": "43.14 Global Quantization",
+   "function": "Quarter-Note Quantization",
+   "mac_text": "Cmd 8",
+   "kind": "keys",
+   "chords": [
+    "cmd+8"
+   ]
+  },
+  {
+   "key": "43.14 Global Quantization|1-Bar Quantization",
+   "section": "43.14 Global Quantization",
+   "function": "1-Bar Quantization",
+   "mac_text": "Cmd 9",
+   "kind": "keys",
+   "chords": [
+    "cmd+9"
+   ]
+  },
+  {
+   "key": "43.14 Global Quantization|Quantization Off",
+   "section": "43.14 Global Quantization",
+   "function": "Quantization Off",
+   "mac_text": "Cmd 0",
+   "kind": "keys",
+   "chords": [
+    "cmd+0"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Launch Selected Clip/Slot",
+   "section": "43.15 Session View",
+   "function": "Launch Selected Clip/Slot",
+   "mac_text": "Enter",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Select Neighboring Clip/Slot",
+   "section": "43.15 Session View",
+   "function": "Select Neighboring Clip/Slot",
+   "mac_text": "arrow keys",
+   "kind": "keys",
+   "chords": [
+    "left",
+    "right",
+    "up",
+    "down"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Select All Clips/Slots",
+   "section": "43.15 Session View",
+   "function": "Select All Clips/Slots",
+   "mac_text": "Cmd A",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Copy Clips",
+   "section": "43.15 Session View",
+   "function": "Copy Clips",
+   "mac_text": "Option drag",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.15 Session View|Add/Remove Stop Button",
+   "section": "43.15 Session View",
+   "function": "Add/Remove Stop Button",
+   "mac_text": "Cmd E",
+   "kind": "keys",
+   "chords": [
+    "cmd+e"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Stop Clips in Track with Slot Selection",
+   "section": "43.15 Session View",
+   "function": "Stop Clips in Track with Slot Selection",
+   "mac_text": "Cmd Enter",
+   "kind": "keys",
+   "chords": [
+    "cmd+enter"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Insert MIDI clip",
+   "section": "43.15 Session View",
+   "function": "Insert MIDI clip",
+   "mac_text": "Cmd Shift M",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+m"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Insert Scene",
+   "section": "43.15 Session View",
+   "function": "Insert Scene",
+   "mac_text": "Cmd I",
+   "kind": "keys",
+   "chords": [
+    "cmd+i"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Insert Captured Scene",
+   "section": "43.15 Session View",
+   "function": "Insert Captured Scene",
+   "mac_text": "Cmd Shift I",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+i"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Move Up/Down Between Scenes (One at a Time)",
+   "section": "43.15 Session View",
+   "function": "Move Up/Down Between Scenes (One at a Time)",
+   "mac_text": "up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "up",
+    "down"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Move Up/Down Between Scenes (Eight at a Time)",
+   "section": "43.15 Session View",
+   "function": "Move Up/Down Between Scenes (Eight at a Time)",
+   "mac_text": "Page Up/Down keys",
+   "kind": "keys",
+   "chords": [
+    "pageup",
+    "pagedown"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Record to Session View",
+   "section": "43.15 Session View",
+   "function": "Record to Session View",
+   "mac_text": "Cmd Shift F9",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+f9"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Toggle Follow Actions for Selected Clips",
+   "section": "43.15 Session View",
+   "function": "Toggle Follow Actions for Selected Clips",
+   "mac_text": "Shift Enter",
+   "kind": "keys",
+   "chords": [
+    "shift+enter"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Create Follow Action Chain",
+   "section": "43.15 Session View",
+   "function": "Create Follow Action Chain",
+   "mac_text": "Cmd Shift Enter",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+enter"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Move Selected Track Left/Right",
+   "section": "43.15 Session View",
+   "function": "Move Selected Track Left/Right",
+   "mac_text": "Cmd left and right arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+left",
+    "cmd+right"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Move Nonadjacent Scenes Without Collapsing",
+   "section": "43.15 Session View",
+   "function": "Move Nonadjacent Scenes Without Collapsing",
+   "mac_text": "Cmd up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+up",
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Drop Browser Clips as a Scene",
+   "section": "43.15 Session View",
+   "function": "Drop Browser Clips as a Scene",
+   "mac_text": "Cmd",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.15 Session View|Deactivate Selected Clip",
+   "section": "43.15 Session View",
+   "function": "Deactivate Selected Clip",
+   "mac_text": "0",
+   "kind": "keys",
+   "chords": [
+    "0"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Jump to Highlighted Track Title Bar",
+   "section": "43.15 Session View",
+   "function": "Jump to Highlighted Track Title Bar",
+   "mac_text": "Esc",
+   "kind": "keys",
+   "chords": [
+    "escape"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Jump to the First Track of the Current Scene",
+   "section": "43.15 Session View",
+   "function": "Jump to the First Track of the Current Scene",
+   "mac_text": "Home or Function left arrow key",
+   "kind": "keys",
+   "chords": [
+    "home"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Jump to the Last Track of the Current Scene",
+   "section": "43.15 Session View",
+   "function": "Jump to the Last Track of the Current Scene",
+   "mac_text": "End or Function right arrow key",
+   "kind": "keys",
+   "chords": [
+    "end"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Jump to the Current Scene from the Last Track",
+   "section": "43.15 Session View",
+   "function": "Jump to the Current Scene from the Last Track",
+   "mac_text": "End or Function right arrow key",
+   "kind": "keys",
+   "chords": [
+    "end"
+   ]
+  },
+  {
+   "key": "43.15 Session View|Solo Selected Chain",
+   "section": "43.15 Session View",
+   "function": "Solo Selected Chain",
+   "mac_text": "S",
+   "kind": "keys",
+   "chords": [
+    "s"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Split Clip at Selection",
+   "section": "43.16 Arrangement View",
+   "function": "Split Clip at Selection",
+   "mac_text": "Cmd E",
+   "kind": "keys",
+   "chords": [
+    "cmd+e"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Consolidate Selection into Clip",
+   "section": "43.16 Arrangement View",
+   "function": "Consolidate Selection into Clip",
+   "mac_text": "Cmd J",
+   "kind": "keys",
+   "chords": [
+    "cmd+j"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Crop Selected Clips",
+   "section": "43.16 Arrangement View",
+   "function": "Crop Selected Clips",
+   "mac_text": "Cmd Shift J",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+j"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Resize Clip When Insert Marker is at Clip Edge",
+   "section": "43.16 Arrangement View",
+   "function": "Resize Clip When Insert Marker is at Clip Edge",
+   "mac_text": "Enter left and right arrow keys",
+   "kind": "other",
+   "chords": []
+  },
+  {
+   "key": "43.16 Arrangement View|Slide Waveform",
+   "section": "43.16 Arrangement View",
+   "function": "Slide Waveform",
+   "mac_text": "Shift Option drag",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.16 Arrangement View|Stretch Warped Clip",
+   "section": "43.16 Arrangement View",
+   "function": "Stretch Warped Clip",
+   "mac_text": "Shift drag in clip title bar",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.16 Arrangement View|Select Time Within Clip",
+   "section": "43.16 Arrangement View",
+   "function": "Select Time Within Clip",
+   "mac_text": "Shift Option drag in clip title bar",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.16 Arrangement View|Create Fade/Crossfade",
+   "section": "43.16 Arrangement View",
+   "function": "Create Fade/Crossfade",
+   "mac_text": "Cmd Option F",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+f"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Delete Fades/Crossfades in Selected Clip(s)",
+   "section": "43.16 Arrangement View",
+   "function": "Delete Fades/Crossfades in Selected Clip(s)",
+   "mac_text": "Cmd Option Delete",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+backspace"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Momentarily Toggle Fade Handles",
+   "section": "43.16 Arrangement View",
+   "function": "Momentarily Toggle Fade Handles",
+   "mac_text": "F",
+   "kind": "keys",
+   "chords": [
+    "f"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Toggle Loop Brace",
+   "section": "43.16 Arrangement View",
+   "function": "Toggle Loop Brace",
+   "mac_text": "Cmd L",
+   "kind": "keys",
+   "chords": [
+    "cmd+l"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Adjust Loop Brace Length",
+   "section": "43.16 Arrangement View",
+   "function": "Adjust Loop Brace Length",
+   "mac_text": "Cmd left and right arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+left",
+    "cmd+right"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Select Loop Brace Contents",
+   "section": "43.16 Arrangement View",
+   "function": "Select Loop Brace Contents",
+   "mac_text": "Cmd Shift L",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+l"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Insert Silence",
+   "section": "43.16 Arrangement View",
+   "function": "Insert Silence",
+   "mac_text": "Cmd I",
+   "kind": "keys",
+   "chords": [
+    "cmd+i"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Cut Time",
+   "section": "43.16 Arrangement View",
+   "function": "Cut Time",
+   "mac_text": "Cmd Shift X",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+x"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Copy Time",
+   "section": "43.16 Arrangement View",
+   "function": "Copy Time",
+   "mac_text": "Cmd Shift C",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+c"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Paste Time",
+   "section": "43.16 Arrangement View",
+   "function": "Paste Time",
+   "mac_text": "Cmd Shift V",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+v"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Duplicate Time",
+   "section": "43.16 Arrangement View",
+   "function": "Duplicate Time",
+   "mac_text": "Cmd Shift D",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+d"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Delete Time",
+   "section": "43.16 Arrangement View",
+   "function": "Delete Time",
+   "mac_text": "Cmd Shift Delete",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+backspace"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Fold/Unfold Selected Tracks",
+   "section": "43.16 Arrangement View",
+   "function": "Fold/Unfold Selected Tracks",
+   "mac_text": "U or left and right arrow keys",
+   "kind": "keys",
+   "chords": [
+    "u",
+    "left",
+    "right"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Unfold All Tracks",
+   "section": "43.16 Arrangement View",
+   "function": "Unfold All Tracks",
+   "mac_text": "Option U",
+   "kind": "keys",
+   "chords": [
+    "alt+u"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Adjust Height of Selected Tracks/Clips",
+   "section": "43.16 Arrangement View",
+   "function": "Adjust Height of Selected Tracks/Clips",
+   "mac_text": "Option + and Option -",
+   "kind": "keys",
+   "chords": [
+    "alt+plus",
+    "alt+minus"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Scroll Display to Follow Playback",
+   "section": "43.16 Arrangement View",
+   "function": "Scroll Display to Follow Playback",
+   "mac_text": "Option Shift F",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+f"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Scroll Display Left/Right of Selection",
+   "section": "43.16 Arrangement View",
+   "function": "Scroll Display Left/Right of Selection",
+   "mac_text": "Cmd Option drag",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "43.16 Arrangement View|Optimize Arrangement Height",
+   "section": "43.16 Arrangement View",
+   "function": "Optimize Arrangement Height",
+   "mac_text": "H",
+   "kind": "keys",
+   "chords": [
+    "h"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Optimize Arrangement Width",
+   "section": "43.16 Arrangement View",
+   "function": "Optimize Arrangement Width",
+   "mac_text": "W",
+   "kind": "keys",
+   "chords": [
+    "w"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Deactivate Selection",
+   "section": "43.16 Arrangement View",
+   "function": "Deactivate Selection",
+   "mac_text": "0",
+   "kind": "keys",
+   "chords": [
+    "0"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Nudge Selection Left/Right",
+   "section": "43.16 Arrangement View",
+   "function": "Nudge Selection Left/Right",
+   "mac_text": "right and left arrow keys",
+   "kind": "keys",
+   "chords": [
+    "right",
+    "left"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Reverse Audio Clip Selection",
+   "section": "43.16 Arrangement View",
+   "function": "Reverse Audio Clip Selection",
+   "mac_text": "R",
+   "kind": "keys",
+   "chords": [
+    "r"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Zoom to Arrangement Time Selection",
+   "section": "43.16 Arrangement View",
+   "function": "Zoom to Arrangement Time Selection",
+   "mac_text": "Z",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Zoom Back from Arrangement Time Selection",
+   "section": "43.16 Arrangement View",
+   "function": "Zoom Back from Arrangement Time Selection",
+   "mac_text": "X",
+   "kind": "keys",
+   "chords": [
+    "x"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Play from Insert Marker in Selected Clip",
+   "section": "43.16 Arrangement View",
+   "function": "Play from Insert Marker in Selected Clip",
+   "mac_text": "Option Space",
+   "kind": "keys",
+   "chords": [
+    "alt+space"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Move Insert Marker to Playhead Position",
+   "section": "43.16 Arrangement View",
+   "function": "Move Insert Marker to Playhead Position",
+   "mac_text": "Cmd Shift Space",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+space"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Jump to Highlighted Track Title Bar",
+   "section": "43.16 Arrangement View",
+   "function": "Jump to Highlighted Track Title Bar",
+   "mac_text": "Esc",
+   "kind": "keys",
+   "chords": [
+    "escape"
+   ]
+  },
+  {
+   "key": "43.16 Arrangement View|Move Focus to Mixer",
+   "section": "43.16 Arrangement View",
+   "function": "Move Focus to Mixer",
+   "mac_text": "Option Shift M",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+m"
+   ]
+  },
+  {
+   "key": "43.17 Comping|Show Take Lanes",
+   "section": "43.17 Comping",
+   "function": "Show Take Lanes",
+   "mac_text": "Cmd Option U",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+u"
+   ]
+  },
+  {
+   "key": "43.17 Comping|Add Selected Take Lane Area to Main Track Lane",
+   "section": "43.17 Comping",
+   "function": "Add Selected Take Lane Area to Main Track Lane",
+   "mac_text": "Enter",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "43.17 Comping|Audition Selected Take Lane",
+   "section": "43.17 Comping",
+   "function": "Audition Selected Take Lane",
+   "mac_text": "T",
+   "kind": "keys",
+   "chords": [
+    "t"
+   ]
+  },
+  {
+   "key": "43.17 Comping|Add Take Lane",
+   "section": "43.17 Comping",
+   "function": "Add Take Lane",
+   "mac_text": "Shift Option T",
+   "kind": "keys",
+   "chords": [
+    "shift+alt+t"
+   ]
+  },
+  {
+   "key": "43.17 Comping|Duplicate Selected Take Lane",
+   "section": "43.17 Comping",
+   "function": "Duplicate Selected Take Lane",
+   "mac_text": "Cmd D",
+   "kind": "keys",
+   "chords": [
+    "cmd+d"
+   ]
+  },
+  {
+   "key": "43.17 Comping|Replace Main Take Clip with Next/Previous Take",
+   "section": "43.17 Comping",
+   "function": "Replace Main Take Clip with Next/Previous Take",
+   "mac_text": "Cmd up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+up",
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "43.18 Bounce to Audio|Bounce to New Track",
+   "section": "43.18 Bounce to Audio",
+   "function": "Bounce to New Track",
+   "mac_text": "Cmd B",
+   "kind": "keys",
+   "chords": [
+    "cmd+b"
+   ]
+  },
+  {
+   "key": "43.18 Bounce to Audio|Paste Bounced Audio",
+   "section": "43.18 Bounce to Audio",
+   "function": "Paste Bounced Audio",
+   "mac_text": "Cmd Option V",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+v"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Insert Audio Track",
+   "section": "43.19 Commands for Tracks",
+   "function": "Insert Audio Track",
+   "mac_text": "Cmd T",
+   "kind": "keys",
+   "chords": [
+    "cmd+t"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Insert MIDI Track",
+   "section": "43.19 Commands for Tracks",
+   "function": "Insert MIDI Track",
+   "mac_text": "Cmd Shift T",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+t"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Insert Return Track",
+   "section": "43.19 Commands for Tracks",
+   "function": "Insert Return Track",
+   "mac_text": "Cmd Option T",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+t"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Rename Selected Track",
+   "section": "43.19 Commands for Tracks",
+   "function": "Rename Selected Track",
+   "mac_text": "Cmd R",
+   "kind": "keys",
+   "chords": [
+    "cmd+r"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Go to Next Track When Renaming",
+   "section": "43.19 Commands for Tracks",
+   "function": "Go to Next Track When Renaming",
+   "mac_text": "Tab",
+   "kind": "keys",
+   "chords": [
+    "tab"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Group Selected Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Group Selected Tracks",
+   "mac_text": "Cmd G",
+   "kind": "keys",
+   "chords": [
+    "cmd+g"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Ungroup Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Ungroup Tracks",
+   "mac_text": "Cmd Shift G",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+g"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Show Grouped Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Show Grouped Tracks",
+   "mac_text": "+",
+   "kind": "keys",
+   "chords": [
+    "plus"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Hide Grouped Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Hide Grouped Tracks",
+   "mac_text": "-",
+   "kind": "keys",
+   "chords": [
+    "minus"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Collapse/Expand Grouped Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Collapse/Expand Grouped Tracks",
+   "mac_text": "U",
+   "kind": "keys",
+   "chords": [
+    "u"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Hide/Show Return Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Hide/Show Return Tracks",
+   "mac_text": "Cmd Option R",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+r"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Move Nonadjacent Tracks Without Collapsing",
+   "section": "43.19 Commands for Tracks",
+   "function": "Move Nonadjacent Tracks Without Collapsing",
+   "mac_text": "Cmd arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+left",
+    "cmd+right",
+    "cmd+up",
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Arm Selected Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Arm Selected Tracks",
+   "mac_text": "C",
+   "kind": "keys",
+   "chords": [
+    "c"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Solo Selected Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Solo Selected Tracks",
+   "mac_text": "S",
+   "kind": "keys",
+   "chords": [
+    "s"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Add Device from Browser",
+   "section": "43.19 Commands for Tracks",
+   "function": "Add Device from Browser",
+   "mac_text": "Enter",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Deactivate Selected Track",
+   "section": "43.19 Commands for Tracks",
+   "function": "Deactivate Selected Track",
+   "mac_text": "0",
+   "kind": "keys",
+   "chords": [
+    "0"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Freeze/Unfreeze Tracks",
+   "section": "43.19 Commands for Tracks",
+   "function": "Freeze/Unfreeze Tracks",
+   "mac_text": "Cmd Option Shift F",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+f"
+   ]
+  },
+  {
+   "key": "43.19 Commands for Tracks|Delete Track from Track Title Bar",
+   "section": "43.19 Commands for Tracks",
+   "function": "Delete Track from Track Title Bar",
+   "mac_text": "Delete",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Play from Start Marker/Stop",
+   "section": "43.20 Transport",
+   "function": "Play from Start Marker/Stop",
+   "mac_text": "Space",
+   "kind": "keys",
+   "chords": [
+    "space"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Continue Play from Stop Point",
+   "section": "43.20 Transport",
+   "function": "Continue Play from Stop Point",
+   "mac_text": "Shift Space",
+   "kind": "keys",
+   "chords": [
+    "shift+space"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Stop Playback at End of Selection",
+   "section": "43.20 Transport",
+   "function": "Stop Playback at End of Selection",
+   "mac_text": "Option Space",
+   "kind": "keys",
+   "chords": [
+    "alt+space"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Play Arrangement View Selection",
+   "section": "43.20 Transport",
+   "function": "Play Arrangement View Selection",
+   "mac_text": "Space",
+   "kind": "keys",
+   "chords": [
+    "space"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Move Insert Marker to Beginning",
+   "section": "43.20 Transport",
+   "function": "Move Insert Marker to Beginning",
+   "mac_text": "Home or Function left arrow key",
+   "kind": "keys",
+   "chords": [
+    "home"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Record",
+   "section": "43.20 Transport",
+   "function": "Record",
+   "mac_text": "F9",
+   "kind": "keys",
+   "chords": [
+    "f9"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Arm Recording in Arrangement View",
+   "section": "43.20 Transport",
+   "function": "Arm Recording in Arrangement View",
+   "mac_text": "Shift F9",
+   "kind": "keys",
+   "chords": [
+    "shift+f9"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Record to Session View",
+   "section": "43.20 Transport",
+   "function": "Record to Session View",
+   "mac_text": "Cmd Shift F9",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+f9"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Back to Arrangement",
+   "section": "43.20 Transport",
+   "function": "Back to Arrangement",
+   "mac_text": "F10",
+   "kind": "keys",
+   "chords": [
+    "f10"
+   ]
+  },
+  {
+   "key": "43.20 Transport|Activate/Deactivate Track 1…8",
+   "section": "43.20 Transport",
+   "function": "Activate/Deactivate Track 1…8",
+   "mac_text": "F1 … F8",
+   "kind": "range",
+   "chords": []
+  },
+  {
+   "key": "43.20 Transport|Toggle Metronome",
+   "section": "43.20 Transport",
+   "function": "Toggle Metronome",
+   "mac_text": "O",
+   "kind": "keys",
+   "chords": [
+    "o"
+   ]
+  },
+  {
+   "key": "43.21 Audio Engine|Turn Audio Engine On/Off",
+   "section": "43.21 Audio Engine",
+   "function": "Turn Audio Engine On/Off",
+   "mac_text": "Cmd Option Shift E",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+e"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Scroll Down/Up",
+   "section": "43.22 Browser",
+   "function": "Scroll Down/Up",
+   "mac_text": "up and down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "up",
+    "down"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Hide/Show Browser",
+   "section": "43.22 Browser",
+   "function": "Hide/Show Browser",
+   "mac_text": "Cmd Option B",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+b"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Close/Open Folders",
+   "section": "43.22 Browser",
+   "function": "Close/Open Folders",
+   "mac_text": "right and left arrow keys",
+   "kind": "keys",
+   "chords": [
+    "right",
+    "left"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Load Selected Item from Browser",
+   "section": "43.22 Browser",
+   "function": "Load Selected Item from Browser",
+   "mac_text": "Enter",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Preview Selected File",
+   "section": "43.22 Browser",
+   "function": "Preview Selected File",
+   "mac_text": "Shift Enter or right arrow key",
+   "kind": "keys",
+   "chords": [
+    "shift+enter",
+    "right"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Search in Browser",
+   "section": "43.22 Browser",
+   "function": "Search in Browser",
+   "mac_text": "Cmd F",
+   "kind": "keys",
+   "chords": [
+    "cmd+f"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Jump to Search Results",
+   "section": "43.22 Browser",
+   "function": "Jump to Search Results",
+   "mac_text": "down arrow key or Enter",
+   "kind": "keys",
+   "chords": [
+    "down",
+    "enter"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Assign Color(s) to Selected Browser Item(s)",
+   "section": "43.22 Browser",
+   "function": "Assign Color(s) to Selected Browser Item(s)",
+   "mac_text": "1 … 7",
+   "kind": "range",
+   "chords": []
+  },
+  {
+   "key": "43.22 Browser|Reset Assigned Color(s) for Selected Browser Item(s)",
+   "section": "43.22 Browser",
+   "function": "Reset Assigned Color(s) for Selected Browser Item(s)",
+   "mac_text": "0",
+   "kind": "keys",
+   "chords": [
+    "0"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Show Similar Files Using Similarity Search",
+   "section": "43.22 Browser",
+   "function": "Show Similar Files Using Similarity Search",
+   "mac_text": "Cmd Shift F",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+f"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Browser History Back",
+   "section": "43.22 Browser",
+   "function": "Browser History Back",
+   "mac_text": "Cmd [",
+   "kind": "keys",
+   "chords": [
+    "cmd+bracketleft"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Browser History Forward",
+   "section": "43.22 Browser",
+   "function": "Browser History Forward",
+   "mac_text": "Cmd ]",
+   "kind": "keys",
+   "chords": [
+    "cmd+bracketright"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Hide/Show Filter View",
+   "section": "43.22 Browser",
+   "function": "Hide/Show Filter View",
+   "mac_text": "Cmd Option G",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+g"
+   ]
+  },
+  {
+   "key": "43.22 Browser|Hide/Show Tag Editor",
+   "section": "43.22 Browser",
+   "function": "Hide/Show Tag Editor",
+   "mac_text": "Cmd Shift E",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+e"
+   ]
+  },
+  {
+   "key": "43.23 Similar Sample Swapping|Swap to Next Similar Sample",
+   "section": "43.23 Similar Sample Swapping",
+   "function": "Swap to Next Similar Sample",
+   "mac_text": "Cmd right arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+right"
+   ]
+  },
+  {
+   "key": "43.23 Similar Sample Swapping|Swap to Previous Similar Sample",
+   "section": "43.23 Similar Sample Swapping",
+   "function": "Swap to Previous Similar Sample",
+   "mac_text": "Cmd left arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+left"
+   ]
+  },
+  {
+   "key": "43.23 Similar Sample Swapping|Save as Similarity Reference",
+   "section": "43.23 Similar Sample Swapping",
+   "function": "Save as Similarity Reference",
+   "mac_text": "Cmd up arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+up"
+   ]
+  },
+  {
+   "key": "43.23 Similar Sample Swapping|Return to Reference",
+   "section": "43.23 Similar Sample Swapping",
+   "function": "Return to Reference",
+   "mac_text": "Cmd down arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "43.23 Similar Sample Swapping|Temporarily Toggle Similar Sample Swap Controls in Drum Racks",
+   "section": "43.23 Similar Sample Swapping",
+   "function": "Temporarily Toggle Similar Sample Swap Controls in Drum Racks",
+   "mac_text": "Option",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Toggle MIDI Map Mode",
+   "section": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard",
+   "function": "Toggle MIDI Map Mode",
+   "mac_text": "Cmd M",
+   "kind": "keys",
+   "chords": [
+    "cmd+m"
+   ]
+  },
+  {
+   "key": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Toggle Key Map Mode",
+   "section": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard",
+   "function": "Toggle Key Map Mode",
+   "mac_text": "Cmd K",
+   "kind": "keys",
+   "chords": [
+    "cmd+k"
+   ]
+  },
+  {
+   "key": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Computer MIDI Keyboard",
+   "section": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard",
+   "function": "Computer MIDI Keyboard",
+   "mac_text": "M",
+   "kind": "keys",
+   "chords": [
+    "m"
+   ]
+  },
+  {
+   "key": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Adjust Computer MIDI Keyboard Octave Range Up/Down",
+   "section": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard",
+   "function": "Adjust Computer MIDI Keyboard Octave Range Up/Down",
+   "mac_text": "X and Z keys",
+   "kind": "other",
+   "chords": []
+  },
+  {
+   "key": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard|Adjust Computer MIDI Keyboard Incoming Note Velocity Up/Down",
+   "section": "43.24 Key/MIDI Map Mode and the Computer MIDI Keyboard",
+   "function": "Adjust Computer MIDI Keyboard Incoming Note Velocity Up/Down",
+   "mac_text": "C and V keys",
+   "kind": "other",
+   "chords": []
+  }
+ ]
+}
