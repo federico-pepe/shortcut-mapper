@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/mapper-core",
+  "crates/mapper-platform",
+  "crates/mapper-macos",
+  "crates/mapper-cli",
+  "crates/mapper-tray",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
