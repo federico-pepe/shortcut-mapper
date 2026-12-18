@@ -51,12 +51,15 @@ fn validate_rejects_bad_preset_with_path() {
 }
 
 #[test]
-fn list_actions_prints_30_ids() {
+fn list_actions_prints_every_vocabulary_id() {
     let out = cli(&["list-actions"]);
     assert!(out.status.success());
     let s = text(&out.stdout);
-    assert_eq!(s.lines().count(), 30);
+    let vocab = mapper_core::actions::ActionVocab::bundled();
+    assert_eq!(s.lines().count(), vocab.all().count());
+    assert!(s.lines().count() >= 30);
     assert!(s.lines().any(|l| l == "transport.play_stop"));
+    assert!(s.lines().any(|l| l == "view.toggle_mixer"));
 }
 
 #[test]

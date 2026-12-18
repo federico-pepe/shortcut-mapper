@@ -150,6 +150,246 @@
       "id": "view.toggle_mixer",
       "label": "Toggle mixer",
       "category": "view"
+    },
+    {
+      "id": "help.about_app",
+      "label": "About REAPER",
+      "category": "help"
+    },
+    {
+      "id": "view.zoom_time_selection",
+      "label": "Zoom time selection",
+      "category": "view"
+    },
+    {
+      "id": "view.jump_to_time",
+      "label": "Jump (go) to time window",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_master_track",
+      "label": "Toggle master track visible",
+      "category": "view"
+    },
+    {
+      "id": "cursor.move_left_pixel",
+      "label": "Move cursor left one pixel",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_right_pixel",
+      "label": "Move cursor right one pixel",
+      "category": "cursor"
+    },
+    {
+      "id": "view.toggle_track_height_minimum",
+      "label": "Toggle track zoom to minimum height",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_in_vertical",
+      "label": "Zoom in vertical",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_out_vertical",
+      "label": "Zoom out vertical",
+      "category": "view"
+    },
+    {
+      "id": "view.scroll_up",
+      "label": "Scroll view up",
+      "category": "view"
+    },
+    {
+      "id": "view.scroll_down",
+      "label": "Scroll view down",
+      "category": "view"
+    },
+    {
+      "id": "view.scroll_left",
+      "label": "Scroll view left",
+      "category": "view"
+    },
+    {
+      "id": "view.scroll_right",
+      "label": "Scroll view right",
+      "category": "view"
+    },
+    {
+      "id": "view.go_to_play_cursor",
+      "label": "Go to play cursor/position",
+      "category": "view"
+    },
+    {
+      "id": "view.peaks_zoom_in",
+      "label": "Increase peaks display zoom for project",
+      "category": "view"
+    },
+    {
+      "id": "view.peaks_zoom_out",
+      "label": "Decrease peaks display zoom for project",
+      "category": "view"
+    },
+    {
+      "id": "window.show_performance_meter",
+      "label": "Show performance meter window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_routing_matrix",
+      "label": "Show routing matrix window",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_transport",
+      "label": "Toggle transport visible (Play/Record/Stop...)",
+      "category": "view"
+    },
+    {
+      "id": "window.show_navigator",
+      "label": "Show navigator window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_fx_browser",
+      "label": "Show FX browser window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_docker",
+      "label": "Show docker",
+      "category": "window"
+    },
+    {
+      "id": "view.zoom_out_project",
+      "label": "Zoom out project",
+      "category": "view"
+    },
+    {
+      "id": "help.mouse_modifiers",
+      "label": "Mouse modifier keys and action shortcuts",
+      "category": "help"
+    },
+    {
+      "id": "window.show_marker_manager",
+      "label": "Show region/marker manager window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_virtual_keyboard",
+      "label": "Show virtual MIDI keyboard",
+      "category": "window"
+    },
+    {
+      "id": "window.show_big_clock",
+      "label": "Show big clock plus window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_screensets",
+      "label": "Show screensets/layouts window",
+      "category": "window"
+    },
+    {
+      "id": "screenset.load_track_view_one",
+      "label": "Load track view #01",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_track_view_two",
+      "label": "Load track view #02",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_track_view_three",
+      "label": "Load track view #03",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_window_set_one",
+      "label": "Load window set #01",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_window_set_two",
+      "label": "Load window set #02",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.load_window_set_three",
+      "label": "Load window set #03",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_track_view_one",
+      "label": "Save track view #01",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_track_view_two",
+      "label": "Save track view #02",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_track_view_three",
+      "label": "Save track view #03",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_window_set_one",
+      "label": "Save window set #01",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_window_set_two",
+      "label": "Save window set #02",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.save_window_set_three",
+      "label": "Save window set #03",
+      "category": "screenset"
+    },
+    {
+      "id": "cursor.move_left_grid",
+      "label": "Move cursor left to grid division",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_right_grid",
+      "label": "Move cursor right to grid division",
+      "category": "cursor"
+    },
+    {
+      "id": "window.show_grouping_matrix",
+      "label": "Show track grouping matrix window",
+      "category": "window"
+    },
+    {
+      "id": "window.show_track_manager",
+      "label": "Show track manager window",
+      "category": "window"
+    },
+    {
+      "id": "toolbar.toggle_docker",
+      "label": "Show/hide toolbar docker",
+      "category": "toolbar"
+    },
+    {
+      "id": "window.show_project_bay",
+      "label": "Show project bay window",
+      "category": "window"
+    },
+    {
+      "id": "docker.next_tab",
+      "label": "Activate next tab",
+      "category": "docker"
+    },
+    {
+      "id": "window.toggle_video",
+      "label": "Show/hide video window",
+      "category": "window"
     }
   ]
 }

@@ -108,19 +108,211 @@
     },
     "view.zoom_in": {
       "keys": "up",
-      "note": "View: Zoom in horizontal (1012); also + and ="
+      "note": "View: Zoom in horizontal (1012); also +, =, NumPad +"
     },
     "view.zoom_out": {
       "keys": "down",
-      "note": "View: Zoom out horizontal (1011); also -"
+      "note": "View: Zoom out horizontal (1011); also -, NumPad -"
     },
     "view.toggle_browser": {
       "keys": "cmd+alt+x",
-      "note": "Media Explorer"
+      "note": "Media explorer: Show/hide media explorer (50124)"
     },
     "view.toggle_mixer": {
       "keys": "cmd+m",
-      "note": "Toggle display of mixer"
+      "note": "View: Toggle mixer visible (40078)"
+    },
+    "help.about_app": {
+      "keys": "cmd+f1",
+      "note": "Help: About REAPER (40007)"
+    },
+    "view.zoom_time_selection": {
+      "keys": "cmd+pageup",
+      "note": "View: Zoom time selection (40031); also Cmd+NumPad +"
+    },
+    "view.jump_to_time": {
+      "keys": "cmd+j",
+      "note": "View: Jump (go) to time window (40069)"
+    },
+    "view.toggle_master_track": {
+      "keys": "cmd+alt+m",
+      "note": "View: Toggle master track visible (40075)"
+    },
+    "cursor.move_left_pixel": {
+      "keys": "left",
+      "note": "View: Move cursor left one pixel (40104)"
+    },
+    "cursor.move_right_pixel": {
+      "keys": "right",
+      "note": "View: Move cursor right one pixel (40105)"
+    },
+    "view.toggle_track_height_minimum": {
+      "keys": "backquote",
+      "note": "View: Toggle track zoom to minimum height (40110)"
+    },
+    "view.zoom_in_vertical": {
+      "keys": "pageup",
+      "note": "View: Zoom in vertical (40111); also Cmd+Shift+Up"
+    },
+    "view.zoom_out_vertical": {
+      "keys": "pagedown",
+      "note": "View: Zoom out vertical (40112); also Cmd+Shift+Down"
+    },
+    "view.scroll_up": {
+      "keys": "alt+up",
+      "note": "View: Scroll view up (40138)"
+    },
+    "view.scroll_down": {
+      "keys": "alt+down",
+      "note": "View: Scroll view down (40139)"
+    },
+    "view.scroll_left": {
+      "keys": "alt+left",
+      "note": "View: Scroll view left (40140)"
+    },
+    "view.scroll_right": {
+      "keys": "alt+right",
+      "note": "View: Scroll view right (40141)"
+    },
+    "view.go_to_play_cursor": {
+      "keys": "quote",
+      "note": "View: Go to play cursor/position (40150)"
+    },
+    "view.peaks_zoom_in": {
+      "keys": "shift+up",
+      "note": "Peaks: Increase peaks display zoom for project (40155)"
+    },
+    "view.peaks_zoom_out": {
+      "keys": "shift+down",
+      "note": "Peaks: Decrease peaks display zoom for project (40156)"
+    },
+    "window.show_performance_meter": {
+      "keys": "cmd+alt+p",
+      "note": "View: Show performance meter window (40240)"
+    },
+    "window.show_routing_matrix": {
+      "keys": "alt+r",
+      "note": "View: Show routing matrix window (40251)"
+    },
+    "view.toggle_transport": {
+      "keys": "cmd+alt+t",
+      "note": "View: Toggle transport visible (Play/Record/Stop...) (40259)"
+    },
+    "window.show_navigator": {
+      "keys": "cmd+alt+v",
+      "note": "View: Show navigator window (40268)"
+    },
+    "window.show_fx_browser": {
+      "keys": "shift+f",
+      "note": "View: Show FX browser window (40271)"
+    },
+    "window.show_docker": {
+      "keys": "alt+d",
+      "note": "View: Show docker (40279)"
+    },
+    "view.zoom_out_project": {
+      "keys": "cmd+pagedown",
+      "note": "View: Zoom out project (40295)"
+    },
+    "help.mouse_modifiers": {
+      "keys": "shift+f1",
+      "note": "Help: Mouse modifier keys and action shortcuts (40308)"
+    },
+    "window.show_marker_manager": {
+      "keys": "cmd+alt+shift+r",
+      "note": "View: Show region/marker manager window (40326)"
+    },
+    "window.show_virtual_keyboard": {
+      "keys": "alt+b",
+      "note": "View: Show virtual MIDI keyboard (40377)"
+    },
+    "window.show_big_clock": {
+      "keys": "alt+c",
+      "note": "View: Show big clock plus window (40378)"
+    },
+    "window.show_screensets": {
+      "keys": "cmd+e",
+      "note": "View: Show screensets/layouts window (40422)"
+    },
+    "screenset.load_track_view_one": {
+      "keys": "f4",
+      "note": "Screenset: Load track view #01 (40444)"
+    },
+    "screenset.load_track_view_two": {
+      "keys": "f5",
+      "note": "Screenset: Load track view #02 (40445)"
+    },
+    "screenset.load_track_view_three": {
+      "keys": "f6",
+      "note": "Screenset: Load track view #03 (40446)"
+    },
+    "screenset.load_window_set_one": {
+      "keys": "f7",
+      "note": "Screenset: Load window set #01 (40454)"
+    },
+    "screenset.load_window_set_two": {
+      "keys": "f8",
+      "note": "Screenset: Load window set #02 (40455)"
+    },
+    "screenset.load_window_set_three": {
+      "keys": "f9",
+      "note": "Screenset: Load window set #03 (40456)"
+    },
+    "screenset.save_track_view_one": {
+      "keys": "shift+f4",
+      "note": "Screenset: Save track view #01 (40464)"
+    },
+    "screenset.save_track_view_two": {
+      "keys": "shift+f5",
+      "note": "Screenset: Save track view #02 (40465)"
+    },
+    "screenset.save_track_view_three": {
+      "keys": "shift+f6",
+      "note": "Screenset: Save track view #03 (40466)"
+    },
+    "screenset.save_window_set_one": {
+      "keys": "shift+f7",
+      "note": "Screenset: Save window set #01 (40474)"
+    },
+    "screenset.save_window_set_two": {
+      "keys": "shift+f8",
+      "note": "Screenset: Save window set #02 (40475)"
+    },
+    "screenset.save_window_set_three": {
+      "keys": "shift+f9",
+      "note": "Screenset: Save window set #03 (40476)"
+    },
+    "cursor.move_left_grid": {
+      "keys": "cmd+shift+left",
+      "note": "View: Move cursor left to grid division (40646)"
+    },
+    "cursor.move_right_grid": {
+      "keys": "cmd+shift+right",
+      "note": "View: Move cursor right to grid division (40647)"
+    },
+    "window.show_grouping_matrix": {
+      "keys": "cmd+alt+g",
+      "note": "View: Show track grouping matrix window (40768)"
+    },
+    "window.show_track_manager": {
+      "keys": "cmd+shift+m",
+      "note": "View: Show track manager window (40906)"
+    },
+    "toolbar.toggle_docker": {
+      "keys": "f",
+      "note": "Toolbar: Show/hide toolbar docker (41084)"
+    },
+    "window.show_project_bay": {
+      "keys": "cmd+b",
+      "note": "View: Show project bay window (41157)"
+    },
+    "docker.next_tab": {
+      "keys": "cmd+shift+tab",
+      "note": "Docker: Activate next tab (41624)"
+    },
+    "window.toggle_video": {
+      "keys": "cmd+shift+v",
+      "note": "Video: Show/hide video window (50125)"
     }
   }
 }

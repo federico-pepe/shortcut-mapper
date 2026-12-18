@@ -1,3 +1,207 @@
 {
-  "decisions": {}
+ "decisions": {
+  "972": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "976": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "981": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "982": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "988": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "989": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "990": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "998": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "1000": {
+   "excluded": "mouse wheel / MIDI CC only, no key"
+  },
+  "1011": {
+   "action": "view.zoom_out",
+   "use": 1
+  },
+  "1012": {
+   "action": "view.zoom_in",
+   "use": 2
+  },
+  "40007": {
+   "action": "help.about_app"
+  },
+  "40031": {
+   "action": "view.zoom_time_selection",
+   "use": 0
+  },
+  "40069": {
+   "action": "view.jump_to_time"
+  },
+  "40075": {
+   "action": "view.toggle_master_track"
+  },
+  "40078": {
+   "action": "view.toggle_mixer"
+  },
+  "40104": {
+   "action": "cursor.move_left_pixel"
+  },
+  "40105": {
+   "action": "cursor.move_right_pixel"
+  },
+  "40110": {
+   "action": "view.toggle_track_height_minimum"
+  },
+  "40111": {
+   "action": "view.zoom_in_vertical",
+   "use": 0
+  },
+  "40112": {
+   "action": "view.zoom_out_vertical",
+   "use": 1
+  },
+  "40113": {
+   "excluded": "shifted symbol (~); depends on the keyboard layout"
+  },
+  "40138": {
+   "action": "view.scroll_up"
+  },
+  "40139": {
+   "action": "view.scroll_down"
+  },
+  "40140": {
+   "action": "view.scroll_left"
+  },
+  "40141": {
+   "action": "view.scroll_right"
+  },
+  "40150": {
+   "action": "view.go_to_play_cursor"
+  },
+  "40151": {
+   "excluded": "shifted symbol (\"); depends on the keyboard layout"
+  },
+  "40155": {
+   "action": "view.peaks_zoom_in"
+  },
+  "40156": {
+   "action": "view.peaks_zoom_out"
+  },
+  "40240": {
+   "action": "window.show_performance_meter"
+  },
+  "40251": {
+   "action": "window.show_routing_matrix"
+  },
+  "40259": {
+   "action": "view.toggle_transport"
+  },
+  "40268": {
+   "action": "window.show_navigator"
+  },
+  "40271": {
+   "action": "window.show_fx_browser"
+  },
+  "40279": {
+   "action": "window.show_docker"
+  },
+  "40295": {
+   "action": "view.zoom_out_project"
+  },
+  "40308": {
+   "action": "help.mouse_modifiers"
+  },
+  "40326": {
+   "action": "window.show_marker_manager"
+  },
+  "40377": {
+   "action": "window.show_virtual_keyboard"
+  },
+  "40378": {
+   "action": "window.show_big_clock"
+  },
+  "40422": {
+   "action": "window.show_screensets"
+  },
+  "40444": {
+   "action": "screenset.load_track_view_one"
+  },
+  "40445": {
+   "action": "screenset.load_track_view_two"
+  },
+  "40446": {
+   "action": "screenset.load_track_view_three"
+  },
+  "40454": {
+   "action": "screenset.load_window_set_one"
+  },
+  "40455": {
+   "action": "screenset.load_window_set_two"
+  },
+  "40456": {
+   "action": "screenset.load_window_set_three"
+  },
+  "40464": {
+   "action": "screenset.save_track_view_one"
+  },
+  "40465": {
+   "action": "screenset.save_track_view_two"
+  },
+  "40466": {
+   "action": "screenset.save_track_view_three"
+  },
+  "40474": {
+   "action": "screenset.save_window_set_one"
+  },
+  "40475": {
+   "action": "screenset.save_window_set_two"
+  },
+  "40476": {
+   "action": "screenset.save_window_set_three"
+  },
+  "40646": {
+   "action": "cursor.move_left_grid"
+  },
+  "40647": {
+   "action": "cursor.move_right_grid"
+  },
+  "40723": {
+   "excluded": "shifted symbol (!); depends on the keyboard layout"
+  },
+  "40727": {
+   "excluded": "shifted symbol (@); depends on the keyboard layout"
+  },
+  "40768": {
+   "action": "window.show_grouping_matrix"
+  },
+  "40906": {
+   "action": "window.show_track_manager"
+  },
+  "41084": {
+   "action": "toolbar.toggle_docker"
+  },
+  "41157": {
+   "action": "window.show_project_bay"
+  },
+  "41622": {
+   "excluded": "shifted symbol (_); depends on the keyboard layout"
+  },
+  "41624": {
+   "action": "docker.next_tab"
+  },
+  "50124": {
+   "action": "view.toggle_browser"
+  },
+  "50125": {
+   "action": "window.toggle_video"
+  }
+ }
 }

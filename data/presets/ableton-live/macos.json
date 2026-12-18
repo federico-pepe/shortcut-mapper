@@ -110,6 +110,198 @@
     },
     "view.toggle_mixer": {
       "keys": "cmd+alt+m"
+    },
+    "help.about_app": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.zoom_time_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.jump_to_time": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.toggle_master_track": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "cursor.move_left_pixel": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "cursor.move_right_pixel": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.toggle_track_height_minimum": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.zoom_in_vertical": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.zoom_out_vertical": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.scroll_up": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.scroll_down": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.scroll_left": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.scroll_right": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.go_to_play_cursor": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.peaks_zoom_in": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.peaks_zoom_out": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_performance_meter": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_routing_matrix": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.toggle_transport": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_navigator": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_fx_browser": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_docker": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "view.zoom_out_project": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "help.mouse_modifiers": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_marker_manager": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_virtual_keyboard": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_big_clock": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_screensets": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.load_track_view_one": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.load_track_view_two": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.load_track_view_three": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.load_window_set_one": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.load_window_set_two": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.load_window_set_three": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.save_track_view_one": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.save_track_view_two": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.save_track_view_three": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.save_window_set_one": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.save_window_set_two": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "screenset.save_window_set_three": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "cursor.move_left_grid": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "cursor.move_right_grid": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_grouping_matrix": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_track_manager": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "toolbar.toggle_docker": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.show_project_bay": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "docker.next_tab": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "window.toggle_video": {
+      "unsupported": true,
+      "note": "not decided yet"
     }
   }
 }
