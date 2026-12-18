@@ -29,7 +29,10 @@ MIDI controller mapping, multi-key chord sequences, a preset marketplace, releas
 
 ## Constraints
 
-- Match keys by **hardware keycode**, not character, so non-US layouts (e.g. Italian) work.
+- **Keys are named by what is printed on the keycap, resolved through the active keyboard layout** (revised 2026-12-18; the original rule was "match by hardware keycode, not character"). Non-printing keys (Space, Enter, Tab, arrows, F-keys, Escape, Delete, Home) are physical. Printable keys (letters, digits, punctuation) in presets and user maps name a *character* (`z`, `minus`, `plus`); the platform layer converts to and from the physical key using the layout that is active when the key is pressed or emitted. Why: shortcuts in DAW manuals are written as characters, and DAWs match characters, so a US-position table breaks on punctuation under the Italian - Pro layout (its `-` key sits at the US `/` position, `+` at the US `]` position) and on QWERTZ/AZERTY letters. Letters and digits already match on Italian - Pro.
+  - **Input:** keycode -> character produced with no modifiers under the active layout -> key name. A keycode with no named character (dead or unnamed keys) passes through untouched.
+  - **Output:** key name -> keycode under the active layout. If the character is not on a plain key, try it with Shift; if it still cannot be produced, the action is reported as unavailable (the same one-time notice as an unsupported action) and the key is swallowed.
+  - The layout is re-read when it changes, not once at start-up.
 - Act only when a supported DAW is frontmost; pass everything else through untouched.
 - macOS needs Accessibility and Input Monitoring permissions. Windows hooks cannot see elevated (admin) windows. Wayland blocks global hooks and active-window queries.
 - Logic Pro is macOS-only and Live has no Linux build, so presets are per DAW *and* per platform.
@@ -48,8 +51,9 @@ MIDI controller mapping, multi-key chord sequences, a preset marketplace, releas
 
 1. **Core (Rust, platform-neutral):** action vocabulary, preset and user-map loading, schema validation, layer merging, resolver (key event + frontmost app + context -> output), native keymap exporters.
 2. **Platform layer (trait/interface, one implementation per OS):**
-   - `InputHook`: capture key events with hardware keycode and modifiers, with the ability to suppress.
-   - `Emitter`: send synthetic keystrokes, **tagged** so the hook ignores them.
+   - `InputHook`: capture key events (keycode, modifiers, and the key's character under the active layout), with the ability to suppress.
+   - `Emitter`: send synthetic keystrokes, **tagged** so the hook ignores them, translating each key name through the active layout.
+   - `Layout` (new): converts between key names and physical keycodes for the active layout; macOS uses `UCKeyTranslate`.
    - `ActiveApp`: identify the frontmost application.
    - `Focus` (best effort): detect text-field focus.
    - `MenuInvoker`: fallback to invoke a menu item (macOS Accessibility API first).
@@ -117,11 +121,16 @@ Rust crate layout and key-code table design, exact JSON Schema contents, the cho
 
 ## Open items (not blocking the MVP)
 
+- Characters that need Option (e.g. `[` on Italian - Pro) are not produced by the Shift fallback; they are reported unavailable until we decide whether to add Option to the fallback.
+- Live's zoom shortcuts are written as `Cmd+` and `Cmd-` in the manual; the presets will name the `plus` and `minus` characters.
+
 - Preset distribution (repo of versioned JSON files vs bundled-only) once release is considered.
 - Windows and Linux timelines; Linux starts with X11.
 - Re-scan or import of a user's customized DAW keymap.
 
 ## Calls I made (flag any you disagree with)
+
+- Character-based key naming with layout translation at the macOS boundary (Approach A, chosen by the user on 2026-12-18) replaces pure hardware-keycode matching.
 
 - Plain JSON with `note` fields rather than JSONC/JSON5.
 - Presets as data files separate from the binary, keyed by platform and DAW version range.
