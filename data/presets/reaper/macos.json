@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/preset.schema.json",
+  "daw": "reaper",
+  "version": "7.x",
+  "platform": "macos",
+  "app_ids": [
+    "com.cockos.reaper"
+  ],
+  "note": "Source: REAPER User Guide v7.86 (https://www.reaper.fm/userguide.php). Guide lists Windows keys; mapped per its table: Ctrl->Cmd, Alt->Option, Win->Control. app_ids not verified: REAPER not installed on the authoring machine.",
+  "actions": {
+    "transport.play_stop": {
+      "keys": "space"
+    },
+    "transport.record": {
+      "keys": "cmd+r"
+    },
+    "transport.loop_toggle": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "transport.rewind": {
+      "keys": "w",
+      "note": "Guide: Home or W"
+    },
+    "transport.metronome_toggle": {
+      "unsupported": true,
+      "note": "Guide states: no default shortcut."
+    },
+    "track.new_audio": {
+      "keys": "cmd+t",
+      "note": "Insert new track"
+    },
+    "track.new_midi": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "track.delete": {
+      "unsupported": true,
+      "note": "Delete key is shared with clip.delete and depends on selection; MVP has no view-context detection."
+    },
+    "track.duplicate": {
+      "unsupported": true,
+      "note": "Guide describes copy/paste of tracks only; no dedicated default shortcut."
+    },
+    "track.mute": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "track.solo": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "track.arm": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "clip.split": {
+      "keys": "s",
+      "note": "Split items at edit cursor"
+    },
+    "clip.duplicate": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "clip.delete": {
+      "keys": "backspace",
+      "note": "Delete selected items (Delete key)"
+    },
+    "clip.consolidate": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "clip.quantize": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "edit.undo": {
+      "keys": "cmd+z"
+    },
+    "edit.redo": {
+      "keys": "cmd+shift+z"
+    },
+    "edit.cut": {
+      "keys": "cmd+x"
+    },
+    "edit.copy": {
+      "keys": "cmd+c"
+    },
+    "edit.paste": {
+      "keys": "cmd+v"
+    },
+    "edit.select_all": {
+      "keys": "cmd+a",
+      "note": "Guide verifies for track selection"
+    },
+    "file.save": {
+      "keys": "cmd+s"
+    },
+    "file.new": {
+      "keys": "cmd+n"
+    },
+    "file.open": {
+      "keys": "cmd+o"
+    },
+    "view.zoom_in": {
+      "keys": "up",
+      "note": "Guide: + or up arrow"
+    },
+    "view.zoom_out": {
+      "keys": "down",
+      "note": "Guide: - or down arrow"
+    },
+    "view.toggle_browser": {
+      "keys": "cmd+alt+x",
+      "note": "Media Explorer"
+    },
+    "view.toggle_mixer": {
+      "keys": "cmd+m",
+      "note": "Toggle display of mixer"
+    }
+  }
+}

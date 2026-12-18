@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../schemas/preset.schema.json",
+  "daw": "ableton-live",
+  "version": "12",
+  "platform": "macos",
+  "app_ids": [
+    "com.ableton.live"
+  ],
+  "note": "Source: Ableton Live 12 manual, 'Live Keyboard Shortcuts' (https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/), Mac column. app_ids verified from installed Live betas.",
+  "actions": {
+    "transport.play_stop": {
+      "keys": "space"
+    },
+    "transport.record": {
+      "keys": "f9"
+    },
+    "transport.loop_toggle": {
+      "keys": "cmd+l",
+      "note": "Toggle Loop Brace"
+    },
+    "transport.rewind": {
+      "keys": "home",
+      "note": "Move Insert Marker to Beginning"
+    },
+    "transport.metronome_toggle": {
+      "keys": "o"
+    },
+    "track.new_audio": {
+      "keys": "cmd+t"
+    },
+    "track.new_midi": {
+      "keys": "cmd+shift+t"
+    },
+    "track.delete": {
+      "unsupported": true,
+      "note": "Delete key is shared with clip.delete and depends on selection; MVP has no view-context detection."
+    },
+    "track.duplicate": {
+      "unsupported": true,
+      "note": "No track-specific default shortcut stated in the manual."
+    },
+    "track.mute": {
+      "unsupported": true,
+      "note": "No default shortcut stated in the manual."
+    },
+    "track.solo": {
+      "keys": "s",
+      "note": "Solo Selected Tracks"
+    },
+    "track.arm": {
+      "keys": "c",
+      "note": "Arm Selected Tracks"
+    },
+    "clip.split": {
+      "keys": "cmd+e",
+      "note": "Split Clip at Selection"
+    },
+    "clip.duplicate": {
+      "keys": "cmd+d",
+      "note": "Generic Duplicate (Editing)"
+    },
+    "clip.delete": {
+      "keys": "backspace",
+      "note": "Generic Delete (Editing)"
+    },
+    "clip.consolidate": {
+      "keys": "cmd+j",
+      "note": "Consolidate Selection into Clip"
+    },
+    "clip.quantize": {
+      "keys": "cmd+u"
+    },
+    "edit.undo": {
+      "keys": "cmd+z"
+    },
+    "edit.redo": {
+      "keys": "cmd+shift+z"
+    },
+    "edit.cut": {
+      "keys": "cmd+x"
+    },
+    "edit.copy": {
+      "keys": "cmd+c"
+    },
+    "edit.paste": {
+      "keys": "cmd+v"
+    },
+    "edit.select_all": {
+      "keys": "cmd+a"
+    },
+    "file.save": {
+      "keys": "cmd+s"
+    },
+    "file.new": {
+      "keys": "cmd+n"
+    },
+    "file.open": {
+      "keys": "cmd+o"
+    },
+    "view.zoom_in": {
+      "keys": "cmd+equal",
+      "note": "Zoom In Window (UI zoom), manual lists Cmd+"
+    },
+    "view.zoom_out": {
+      "keys": "cmd+minus",
+      "note": "Zoom Out Window (UI zoom)"
+    },
+    "view.toggle_browser": {
+      "keys": "cmd+alt+b"
+    },
+    "view.toggle_mixer": {
+      "keys": "cmd+alt+m"
+    }
+  }
+}

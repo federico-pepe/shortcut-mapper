@@ -1,0 +1,119 @@
+{
+  "$schema": "../../../schemas/preset.schema.json",
+  "daw": "logic-pro",
+  "version": "unverified (docs list Logic Pro for Mac 13.0 first)",
+  "platform": "macos",
+  "app_ids": [
+    "com.apple.logic10"
+  ],
+  "note": "Source: Apple Logic Pro User Guide key command tables on support.apple.com/guide/logicpro (global commands, tracks/editors, various windows, mixer, undo/redo pages). app_ids not verified: Logic not installed on the authoring machine.",
+  "actions": {
+    "transport.play_stop": {
+      "keys": "space"
+    },
+    "transport.record": {
+      "keys": "r"
+    },
+    "transport.loop_toggle": {
+      "keys": "c",
+      "note": "Toggle Cycle Mode"
+    },
+    "transport.rewind": {
+      "keys": "enter",
+      "note": "Go to Beginning (Return)"
+    },
+    "transport.metronome_toggle": {
+      "keys": "k",
+      "note": "Toggle Metronome Click"
+    },
+    "track.new_audio": {
+      "keys": "cmd+alt+a"
+    },
+    "track.new_midi": {
+      "keys": "cmd+alt+s",
+      "note": "New Software Instrument Track"
+    },
+    "track.delete": {
+      "keys": "cmd+backspace"
+    },
+    "track.duplicate": {
+      "keys": "cmd+d",
+      "note": "New Track with Duplicate Settings"
+    },
+    "track.mute": {
+      "keys": "m",
+      "note": "Toggle Channel Strip Mute"
+    },
+    "track.solo": {
+      "keys": "s",
+      "note": "Toggle Channel Strip Solo"
+    },
+    "track.arm": {
+      "keys": "ctrl+r",
+      "note": "Toggle Track Record Enable"
+    },
+    "clip.split": {
+      "keys": "cmd+t",
+      "note": "Split Regions/Events at Playhead Position"
+    },
+    "clip.duplicate": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "clip.delete": {
+      "unsupported": true,
+      "note": "Default shortcut not verified in the official documentation read for this preset."
+    },
+    "clip.consolidate": {
+      "keys": "cmd+j",
+      "note": "Join Regions/Notes"
+    },
+    "clip.quantize": {
+      "keys": "q"
+    },
+    "edit.undo": {
+      "keys": "cmd+z"
+    },
+    "edit.redo": {
+      "keys": "cmd+shift+z"
+    },
+    "edit.cut": {
+      "keys": "cmd+x"
+    },
+    "edit.copy": {
+      "keys": "cmd+c"
+    },
+    "edit.paste": {
+      "keys": "cmd+v"
+    },
+    "edit.select_all": {
+      "keys": "cmd+a"
+    },
+    "file.save": {
+      "keys": "cmd+s"
+    },
+    "file.new": {
+      "keys": "cmd+n",
+      "note": "New from Template"
+    },
+    "file.open": {
+      "keys": "cmd+o"
+    },
+    "view.zoom_in": {
+      "keys": "cmd+right",
+      "note": "Zoom Horizontal In"
+    },
+    "view.zoom_out": {
+      "keys": "cmd+left",
+      "note": "Zoom Horizontal Out"
+    },
+    "view.toggle_browser": {
+      "keys": "b",
+      "note": "Show/Hide Browser"
+    },
+    "view.toggle_mixer": {
+      "keys": "x",
+      "note": "Show/Hide Mixer"
+    }
+  }
+}

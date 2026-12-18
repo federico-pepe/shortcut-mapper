@@ -33,7 +33,7 @@ keys! {
     Digit0 => "0", Digit1 => "1", Digit2 => "2", Digit3 => "3", Digit4 => "4",
     Digit5 => "5", Digit6 => "6", Digit7 => "7", Digit8 => "8", Digit9 => "9",
     Space => "space", Enter => "enter", Tab => "tab", Backspace => "backspace",
-    Delete => "delete", Escape => "escape",
+    Delete => "delete", Escape => "escape", Home => "home",
     ArrowLeft => "left", ArrowRight => "right", ArrowUp => "up", ArrowDown => "down",
     F1 => "f1", F2 => "f2", F3 => "f3", F4 => "f4", F5 => "f5", F6 => "f6",
     F7 => "f7", F8 => "f8", F9 => "f9", F10 => "f10", F11 => "f11", F12 => "f12",
