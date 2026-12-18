@@ -466,6 +466,166 @@
     "region.go_to_ten": {
       "unsupported": true,
       "note": "not decided yet"
+    },
+    "clip.show_source_properties": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.copy_loop_of_area": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.group": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.ungroup": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.select_group": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.split_at_time_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.normalize_each": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.open_in_external_editor": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "take.delete_active": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "take.crop_to_active": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.toggle_mute": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.split_ignore_grouping": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.split_at_play_cursor": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.pitch_up_semitone": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.pitch_down_semitone": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.pitch_up_cent": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.pitch_down_cent": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.normalize_to_loudest": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.cut_selected_area": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.move_cursor_to_left_edge": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.move_cursor_to_right_edge": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "cursor.move_to_next_transient": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "cursor.move_to_previous_transient": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.show_fx_chain": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.split_at_previous_zero_crossing": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.rate_up_semitone": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.rate_down_semitone": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.rate_up_ten_cents": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.rate_down_ten_cents": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.open_inline_editors": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.crossfade_in_time_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.trim_behind": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "transient.adjust_sensitivity": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.toggle_nudge_dialog": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.duplicate_selected_area": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "take.activate_under_mouse": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.toggle_properties": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.insert_time_and_paste": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.add_stretch_marker": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "clip.glue_in_time_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
     }
   }
 }

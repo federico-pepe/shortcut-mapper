@@ -595,6 +595,206 @@
       "id": "region.go_to_ten",
       "label": "Go to region 10 after current region finishes playing (smooth seek)",
       "category": "region"
+    },
+    {
+      "id": "clip.show_source_properties",
+      "label": "Show media item source properties",
+      "category": "clip"
+    },
+    {
+      "id": "clip.copy_loop_of_area",
+      "label": "Copy loop of selected area of audio items",
+      "category": "clip"
+    },
+    {
+      "id": "clip.group",
+      "label": "Group items",
+      "category": "clip"
+    },
+    {
+      "id": "clip.ungroup",
+      "label": "Remove items from group",
+      "category": "clip"
+    },
+    {
+      "id": "clip.select_group",
+      "label": "Select all items in groups",
+      "category": "clip"
+    },
+    {
+      "id": "clip.split_at_time_selection",
+      "label": "Split items at time selection or razor edit",
+      "category": "clip"
+    },
+    {
+      "id": "clip.normalize_each",
+      "label": "Normalize items (each item separately) to +0dB peak",
+      "category": "clip"
+    },
+    {
+      "id": "clip.open_in_external_editor",
+      "label": "Open items in primary external editor",
+      "category": "clip"
+    },
+    {
+      "id": "take.delete_active",
+      "label": "Delete active take from items (prompt to confirm)",
+      "category": "take"
+    },
+    {
+      "id": "take.crop_to_active",
+      "label": "Crop to active take in items",
+      "category": "take"
+    },
+    {
+      "id": "clip.toggle_mute",
+      "label": "Toggle items/tracks mute (depending on focus)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.split_ignore_grouping",
+      "label": "Split items at edit or play cursor (ignore grouping, select right)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.split_at_play_cursor",
+      "label": "Split items at play cursor (select right)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.pitch_up_semitone",
+      "label": "Pitch item up one semitone",
+      "category": "clip"
+    },
+    {
+      "id": "clip.pitch_down_semitone",
+      "label": "Pitch item down one semitone",
+      "category": "clip"
+    },
+    {
+      "id": "clip.pitch_up_cent",
+      "label": "Pitch item up one cent",
+      "category": "clip"
+    },
+    {
+      "id": "clip.pitch_down_cent",
+      "label": "Pitch item down one cent",
+      "category": "clip"
+    },
+    {
+      "id": "clip.normalize_to_loudest",
+      "label": "Normalize items (to loudest item) to +0dB peak",
+      "category": "clip"
+    },
+    {
+      "id": "clip.cut_selected_area",
+      "label": "Cut selected area of items",
+      "category": "clip"
+    },
+    {
+      "id": "clip.move_cursor_to_left_edge",
+      "label": "Move cursor left to edge of item",
+      "category": "clip"
+    },
+    {
+      "id": "clip.move_cursor_to_right_edge",
+      "label": "Move cursor right to edge of item",
+      "category": "clip"
+    },
+    {
+      "id": "cursor.move_to_next_transient",
+      "label": "Move cursor to next transient in items",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_to_previous_transient",
+      "label": "Move cursor to previous transient in items",
+      "category": "cursor"
+    },
+    {
+      "id": "clip.show_fx_chain",
+      "label": "Show FX chain for item take",
+      "category": "clip"
+    },
+    {
+      "id": "clip.split_at_previous_zero_crossing",
+      "label": "Split at previous zero crossing",
+      "category": "clip"
+    },
+    {
+      "id": "clip.rate_up_semitone",
+      "label": "Increase item rate by ~6% (one semitone), clear 'preserve pitch'",
+      "category": "clip"
+    },
+    {
+      "id": "clip.rate_down_semitone",
+      "label": "Decrease item rate by ~6% (one semitone), clear 'preserve pitch'",
+      "category": "clip"
+    },
+    {
+      "id": "clip.rate_up_ten_cents",
+      "label": "Increase item rate by ~0.6% (10 cents), clear 'preserve pitch'",
+      "category": "clip"
+    },
+    {
+      "id": "clip.rate_down_ten_cents",
+      "label": "Decrease item rate by ~0.6% (10 cents), clear 'preserve pitch'",
+      "category": "clip"
+    },
+    {
+      "id": "clip.open_inline_editors",
+      "label": "Open item inline editors",
+      "category": "clip"
+    },
+    {
+      "id": "clip.crossfade_in_time_selection",
+      "label": "Crossfade items within time selection",
+      "category": "clip"
+    },
+    {
+      "id": "clip.trim_behind",
+      "label": "Remove content (trim) behind items",
+      "category": "clip"
+    },
+    {
+      "id": "transient.adjust_sensitivity",
+      "label": "Adjust...",
+      "category": "transient"
+    },
+    {
+      "id": "clip.toggle_nudge_dialog",
+      "label": "Toggle nudge/Set dialog",
+      "category": "clip"
+    },
+    {
+      "id": "clip.duplicate_selected_area",
+      "label": "Duplicate selected area of items",
+      "category": "clip"
+    },
+    {
+      "id": "take.activate_under_mouse",
+      "label": "Activate take under mouse",
+      "category": "take"
+    },
+    {
+      "id": "clip.toggle_properties",
+      "label": "Toggle show media item/take properties",
+      "category": "clip"
+    },
+    {
+      "id": "clip.insert_time_and_paste",
+      "label": "Insert time on tracks and paste items",
+      "category": "clip"
+    },
+    {
+      "id": "clip.add_stretch_marker",
+      "label": "Add stretch marker at cursor",
+      "category": "clip"
+    },
+    {
+      "id": "clip.glue_in_time_selection",
+      "label": "Glue items within time selection",
+      "category": "clip"
     }
   ]
 }

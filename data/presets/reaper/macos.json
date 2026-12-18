@@ -477,6 +477,166 @@
     "region.go_to_ten": {
       "keys": "alt+0",
       "note": "Regions: Go to region 10 after current region finishes playing (smooth seek) (41770)"
+    },
+    "clip.show_source_properties": {
+      "keys": "cmd+f2",
+      "note": "Item properties: Show media item source properties (40011)"
+    },
+    "clip.copy_loop_of_area": {
+      "keys": "cmd+alt+l",
+      "note": "Item: Copy loop of selected area of audio items (40014)"
+    },
+    "clip.group": {
+      "keys": "g",
+      "note": "Item grouping: Group items (40032)"
+    },
+    "clip.ungroup": {
+      "keys": "u",
+      "note": "Item grouping: Remove items from group (40033)"
+    },
+    "clip.select_group": {
+      "keys": "cmd+g",
+      "note": "Item grouping: Select all items in groups (40034)"
+    },
+    "clip.split_at_time_selection": {
+      "keys": "shift+s",
+      "note": "Item: Split items at time selection or razor edit (40061)"
+    },
+    "clip.normalize_each": {
+      "keys": "cmd+shift+n",
+      "note": "Item properties: Normalize items (each item separately) to +0dB peak (40108)"
+    },
+    "clip.open_in_external_editor": {
+      "keys": "cmd+alt+e",
+      "note": "Item: Open items in primary external editor (40109)"
+    },
+    "take.delete_active": {
+      "keys": "cmd+shift+t",
+      "note": "Take: Delete active take from items (prompt to confirm) (40130)"
+    },
+    "take.crop_to_active": {
+      "keys": "alt+shift+t",
+      "note": "Take: Crop to active take in items (40131)"
+    },
+    "clip.toggle_mute": {
+      "keys": "alt+m",
+      "note": "Item properties: Toggle items/tracks mute (depending on focus) (40183)"
+    },
+    "clip.split_ignore_grouping": {
+      "keys": "cmd+shift+s",
+      "note": "Item: Split items at edit or play cursor (ignore grouping, select right) (40186)"
+    },
+    "clip.split_at_play_cursor": {
+      "keys": "alt+shift+s",
+      "note": "Item: Split items at play cursor (select right) (40196)"
+    },
+    "clip.pitch_up_semitone": {
+      "keys": "shift+0",
+      "note": "Item properties: Pitch item up one semitone (40204)"
+    },
+    "clip.pitch_down_semitone": {
+      "keys": "shift+9",
+      "note": "Item properties: Pitch item down one semitone (40205)"
+    },
+    "clip.pitch_up_cent": {
+      "keys": "shift+8",
+      "note": "Item properties: Pitch item up one cent (40206)"
+    },
+    "clip.pitch_down_cent": {
+      "keys": "shift+7",
+      "note": "Item properties: Pitch item down one cent (40207)"
+    },
+    "clip.normalize_to_loudest": {
+      "keys": "shift+n",
+      "note": "Item properties: Normalize items (to loudest item) to +0dB peak (40254)"
+    },
+    "clip.cut_selected_area": {
+      "keys": "cmd+backspace",
+      "note": "Item: Cut selected area of items (40307); also Cmd+Delete"
+    },
+    "clip.move_cursor_to_left_edge": {
+      "keys": "cmd+bracketleft",
+      "note": "Item navigation: Move cursor left to edge of item (40318)"
+    },
+    "clip.move_cursor_to_right_edge": {
+      "keys": "cmd+bracketright",
+      "note": "Item navigation: Move cursor right to edge of item (40319)"
+    },
+    "cursor.move_to_next_transient": {
+      "keys": "tab",
+      "note": "Item navigation: Move cursor to next transient in items (40375)"
+    },
+    "cursor.move_to_previous_transient": {
+      "keys": "shift+tab",
+      "note": "Item navigation: Move cursor to previous transient in items (40376)"
+    },
+    "clip.show_fx_chain": {
+      "keys": "shift+e",
+      "note": "Item: Show FX chain for item take (40638)"
+    },
+    "clip.split_at_previous_zero_crossing": {
+      "keys": "alt+z",
+      "note": "Item: Split at previous zero crossing (40792)"
+    },
+    "clip.rate_up_semitone": {
+      "keys": "shift+6",
+      "note": "Item properties: Increase item rate by ~6% (one semitone), clear 'preserve pitch' (40797)"
+    },
+    "clip.rate_down_semitone": {
+      "keys": "shift+5",
+      "note": "Item properties: Decrease item rate by ~6% (one semitone), clear 'preserve pitch' (40798)"
+    },
+    "clip.rate_up_ten_cents": {
+      "keys": "shift+4",
+      "note": "Item properties: Increase item rate by ~0.6% (10 cents), clear 'preserve pitch' (40799)"
+    },
+    "clip.rate_down_ten_cents": {
+      "keys": "shift+3",
+      "note": "Item properties: Decrease item rate by ~0.6% (10 cents), clear 'preserve pitch' (40800)"
+    },
+    "clip.open_inline_editors": {
+      "keys": "e",
+      "note": "Item: Open item inline editors (40847)"
+    },
+    "clip.crossfade_in_time_selection": {
+      "keys": "x",
+      "note": "Item: Crossfade items within time selection (40916)"
+    },
+    "clip.trim_behind": {
+      "keys": "shift+x",
+      "note": "Item: Remove content (trim) behind items (40930)"
+    },
+    "transient.adjust_sensitivity": {
+      "keys": "cmd+alt+shift+t",
+      "note": "Transient detection sensitivity/threshold: Adjust... (41208)"
+    },
+    "clip.toggle_nudge_dialog": {
+      "keys": "n",
+      "note": "Item edit: Toggle nudge/Set dialog (41228)"
+    },
+    "clip.duplicate_selected_area": {
+      "keys": "cmd+shift+d",
+      "note": "Item: Duplicate selected area of items (41296)"
+    },
+    "take.activate_under_mouse": {
+      "keys": "y",
+      "note": "Take: Activate take under mouse (41342)"
+    },
+    "clip.toggle_properties": {
+      "keys": "f2",
+      "note": "Item properties: Toggle show media item/take properties (41589)"
+    },
+    "clip.insert_time_and_paste": {
+      "keys": "shift+v",
+      "note": "Item: Insert time on tracks and paste items (41748)"
+    },
+    "clip.add_stretch_marker": {
+      "keys": "shift+w",
+      "note": "Item: Add stretch marker at cursor (41842)"
+    },
+    "clip.glue_in_time_selection": {
+      "keys": "cmd+shift+g",
+      "note": "Item: Glue items within time selection (42432)"
     }
   }
 }
