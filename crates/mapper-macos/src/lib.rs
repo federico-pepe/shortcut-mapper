@@ -5,6 +5,7 @@ pub mod active_app;
 pub mod emitter;
 pub mod hook;
 pub mod keymap;
+pub mod platform;
 pub mod permissions;
 
 /// Value stored in `EVENT_SOURCE_USER_DATA` on every event we post, so the hook can

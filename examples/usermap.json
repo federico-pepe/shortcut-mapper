@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/usermap.schema.json",
+  "name": "my-live-style",
+  "base": "ableton-live",
+  "note": "Start from Ableton Live's keys; override split to Cmd+Shift+E in every DAW.",
+  "overrides": {
+    "clip.split": "cmd+shift+e"
+  }
+}

@@ -1,1 +1,106 @@
-fn main() {}
+use anyhow::{Context, Result};
+use clap::{Parser, Subcommand};
+use mapper_cli::{config_dir, load_all, pause_file, validate_file};
+use mapper_core::actions::ActionVocab;
+use std::path::PathBuf;
+use std::process::ExitCode;
+
+#[derive(Parser)]
+#[command(name = "mapper-cli", about = "One personal shortcut set across every DAW")]
+struct Cli {
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    /// Check a preset, user map or action vocabulary file against its schema.
+    Validate { file: PathBuf },
+    /// Print every action id.
+    ListActions,
+    /// Run the key remapper (needs Accessibility and Input Monitoring on macOS).
+    Run {
+        /// User map JSON (default: <config dir>/usermap.json).
+        #[arg(long)]
+        usermap: Option<PathBuf>,
+        /// Directory of preset overrides: <dir>/<name>/<platform>.json.
+        #[arg(long)]
+        presets: Option<PathBuf>,
+    },
+    /// Pause a running remapper.
+    Pause,
+    /// Resume a paused remapper.
+    Resume,
+}
+
+fn main() -> ExitCode {
+    match run(Cli::parse()) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("error: {e:#}");
+            ExitCode::from(1)
+        }
+    }
+}
+
+fn run(cli: Cli) -> Result<()> {
+    match cli.command {
+        Command::Validate { file } => {
+            println!("{}", validate_file(&file)?);
+            Ok(())
+        }
+        Command::ListActions => {
+            for a in ActionVocab::bundled().all() {
+                println!("{}", a.id);
+            }
+            Ok(())
+        }
+        Command::Pause => {
+            std::fs::create_dir_all(config_dir())?;
+            std::fs::write(pause_file(), b"").context("cannot write pause file")?;
+            println!("paused");
+            Ok(())
+        }
+        Command::Resume => {
+            match std::fs::remove_file(pause_file()) {
+                Ok(()) => {}
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                Err(e) => return Err(e).context("cannot remove pause file"),
+            }
+            println!("resumed");
+            Ok(())
+        }
+        Command::Run { usermap, presets } => run_remapper(usermap, presets),
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn run_remapper(usermap: Option<PathBuf>, presets: Option<PathBuf>) -> Result<()> {
+    use mapper_macos::hook::MacHook;
+    use mapper_macos::platform::MacPlatform;
+    use mapper_platform::engine::Engine;
+    use mapper_platform::traits::InputHook;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::Arc;
+
+    let usermap = usermap.unwrap_or_else(|| config_dir().join("usermap.json"));
+    let loaded = load_all(&usermap, presets.as_deref())?;
+    let paused = Arc::new(AtomicBool::new(pause_file().exists()));
+    {
+        // The pause/resume commands communicate through a file; poll it.
+        let paused = paused.clone();
+        std::thread::spawn(move || loop {
+            paused.store(pause_file().exists(), Ordering::SeqCst);
+            std::thread::sleep(std::time::Duration::from_millis(250));
+        });
+    }
+    eprintln!("shortcut-mapper running with `{}`. Press Ctrl-C to quit.", loaded.name);
+    let mut engine = Engine::new(loaded.resolver, MacPlatform::new(), loaded.app_to_daw, paused);
+    MacHook.run(&mut |input| engine.handle(input))?;
+    Ok(())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn run_remapper(_usermap: Option<PathBuf>, _presets: Option<PathBuf>) -> Result<()> {
+    anyhow::bail!("this platform is not supported yet (macOS only for the prototype)")
+}
