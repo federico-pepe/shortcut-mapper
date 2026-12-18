@@ -1,6 +1,6 @@
 # Full shortcut coverage for Live and Reaper: Design
 
-Status: draft for approval. Follows `2026-12-18-shortcut-mapper-design.md`.
+Status: approved by the user (2026-12-18), with the view rule below. Follows `2026-12-18-shortcut-mapper-design.md`.
 
 ## Intent and why
 
@@ -31,8 +31,8 @@ Today the tool knows 30 actions. Live and Reaper have hundreds of default shortc
 
 ## Constraints
 
-- **Many Live shortcuts share a key in different views.** For example one key does different things in Session View, Arrangement View and the MIDI note editor. The preset format already supports this: a binding may carry a `context`, and two actions may share a chord if their contexts differ. Rule for this work: **at most one action per chord has no context** (the "global" one); every other action on that chord names its view as `context`.
-- The remapper does not know the current view, so it passes no context. Context-scoped keys are stored and validated but do nothing at run time. This matches today's behaviour and is a known gap, not a regression. (Detecting Live's current view is a separate project.)
+- **View rule (decided by the user): do not worry about the current view.** The same function in different views gets **one** action ID (for example "duplicate" in Session View and in Arrangement View is `edit.duplicate`). The user works in the view where it makes sense, and the target DAW does the matching thing there. The tool never needs to know the view.
+- **Same key, truly different functions.** A few Live keys do unrelated things in different views. The preset format can hold both: each gets its own ID, and all but one carry a `context` (the view). Rule: **at most one action per chord has no context** (the "global" one). The remapper passes no context, so the scoped ones are stored and validated but stay inert at run time. They are listed in the coverage report. Detecting the view is not part of this work.
 - The export for Reaper ignores context-scoped keys and says so in its skipped list.
 - Action IDs must match `^[a-z]+(\.[a-z_]+)+$` (the schema). Letters and underscores only, so numbers are spelled out.
 - Reaper keys use the character rules from the main design (printable keys are characters).
@@ -84,7 +84,7 @@ How to clean key text (for example `Cmd Shift Z` into `cmd+shift+z`), the exact 
 
 ## Calls I made (flag any you disagree with)
 
-- Context-scoped keys are stored but stay inert at run time. We keep the "one global action per chord" rule instead of dropping conflicting rows.
+- Same function in different views is merged into one ID (the user's rule). Only truly different functions on one key use `context`, and those stay inert at run time.
 - A preset may leave actions out (they count as `unsupported`). This is what lets Logic stay small.
 - Reaper is read from the installed 7.86 app again for this work. Live is read from the manual, because there is no way to read Live's shortcuts out of the app. The source is stated in each preset's `note`.
 - The remapper only sends keys, so Reaper actions without a default key cannot be triggered by the remapper. The export can bind them.
