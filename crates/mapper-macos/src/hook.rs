@@ -1,7 +1,7 @@
 //! Global key event tap.
 
 use crate::keymap::{keycode_to_key, mods_from_flags};
-use crate::permissions::{check_permissions, missing_message};
+use crate::permissions::{check_permissions, missing_message, PermissionStatus};
 use crate::EVENT_TAG;
 use core_foundation::mach_port::CFMachPortRef;
 use core_foundation::base::TCFType;
@@ -18,6 +18,18 @@ use std::cell::{Cell, RefCell};
 #[link(name = "CoreGraphics", kind = "framework")]
 extern "C" {
     fn CGEventTapEnable(tap: CFMachPortRef, enable: bool);
+    fn CGEventTapIsEnabled(tap: CFMachPortRef) -> bool;
+}
+
+/// Why the tap can no longer be trusted after macOS disabled it, if it can't.
+pub fn tap_failure(perms: PermissionStatus, tap_enabled: bool) -> Option<String> {
+    if let Some(msg) = missing_message(perms) {
+        return Some(msg);
+    }
+    if !tap_enabled {
+        return Some("the event tap is disabled and could not be re-enabled".to_string());
+    }
+    None
 }
 
 pub struct MacHook;
@@ -29,6 +41,7 @@ impl InputHook for MacHook {
         }
         let handler = RefCell::new(handler);
         let port: Cell<Option<CFMachPortRef>> = Cell::new(None);
+        let failure: RefCell<Option<String>> = RefCell::new(None);
 
         let callback = |_proxy, etype: CGEventType, event: &core_graphics::event::CGEvent| {
             match etype {
@@ -37,6 +50,13 @@ impl InputHook for MacHook {
                     eprintln!("event tap was disabled by the system ({etype:?}); re-enabling");
                     if let Some(p) = port.get() {
                         unsafe { CGEventTapEnable(p, true) };
+                        // Re-enabling can't help if permission was revoked: stop instead of
+                        // silently leaving the user without remapping.
+                        let enabled = unsafe { CGEventTapIsEnabled(p) };
+                        if let Some(msg) = tap_failure(check_permissions(), enabled) {
+                            *failure.borrow_mut() = Some(msg);
+                            CFRunLoop::get_current().stop();
+                        }
                     }
                     return CallbackResult::Keep;
                 }
@@ -82,6 +102,28 @@ impl InputHook for MacHook {
         CFRunLoop::get_current().add_source(&source, unsafe { kCFRunLoopCommonModes });
         tap.enable();
         CFRunLoop::run_current();
-        Ok(())
+        let outcome = failure.borrow_mut().take();
+        drop(tap); // the callback borrows `failure`; end the tap before leaving scope
+        match outcome {
+            Some(msg) => Err(HookError::MissingPermission(msg)),
+            None => Ok(()),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn perms(a: bool, i: bool) -> PermissionStatus {
+        PermissionStatus { accessibility: a, input_monitoring: i }
+    }
+
+    #[test]
+    fn tap_failure_reports_lost_permission_or_disabled_tap() {
+        assert_eq!(tap_failure(perms(true, true), true), None);
+        assert!(tap_failure(perms(false, true), true).unwrap().contains("Accessibility"));
+        assert!(tap_failure(perms(true, false), true).unwrap().contains("Input Monitoring"));
+        assert!(tap_failure(perms(true, true), false).unwrap().contains("disabled"));
     }
 }

@@ -21,9 +21,15 @@ pub const AX_API_DISABLED: i32 = -25211;
 
 pub struct AxNode(pub CFType);
 
-pub fn ax_application(pid: i32) -> Option<AxNode> {
+/// An application element with its own messaging timeout, so a slow menu walk is not cut
+/// short by the short system-wide timeout used for focus checks.
+pub fn ax_application(pid: i32, timeout_secs: f32) -> Option<AxNode> {
     let p = unsafe { AXUIElementCreateApplication(pid) };
-    (!p.is_null()).then(|| AxNode(unsafe { CFType::wrap_under_create_rule(p as CFTypeRef) }))
+    if p.is_null() {
+        return None;
+    }
+    unsafe { AXUIElementSetMessagingTimeout(p, timeout_secs) };
+    Some(AxNode(unsafe { CFType::wrap_under_create_rule(p as CFTypeRef) }))
 }
 
 /// The system-wide element, with a short messaging timeout so a hung app can't stall key handling.

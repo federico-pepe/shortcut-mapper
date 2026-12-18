@@ -18,7 +18,7 @@ pub trait Focus {
 
 pub trait Emitter {
     /// Post a synthetic key event, tagged so the hook reports it with `synthetic: true`.
-    fn emit(&self, chord: Chord, is_down: bool);
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool);
 }
 
 #[derive(Debug, thiserror::Error)]

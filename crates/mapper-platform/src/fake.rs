@@ -2,6 +2,7 @@
 
 use crate::traits::{ActiveApp, AppId, Emitter, Focus, MenuError, MenuInvoker};
 use mapper_core::chord::Chord;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 
 #[derive(Default)]
@@ -9,6 +10,8 @@ pub struct FakePlatform {
     pub frontmost: Mutex<Option<AppId>>,
     pub text_focus: Mutex<bool>,
     pub emitted: Mutex<Vec<(Chord, bool)>>,
+    pub emitted_repeats: Mutex<Vec<bool>>,
+    pub focus_queries: AtomicUsize,
     pub menu_calls: Mutex<Vec<(AppId, Vec<String>)>>,
 }
 
@@ -30,12 +33,14 @@ impl ActiveApp for FakePlatform {
 }
 impl Focus for FakePlatform {
     fn text_focused(&self) -> bool {
+        self.focus_queries.fetch_add(1, Ordering::SeqCst);
         *self.text_focus.lock().unwrap()
     }
 }
 impl Emitter for FakePlatform {
-    fn emit(&self, chord: Chord, is_down: bool) {
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) {
         self.emitted.lock().unwrap().push((chord, is_down));
+        self.emitted_repeats.lock().unwrap().push(is_repeat);
     }
 }
 impl MenuInvoker for FakePlatform {

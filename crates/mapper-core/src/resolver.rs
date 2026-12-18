@@ -42,6 +42,13 @@ pub struct Resolver {
 }
 
 impl Resolver {
+    /// True if `chord` is one of the user's keys for `daw` (used to skip slow checks otherwise).
+    pub fn is_mapped(&self, daw: &str, chord: &Chord, context: Option<&str>) -> bool {
+        let Some(profile) = self.profiles.get(daw) else { return false };
+        context.is_some_and(|c| profile.user_keys.contains_key(&(*chord, Some(c.to_string()))))
+            || profile.user_keys.contains_key(&(*chord, None))
+    }
+
     pub fn new(profiles: HashMap<String, Profile>) -> Resolver {
         Resolver { profiles, suppressed: HashMap::new() }
     }
@@ -61,6 +68,12 @@ impl Resolver {
             };
         }
 
+        // A fresh press means any earlier key-down for this key is over; a key-up that
+        // never reached us must not make this press's key-up look suppressed.
+        if !input.is_repeat {
+            self.suppressed.remove(&chord.key);
+        }
+
         if env.paused || env.text_focus {
             return Outcome::PassThrough;
         }
@@ -74,6 +87,8 @@ impl Resolver {
         };
 
         match profile.preset.actions.get(action) {
+            // The target DAW already uses this very key for the action: leave the event alone.
+            Some(Binding::Keys { chord: native, .. }) if *native == chord => Outcome::PassThrough,
             Some(Binding::Keys { chord: native, .. }) => {
                 self.suppressed.insert(chord.key, Some(*native));
                 Outcome::Emit(*native)
@@ -223,6 +238,33 @@ mod tests {
         assert_eq!(r.resolve(&down("cmd+d"), &e), Outcome::PassThrough);
         e.context = Some("arrangement".into());
         assert_eq!(r.resolve(&down("cmd+d"), &e), Outcome::Emit(chord("s")));
+    }
+
+    #[test]
+    fn stale_suppressed_entry_does_not_swallow_a_later_plain_key_up() {
+        let mut r = resolver();
+        // Hold cmd+d in Reaper; the key-up never reaches us (tap timed out, etc.).
+        r.resolve(&down("cmd+d"), &env());
+        // Later the user types a plain `d` in a non-DAW app.
+        let elsewhere = Env { daw: None, ..env() };
+        assert_eq!(r.resolve(&down("d"), &elsewhere), Outcome::PassThrough);
+        assert_eq!(r.resolve(&up("d"), &elsewhere), Outcome::PassThrough);
+    }
+
+    #[test]
+    fn identity_mapping_passes_through_untouched() {
+        // cmd+z is the same key in Live (user's base) and Reaper (target).
+        let mut r = resolver();
+        assert_eq!(r.resolve(&down("cmd+z"), &env()), Outcome::PassThrough);
+        assert_eq!(r.resolve(&up("cmd+z"), &env()), Outcome::PassThrough);
+    }
+
+    #[test]
+    fn is_mapped_reports_only_keys_that_resolve_to_an_action() {
+        let r = resolver();
+        assert!(r.is_mapped("reaper", &chord("cmd+d"), None));
+        assert!(!r.is_mapped("reaper", &chord("cmd+shift+q"), None));
+        assert!(!r.is_mapped("logic-pro", &chord("cmd+d"), None));
     }
 
     #[test]

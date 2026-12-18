@@ -10,13 +10,12 @@ use mapper_platform::traits::{ActiveApp, AppId, Emitter, Focus, MenuError, MenuI
 pub struct MacPlatform {
     app: MacActiveApp,
     emitter: MacEmitter,
-    menu: MacMenuInvoker,
     focus: MacFocus,
 }
 
 impl MacPlatform {
     pub fn new() -> MacPlatform {
-        MacPlatform { app: MacActiveApp, emitter: MacEmitter, menu: MacMenuInvoker, focus: MacFocus::new() }
+        MacPlatform { app: MacActiveApp, emitter: MacEmitter, focus: MacFocus::new() }
     }
 }
 
@@ -33,14 +32,22 @@ impl ActiveApp for MacPlatform {
 }
 
 impl Emitter for MacPlatform {
-    fn emit(&self, chord: Chord, is_down: bool) {
-        self.emitter.emit(chord, is_down)
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) {
+        self.emitter.emit(chord, is_down, is_repeat)
     }
 }
 
 impl MenuInvoker for MacPlatform {
+    /// The menu walk makes many cross-process calls; never run it inside the event tap, where
+    /// it would stall every keystroke on the system. Failures are logged from the worker.
     fn invoke(&self, app: &AppId, path: &[String]) -> Result<(), MenuError> {
-        self.menu.invoke(app, path)
+        let (app, path) = (app.clone(), path.to_vec());
+        std::thread::spawn(move || {
+            if let Err(e) = MacMenuInvoker.invoke(&app, &path) {
+                eprintln!("menu fallback failed: {e}");
+            }
+        });
+        Ok(())
     }
 }
 

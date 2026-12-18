@@ -43,8 +43,14 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
         }
         let app = self.platform.frontmost();
         let daw = app.as_ref().and_then(|a| self.app_to_daw.get(&a.0)).cloned();
-        // Focus detection can be slow, so only ask when a supported DAW is frontmost.
-        let text_focus = daw.is_some() && self.platform.text_focused();
+        // Focus detection is a slow cross-process call made inside the system-wide tap, so
+        // only ask when it can matter: a key-down for a key the user actually mapped.
+        let text_focus = match (&daw, &input.chord) {
+            (Some(daw), Some(chord)) if input.is_down && self.resolver.is_mapped(daw, chord, None) => {
+                self.platform.text_focused()
+            }
+            _ => false,
+        };
         let env = Env {
             daw,
             context: None,
@@ -55,7 +61,7 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
             Outcome::PassThrough => HookDecision::Pass,
             Outcome::Suppress => HookDecision::Suppress,
             Outcome::Emit(chord) => {
-                self.platform.emit(chord, input.is_down);
+                self.platform.emit(chord, input.is_down, input.is_repeat);
                 HookDecision::Suppress
             }
             Outcome::RunFallback(Fallback::Menu { path }) => {
@@ -141,6 +147,30 @@ mod tests {
         let input = KeyInput { synthetic: true, ..key("cmd+e", true) };
         assert_eq!(e.handle(input), HookDecision::Pass);
         assert!(e.platform().emitted().is_empty());
+    }
+
+    #[test]
+    fn key_up_does_not_query_focus() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        e.handle(key("cmd+e", true));
+        let before = e.platform().focus_queries.load(Ordering::SeqCst);
+        e.handle(key("cmd+e", false));
+        assert_eq!(e.platform().focus_queries.load(Ordering::SeqCst), before);
+    }
+
+    #[test]
+    fn unmapped_key_does_not_query_focus() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        assert_eq!(e.handle(key("cmd+shift+q", true)), HookDecision::Pass);
+        assert_eq!(e.platform().focus_queries.load(Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn repeat_flag_is_forwarded_to_the_emitter() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        e.handle(key("cmd+e", true));
+        e.handle(KeyInput { is_repeat: true, ..key("cmd+e", true) });
+        assert_eq!(*e.platform().emitted_repeats.lock().unwrap(), vec![false, true]);
     }
 
     #[test]

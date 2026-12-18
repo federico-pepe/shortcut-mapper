@@ -63,7 +63,7 @@ pub struct MacMenuInvoker;
 impl MacMenuInvoker {
     fn locate(&self, app: &AppId, path: &[String]) -> Result<AxNode, MenuError> {
         let pid = pid_for(app)?;
-        let root = ax_application(pid)
+        let root = ax_application(pid, 2.0)
             .ok_or_else(|| MenuError::Unavailable("could not create accessibility element".into()))?;
         let bar = root
             .attr("AXMenuBar")
