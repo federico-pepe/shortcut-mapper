@@ -302,6 +302,170 @@
     "window.toggle_video": {
       "unsupported": true,
       "note": "not decided yet"
+    },
+    "time.clear_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "time.nudge_left": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "time.nudge_right": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "time.select_left": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "time.select_right": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.insert": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_ten": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_one": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_two": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_three": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_four": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_five": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_six": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_seven": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_eight": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_nine": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.insert_and_edit": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_previous": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.go_to_next": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.insert_from_time_selection": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "tempo.insert_change_marker": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_ten": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_one": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_two": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_three": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_four": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_five": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_six": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_seven": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_eight": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "marker.add_nine": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_one": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_two": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_three": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_four": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_five": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_six": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_seven": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_eight": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_nine": {
+      "unsupported": true,
+      "note": "not decided yet"
+    },
+    "region.go_to_ten": {
+      "unsupported": true,
+      "note": "not decided yet"
     }
   }
 }

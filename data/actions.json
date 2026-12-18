@@ -390,6 +390,211 @@
       "id": "window.toggle_video",
       "label": "Show/hide video window",
       "category": "window"
+    },
+    {
+      "id": "time.clear_selection",
+      "label": "Remove (unselect) time selection and loop points",
+      "category": "time"
+    },
+    {
+      "id": "time.nudge_left",
+      "label": "Nudge left",
+      "category": "time"
+    },
+    {
+      "id": "time.nudge_right",
+      "label": "Nudge right",
+      "category": "time"
+    },
+    {
+      "id": "time.select_left",
+      "label": "Move cursor left, creating time selection",
+      "category": "time"
+    },
+    {
+      "id": "time.select_right",
+      "label": "Move cursor right, creating time selection",
+      "category": "time"
+    },
+    {
+      "id": "marker.insert",
+      "label": "Insert marker at current position",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_ten",
+      "label": "Go to marker 10",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_one",
+      "label": "Go to marker 01",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_two",
+      "label": "Go to marker 02",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_three",
+      "label": "Go to marker 03",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_four",
+      "label": "Go to marker 04",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_five",
+      "label": "Go to marker 05",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_six",
+      "label": "Go to marker 06",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_seven",
+      "label": "Go to marker 07",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_eight",
+      "label": "Go to marker 08",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_nine",
+      "label": "Go to marker 09",
+      "category": "marker"
+    },
+    {
+      "id": "marker.insert_and_edit",
+      "label": "Insert and/or edit marker at current position",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_previous",
+      "label": "Go to previous marker/project start",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_next",
+      "label": "Go to next marker/project end",
+      "category": "marker"
+    },
+    {
+      "id": "region.insert_from_time_selection",
+      "label": "Insert region from time selection",
+      "category": "region"
+    },
+    {
+      "id": "tempo.insert_change_marker",
+      "label": "Insert tempo/time signature change marker at edit cursor...",
+      "category": "tempo"
+    },
+    {
+      "id": "marker.add_ten",
+      "label": "Add/move marker 10 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_one",
+      "label": "Add/move marker 1 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_two",
+      "label": "Add/move marker 2 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_three",
+      "label": "Add/move marker 3 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_four",
+      "label": "Add/move marker 4 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_five",
+      "label": "Add/move marker 5 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_six",
+      "label": "Add/move marker 6 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_seven",
+      "label": "Add/move marker 7 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_eight",
+      "label": "Add/move marker 8 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "marker.add_nine",
+      "label": "Add/move marker 9 to play/edit cursor",
+      "category": "marker"
+    },
+    {
+      "id": "region.go_to_one",
+      "label": "Go to region 01 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_two",
+      "label": "Go to region 02 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_three",
+      "label": "Go to region 03 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_four",
+      "label": "Go to region 04 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_five",
+      "label": "Go to region 05 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_six",
+      "label": "Go to region 06 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_seven",
+      "label": "Go to region 07 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_eight",
+      "label": "Go to region 08 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_nine",
+      "label": "Go to region 09 after current region finishes playing (smooth seek)",
+      "category": "region"
+    },
+    {
+      "id": "region.go_to_ten",
+      "label": "Go to region 10 after current region finishes playing (smooth seek)",
+      "category": "region"
     }
   ]
 }

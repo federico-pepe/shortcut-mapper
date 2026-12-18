@@ -38,9 +38,24 @@
   "40007": {
    "action": "help.about_app"
   },
+  "40020": {
+   "action": "time.clear_selection"
+  },
   "40031": {
    "action": "view.zoom_time_selection",
    "use": 0
+  },
+  "40037": {
+   "excluded": "shifted symbol (<); depends on the keyboard layout"
+  },
+  "40038": {
+   "excluded": "shifted symbol (>); depends on the keyboard layout"
+  },
+  "40039": {
+   "action": "time.nudge_left"
+  },
+  "40040": {
+   "action": "time.nudge_right"
   },
   "40069": {
    "action": "view.jump_to_time"
@@ -50,6 +65,12 @@
   },
   "40078": {
    "action": "view.toggle_mixer"
+  },
+  "40102": {
+   "action": "time.select_left"
+  },
+  "40103": {
+   "action": "time.select_right"
   },
   "40104": {
    "action": "cursor.move_left_pixel"
@@ -95,11 +116,65 @@
   "40156": {
    "action": "view.peaks_zoom_out"
   },
+  "40157": {
+   "action": "marker.insert"
+  },
+  "40160": {
+   "action": "marker.go_to_ten"
+  },
+  "40161": {
+   "action": "marker.go_to_one"
+  },
+  "40162": {
+   "action": "marker.go_to_two"
+  },
+  "40163": {
+   "action": "marker.go_to_three"
+  },
+  "40164": {
+   "action": "marker.go_to_four"
+  },
+  "40165": {
+   "action": "marker.go_to_five"
+  },
+  "40166": {
+   "action": "marker.go_to_six"
+  },
+  "40167": {
+   "action": "marker.go_to_seven"
+  },
+  "40168": {
+   "action": "marker.go_to_eight"
+  },
+  "40169": {
+   "action": "marker.go_to_nine"
+  },
+  "40171": {
+   "action": "marker.insert_and_edit"
+  },
+  "40172": {
+   "action": "marker.go_to_previous"
+  },
+  "40173": {
+   "action": "marker.go_to_next"
+  },
+  "40174": {
+   "action": "region.insert_from_time_selection"
+  },
+  "40222": {
+   "excluded": "shifted symbol ({); depends on the keyboard layout"
+  },
+  "40223": {
+   "excluded": "shifted symbol (}); depends on the keyboard layout"
+  },
   "40240": {
    "action": "window.show_performance_meter"
   },
   "40251": {
    "action": "window.show_routing_matrix"
+  },
+  "40256": {
+   "action": "tempo.insert_change_marker"
   },
   "40259": {
    "action": "view.toggle_transport"
@@ -118,6 +193,18 @@
   },
   "40308": {
    "action": "help.mouse_modifiers"
+  },
+  "40320": {
+   "excluded": "shifted symbol (<); depends on the keyboard layout"
+  },
+  "40321": {
+   "excluded": "shifted symbol (>); depends on the keyboard layout"
+  },
+  "40322": {
+   "excluded": "shifted symbol (<); depends on the keyboard layout"
+  },
+  "40323": {
+   "excluded": "shifted symbol (>); depends on the keyboard layout"
   },
   "40326": {
    "action": "window.show_marker_manager"
@@ -173,6 +260,36 @@
   "40647": {
    "action": "cursor.move_right_grid"
   },
+  "40656": {
+   "action": "marker.add_ten"
+  },
+  "40657": {
+   "action": "marker.add_one"
+  },
+  "40658": {
+   "action": "marker.add_two"
+  },
+  "40659": {
+   "action": "marker.add_three"
+  },
+  "40660": {
+   "action": "marker.add_four"
+  },
+  "40661": {
+   "action": "marker.add_five"
+  },
+  "40662": {
+   "action": "marker.add_six"
+  },
+  "40663": {
+   "action": "marker.add_seven"
+  },
+  "40664": {
+   "action": "marker.add_eight"
+  },
+  "40665": {
+   "action": "marker.add_nine"
+  },
   "40723": {
    "excluded": "shifted symbol (!); depends on the keyboard layout"
   },
@@ -196,6 +313,36 @@
   },
   "41624": {
    "action": "docker.next_tab"
+  },
+  "41761": {
+   "action": "region.go_to_one"
+  },
+  "41762": {
+   "action": "region.go_to_two"
+  },
+  "41763": {
+   "action": "region.go_to_three"
+  },
+  "41764": {
+   "action": "region.go_to_four"
+  },
+  "41765": {
+   "action": "region.go_to_five"
+  },
+  "41766": {
+   "action": "region.go_to_six"
+  },
+  "41767": {
+   "action": "region.go_to_seven"
+  },
+  "41768": {
+   "action": "region.go_to_eight"
+  },
+  "41769": {
+   "action": "region.go_to_nine"
+  },
+  "41770": {
+   "action": "region.go_to_ten"
   },
   "50124": {
    "action": "view.toggle_browser"

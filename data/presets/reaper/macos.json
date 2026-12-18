@@ -313,6 +313,170 @@
     "window.toggle_video": {
       "keys": "cmd+shift+v",
       "note": "Video: Show/hide video window (50125)"
+    },
+    "time.clear_selection": {
+      "keys": "escape",
+      "note": "Time selection: Remove (unselect) time selection and loop points (40020)"
+    },
+    "time.nudge_left": {
+      "keys": "comma",
+      "note": "Time selection: Nudge left (40039)"
+    },
+    "time.nudge_right": {
+      "keys": "period",
+      "note": "Time selection: Nudge right (40040)"
+    },
+    "time.select_left": {
+      "keys": "shift+left",
+      "note": "Time selection: Move cursor left, creating time selection (40102)"
+    },
+    "time.select_right": {
+      "keys": "shift+right",
+      "note": "Time selection: Move cursor right, creating time selection (40103)"
+    },
+    "marker.insert": {
+      "keys": "m",
+      "note": "Markers: Insert marker at current position (40157)"
+    },
+    "marker.go_to_ten": {
+      "keys": "0",
+      "note": "Markers: Go to marker 10 (40160)"
+    },
+    "marker.go_to_one": {
+      "keys": "1",
+      "note": "Markers: Go to marker 01 (40161)"
+    },
+    "marker.go_to_two": {
+      "keys": "2",
+      "note": "Markers: Go to marker 02 (40162)"
+    },
+    "marker.go_to_three": {
+      "keys": "3",
+      "note": "Markers: Go to marker 03 (40163)"
+    },
+    "marker.go_to_four": {
+      "keys": "4",
+      "note": "Markers: Go to marker 04 (40164)"
+    },
+    "marker.go_to_five": {
+      "keys": "5",
+      "note": "Markers: Go to marker 05 (40165)"
+    },
+    "marker.go_to_six": {
+      "keys": "6",
+      "note": "Markers: Go to marker 06 (40166)"
+    },
+    "marker.go_to_seven": {
+      "keys": "7",
+      "note": "Markers: Go to marker 07 (40167)"
+    },
+    "marker.go_to_eight": {
+      "keys": "8",
+      "note": "Markers: Go to marker 08 (40168)"
+    },
+    "marker.go_to_nine": {
+      "keys": "9",
+      "note": "Markers: Go to marker 09 (40169)"
+    },
+    "marker.insert_and_edit": {
+      "keys": "shift+m",
+      "note": "Markers: Insert and/or edit marker at current position (40171)"
+    },
+    "marker.go_to_previous": {
+      "keys": "bracketleft",
+      "note": "Markers: Go to previous marker/project start (40172)"
+    },
+    "marker.go_to_next": {
+      "keys": "bracketright",
+      "note": "Markers: Go to next marker/project end (40173)"
+    },
+    "region.insert_from_time_selection": {
+      "keys": "shift+r",
+      "note": "Markers: Insert region from time selection (40174)"
+    },
+    "tempo.insert_change_marker": {
+      "keys": "shift+c",
+      "note": "Tempo envelope: Insert tempo/time signature change marker at edit cursor... (40256)"
+    },
+    "marker.add_ten": {
+      "keys": "cmd+0",
+      "note": "Markers: Add/move marker 10 to play/edit cursor (40656)"
+    },
+    "marker.add_one": {
+      "keys": "cmd+1",
+      "note": "Markers: Add/move marker 1 to play/edit cursor (40657)"
+    },
+    "marker.add_two": {
+      "keys": "cmd+2",
+      "note": "Markers: Add/move marker 2 to play/edit cursor (40658)"
+    },
+    "marker.add_three": {
+      "keys": "cmd+3",
+      "note": "Markers: Add/move marker 3 to play/edit cursor (40659)"
+    },
+    "marker.add_four": {
+      "keys": "cmd+4",
+      "note": "Markers: Add/move marker 4 to play/edit cursor (40660)"
+    },
+    "marker.add_five": {
+      "keys": "cmd+5",
+      "note": "Markers: Add/move marker 5 to play/edit cursor (40661)"
+    },
+    "marker.add_six": {
+      "keys": "cmd+6",
+      "note": "Markers: Add/move marker 6 to play/edit cursor (40662)"
+    },
+    "marker.add_seven": {
+      "keys": "cmd+7",
+      "note": "Markers: Add/move marker 7 to play/edit cursor (40663)"
+    },
+    "marker.add_eight": {
+      "keys": "cmd+8",
+      "note": "Markers: Add/move marker 8 to play/edit cursor (40664)"
+    },
+    "marker.add_nine": {
+      "keys": "cmd+9",
+      "note": "Markers: Add/move marker 9 to play/edit cursor (40665)"
+    },
+    "region.go_to_one": {
+      "keys": "alt+1",
+      "note": "Regions: Go to region 01 after current region finishes playing (smooth seek) (41761)"
+    },
+    "region.go_to_two": {
+      "keys": "alt+2",
+      "note": "Regions: Go to region 02 after current region finishes playing (smooth seek) (41762)"
+    },
+    "region.go_to_three": {
+      "keys": "alt+3",
+      "note": "Regions: Go to region 03 after current region finishes playing (smooth seek) (41763)"
+    },
+    "region.go_to_four": {
+      "keys": "alt+4",
+      "note": "Regions: Go to region 04 after current region finishes playing (smooth seek) (41764)"
+    },
+    "region.go_to_five": {
+      "keys": "alt+5",
+      "note": "Regions: Go to region 05 after current region finishes playing (smooth seek) (41765)"
+    },
+    "region.go_to_six": {
+      "keys": "alt+6",
+      "note": "Regions: Go to region 06 after current region finishes playing (smooth seek) (41766)"
+    },
+    "region.go_to_seven": {
+      "keys": "alt+7",
+      "note": "Regions: Go to region 07 after current region finishes playing (smooth seek) (41767)"
+    },
+    "region.go_to_eight": {
+      "keys": "alt+8",
+      "note": "Regions: Go to region 08 after current region finishes playing (smooth seek) (41768)"
+    },
+    "region.go_to_nine": {
+      "keys": "alt+9",
+      "note": "Regions: Go to region 09 after current region finishes playing (smooth seek) (41769)"
+    },
+    "region.go_to_ten": {
+      "keys": "alt+0",
+      "note": "Regions: Go to region 10 after current region finishes playing (smooth seek) (41770)"
     }
   }
 }
