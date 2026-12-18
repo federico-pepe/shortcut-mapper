@@ -1,0 +1,112 @@
+# How it works
+
+This page explains the parts of the code and why they are shaped this way. For the goals and the decisions we took, read the [design doc](superpowers/specs/2026-12-18-shortcut-mapper-design.md).
+
+## The big idea
+
+Most of the code is plain Rust that knows nothing about the operating system. It decides *what should happen*. A small layer per OS does the *touching*: it reads key presses, sends key presses, and asks which app is in front. Because of this split, the rules can be tested on any machine, and Windows and Linux can be added later without changing the rules.
+
+```
+ ┌──────────────────────────── mapper-core (no OS code) ───────────────────────────┐
+ │  Key, Chord  ·  action list  ·  presets  ·  user map  ·  Profile  ·  Resolver   │
+ └───────────────────────────────────────▲─────────────────────────────────────────┘
+                                         │ KeyInput in, Outcome out
+ ┌──────────────────── mapper-platform (traits + Engine) ──────────────────────────┐
+ │  InputHook · Emitter · ActiveApp · Focus · MenuInvoker      Engine · FakePlatform│
+ └───────────────────────────────────────▲─────────────────────────────────────────┘
+                                         │ implemented by
+ ┌────────────────────────── mapper-macos (macOS only) ────────────────────────────┐
+ │  event tap · emitter · layout (TIS) · frontmost app · Accessibility · menu      │
+ └─────────────────────────────────────────────────────────────────────────────────┘
+        used by:  mapper-cli (command line)   mapper-tray (menu bar app)
+```
+
+## What happens when you press a key
+
+1. The macOS **event tap** receives the key press before any app does.
+2. If we sent the key ourselves (it carries our tag), it is ignored. This stops loops.
+3. The **Engine** finds which app is in front and which DAW that is (using `app_ids` in the presets). If it is not a supported DAW, the key passes through.
+4. If the tool is paused, the key passes through.
+5. If the key is one of your keys, the Engine asks whether a text field has focus. If so, the key passes through. (This slow question is asked only for keys that are mapped.)
+6. The **Resolver** looks up your key to get an action, then looks up that action in the front DAW's preset. It returns one of these results:
+
+   | Outcome | Meaning |
+   | --- | --- |
+   | `PassThrough` | Leave the key alone. |
+   | `Suppress` | Hide the key, send nothing. |
+   | `Unavailable(action)` | The DAW has no shortcut. Tell the user once. |
+   | `Emit(chord)` | Hide your key and send this native shortcut. |
+   | `RunFallback` | Hide your key and click a menu item. |
+
+7. The tap carries out the result. The key-up event is matched to the key-down, so a sent key is always released with the same key.
+
+If the front DAW's shortcut is the same as the key you pressed, the key passes straight through.
+
+## Layers: whose keys are whose
+
+A `Profile` is built from four things: your user map, the **base** preset, the **target** preset and the action list.
+
+- Your keys: base preset keys, with your overrides on top.
+- What is sent: the target preset (the DAW in front).
+
+So the Profile answers: "If the user presses this key while DAW X is in front, which action is that, and which shortcut does DAW X use for it?"
+
+Built-in presets are never written to. Your choices live in your own file, so a preset update can never erase them.
+
+## Keys are characters
+
+Shortcuts in manuals are written as characters (`Cmd+-`). DAWs also match characters. A fixed table of key positions breaks on non-US keyboards: on the Italian layout, the `-` key sits where `/` is on a US keyboard.
+
+So presets and user maps write printable keys as characters (`minus`, `z`). Only the macOS layer knows about key codes:
+
+- **In:** key code → the character it types with no modifiers (using the active layout) → key name.
+- **Out:** key name → key code on the active layout. If the character needs Shift, Shift is added. If it cannot be typed even then (for example `[` on Italian – Pro, which needs Option), the action is reported unavailable.
+
+The layout is read again whenever it changes. macOS needs this done on the main thread, so the CLI and tray read it once at start and listen for changes.
+
+Non-printing keys (space, enter, tab, backspace, delete, escape, home, arrows, F-keys) are physical and do not depend on the layout.
+
+## The macOS layer
+
+| File | Job |
+| --- | --- |
+| `hook.rs` | The event tap. Turns it back on after a time-out. Stops with a clear error if the permission is lost. |
+| `emitter.rs` | Builds and posts key events, tagged with our marker. |
+| `layout.rs`, `layout_provider.rs` | The layout table and the live snapshot (`UCKeyTranslate`). |
+| `keymap.rs` | Key codes for the 31 physical keys, and modifier conversion. |
+| `active_app.rs` | The front app's bundle ID. |
+| `focus.rs` | Is a text field focused? (Accessibility, with a short time-out.) |
+| `menu.rs` | Click a menu item by path (Accessibility). Runs on a worker thread. |
+| `ax.rs` | The shared Accessibility calls. |
+| `permissions.rs` | Checks Accessibility and Input Monitoring. |
+| `platform.rs` | Joins them into one `MacPlatform`. |
+
+## Data and checks
+
+- `data/actions.json`: the list of action names.
+- `data/presets/<daw>/<platform>.json`: one file per DAW and platform. Compiled into the program, and can be replaced with `--presets DIR`.
+- `schemas/*.schema.json`: JSON Schemas for the action list, presets and user maps. Files are checked on load.
+- `data/export/reaper_actions.json`: Reaper command IDs for the [export](reaper-export.md).
+
+## Tests
+
+- The Resolver and Profile are tested with plain fixtures (key in, outcome out).
+- The Engine is tested with `FakePlatform`, which records what would be sent.
+- The macOS key builder and layout code are tested with fixed layouts (US and Italian – Pro), so no real keyboard is needed.
+- The CLI is tested by running the real binary.
+- The Reaper encoder has a test table whose values were read back from a running Reaper.
+- One manual test (ignored) checks Accessibility against Finder's menus.
+
+## Adding a new DAW
+
+1. Add `data/presets/<daw>/macos.json`. Get every shortcut from the real app or its official manual. Record the source in `note`. Find the bundle ID from the installed app.
+2. Add it to the preset list in `crates/mapper-cli/src/lib.rs`.
+3. Add it to the bundled-presets test in `crates/mapper-core/tests/bundled_presets.rs`.
+4. Run `cargo test --workspace`.
+
+## Adding a new OS
+
+Write a crate that implements `InputHook`, `Emitter`, `ActiveApp`, and, as far as the OS allows, `Focus` and `MenuInvoker`. The core and the Engine need no changes. Expect these limits:
+
+- **Windows:** a hook cannot see windows that run as administrator.
+- **Linux:** start with X11. Wayland blocks global hooks.

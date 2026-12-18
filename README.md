@@ -1,0 +1,158 @@
+# Shortcut Mapper
+
+Use **one set of keyboard shortcuts in every DAW**.
+
+Every DAW has its own shortcuts. If you know Ableton Live well, switching to Logic Pro or Reaper is painful. Your hands press the wrong keys.
+
+Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
+
+> **Status: prototype.** It works on macOS with Ableton Live, Logic Pro and Reaper. Windows and Linux are planned but not built yet. This is a private project for now.
+
+## How it works
+
+```
+You press Cmd+Shift+E
+        │
+        ▼
+ "clip.split"        ← the action your key means
+        │
+        ▼
+ Reaper is in front → send "S"   (Reaper's own split key)
+ Logic is in front  → send "Cmd+T"
+```
+
+1. You pick a **base DAW**. Your keys start as that DAW's default keys.
+2. You can **override** any action with your own key.
+3. When you press a key, the tool finds the action. It then sends the native shortcut of the DAW that is in front.
+4. Your original key is hidden, so the DAW never sees it.
+
+The tool only acts when a supported DAW is in front. It does nothing in other apps. It also does nothing while you type in a text field.
+
+## What you need
+
+- A Mac. (Windows and Linux are not supported yet.)
+- [Rust](https://rustup.rs) (the repo pins the stable toolchain).
+- Two macOS permissions for your terminal or the tray app:
+  - **Accessibility**
+  - **Input Monitoring**
+
+  Set them in *System Settings → Privacy & Security*.
+
+## Install and build
+
+```sh
+git clone https://github.com/federico-pepe/shortcut-mapper.git
+cd shortcut-mapper
+cargo build --release
+```
+
+## Quick start
+
+1. Check that the example map is valid:
+
+   ```sh
+   cargo run -p mapper-cli -- validate examples/usermap.json
+   ```
+
+2. Copy it to the config folder:
+
+   ```sh
+   mkdir -p "$HOME/Library/Application Support/shortcut-mapper"
+   cp examples/usermap.json "$HOME/Library/Application Support/shortcut-mapper/usermap.json"
+   ```
+
+3. Start the remapper:
+
+   ```sh
+   cargo run -p mapper-cli -- run
+   ```
+
+   Press `Ctrl-C` to stop it. Or use the menu bar app instead:
+
+   ```sh
+   cargo run -p mapper-tray
+   ```
+
+4. Open a supported DAW and press one of your keys.
+
+You can pause and resume from another terminal:
+
+```sh
+cargo run -p mapper-cli -- pause
+cargo run -p mapper-cli -- resume
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `mapper-cli run` | Start the remapper. |
+| `mapper-cli pause` / `resume` | Turn remapping off and on while it runs. |
+| `mapper-cli validate FILE` | Check a user map, preset or action list against its schema. |
+| `mapper-cli list-actions` | Print every action name. |
+| `mapper-cli layout` | Show how each printable key maps to your keyboard layout. |
+| `mapper-cli export reaper --out FILE` | Write a Reaper keymap file. See [Reaper export](docs/reaper-export.md). |
+
+`run` and `export` accept `--usermap FILE` (default: `usermap.json` in the config folder) and `--presets DIR`.
+
+## Make your own shortcuts
+
+Your shortcuts live in one small JSON file:
+
+```json
+{
+  "name": "my-live-style",
+  "base": "ableton-live",
+  "overrides": {
+    "clip.split": "cmd+shift+e"
+  }
+}
+```
+
+- `base` is the DAW whose keys you start from.
+- `overrides` changes single actions.
+
+Read the full guide: [Customizing your shortcuts](docs/customizing.md).
+
+## Supported DAWs
+
+| DAW | Version checked | Notes |
+| --- | --- | --- |
+| Ableton Live | 12 | Keys from the official manual. |
+| Reaper | 7.86 | Keys read from the installed app. Can also be exported as a keymap file. |
+| Logic Pro | 13 docs | Keys from Apple's docs. Not tested in the real app yet. |
+
+Some actions have no shortcut in a DAW. When you press such a key, you see a notice once. The key is then ignored.
+
+## Keyboards that are not US
+
+Key names are **characters**, not key positions. So `minus` means "the key that types `-` on your keyboard". The tool reads your active layout and follows it when you switch layouts. It is tested on *Italian – Pro*.
+
+One limit: characters that need the Option key (for example `[` on the Italian layout) cannot be sent. The tool tells you once and ignores the key.
+
+## More documentation
+
+- [Customizing your shortcuts](docs/customizing.md): the file formats and all key and action names.
+- [How it works](docs/architecture.md): the parts of the code and the rules behind them.
+- [Reaper export](docs/reaper-export.md): how the keymap file works, and what we learned about Reaper.
+- [Design](docs/superpowers/specs/2026-12-18-shortcut-mapper-design.md): goals, non-goals and decisions.
+- [CLAUDE.md](CLAUDE.md): notes for people (and AI helpers) who work on the code.
+
+## Run the tests
+
+```sh
+cargo test --workspace
+```
+
+One test is marked *ignored*. It needs a real Accessibility permission. Run it by hand with `cargo test -p mapper-macos -- --ignored finder`.
+
+## Known limits
+
+- macOS only.
+- Context-specific keys (for example "only in the arrangement view") are in the file format but not used yet.
+- You cannot remove a Reaper default key with a keymap file. Delete it in Reaper's action list.
+- The Logic Pro bundle ID is not checked against a real install.
+
+## License
+
+Not chosen yet.

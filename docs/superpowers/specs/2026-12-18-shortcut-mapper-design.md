@@ -1,6 +1,6 @@
 # Universal DAW Shortcut Mapper: Design
 
-Status: draft for approval. Source: HANDOFF.md plus the kickoff conversation (2026-12-18).
+Status: approved and built (macOS MVP, 2026-12-18). Source: HANDOFF.md plus the kickoff conversation. For how to use and change the result, see `README.md` and `docs/`.
 
 ## Intent and why
 
@@ -127,6 +127,8 @@ Rust crate layout and key-code table design, exact JSON Schema contents, the cho
 - Preset distribution (repo of versioned JSON files vs bundled-only) once release is considered.
 - Windows and Linux timelines; Linux starts with X11.
 - Re-scan or import of a user's customized DAW keymap.
+- Logic Pro: bundle ID (`com.apple.logic10`) and shortcuts are not yet checked in the real app.
+- Native export for other DAWs (Cubase, Logic, Studio One).
 
 ## Calls I made (flag any you disagree with)
 
@@ -136,4 +138,4 @@ Rust crate layout and key-code table design, exact JSON Schema contents, the cho
 - Presets as data files separate from the binary, keyed by platform and DAW version range.
 - Tagged synthetic events as the loop-prevention mechanism.
 - CLI before tray before Tauri UI.
-- Spec not committed because the directory is not a git repo.
+- Reaper export result: a keymap file adds keys but cannot remove Reaper's defaults, and shifted chords need the virtual-key bit. Details in `docs/reaper-export.md`.
