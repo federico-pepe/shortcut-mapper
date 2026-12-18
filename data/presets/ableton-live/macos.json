@@ -9,51 +9,57 @@
   "note": "Source: Ableton Live 12 manual, 'Live Keyboard Shortcuts' (https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/), Mac column. app_ids verified from installed Live betas.",
   "actions": {
     "transport.play_stop": {
-      "keys": "space"
+      "keys": "space",
+      "note": "43.20 Transport|Play from Start Marker/Stop; same function in another view: 43.20 Transport|Play Arrangement View Selection (Space)"
     },
     "transport.record": {
-      "keys": "f9"
+      "keys": "f9",
+      "note": "43.20 Transport|Record"
     },
     "transport.loop_toggle": {
       "keys": "cmd+l",
-      "note": "Toggle Loop Brace"
+      "note": "43.16 Arrangement View|Toggle Loop Brace"
     },
     "transport.rewind": {
       "keys": "home",
-      "note": "Move Insert Marker to Beginning; same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key); same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key); same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key); same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key)"
+      "note": "43.20 Transport|Move Insert Marker to Beginning; same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key)"
     },
     "transport.metronome_toggle": {
-      "keys": "o"
+      "keys": "o",
+      "note": "43.20 Transport|Toggle Metronome"
     },
     "track.new_audio": {
-      "keys": "cmd+t"
+      "keys": "cmd+t",
+      "note": "43.19 Commands for Tracks|Insert Audio Track"
     },
     "track.new_midi": {
-      "keys": "cmd+shift+t"
+      "keys": "cmd+shift+t",
+      "note": "43.19 Commands for Tracks|Insert MIDI Track"
     },
     "track.delete": {
-      "unsupported": true,
-      "note": "Delete key is shared with clip.delete and depends on selection; MVP has no view-context detection."
+      "keys": "backspace",
+      "note": "43.19 Commands for Tracks|Delete Track from Track Title Bar; correction: was marked unsupported",
+      "context": "track_title_bar"
     },
     "track.duplicate": {
       "unsupported": true,
       "note": "No track-specific default shortcut stated in the manual."
     },
     "track.mute": {
-      "unsupported": true,
-      "note": "No default shortcut stated in the manual."
+      "keys": "0",
+      "note": "43.19 Commands for Tracks|Deactivate Selected Track; correction: Live's Track Activator off is the mute (was marked unsupported)"
     },
     "track.solo": {
       "keys": "s",
-      "note": "Solo Selected Tracks"
+      "note": "43.19 Commands for Tracks|Solo Selected Tracks; same function in another view: 43.15 Session View|Solo Selected Chain (S)"
     },
     "track.arm": {
       "keys": "c",
-      "note": "Arm Selected Tracks"
+      "note": "43.19 Commands for Tracks|Arm Selected Tracks"
     },
     "clip.split": {
       "keys": "cmd+e",
-      "note": "Split Clip at Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E); same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E); same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E); same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E)"
+      "note": "43.16 Arrangement View|Split Clip at Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E)"
     },
     "clip.duplicate": {
       "keys": "cmd+d",
@@ -65,7 +71,7 @@
     },
     "clip.consolidate": {
       "keys": "cmd+j",
-      "note": "Consolidate Selection into Clip"
+      "note": "43.16 Arrangement View|Consolidate Selection into Clip"
     },
     "clip.quantize": {
       "keys": "cmd+u",
@@ -93,7 +99,7 @@
     },
     "edit.select_all": {
       "keys": "cmd+a",
-      "note": "43.5 Editing|Select All; same function in another view: 43.12 Clip View MIDI Note Editor|Select All Notes (Cmd A)"
+      "note": "43.5 Editing|Select All; same function in another view: 43.12 Clip View MIDI Note Editor|Select All Notes (Cmd A); same function in another view: 43.15 Session View|Select All Clips/Slots (Cmd A)"
     },
     "file.save": {
       "keys": "cmd+s",
@@ -521,8 +527,9 @@
       "note": "not decided yet"
     },
     "clip.toggle_mute": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "0",
+      "note": "43.15 Session View|Deactivate Selected Clip; same function in another view: 43.16 Arrangement View|Deactivate Selection (0)",
+      "context": "session"
     },
     "clip.split_ignore_grouping": {
       "unsupported": true,
@@ -617,8 +624,8 @@
       "note": "not decided yet"
     },
     "clip.duplicate_selected_area": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+shift+d",
+      "note": "43.16 Arrangement View|Duplicate Time"
     },
     "take.activate_under_mouse": {
       "unsupported": true,
@@ -629,8 +636,8 @@
       "note": "not decided yet"
     },
     "clip.insert_time_and_paste": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+shift+v",
+      "note": "43.16 Arrangement View|Paste Time"
     },
     "clip.add_stretch_marker": {
       "unsupported": true,
@@ -701,8 +708,8 @@
       "note": "not decided yet"
     },
     "transport.play_pause": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "shift+space",
+      "note": "43.20 Transport|Continue Play from Stop Point; Reaper's nearest default is Play/pause"
     },
     "transport.rewind_bit": {
       "unsupported": true,
@@ -777,8 +784,8 @@
       "note": "not decided yet"
     },
     "options.show_all_takes": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+alt+u",
+      "note": "43.17 Comping|Show Take Lanes; Reaper's nearest default is \"Show all takes\""
     },
     "clip.dynamic_split": {
       "unsupported": true,
@@ -821,12 +828,12 @@
       "note": "43.3 Working with Sets and the Program|Hide Live; Live hides the app; Reaper minimizes it"
     },
     "edit.copy_in_time_selection": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+shift+c",
+      "note": "43.16 Arrangement View|Copy Time"
     },
     "edit.cut_in_time_selection": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+shift+x",
+      "note": "43.16 Arrangement View|Cut Time"
     },
     "file.save_new_version": {
       "unsupported": true,
@@ -968,7 +975,7 @@
     },
     "browser.load_selected_device": {
       "keys": "enter",
-      "note": "43.4 Working with Devices and Plug-Ins|Load Selected Device from Browser"
+      "note": "43.4 Working with Devices and Plug-Ins|Load Selected Device from Browser; same function in another view: 43.19 Commands for Tracks|Add Device from Browser (Enter)"
     },
     "device.reset_parameter": {
       "keys": "backspace",
@@ -981,12 +988,12 @@
     },
     "edit.rename_next": {
       "keys": "tab",
-      "note": "43.5 Editing|Move to Next Track/Scene When Renaming; Tab is also used for view toggling",
+      "note": "43.5 Editing|Move to Next Track/Scene When Renaming; Tab is also used for view toggling; same function in another view: 43.19 Commands for Tracks|Go to Next Track When Renaming (Tab)",
       "context": "rename"
     },
     "edit.rename": {
       "keys": "cmd+r",
-      "note": "43.5 Editing|Rename; Reaper's nearest command renames the last touched track only"
+      "note": "43.5 Editing|Rename; Reaper's nearest command renames the last touched track only; same function in another view: 43.19 Commands for Tracks|Rename Selected Track (Cmd R)"
     },
     "view.switch_editor_tab": {
       "keys": "alt+tab",
@@ -1016,11 +1023,11 @@
     },
     "view.fit_content_height": {
       "keys": "h",
-      "note": "43.11 Clip View Sample Editor|Fit Content to View Height; same function in another view: 43.12 Clip View MIDI Note Editor|Fit Content to View Height (H)"
+      "note": "43.11 Clip View Sample Editor|Fit Content to View Height; same function in another view: 43.12 Clip View MIDI Note Editor|Fit Content to View Height (H); same function in another view: 43.16 Arrangement View|Optimize Arrangement Height (H)"
     },
     "view.fit_content_width": {
       "keys": "w",
-      "note": "43.11 Clip View Sample Editor|Fit Content to View Width; same function in another view: 43.12 Clip View MIDI Note Editor|Fit Content to View Width (W)"
+      "note": "43.11 Clip View Sample Editor|Fit Content to View Width; same function in another view: 43.12 Clip View MIDI Note Editor|Fit Content to View Width (W); same function in another view: 43.16 Arrangement View|Optimize Arrangement Width (W)"
     },
     "transient.insert": {
       "keys": "cmd+shift+i",
@@ -1064,11 +1071,11 @@
     },
     "view.zoom_back": {
       "keys": "x",
-      "note": "43.11 Clip View Sample Editor|Zoom Back from Clip Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Zoom Back from Clip Selection (X)"
+      "note": "43.11 Clip View Sample Editor|Zoom Back from Clip Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Zoom Back from Clip Selection (X); same function in another view: 43.16 Arrangement View|Zoom Back from Arrangement Time Selection (X)"
     },
     "view.zoom_to_clip_selection": {
       "keys": "z",
-      "note": "43.11 Clip View Sample Editor|Zoom to Clip Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Zoom to Clip Selection (Z)"
+      "note": "43.11 Clip View Sample Editor|Zoom to Clip Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Zoom to Clip Selection (Z); same function in another view: 43.16 Arrangement View|Zoom to Arrangement Time Selection (Z)"
     },
     "midi.chance_up": {
       "keys": "cmd+alt+up",
@@ -1255,7 +1262,7 @@
     },
     "automation.toggle_fade_controls": {
       "keys": "f",
-      "note": "43.7 Commands for Breakpoint Envelopes|Momentarily Toggle Fade Controls"
+      "note": "43.7 Commands for Breakpoint Envelopes|Momentarily Toggle Fade Controls; same function in another view: 43.16 Arrangement View|Momentarily Toggle Fade Handles (F)"
     },
     "automation.toggle_mode": {
       "keys": "a",
@@ -1289,7 +1296,7 @@
     },
     "loop.select_material": {
       "keys": "cmd+shift+l",
-      "note": "43.8 Loop Brace and Start/End Markers|Select Material in Loop"
+      "note": "43.8 Loop Brace and Start/End Markers|Select Material in Loop; same function in another view: 43.16 Arrangement View|Select Loop Brace Contents (Cmd Shift L)"
     },
     "arrangement.set_end_marker": {
       "keys": "cmd+f12",
@@ -1309,7 +1316,7 @@
     },
     "loop.shorten": {
       "keys": "cmd+right",
-      "note": "43.8 Loop Brace and Start/End Markers|Shorten/Lengthen Loop; pair order follows the manual's key order (cmd+right, cmd+left)"
+      "note": "43.8 Loop Brace and Start/End Markers|Shorten/Lengthen Loop; pair order follows the manual's key order (cmd+right, cmd+left); same function in another view: 43.16 Arrangement View|Adjust Loop Brace Length (Cmd left and right arrow keys)"
     },
     "loop.lengthen": {
       "keys": "cmd+left",
@@ -1317,7 +1324,282 @@
     },
     "view.toggle_follow": {
       "keys": "alt+shift+f",
-      "note": "43.9 Zooming, Display and Selections|Scroll Display to Follow Playback; Reaper's nearest command is continuous scrolling during playback; same function in another view: 43.11 Clip View Sample Editor|Scroll Display to Follow Playback (Option Shift F); same function in another view: 43.12 Clip View MIDI Note Editor|Scroll Display to Follow Playback (Option Shift F)"
+      "note": "43.9 Zooming, Display and Selections|Scroll Display to Follow Playback; Reaper's nearest command is continuous scrolling during playback; same function in another view: 43.11 Clip View Sample Editor|Scroll Display to Follow Playback (Option Shift F); same function in another view: 43.12 Clip View MIDI Note Editor|Scroll Display to Follow Playback (Option Shift F); same function in another view: 43.16 Arrangement View|Scroll Display to Follow Playback (Option Shift F)"
+    },
+    "session.toggle_stop_button": {
+      "keys": "cmd+e",
+      "note": "43.15 Session View|Add/Remove Stop Button",
+      "context": "session"
+    },
+    "session.create_follow_action_chain": {
+      "keys": "cmd+shift+enter",
+      "note": "43.15 Session View|Create Follow Action Chain"
+    },
+    "session.insert_captured_scene": {
+      "keys": "cmd+shift+i",
+      "note": "43.15 Session View|Insert Captured Scene",
+      "context": "session"
+    },
+    "session.insert_midi_clip": {
+      "keys": "cmd+shift+m",
+      "note": "43.15 Session View|Insert MIDI clip"
+    },
+    "session.insert_scene": {
+      "keys": "cmd+i",
+      "note": "43.15 Session View|Insert Scene",
+      "context": "session"
+    },
+    "focus.track_title_bar": {
+      "keys": "escape",
+      "note": "43.15 Session View|Jump to Highlighted Track Title Bar; same function in another view: 43.16 Arrangement View|Jump to Highlighted Track Title Bar (Esc)",
+      "context": "track_title_bar"
+    },
+    "session.first_track": {
+      "keys": "home",
+      "note": "43.15 Session View|Jump to the First Track of the Current Scene",
+      "context": "session"
+    },
+    "session.last_track": {
+      "keys": "end",
+      "note": "43.15 Session View|Jump to the Last Track of the Current Scene; same function in another view: 43.15 Session View|Jump to the Current Scene from the Last Track (End or Function right arrow key)",
+      "context": "session"
+    },
+    "session.launch_clip": {
+      "keys": "enter",
+      "note": "43.15 Session View|Launch Selected Clip/Slot",
+      "context": "session"
+    },
+    "session.move_scenes_up": {
+      "keys": "cmd+up",
+      "note": "43.15 Session View|Move Nonadjacent Scenes Without Collapsing; pair order follows the manual's key order",
+      "context": "session"
+    },
+    "session.move_scenes_down": {
+      "keys": "cmd+down",
+      "note": "43.15 Session View|Move Nonadjacent Scenes Without Collapsing; pair order follows the manual's key order",
+      "context": "session"
+    },
+    "track.move_left": {
+      "keys": "cmd+left",
+      "note": "43.15 Session View|Move Selected Track Left/Right",
+      "context": "session"
+    },
+    "track.move_right": {
+      "keys": "cmd+right",
+      "note": "43.15 Session View|Move Selected Track Left/Right",
+      "context": "session"
+    },
+    "session.scenes_page_up": {
+      "keys": "pageup",
+      "note": "43.15 Session View|Move Up/Down Between Scenes (Eight at a Time); pair order follows the manual's key order",
+      "context": "session"
+    },
+    "session.scenes_page_down": {
+      "keys": "pagedown",
+      "note": "43.15 Session View|Move Up/Down Between Scenes (Eight at a Time); pair order follows the manual's key order",
+      "context": "session"
+    },
+    "session.scene_up": {
+      "keys": "up",
+      "note": "43.15 Session View|Move Up/Down Between Scenes (One at a Time); pair order follows the manual's key order",
+      "context": "session_scenes"
+    },
+    "session.scene_down": {
+      "keys": "down",
+      "note": "43.15 Session View|Move Up/Down Between Scenes (One at a Time); pair order follows the manual's key order",
+      "context": "session_scenes"
+    },
+    "transport.record_session": {
+      "keys": "cmd+shift+f9",
+      "note": "43.15 Session View|Record to Session View; same function in another view: 43.20 Transport|Record to Session View (Cmd Shift F9)"
+    },
+    "session.select_left": {
+      "keys": "left",
+      "note": "43.15 Session View|Select Neighboring Clip/Slot; order follows the manual's key order",
+      "context": "session"
+    },
+    "session.select_right": {
+      "keys": "right",
+      "note": "43.15 Session View|Select Neighboring Clip/Slot; order follows the manual's key order",
+      "context": "session"
+    },
+    "session.select_up": {
+      "keys": "up",
+      "note": "43.15 Session View|Select Neighboring Clip/Slot; order follows the manual's key order",
+      "context": "session"
+    },
+    "session.select_down": {
+      "keys": "down",
+      "note": "43.15 Session View|Select Neighboring Clip/Slot; order follows the manual's key order",
+      "context": "session"
+    },
+    "session.stop_track_clips": {
+      "keys": "cmd+enter",
+      "note": "43.15 Session View|Stop Clips in Track with Slot Selection",
+      "context": "session"
+    },
+    "session.toggle_follow_actions": {
+      "keys": "shift+enter",
+      "note": "43.15 Session View|Toggle Follow Actions for Selected Clips"
+    },
+    "view.track_height_increase": {
+      "keys": "alt+plus",
+      "note": "43.16 Arrangement View|Adjust Height of Selected Tracks/Clips"
+    },
+    "view.track_height_decrease": {
+      "keys": "alt+minus",
+      "note": "43.16 Arrangement View|Adjust Height of Selected Tracks/Clips"
+    },
+    "clip.create_fade": {
+      "keys": "cmd+alt+f",
+      "note": "43.16 Arrangement View|Create Fade/Crossfade"
+    },
+    "clip.crop": {
+      "keys": "cmd+shift+j",
+      "note": "43.16 Arrangement View|Crop Selected Clips"
+    },
+    "clip.delete_fades": {
+      "keys": "cmd+alt+backspace",
+      "note": "43.16 Arrangement View|Delete Fades/Crossfades in Selected Clip(s)"
+    },
+    "time.delete": {
+      "keys": "cmd+shift+backspace",
+      "note": "43.16 Arrangement View|Delete Time",
+      "context": "arrangement"
+    },
+    "track.fold_toggle": {
+      "keys": "u",
+      "note": "43.16 Arrangement View|Fold/Unfold Selected Tracks; also left, right; same function in another view: 43.19 Commands for Tracks|Collapse/Expand Grouped Tracks (U)"
+    },
+    "time.insert_silence": {
+      "keys": "cmd+i",
+      "note": "43.16 Arrangement View|Insert Silence",
+      "context": "arrangement"
+    },
+    "focus.mixer": {
+      "keys": "alt+shift+m",
+      "note": "43.16 Arrangement View|Move Focus to Mixer"
+    },
+    "transport.move_insert_marker_to_playhead": {
+      "keys": "cmd+shift+space",
+      "note": "43.16 Arrangement View|Move Insert Marker to Playhead Position"
+    },
+    "selection.nudge_right": {
+      "keys": "right",
+      "note": "43.16 Arrangement View|Nudge Selection Left/Right; pair order follows the manual's key order",
+      "context": "arrangement"
+    },
+    "selection.nudge_left": {
+      "keys": "left",
+      "note": "43.16 Arrangement View|Nudge Selection Left/Right; pair order follows the manual's key order",
+      "context": "arrangement"
+    },
+    "transport.play_from_insert_marker": {
+      "keys": "alt+space",
+      "note": "43.16 Arrangement View|Play from Insert Marker in Selected Clip; same function in another view: 43.20 Transport|Stop Playback at End of Selection (Option Space)"
+    },
+    "clip.reverse": {
+      "keys": "r",
+      "note": "43.16 Arrangement View|Reverse Audio Clip Selection"
+    },
+    "track.unfold_all": {
+      "keys": "alt+u",
+      "note": "43.16 Arrangement View|Unfold All Tracks"
+    },
+    "take.add_area_to_main_lane": {
+      "keys": "enter",
+      "note": "43.17 Comping|Add Selected Take Lane Area to Main Track Lane",
+      "context": "comping"
+    },
+    "take.add_lane": {
+      "keys": "shift+alt+t",
+      "note": "43.17 Comping|Add Take Lane"
+    },
+    "take.audition_lane": {
+      "keys": "t",
+      "note": "43.17 Comping|Audition Selected Take Lane"
+    },
+    "take.duplicate_lane": {
+      "keys": "cmd+d",
+      "note": "43.17 Comping|Duplicate Selected Take Lane",
+      "context": "comping"
+    },
+    "take.replace_main_next": {
+      "keys": "cmd+up",
+      "note": "43.17 Comping|Replace Main Take Clip with Next/Previous Take; pair order follows the manual's key order",
+      "context": "comping"
+    },
+    "take.replace_main_previous": {
+      "keys": "cmd+down",
+      "note": "43.17 Comping|Replace Main Take Clip with Next/Previous Take; pair order follows the manual's key order",
+      "context": "comping"
+    },
+    "track.bounce_to_new_track": {
+      "keys": "cmd+b",
+      "note": "43.18 Bounce to Audio|Bounce to New Track"
+    },
+    "edit.paste_bounced_audio": {
+      "keys": "cmd+alt+v",
+      "note": "43.18 Bounce to Audio|Paste Bounced Audio",
+      "context": "arrangement"
+    },
+    "track.freeze": {
+      "keys": "cmd+alt+shift+f",
+      "note": "43.19 Commands for Tracks|Freeze/Unfreeze Tracks"
+    },
+    "track.group": {
+      "keys": "cmd+g",
+      "note": "43.19 Commands for Tracks|Group Selected Tracks",
+      "context": "tracks"
+    },
+    "track.hide_grouped": {
+      "keys": "minus",
+      "note": "43.19 Commands for Tracks|Hide Grouped Tracks"
+    },
+    "view.toggle_return_tracks": {
+      "keys": "cmd+alt+r",
+      "note": "43.19 Commands for Tracks|Hide/Show Return Tracks"
+    },
+    "track.new_return": {
+      "keys": "cmd+alt+t",
+      "note": "43.19 Commands for Tracks|Insert Return Track"
+    },
+    "track.move_nonadjacent_left": {
+      "keys": "cmd+left",
+      "note": "43.19 Commands for Tracks|Move Nonadjacent Tracks Without Collapsing; order follows the manual's key order",
+      "context": "tracks"
+    },
+    "track.move_nonadjacent_right": {
+      "keys": "cmd+right",
+      "note": "43.19 Commands for Tracks|Move Nonadjacent Tracks Without Collapsing; order follows the manual's key order",
+      "context": "tracks"
+    },
+    "track.move_nonadjacent_up": {
+      "keys": "cmd+up",
+      "note": "43.19 Commands for Tracks|Move Nonadjacent Tracks Without Collapsing; order follows the manual's key order",
+      "context": "tracks"
+    },
+    "track.move_nonadjacent_down": {
+      "keys": "cmd+down",
+      "note": "43.19 Commands for Tracks|Move Nonadjacent Tracks Without Collapsing; order follows the manual's key order",
+      "context": "tracks"
+    },
+    "track.show_grouped": {
+      "keys": "plus",
+      "note": "43.19 Commands for Tracks|Show Grouped Tracks"
+    },
+    "track.ungroup": {
+      "keys": "cmd+shift+g",
+      "note": "43.19 Commands for Tracks|Ungroup Tracks",
+      "context": "tracks"
+    },
+    "transport.arm_arrangement_recording": {
+      "keys": "shift+f9",
+      "note": "43.20 Transport|Arm Recording in Arrangement View"
+    },
+    "view.back_to_arrangement": {
+      "keys": "f10",
+      "note": "43.20 Transport|Back to Arrangement"
     }
   }
 }

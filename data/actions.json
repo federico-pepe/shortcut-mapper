@@ -1620,6 +1620,306 @@
       "id": "view.toggle_follow",
       "label": "Scroll Display to Follow Playback",
       "category": "view"
+    },
+    {
+      "id": "session.toggle_stop_button",
+      "label": "Add/Remove Stop Button",
+      "category": "session"
+    },
+    {
+      "id": "session.create_follow_action_chain",
+      "label": "Create Follow Action Chain",
+      "category": "session"
+    },
+    {
+      "id": "session.insert_captured_scene",
+      "label": "Insert Captured Scene",
+      "category": "session"
+    },
+    {
+      "id": "session.insert_midi_clip",
+      "label": "Insert MIDI clip",
+      "category": "session"
+    },
+    {
+      "id": "session.insert_scene",
+      "label": "Insert Scene",
+      "category": "session"
+    },
+    {
+      "id": "focus.track_title_bar",
+      "label": "Jump to Highlighted Track Title Bar",
+      "category": "focus"
+    },
+    {
+      "id": "session.first_track",
+      "label": "Jump to the First Track of the Current Scene",
+      "category": "session"
+    },
+    {
+      "id": "session.last_track",
+      "label": "Jump to the Last Track of the Current Scene",
+      "category": "session"
+    },
+    {
+      "id": "session.launch_clip",
+      "label": "Launch Selected Clip/Slot",
+      "category": "session"
+    },
+    {
+      "id": "session.move_scenes_up",
+      "label": "Move Nonadjacent Scenes Without Collapsing",
+      "category": "session"
+    },
+    {
+      "id": "session.move_scenes_down",
+      "label": "Move Nonadjacent Scenes Without Collapsing (move_scenes_down)",
+      "category": "session"
+    },
+    {
+      "id": "track.move_left",
+      "label": "Move Selected Track Left/Right",
+      "category": "track"
+    },
+    {
+      "id": "track.move_right",
+      "label": "Move Selected Track Left/Right (move_right)",
+      "category": "track"
+    },
+    {
+      "id": "session.scenes_page_up",
+      "label": "Move Up/Down Between Scenes (Eight at a Time)",
+      "category": "session"
+    },
+    {
+      "id": "session.scenes_page_down",
+      "label": "Move Up/Down Between Scenes (Eight at a Time) (scenes_page_down)",
+      "category": "session"
+    },
+    {
+      "id": "session.scene_up",
+      "label": "Move Up/Down Between Scenes (One at a Time)",
+      "category": "session"
+    },
+    {
+      "id": "session.scene_down",
+      "label": "Move Up/Down Between Scenes (One at a Time) (scene_down)",
+      "category": "session"
+    },
+    {
+      "id": "transport.record_session",
+      "label": "Record to Session View",
+      "category": "transport"
+    },
+    {
+      "id": "session.select_left",
+      "label": "Select Neighboring Clip/Slot",
+      "category": "session"
+    },
+    {
+      "id": "session.select_right",
+      "label": "Select Neighboring Clip/Slot (select_right)",
+      "category": "session"
+    },
+    {
+      "id": "session.select_up",
+      "label": "Select Neighboring Clip/Slot (select_up)",
+      "category": "session"
+    },
+    {
+      "id": "session.select_down",
+      "label": "Select Neighboring Clip/Slot (select_down)",
+      "category": "session"
+    },
+    {
+      "id": "session.stop_track_clips",
+      "label": "Stop Clips in Track with Slot Selection",
+      "category": "session"
+    },
+    {
+      "id": "session.toggle_follow_actions",
+      "label": "Toggle Follow Actions for Selected Clips",
+      "category": "session"
+    },
+    {
+      "id": "view.track_height_increase",
+      "label": "Adjust Height of Selected Tracks/Clips",
+      "category": "view"
+    },
+    {
+      "id": "view.track_height_decrease",
+      "label": "Adjust Height of Selected Tracks/Clips (track_height_decrease)",
+      "category": "view"
+    },
+    {
+      "id": "clip.create_fade",
+      "label": "Create Fade/Crossfade",
+      "category": "clip"
+    },
+    {
+      "id": "clip.crop",
+      "label": "Crop Selected Clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.delete_fades",
+      "label": "Delete Fades/Crossfades in Selected Clip(s)",
+      "category": "clip"
+    },
+    {
+      "id": "time.delete",
+      "label": "Delete Time",
+      "category": "time"
+    },
+    {
+      "id": "track.fold_toggle",
+      "label": "Fold/Unfold Selected Tracks",
+      "category": "track"
+    },
+    {
+      "id": "time.insert_silence",
+      "label": "Insert Silence",
+      "category": "time"
+    },
+    {
+      "id": "focus.mixer",
+      "label": "Move Focus to Mixer",
+      "category": "focus"
+    },
+    {
+      "id": "transport.move_insert_marker_to_playhead",
+      "label": "Move Insert Marker to Playhead Position",
+      "category": "transport"
+    },
+    {
+      "id": "selection.nudge_right",
+      "label": "Nudge Selection Left/Right",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_left",
+      "label": "Nudge Selection Left/Right (nudge_left)",
+      "category": "selection"
+    },
+    {
+      "id": "transport.play_from_insert_marker",
+      "label": "Play from Insert Marker in Selected Clip",
+      "category": "transport"
+    },
+    {
+      "id": "clip.reverse",
+      "label": "Reverse Audio Clip Selection",
+      "category": "clip"
+    },
+    {
+      "id": "track.unfold_all",
+      "label": "Unfold All Tracks",
+      "category": "track"
+    },
+    {
+      "id": "take.add_area_to_main_lane",
+      "label": "Add Selected Take Lane Area to Main Track Lane",
+      "category": "take"
+    },
+    {
+      "id": "take.add_lane",
+      "label": "Add Take Lane",
+      "category": "take"
+    },
+    {
+      "id": "take.audition_lane",
+      "label": "Audition Selected Take Lane",
+      "category": "take"
+    },
+    {
+      "id": "take.duplicate_lane",
+      "label": "Duplicate Selected Take Lane",
+      "category": "take"
+    },
+    {
+      "id": "take.replace_main_next",
+      "label": "Replace Main Take Clip with Next/Previous Take",
+      "category": "take"
+    },
+    {
+      "id": "take.replace_main_previous",
+      "label": "Replace Main Take Clip with Next/Previous Take (replace_main_previous)",
+      "category": "take"
+    },
+    {
+      "id": "track.bounce_to_new_track",
+      "label": "Bounce to New Track",
+      "category": "track"
+    },
+    {
+      "id": "edit.paste_bounced_audio",
+      "label": "Paste Bounced Audio",
+      "category": "edit"
+    },
+    {
+      "id": "track.freeze",
+      "label": "Freeze/Unfreeze Tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.group",
+      "label": "Group Selected Tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.hide_grouped",
+      "label": "Hide Grouped Tracks",
+      "category": "track"
+    },
+    {
+      "id": "view.toggle_return_tracks",
+      "label": "Hide/Show Return Tracks",
+      "category": "view"
+    },
+    {
+      "id": "track.new_return",
+      "label": "Insert Return Track",
+      "category": "track"
+    },
+    {
+      "id": "track.move_nonadjacent_left",
+      "label": "Move Nonadjacent Tracks Without Collapsing",
+      "category": "track"
+    },
+    {
+      "id": "track.move_nonadjacent_right",
+      "label": "Move Nonadjacent Tracks Without Collapsing (move_nonadjacent_right)",
+      "category": "track"
+    },
+    {
+      "id": "track.move_nonadjacent_up",
+      "label": "Move Nonadjacent Tracks Without Collapsing (move_nonadjacent_up)",
+      "category": "track"
+    },
+    {
+      "id": "track.move_nonadjacent_down",
+      "label": "Move Nonadjacent Tracks Without Collapsing (move_nonadjacent_down)",
+      "category": "track"
+    },
+    {
+      "id": "track.show_grouped",
+      "label": "Show Grouped Tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.ungroup",
+      "label": "Ungroup Tracks",
+      "category": "track"
+    },
+    {
+      "id": "transport.arm_arrangement_recording",
+      "label": "Arm Recording in Arrangement View",
+      "category": "transport"
+    },
+    {
+      "id": "view.back_to_arrangement",
+      "label": "Back to Arrangement",
+      "category": "view"
     }
   ]
 }

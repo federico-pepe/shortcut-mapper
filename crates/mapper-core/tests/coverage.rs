@@ -198,14 +198,15 @@ fn reaper_command_ids_exist() {
 }
 
 #[test]
-fn no_two_global_actions_share_a_chord() {
+fn no_two_actions_share_a_chord_and_context() {
+    // `Profile::build` rejects two actions on the same (chord, context), so a complete preset must not have any.
     let (live, reaper) = presets();
     for (name, p) in [("ableton-live", &live), ("reaper", &reaper)] {
-        let mut seen: HashMap<Chord, &ActionId> = HashMap::new();
+        let mut seen: HashMap<(Chord, Option<String>), &ActionId> = HashMap::new();
         for (id, b) in &p.actions {
-            if let Binding::Keys { chord, context: None } = b {
-                if let Some(other) = seen.insert(*chord, id) {
-                    panic!("{name}: {other} and {id} both use {chord} with no context");
+            if let Binding::Keys { chord, context } = b {
+                if let Some(other) = seen.insert((*chord, context.clone()), id) {
+                    panic!("{name}: {other} and {id} both use {chord} in context {context:?}");
                 }
             }
         }

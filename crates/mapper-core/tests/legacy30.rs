@@ -13,9 +13,11 @@ const LEGACY: [(&str, &str, &str); 30] = [
     ("transport.metronome_toggle", "o", "unsupported"),
     ("track.new_audio", "cmd+t", "cmd+t"),
     ("track.new_midi", "cmd+shift+t", "unsupported"),
-    ("track.delete", "unsupported", "unsupported"),
+    // Correction (full coverage): the Live manual lists Delete on a track title bar (context track_title_bar).
+    ("track.delete", "backspace", "unsupported"),
     ("track.duplicate", "unsupported", "unsupported"),
-    ("track.mute", "unsupported", "unsupported"),
+    // Correction (full coverage): the Live manual lists 0 for "Deactivate Selected Track" (the track activator = mute).
+    ("track.mute", "0", "unsupported"),
     ("track.solo", "s", "unsupported"),
     ("track.arm", "c", "unsupported"),
     ("clip.split", "cmd+e", "s"),

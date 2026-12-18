@@ -145,11 +145,11 @@ def main():
     for name, preset in (("live", live), ("reaper", reaper)):
         by_chord = {}
         for action, e in preset["actions"].items():
-            if "keys" in e and not e.get("context"):
-                by_chord.setdefault(e["keys"], []).append(action)
-        for chord, actions in sorted(by_chord.items()):
+            if "keys" in e:
+                by_chord.setdefault((e["keys"], e.get("context")), []).append(action)
+        for (chord, ctx), actions in sorted(by_chord.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
             if len(actions) > 1:
-                print(f"CONFLICT {name} {chord}: {', '.join(actions)}")
+                print(f"CONFLICT {name} {chord} [{ctx or 'global'}]: {', '.join(actions)}")
 
 
 if __name__ == "__main__":

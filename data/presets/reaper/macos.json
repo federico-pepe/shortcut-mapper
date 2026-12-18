@@ -26,7 +26,7 @@
     },
     "transport.metronome_toggle": {
       "unsupported": true,
-      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Options: Toggle metronome (40364)"
+      "note": "no default key in Reaper; command 40364: Options: Toggle metronome"
     },
     "track.new_audio": {
       "keys": "cmd+t",
@@ -34,11 +34,11 @@
     },
     "track.new_midi": {
       "unsupported": true,
-      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Insert virtual instrument on new track... (40701)"
+      "note": "no default key in Reaper; command 40701: Insert virtual instrument on new track..."
     },
     "track.delete": {
       "unsupported": true,
-      "note": "Track: Remove tracks (40005) has no default shortcut; the Delete key removes items (clip.delete)."
+      "note": "no default key in Reaper; command 40005: Track: Remove tracks"
     },
     "track.duplicate": {
       "unsupported": true,
@@ -46,15 +46,15 @@
     },
     "track.mute": {
       "unsupported": true,
-      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Track: Toggle mute for selected tracks (6)"
+      "note": "no default key in Reaper; command 6: Track: Toggle mute for selected tracks"
     },
     "track.solo": {
       "unsupported": true,
-      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Track: Toggle solo for selected tracks (7)"
+      "note": "no default key in Reaper; command 7: Track: Toggle solo for selected tracks"
     },
     "track.arm": {
       "unsupported": true,
-      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Track: Toggle record arm for selected tracks (9)"
+      "note": "no default key in Reaper; command 9: Track: Toggle record arm for selected tracks"
     },
     "clip.split": {
       "keys": "s",
@@ -1303,6 +1303,246 @@
     "view.toggle_follow": {
       "unsupported": true,
       "note": "no default key in Reaper; command 41817: View: Continuous scrolling during playback"
+    },
+    "session.toggle_stop_button": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.create_follow_action_chain": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.insert_captured_scene": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.insert_midi_clip": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.insert_scene": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "focus.track_title_bar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.first_track": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.last_track": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.launch_clip": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.move_scenes_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.move_scenes_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.scenes_page_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.scenes_page_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.scene_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.scene_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.record_session": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.select_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.select_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.select_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.select_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.stop_track_clips": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "session.toggle_follow_actions": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.track_height_increase": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.track_height_decrease": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.create_fade": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.crop": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40508: Item: Trim items to selected area"
+    },
+    "clip.delete_fades": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "time.delete": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40312: Item: Remove selected area of items"
+    },
+    "track.fold_toggle": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "time.insert_silence": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40200: Time selection: Insert empty space at time selection (moving later items)"
+    },
+    "focus.mixer": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.move_insert_marker_to_playhead": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "selection.nudge_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "selection.nudge_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.play_from_insert_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.reverse": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.unfold_all": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.add_area_to_main_lane": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.add_lane": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 42647: Track lanes: Add empty lane at bottom of track"
+    },
+    "take.audition_lane": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.duplicate_lane": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.replace_main_next": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.replace_main_previous": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.bounce_to_new_track": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40788: Track: Render tracks to stereo stem tracks (and mute originals)"
+    },
+    "edit.paste_bounced_audio": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.freeze": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 41223: Track: Freeze to stereo (render pre-fader, save/remove items and online FX)"
+    },
+    "track.group": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.hide_grouped": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_return_tracks": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.new_return": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_nonadjacent_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_nonadjacent_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_nonadjacent_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.move_nonadjacent_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.show_grouped": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.ungroup": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.arm_arrangement_recording": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.back_to_arrangement": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     }
   }
 }
