@@ -53,6 +53,9 @@ enum ExportTarget {
         /// Where to write the keymap file.
         #[arg(long)]
         out: PathBuf,
+        /// List every action that was left out of the file.
+        #[arg(long)]
+        verbose: bool,
     },
 }
 
@@ -93,13 +96,20 @@ fn run(cli: Cli) -> Result<()> {
             println!("resumed");
             Ok(())
         }
-        Command::Export { daw: ExportTarget::Reaper { usermap, presets, out } } => {
+        Command::Export { daw: ExportTarget::Reaper { usermap, presets, out, verbose } } => {
             let usermap = usermap.unwrap_or_else(|| config_dir().join("usermap.json"));
             let export = export_reaper_for(&usermap, presets.as_deref())?;
             std::fs::write(&out, &export.text).with_context(|| format!("cannot write {}", out.display()))?;
             println!("wrote {} ({} lines)", out.display(), export.text.lines().count());
-            for (action, why) in &export.skipped {
-                eprintln!("skipped {action}: {why}");
+            if verbose {
+                for (action, why) in &export.skipped {
+                    eprintln!("skipped {action}: {why}");
+                }
+            } else if !export.skipped.is_empty() {
+                eprintln!(
+                    "skipped {} action(s) with no REAPER equivalent or only a view-scoped key (use --verbose to list them)",
+                    export.skipped.len()
+                );
             }
             Ok(())
         }

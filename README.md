@@ -11,7 +11,7 @@ Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into
 ## How it works
 
 ```
-You press Cmd+Shift+E
+You press Ctrl+Shift+E
         │
         ▼
  "clip.split"        ← the action your key means
@@ -104,7 +104,7 @@ Your shortcuts live in one small JSON file:
   "name": "my-live-style",
   "base": "ableton-live",
   "overrides": {
-    "clip.split": "cmd+shift+e"
+    "clip.split": "ctrl+shift+e"
   }
 }
 ```
@@ -114,12 +114,18 @@ Your shortcuts live in one small JSON file:
 
 Read the full guide: [Customizing your shortcuts](docs/customizing.md).
 
+## How much is covered
+
+The tool knows **404 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac) and every default shortcut in Reaper 7.86. Where both DAWs do the same thing, they share one action name. Where only one DAW has it, the other DAW marks it `unsupported`: you see a notice once and the key does nothing.
+
+Many Live keys do different jobs in different views. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet. See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
+
 ## Supported DAWs
 
 | DAW | Version checked | Notes |
 | --- | --- | --- |
-| Ableton Live | 12 | Keys from the official manual. |
-| Reaper | 7.86 | Keys read from the installed app. Can also be exported as a keymap file. |
+| Ableton Live | 12 | Every keyboard shortcut in the manual (Mac column). |
+| Reaper | 7.86 | Every default shortcut in the Main section, read from the installed app. Can also be exported as a keymap file. |
 | Logic Pro | 13 docs | Keys from Apple's docs. Not tested in the real app yet. |
 
 Some actions have no shortcut in a DAW. When you press such a key, you see a notice once. The key is then ignored.
@@ -135,6 +141,7 @@ One limit: characters that need the Option key (for example `[` on the Italian l
 - [Customizing your shortcuts](docs/customizing.md): the file formats and all key and action names.
 - [How it works](docs/architecture.md): the parts of the code and the rules behind them.
 - [Reaper export](docs/reaper-export.md): how the keymap file works, and what we learned about Reaper.
+- [Coverage report](docs/coverage.md): what is covered, what was left out, and the doubts.
 - [Design](docs/superpowers/specs/2026-12-18-shortcut-mapper-design.md): goals, non-goals and decisions.
 - [CLAUDE.md](CLAUDE.md): notes for people (and AI helpers) who work on the code.
 
@@ -149,7 +156,7 @@ One test is marked *ignored*. It needs a real Accessibility permission. Run it b
 ## Known limits
 
 - macOS only.
-- Context-specific keys (for example "only in the arrangement view") are in the file format but not used yet.
+- View-specific keys (for example "only in Session View") are stored but not used yet. The tool cannot tell which view is open.
 - You cannot remove a Reaper default key with a keymap file. Delete it in Reaper's action list.
 - The Logic Pro bundle ID is not checked against a real install.
 

@@ -110,3 +110,18 @@ fn export_with_missing_usermap_prints_actionable_error() {
     assert_eq!(out.status.code(), Some(1));
     assert!(text(&out.stderr).contains("/nonexistent/usermap.json"));
 }
+
+#[test]
+fn export_summarises_skipped_actions_and_lists_them_with_verbose() {
+    let usermap = root().join("examples/usermap.json");
+    let out_path = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("export_verbose.ReaperKeyMap");
+    let quiet = cli(&["export", "reaper", "--usermap", usermap.to_str().unwrap(), "--out", out_path.to_str().unwrap()]);
+    assert!(quiet.status.success());
+    let err = text(&quiet.stderr);
+    assert_eq!(err.lines().count(), 1, "one summary line, got: {err}");
+    assert!(err.contains("skipped") && err.contains("--verbose"), "{err}");
+    let loud = cli(&["export", "reaper", "--usermap", usermap.to_str().unwrap(), "--out", out_path.to_str().unwrap(), "--verbose"]);
+    let err = text(&loud.stderr);
+    assert!(err.lines().count() > 10, "{err}");
+    assert!(err.lines().any(|l| l.starts_with("skipped audio.toggle_engine: ")), "{err}");
+}

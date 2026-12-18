@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 102 passed, 1 ignored
+cargo test --workspace          # all tests; expect 121 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -31,7 +31,7 @@ Rust is installed through rustup. Use `. "$HOME/.cargo/env"` in a fresh shell.
 | `mapper-cli` | The `mapper-cli` program and config loading. | Mostly |
 | `mapper-tray` | Menu bar app. | No |
 
-Data lives in `data/` (actions, presets, export tables) and `schemas/`. Examples are in `examples/`. Presets are compiled in with `include_str!`.
+Data lives in `data/` (actions, presets, sources, coverage decisions, export tables) and `schemas/`. Examples are in `examples/`. Presets are compiled in with `include_str!`.
 
 ## Rules you must not break
 
@@ -42,7 +42,22 @@ Data lives in `data/` (actions, presets, export tables) and `schemas/`. Examples
 5. **Do not do slow work inside the event tap.** Asking Accessibility about focus happens only for mapped key-downs. Menu fallbacks run on a worker thread. A slow tap makes macOS turn it off.
 6. **Keyboard layout (TIS) calls run on the main thread only.** `layout_provider::install_layout_tracking()` is called once, from `main`.
 7. **Check shortcuts against the real DAW.** Do not write a preset value from memory. Use the official docs or read it from the installed app, and say which in the preset's `note`.
-8. **Layer order:** `Profile::build(&UserMap, base_preset, target_preset, &ActionVocab)`. The user's *keys* come from the **base** DAW plus overrides. The *output* comes from the **target** (front) DAW. A key conflict is an error that names both actions. Swapping two keys is allowed.
+8. **Unique keys per view.** In a complete preset no two actions share a chord and context (`Profile::build` would refuse every user of that base). The test `no_two_actions_share_a_chord_and_context` enforces it.
+9. **Layer order:** `Profile::build(&UserMap, base_preset, target_preset, &ActionVocab)`. The user's *keys* come from the **base** DAW plus overrides. The *output* comes from the **target** (front) DAW. A key conflict is an error that names both actions. Swapping two keys is allowed.
+
+## Changing shortcut data
+
+The presets for Live and Reaper are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
+
+1. A source row is a Live manual row (`data/sources/live-12-mac.json`) or a Reaper action (`data/sources/reaper-7-86-main.json`).
+2. Record a decision for it: `python3 -I tools/coverage/decide.py live|reaper < lines.txt`. Line format is in the script's docstring (`row => action [also=..] [use=N] [cmd=N] [ctx=view] [alias]` or `row => x reason`).
+3. Run `python3 -I tools/coverage/sync.py`. It updates `data/actions.json`, both presets and the Reaper export table, and prints any key conflict.
+4. Run `python3 -I tools/coverage/report.py` to refresh `docs/coverage.md`.
+5. Run `cargo test --workspace`. The coverage tests check that every row is decided, that presets match the sources, and that no two actions share a key and view.
+
+Rules for matching are in `docs/coverage.md`. The short version: same function means one action ID, even across Live views; when two functions share a key, the older or first-in-manual one keeps the global key and the other gets a `context`; a doubt is a separate ID plus a `doubt` note.
+
+To rebuild a source table, see `tools/README.md`.
 
 ## Git and GitHub
 
@@ -76,6 +91,6 @@ Data lives in `data/` (actions, presets, export tables) and `schemas/`. Examples
 - The tray ignores the pause file and logs to stderr.
 - No autorelease pool in the event callback.
 - A crash in the callback, or quitting the tray at the wrong time, can leave a sent key stuck down.
-- Context-scoped bindings do nothing yet (the engine always passes no context).
+- Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open.
 - Logic Pro is not checked in the real app.
 - No Windows or Linux layer.

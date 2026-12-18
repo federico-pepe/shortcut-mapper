@@ -1,6 +1,6 @@
 # Full shortcut coverage for Live and Reaper: Design
 
-Status: approved by the user (2026-12-18), with the view rule below. Follows `2026-12-18-shortcut-mapper-design.md`.
+Status: approved by the user (2026-12-18), with the view rule below. Built: see `docs/coverage.md` for the result. Follows `2026-12-18-shortcut-mapper-design.md`.
 
 ## Intent and why
 
