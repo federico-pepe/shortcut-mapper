@@ -1,28 +1,471 @@
 {
  "decisions": {
+  "Global Commands|Clear/Recall Solo": {
+   "action": "track.clear_recall_solo"
+  },
+  "Global Commands|Close Project": {
+   "action": "file.close_project"
+  },
+  "Global Commands|Close Window": {
+   "action": "window.close_window"
+  },
+  "Global Commands|Copy Channel Strip Setting": {
+   "action": "channel.copy_setting"
+  },
+  "Global Commands|Create Group for Selected Channel Strips/Tracks": {
+   "action": "group.create"
+  },
+  "Global Commands|Create Marker": {
+   "action": "marker.insert"
+  },
+  "Global Commands|Create Marker Without Rounding": {
+   "action": "marker.insert_unrounded"
+  },
+  "Global Commands|Create Marker for Region/Marquee Selection": {
+   "action": "marker.insert_for_selection"
+  },
+  "Global Commands|Cycle Through Window Views": {
+   "action": "window.cycle_views"
+  },
+  "Global Commands|Cycle Through Window Views (counterclockwise)": {
+   "action": "window.cycle_views_reverse"
+  },
+  "Global Commands|Cycle Through Windows": {
+   "action": "window.cycle_next"
+  },
+  "Global Commands|Cycle Through Windows (counterclockwise)": {
+   "action": "window.cycle_previous"
+  },
+  "Global Commands|Delete Marker": {
+   "action": "marker.delete"
+  },
+  "Global Commands|Discard Recording and Return to Last Play Position": {
+   "action": "transport.discard_recording"
+  },
+  "Global Commands|Double Cycle/Loop Length": {
+   "action": "loop.length_double"
+  },
+  "Global Commands|Enable/Disable Groups": {
+   "action": "group.toggle_enabled"
+  },
+  "Global Commands|Engage Solo Tracks (Channel Strips) of Selected Regions/Cells": {
+   "action": "track.solo_selected_regions"
+  },
+  "Global Commands|Enter/Exit Full Screen": {
+   "action": "view.toggle_fullscreen"
+  },
+  "Global Commands|Export All Tracks as Audio Files": {
+   "action": "file.export_all_tracks_audio"
+  },
+  "Global Commands|Export Selection as MIDI File": {
+   "action": "file.export_midi"
+  },
+  "Global Commands|Export Track as Audio File": {
+   "action": "file.export_track_audio"
+  },
+  "Global Commands|Fast Forward": {
+   "action": "transport.fast_forward_hold"
+  },
+  "Global Commands|Fast Rewind": {
+   "action": "transport.fast_rewind_hold"
+  },
+  "Global Commands|Flashback Capture as Recording": {
+   "action": "transport.flashback_capture"
+  },
+  "Global Commands|Forward": {
+   "action": "transport.forward_hold"
+  },
+  "Global Commands|Forward by Transient": {
+   "action": "cursor.move_to_next_transient"
+  },
+  "Global Commands|Free Tempo Recording": {
+   "action": "tempo.free_recording"
+  },
   "Global Commands|Go to Beginning": {
    "action": "transport.rewind"
+  },
+  "Global Commands|Go to End of Last Region": {
+   "action": "transport.go_to_end",
+   "doubt": "Logic goes to the end of the last region; Live and Reaper go to the project end"
+  },
+  "Global Commands|Go to Left Locator": {
+   "action": "loop.go_to_start"
+  },
+  "Global Commands|Go to Marker Number": {
+   "action": "marker.go_to_number"
+  },
+  "Global Commands|Go to Next Marker and Set Locators": {
+   "action": "marker.go_to_next_set_locators"
+  },
+  "Global Commands|Go to Position": {
+   "action": "transport.go_to_position"
+  },
+  "Global Commands|Go to Previous Marker and Set Locators": {
+   "action": "marker.go_to_previous_set_locators"
+  },
+  "Global Commands|Go to Right Locator": {
+   "action": "loop.go_to_end"
+  },
+  "Global Commands|Go to Selection End": {
+   "action": "cursor.go_to_selection_end"
+  },
+  "Global Commands|Go to Selection Start": {
+   "action": "cursor.go_to_selection_start"
+  },
+  "Global Commands|Halve Cycle/Loop Length": {
+   "action": "loop.length_halve"
+  },
+  "Global Commands|Hide Logic Pro": {
+   "action": "window.minimize"
+  },
+  "Global Commands|Hide Others": {
+   "action": "window.hide_others"
+  },
+  "Global Commands|Import": {
+   "action": "file.insert_media",
+   "doubt": "Logic Import opens its import dialog; Reaper inserts media files"
+  },
+  "Global Commands|Minimize All Windows": {
+   "action": "window.minimize_all"
+  },
+  "Global Commands|Minimize Window": {
+   "action": "window.minimize_window"
+  },
+  "Global Commands|Move Locators Backwards by Cycle Length / Loop Backwards by Loop Length": {
+   "action": "loop.move_backward_by_length"
+  },
+  "Global Commands|Move Locators Forward by Cycle Length / Loop Forward by Loop Length": {
+   "action": "loop.move_forward_by_length"
+  },
+  "Global Commands|Mute Off for All": {
+   "action": "track.unmute_all"
+  },
+  "Global Commands|New Empty Project": {
+   "action": "file.new_empty"
   },
   "Global Commands|New from Template": {
    "action": "file.new"
   },
+  "Global Commands|Next Channel Strip Setting of Focused Track": {
+   "action": "channel.next_setting"
+  },
+  "Global Commands|Next Patch, Plug-in Setting or Sampler Instrument": {
+   "action": "channel.next_patch"
+  },
+  "Global Commands|Note Repeat": {
+   "action": "midi.note_repeat"
+  },
   "Global Commands|Open": {
    "action": "file.open"
+  },
+  "Global Commands|Open Audio File Editor": {
+   "action": "window.open_audio_file_editor"
+  },
+  "Global Commands|Open Automation Settings": {
+   "action": "window.open_automation_settings"
+  },
+  "Global Commands|Open Environment": {
+   "action": "window.open_environment"
+  },
+  "Global Commands|Open Event List": {
+   "action": "window.open_event_list"
+  },
+  "Global Commands|Open Key Command Assignments": {
+   "action": "window.open_key_commands"
+  },
+  "Global Commands|Open Main Window": {
+   "action": "window.open_main_window"
+  },
+  "Global Commands|Open Mixer": {
+   "action": "window.open_mixer"
+  },
+  "Global Commands|Open Movie": {
+   "action": "window.open_movie"
+  },
+  "Global Commands|Open Piano Roll": {
+   "action": "window.open_piano_roll"
+  },
+  "Global Commands|Open Project Audio": {
+   "action": "window.open_project_audio"
+  },
+  "Global Commands|Open Score Editor": {
+   "action": "window.open_score_editor"
+  },
+  "Global Commands|Open Settings": {
+   "action": "options.show_preferences"
+  },
+  "Global Commands|Open Step Sequencer": {
+   "action": "window.open_step_sequencer"
+  },
+  "Global Commands|Open Tempo List": {
+   "action": "window.open_tempo_list"
+  },
+  "Global Commands|Open Transform": {
+   "action": "window.open_transform"
+  },
+  "Global Commands|Open in External Sample Editor": {
+   "action": "clip.open_in_external_editor"
+  },
+  "Global Commands|Paste Channel Strip Setting": {
+   "action": "channel.paste_setting"
+  },
+  "Global Commands|Play from Selection": {
+   "action": "transport.play_from_selection"
   },
   "Global Commands|Play or Stop": {
    "action": "transport.play_stop"
   },
+  "Global Commands|Plug-in Redo": {
+   "action": "edit.plugin_redo"
+  },
+  "Global Commands|Plug-in Undo": {
+   "action": "edit.plugin_undo"
+  },
+  "Global Commands|Preview Selection-Based Processing": {
+   "action": "audio.preview_processing"
+  },
+  "Global Commands|Previous Channel Strip Setting of Focused Track": {
+   "action": "channel.previous_setting"
+  },
+  "Global Commands|Previous Patch, Plug-in Setting or Sampler Instrument": {
+   "action": "channel.previous_patch"
+  },
+  "Global Commands|Print": {
+   "action": "file.print"
+  },
+  "Global Commands|Project Settings": {
+   "action": "file.project_settings"
+  },
+  "Global Commands|Quit": {
+   "action": "file.quit_app"
+  },
+  "Global Commands|Recall Screenset 1": {
+   "action": "screenset.recall_one"
+  },
+  "Global Commands|Recall Screenset 1x": {
+   "action": "screenset.recall_eleven"
+  },
+  "Global Commands|Recall Screenset 2": {
+   "action": "screenset.recall_two"
+  },
+  "Global Commands|Recall Screenset 2x": {
+   "action": "screenset.recall_twelve"
+  },
+  "Global Commands|Recall Screenset 3": {
+   "action": "screenset.recall_three"
+  },
+  "Global Commands|Recall Screenset 3x": {
+   "action": "screenset.recall_thirteen"
+  },
+  "Global Commands|Recall Screenset 4": {
+   "action": "screenset.recall_four"
+  },
+  "Global Commands|Recall Screenset 4x": {
+   "action": "screenset.recall_fourteen"
+  },
+  "Global Commands|Recall Screenset 5": {
+   "action": "screenset.recall_five"
+  },
+  "Global Commands|Recall Screenset 5x": {
+   "action": "screenset.recall_fifteen"
+  },
+  "Global Commands|Recall Screenset 6": {
+   "action": "screenset.recall_six"
+  },
+  "Global Commands|Recall Screenset 6x": {
+   "action": "screenset.recall_sixteen"
+  },
+  "Global Commands|Recall Screenset 7": {
+   "action": "screenset.recall_seven"
+  },
+  "Global Commands|Recall Screenset 7x": {
+   "action": "screenset.recall_seventeen"
+  },
+  "Global Commands|Recall Screenset 8": {
+   "action": "screenset.recall_eight"
+  },
+  "Global Commands|Recall Screenset 8x": {
+   "action": "screenset.recall_eighteen"
+  },
+  "Global Commands|Recall Screenset 9": {
+   "action": "screenset.recall_nine"
+  },
+  "Global Commands|Recall Screenset 9x": {
+   "action": "screenset.recall_nineteen"
+  },
   "Global Commands|Record": {
    "action": "transport.record"
+  },
+  "Global Commands|Record Into Cell": {
+   "action": "transport.record_into_cell"
+  },
+  "Global Commands|Region Inspector Float": {
+   "action": "window.float_region_inspector"
+  },
+  "Global Commands|Rename Marker": {
+   "action": "marker.rename"
+  },
+  "Global Commands|Rewind": {
+   "action": "transport.rewind_hold"
+  },
+  "Global Commands|Rewind by Transient": {
+   "action": "cursor.move_to_previous_transient"
   },
   "Global Commands|Save": {
    "action": "file.save"
   },
+  "Global Commands|Save Project as": {
+   "action": "file.save_as"
+  },
+  "Global Commands|Search in Browser": {
+   "action": "browser.search"
+  },
+  "Global Commands|Select Next Track": {
+   "action": "track.go_to_next"
+  },
+  "Global Commands|Select Previous Track": {
+   "action": "track.go_to_previous"
+  },
+  "Global Commands|Set All Tracks to Automation Latch": {
+   "action": "automation.all_latch"
+  },
+  "Global Commands|Set All Tracks to Automation Off": {
+   "action": "automation.all_off"
+  },
+  "Global Commands|Set All Tracks to Automation Read": {
+   "action": "automation.all_read"
+  },
+  "Global Commands|Set All Tracks to Automation Touch": {
+   "action": "automation.all_touch"
+  },
+  "Global Commands|Set Locators by Marker and Enable Cycle": {
+   "action": "marker.set_locators_and_enable_cycle"
+  },
+  "Global Commands|Set Locators by Next Marker and Enable Cycle": {
+   "action": "marker.set_locators_by_next"
+  },
+  "Global Commands|Set Locators by Previous Marker and Enable Cycle": {
+   "action": "marker.set_locators_by_previous"
+  },
+  "Global Commands|Set Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop": {
+   "action": "loop.set_from_selection_and_enable"
+  },
+  "Global Commands|Set Nudge Value to 0.5 SMPTE Frame": {
+   "action": "nudge.set_half_smpte_frame"
+  },
+  "Global Commands|Set Nudge Value to 1 ms": {
+   "action": "nudge.set_one_ms"
+  },
+  "Global Commands|Set Nudge Value to 10 ms": {
+   "action": "nudge.set_ten_ms"
+  },
+  "Global Commands|Set Nudge Value to Bar": {
+   "action": "nudge.set_bar"
+  },
+  "Global Commands|Set Nudge Value to Beat": {
+   "action": "nudge.set_beat"
+  },
+  "Global Commands|Set Nudge Value to Division": {
+   "action": "nudge.set_division"
+  },
+  "Global Commands|Set Nudge Value to SMPTE Frame": {
+   "action": "nudge.set_smpte_frame"
+  },
+  "Global Commands|Set Nudge Value to Sample": {
+   "action": "nudge.set_sample"
+  },
+  "Global Commands|Set Nudge Value to Tick": {
+   "action": "nudge.set_tick"
+  },
+  "Global Commands|Set Punch In Locator by Playhead": {
+   "action": "punch.set_in_at_playhead"
+  },
+  "Global Commands|Set Punch In Locator by Rounded Playhead": {
+   "action": "punch.set_in_at_rounded_playhead"
+  },
+  "Global Commands|Set Punch Out Locator Point by Rounded Playhead": {
+   "action": "punch.set_out_at_rounded_playhead"
+  },
+  "Global Commands|Set Punch Out Locator by Playhead": {
+   "action": "punch.set_out_at_playhead"
+  },
+  "Global Commands|Set Rounded Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop": {
+   "action": "loop.set_rounded_from_selection"
+  },
+  "Global Commands|Show Detailed Help": {
+   "action": "help.show_detailed_help"
+  },
+  "Global Commands|Show/Hide All Plug-in Windows": {
+   "action": "window.toggle_plugin_windows"
+  },
+  "Global Commands|Show/Hide Assistant": {
+   "action": "window.toggle_assistant"
+  },
+  "Global Commands|Show/Hide Audio File Editor": {
+   "action": "window.toggle_audio_file_editor"
+  },
   "Global Commands|Show/Hide Browser": {
    "action": "view.toggle_browser"
   },
+  "Global Commands|Show/Hide Colors": {
+   "action": "window.toggle_colors"
+  },
+  "Global Commands|Show/Hide Event Float": {
+   "action": "window.toggle_event_float"
+  },
+  "Global Commands|Show/Hide Groups Window": {
+   "action": "window.toggle_groups"
+  },
   "Global Commands|Show/Hide Mixer": {
    "action": "view.toggle_mixer"
+  },
+  "Global Commands|Show/Hide Piano Roll": {
+   "action": "window.toggle_piano_roll"
+  },
+  "Global Commands|Show/Hide Play Surface": {
+   "action": "window.toggle_play_surface"
+  },
+  "Global Commands|Show/Hide Quick Help": {
+   "action": "help.toggle_quick_help"
+  },
+  "Global Commands|Show/Hide Score Editor": {
+   "action": "window.toggle_score_editor"
+  },
+  "Global Commands|Show/Hide Score Sets Window": {
+   "action": "window.toggle_score_sets"
+  },
+  "Global Commands|Show/Hide Smart Controls": {
+   "action": "window.toggle_smart_controls"
+  },
+  "Global Commands|Show/Hide Staff Style Window": {
+   "action": "window.toggle_staff_style"
+  },
+  "Global Commands|Show/Hide Step Input Keyboard": {
+   "action": "window.toggle_step_input_keyboard"
+  },
+  "Global Commands|Spot Erase": {
+   "action": "edit.spot_erase"
+  },
+  "Global Commands|Stop All Cells": {
+   "action": "session.stop_all"
+  },
+  "Global Commands|Sustain inserted notes": {
+   "action": "midi.sustain_inserted_notes"
+  },
+  "Global Commands|Toggle Activation of All Tracks": {
+   "action": "track.toggle_activation_all"
+  },
+  "Global Commands|Toggle Automation Quick Access": {
+   "action": "automation.toggle_quick_access"
+  },
+  "Global Commands|Toggle Autopunch Mode": {
+   "action": "transport.toggle_autopunch"
+  },
+  "Global Commands|Toggle Channel Strip Format (mono/stereo)": {
+   "action": "channel.toggle_format"
+  },
+  "Global Commands|Toggle Channel Strip Input Monitoring": {
+   "action": "track.toggle_input_monitoring"
   },
   "Global Commands|Toggle Channel Strip Mute": {
    "action": "track.mute"
@@ -30,11 +473,62 @@
   "Global Commands|Toggle Channel Strip Solo": {
    "action": "track.solo"
   },
+  "Global Commands|Toggle Count-in": {
+   "action": "transport.toggle_count_in"
+  },
   "Global Commands|Toggle Cycle Mode": {
    "action": "transport.loop_toggle"
   },
+  "Global Commands|Toggle Cycle Preview": {
+   "action": "loop.toggle_preview"
+  },
+  "Global Commands|Toggle Hide Group 1": {
+   "action": "group.toggle_hide_one"
+  },
+  "Global Commands|Toggle Hide Group 2": {
+   "action": "group.toggle_hide_two"
+  },
+  "Global Commands|Toggle Hide Group 3": {
+   "action": "group.toggle_hide_three"
+  },
+  "Global Commands|Toggle Hide Group 4": {
+   "action": "group.toggle_hide_four"
+  },
+  "Global Commands|Toggle Hide Group 5": {
+   "action": "group.toggle_hide_five"
+  },
+  "Global Commands|Toggle Hide Group 6": {
+   "action": "group.toggle_hide_six"
+  },
+  "Global Commands|Toggle Hide Group 7": {
+   "action": "group.toggle_hide_seven"
+  },
+  "Global Commands|Toggle Hide Group 8": {
+   "action": "group.toggle_hide_eight"
+  },
+  "Global Commands|Toggle Hide Group 9": {
+   "action": "group.toggle_hide_nine"
+  },
   "Global Commands|Toggle Metronome Click": {
    "action": "transport.metronome_toggle"
+  },
+  "Global Commands|Toggle Selected Tracks or Channel Strips Automation Latch/Read": {
+   "action": "automation.toggle_latch_touch"
+  },
+  "Global Commands|Toggle Selected Tracks or Channel Strips Automation Off/Read": {
+   "action": "automation.toggle_off_read"
+  },
+  "Global Commands|Track Automation Event List": {
+   "action": "automation.show_event_list"
+  },
+  "Global Commands|Zoom Window": {
+   "action": "window.zoom_window"
+  },
+  "Global Control Surfaces Commands|Learn new Controller Assignment": {
+   "action": "mode.learn_controller"
+  },
+  "Global Control Surfaces Commands|Open Controller Assignments": {
+   "action": "window.open_controller_assignments"
   },
   "Main Window Tracks|Toggle Track Record Enable": {
    "action": "track.arm"
@@ -60,29 +554,147 @@
   "Main Windows Tracks and Various Editors|Split Regions/Events at Playhead Position": {
    "action": "clip.split"
   },
+  "Various Windows|Catch Playhead Position": {
+   "action": "view.toggle_catch_playhead"
+  },
   "Various Windows|Copy": {
    "action": "edit.copy"
   },
   "Various Windows|Cut": {
    "action": "edit.cut"
   },
+  "Various Windows|Decrease Last Clicked Parameter by 1": {
+   "action": "value.last_clicked_down_one",
+   "context": "various_windows"
+  },
+  "Various Windows|Decrease Last Clicked Parameter by 10": {
+   "action": "value.last_clicked_down_ten"
+  },
+  "Various Windows|Deselect All": {
+   "action": "edit.deselect_all"
+  },
+  "Various Windows|Increase Last Clicked Parameter by 1": {
+   "action": "value.last_clicked_up_one"
+  },
+  "Various Windows|Increase Last Clicked Parameter by 10": {
+   "action": "value.last_clicked_up_ten"
+  },
+  "Various Windows|Invert Selection": {
+   "action": "edit.invert_selection"
+  },
+  "Various Windows|Navigation: Back": {
+   "action": "view.navigation_back"
+  },
+  "Various Windows|Navigation: Forward": {
+   "action": "view.navigation_forward"
+  },
+  "Various Windows|Page Down": {
+   "action": "view.page_down"
+  },
+  "Various Windows|Page Left": {
+   "action": "view.page_left"
+  },
+  "Various Windows|Page Right": {
+   "action": "view.page_right"
+  },
+  "Various Windows|Page Up": {
+   "action": "view.page_up"
+  },
   "Various Windows|Paste": {
    "action": "edit.paste"
+  },
+  "Various Windows|Preview": {
+   "action": "audio.preview"
+  },
+  "Various Windows|Recall Zoom 1": {
+   "action": "view.recall_zoom_one"
+  },
+  "Various Windows|Recall Zoom 2": {
+   "action": "view.recall_zoom_two"
+  },
+  "Various Windows|Recall Zoom 3": {
+   "action": "view.recall_zoom_three"
   },
   "Various Windows|Redo": {
    "action": "edit.redo"
   },
+  "Various Windows|Save as Zoom 1": {
+   "action": "view.save_zoom_one"
+  },
+  "Various Windows|Save as Zoom 2": {
+   "action": "view.save_zoom_two"
+  },
+  "Various Windows|Save as Zoom 3": {
+   "action": "view.save_zoom_three"
+  },
+  "Various Windows|Search and Add Plug-in": {
+   "action": "window.search_add_plugin"
+  },
   "Various Windows|Select All": {
    "action": "edit.select_all"
   },
+  "Various Windows|Set Next Tool or Edit Mode": {
+   "action": "edit.next_tool"
+  },
+  "Various Windows|Set Previous Tool or Edit Mode": {
+   "action": "edit.previous_tool"
+  },
+  "Various Windows|Show Tool Menu": {
+   "action": "edit.show_tool_menu"
+  },
+  "Various Windows|Show/Hide Local Inspector": {
+   "action": "window.toggle_local_inspector"
+  },
+  "Various Windows|Store Navigation Snapshot": {
+   "action": "view.store_snapshot"
+  },
+  "Various Windows|Toggle MIDI In (Step Record)": {
+   "action": "midi.toggle_step_record"
+  },
+  "Various Windows|Toggle MIDI Out (Note Preview)": {
+   "action": "midi.toggle_note_preview"
+  },
+  "Various Windows|Toggle Zoom Focused Track or Row": {
+   "action": "view.toggle_zoom_focused_track"
+  },
+  "Various Windows|Toggle Zoom to Fit Selection or All Contents": {
+   "action": "view.toggle_zoom_to_fit"
+  },
   "Various Windows|Undo": {
    "action": "edit.undo"
+  },
+  "Various Windows|Undo History": {
+   "action": "edit.show_undo_history"
   },
   "Various Windows|Zoom Horizontal In": {
    "action": "view.zoom_in"
   },
   "Various Windows|Zoom Horizontal Out": {
    "action": "view.zoom_out"
+  },
+  "Various Windows|Zoom Vertical In": {
+   "action": "view.zoom_in_vertical"
+  },
+  "Various Windows|Zoom Vertical Out": {
+   "action": "view.zoom_out_vertical"
+  },
+  "Various Windows|Zoom to Fit Locators, Store Navigation Snapshot": {
+   "action": "view.zoom_to_locators"
+  },
+  "Windows Showing Audio Files|Add to Tracks": {
+   "action": "audio.add_to_tracks"
+  },
+  "Windows Showing Audio Files|Apply Selection-based Processing Again": {
+   "action": "audio.apply_processing_again"
+  },
+  "Windows Showing Audio Files|Remove Silence from Audio Region": {
+   "action": "audio.remove_silence"
+  },
+  "Windows Showing Audio Files|Show Files in Finder": {
+   "action": "file.show_in_finder"
+  },
+  "Windows Showing Audio Files|Show/Hide Selection-based Processing": {
+   "action": "window.toggle_selection_processing"
   }
  }
 }

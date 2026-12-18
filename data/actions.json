@@ -2030,6 +2030,911 @@
       "id": "transport.continue_play",
       "label": "Continue Play from Stop Point",
       "category": "transport"
+    },
+    {
+      "id": "track.clear_recall_solo",
+      "label": "Clear/Recall Solo",
+      "category": "track"
+    },
+    {
+      "id": "file.close_project",
+      "label": "Close Project",
+      "category": "file"
+    },
+    {
+      "id": "window.close_window",
+      "label": "Close Window",
+      "category": "window"
+    },
+    {
+      "id": "channel.copy_setting",
+      "label": "Copy Channel Strip Setting",
+      "category": "channel"
+    },
+    {
+      "id": "group.create",
+      "label": "Create Group for Selected Channel Strips/Tracks",
+      "category": "group"
+    },
+    {
+      "id": "marker.insert_unrounded",
+      "label": "Create Marker Without Rounding",
+      "category": "marker"
+    },
+    {
+      "id": "marker.insert_for_selection",
+      "label": "Create Marker for Region/Marquee Selection",
+      "category": "marker"
+    },
+    {
+      "id": "window.cycle_views",
+      "label": "Cycle Through Window Views",
+      "category": "window"
+    },
+    {
+      "id": "window.cycle_views_reverse",
+      "label": "Cycle Through Window Views (counterclockwise)",
+      "category": "window"
+    },
+    {
+      "id": "window.cycle_next",
+      "label": "Cycle Through Windows",
+      "category": "window"
+    },
+    {
+      "id": "window.cycle_previous",
+      "label": "Cycle Through Windows (counterclockwise)",
+      "category": "window"
+    },
+    {
+      "id": "marker.delete",
+      "label": "Delete Marker",
+      "category": "marker"
+    },
+    {
+      "id": "transport.discard_recording",
+      "label": "Discard Recording and Return to Last Play Position",
+      "category": "transport"
+    },
+    {
+      "id": "group.toggle_enabled",
+      "label": "Enable/Disable Groups",
+      "category": "group"
+    },
+    {
+      "id": "track.solo_selected_regions",
+      "label": "Engage Solo Tracks (Channel Strips) of Selected Regions/Cells",
+      "category": "track"
+    },
+    {
+      "id": "file.export_all_tracks_audio",
+      "label": "Export All Tracks as Audio Files",
+      "category": "file"
+    },
+    {
+      "id": "file.export_track_audio",
+      "label": "Export Track as Audio File",
+      "category": "file"
+    },
+    {
+      "id": "transport.fast_forward_hold",
+      "label": "Fast Forward",
+      "category": "transport"
+    },
+    {
+      "id": "transport.fast_rewind_hold",
+      "label": "Fast Rewind",
+      "category": "transport"
+    },
+    {
+      "id": "transport.flashback_capture",
+      "label": "Flashback Capture as Recording",
+      "category": "transport"
+    },
+    {
+      "id": "transport.forward_hold",
+      "label": "Forward",
+      "category": "transport"
+    },
+    {
+      "id": "tempo.free_recording",
+      "label": "Free Tempo Recording",
+      "category": "tempo"
+    },
+    {
+      "id": "loop.go_to_start",
+      "label": "Go to Left Locator",
+      "category": "loop"
+    },
+    {
+      "id": "marker.go_to_number",
+      "label": "Go to Marker Number",
+      "category": "marker"
+    },
+    {
+      "id": "marker.go_to_next_set_locators",
+      "label": "Go to Next Marker and Set Locators",
+      "category": "marker"
+    },
+    {
+      "id": "transport.go_to_position",
+      "label": "Go to Position",
+      "category": "transport"
+    },
+    {
+      "id": "marker.go_to_previous_set_locators",
+      "label": "Go to Previous Marker and Set Locators",
+      "category": "marker"
+    },
+    {
+      "id": "loop.go_to_end",
+      "label": "Go to Right Locator",
+      "category": "loop"
+    },
+    {
+      "id": "cursor.go_to_selection_end",
+      "label": "Go to Selection End",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.go_to_selection_start",
+      "label": "Go to Selection Start",
+      "category": "cursor"
+    },
+    {
+      "id": "window.hide_others",
+      "label": "Hide Others",
+      "category": "window"
+    },
+    {
+      "id": "window.minimize_all",
+      "label": "Minimize All Windows",
+      "category": "window"
+    },
+    {
+      "id": "window.minimize_window",
+      "label": "Minimize Window",
+      "category": "window"
+    },
+    {
+      "id": "loop.move_backward_by_length",
+      "label": "Move Locators Backwards by Cycle Length / Loop Backwards by Loop Length",
+      "category": "loop"
+    },
+    {
+      "id": "loop.move_forward_by_length",
+      "label": "Move Locators Forward by Cycle Length / Loop Forward by Loop Length",
+      "category": "loop"
+    },
+    {
+      "id": "track.unmute_all",
+      "label": "Mute Off for All",
+      "category": "track"
+    },
+    {
+      "id": "file.new_empty",
+      "label": "New Empty Project",
+      "category": "file"
+    },
+    {
+      "id": "channel.next_setting",
+      "label": "Next Channel Strip Setting of Focused Track",
+      "category": "channel"
+    },
+    {
+      "id": "channel.next_patch",
+      "label": "Next Patch, Plug-in Setting or Sampler Instrument",
+      "category": "channel"
+    },
+    {
+      "id": "midi.note_repeat",
+      "label": "Note Repeat",
+      "category": "midi"
+    },
+    {
+      "id": "window.open_audio_file_editor",
+      "label": "Open Audio File Editor",
+      "category": "window"
+    },
+    {
+      "id": "window.open_automation_settings",
+      "label": "Open Automation Settings",
+      "category": "window"
+    },
+    {
+      "id": "window.open_environment",
+      "label": "Open Environment",
+      "category": "window"
+    },
+    {
+      "id": "window.open_event_list",
+      "label": "Open Event List",
+      "category": "window"
+    },
+    {
+      "id": "window.open_key_commands",
+      "label": "Open Key Command Assignments",
+      "category": "window"
+    },
+    {
+      "id": "window.open_main_window",
+      "label": "Open Main Window",
+      "category": "window"
+    },
+    {
+      "id": "window.open_mixer",
+      "label": "Open Mixer",
+      "category": "window"
+    },
+    {
+      "id": "window.open_movie",
+      "label": "Open Movie",
+      "category": "window"
+    },
+    {
+      "id": "window.open_piano_roll",
+      "label": "Open Piano Roll",
+      "category": "window"
+    },
+    {
+      "id": "window.open_project_audio",
+      "label": "Open Project Audio",
+      "category": "window"
+    },
+    {
+      "id": "window.open_score_editor",
+      "label": "Open Score Editor",
+      "category": "window"
+    },
+    {
+      "id": "window.open_step_sequencer",
+      "label": "Open Step Sequencer",
+      "category": "window"
+    },
+    {
+      "id": "window.open_tempo_list",
+      "label": "Open Tempo List",
+      "category": "window"
+    },
+    {
+      "id": "window.open_transform",
+      "label": "Open Transform",
+      "category": "window"
+    },
+    {
+      "id": "channel.paste_setting",
+      "label": "Paste Channel Strip Setting",
+      "category": "channel"
+    },
+    {
+      "id": "transport.play_from_selection",
+      "label": "Play from Selection",
+      "category": "transport"
+    },
+    {
+      "id": "edit.plugin_redo",
+      "label": "Plug-in Redo",
+      "category": "edit"
+    },
+    {
+      "id": "edit.plugin_undo",
+      "label": "Plug-in Undo",
+      "category": "edit"
+    },
+    {
+      "id": "audio.preview_processing",
+      "label": "Preview Selection-Based Processing",
+      "category": "audio"
+    },
+    {
+      "id": "channel.previous_setting",
+      "label": "Previous Channel Strip Setting of Focused Track",
+      "category": "channel"
+    },
+    {
+      "id": "channel.previous_patch",
+      "label": "Previous Patch, Plug-in Setting or Sampler Instrument",
+      "category": "channel"
+    },
+    {
+      "id": "file.print",
+      "label": "Print",
+      "category": "file"
+    },
+    {
+      "id": "screenset.recall_one",
+      "label": "Recall Screenset 1",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_eleven",
+      "label": "Recall Screenset 1x",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_two",
+      "label": "Recall Screenset 2",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_twelve",
+      "label": "Recall Screenset 2x",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_three",
+      "label": "Recall Screenset 3",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_thirteen",
+      "label": "Recall Screenset 3x",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_four",
+      "label": "Recall Screenset 4",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_fourteen",
+      "label": "Recall Screenset 4x",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_five",
+      "label": "Recall Screenset 5",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_fifteen",
+      "label": "Recall Screenset 5x",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_six",
+      "label": "Recall Screenset 6",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_sixteen",
+      "label": "Recall Screenset 6x",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_seven",
+      "label": "Recall Screenset 7",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_seventeen",
+      "label": "Recall Screenset 7x",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_eight",
+      "label": "Recall Screenset 8",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_eighteen",
+      "label": "Recall Screenset 8x",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_nine",
+      "label": "Recall Screenset 9",
+      "category": "screenset"
+    },
+    {
+      "id": "screenset.recall_nineteen",
+      "label": "Recall Screenset 9x",
+      "category": "screenset"
+    },
+    {
+      "id": "transport.record_into_cell",
+      "label": "Record Into Cell",
+      "category": "transport"
+    },
+    {
+      "id": "window.float_region_inspector",
+      "label": "Region Inspector Float",
+      "category": "window"
+    },
+    {
+      "id": "marker.rename",
+      "label": "Rename Marker",
+      "category": "marker"
+    },
+    {
+      "id": "transport.rewind_hold",
+      "label": "Rewind",
+      "category": "transport"
+    },
+    {
+      "id": "automation.all_latch",
+      "label": "Set All Tracks to Automation Latch",
+      "category": "automation"
+    },
+    {
+      "id": "automation.all_off",
+      "label": "Set All Tracks to Automation Off",
+      "category": "automation"
+    },
+    {
+      "id": "automation.all_read",
+      "label": "Set All Tracks to Automation Read",
+      "category": "automation"
+    },
+    {
+      "id": "automation.all_touch",
+      "label": "Set All Tracks to Automation Touch",
+      "category": "automation"
+    },
+    {
+      "id": "marker.set_locators_and_enable_cycle",
+      "label": "Set Locators by Marker and Enable Cycle",
+      "category": "marker"
+    },
+    {
+      "id": "marker.set_locators_by_next",
+      "label": "Set Locators by Next Marker and Enable Cycle",
+      "category": "marker"
+    },
+    {
+      "id": "marker.set_locators_by_previous",
+      "label": "Set Locators by Previous Marker and Enable Cycle",
+      "category": "marker"
+    },
+    {
+      "id": "loop.set_from_selection_and_enable",
+      "label": "Set Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop",
+      "category": "loop"
+    },
+    {
+      "id": "nudge.set_half_smpte_frame",
+      "label": "Set Nudge Value to 0.5 SMPTE Frame",
+      "category": "nudge"
+    },
+    {
+      "id": "nudge.set_one_ms",
+      "label": "Set Nudge Value to 1 ms",
+      "category": "nudge"
+    },
+    {
+      "id": "nudge.set_ten_ms",
+      "label": "Set Nudge Value to 10 ms",
+      "category": "nudge"
+    },
+    {
+      "id": "nudge.set_bar",
+      "label": "Set Nudge Value to Bar",
+      "category": "nudge"
+    },
+    {
+      "id": "nudge.set_beat",
+      "label": "Set Nudge Value to Beat",
+      "category": "nudge"
+    },
+    {
+      "id": "nudge.set_division",
+      "label": "Set Nudge Value to Division",
+      "category": "nudge"
+    },
+    {
+      "id": "nudge.set_smpte_frame",
+      "label": "Set Nudge Value to SMPTE Frame",
+      "category": "nudge"
+    },
+    {
+      "id": "nudge.set_sample",
+      "label": "Set Nudge Value to Sample",
+      "category": "nudge"
+    },
+    {
+      "id": "nudge.set_tick",
+      "label": "Set Nudge Value to Tick",
+      "category": "nudge"
+    },
+    {
+      "id": "punch.set_in_at_playhead",
+      "label": "Set Punch In Locator by Playhead",
+      "category": "punch"
+    },
+    {
+      "id": "punch.set_in_at_rounded_playhead",
+      "label": "Set Punch In Locator by Rounded Playhead",
+      "category": "punch"
+    },
+    {
+      "id": "punch.set_out_at_rounded_playhead",
+      "label": "Set Punch Out Locator Point by Rounded Playhead",
+      "category": "punch"
+    },
+    {
+      "id": "punch.set_out_at_playhead",
+      "label": "Set Punch Out Locator by Playhead",
+      "category": "punch"
+    },
+    {
+      "id": "loop.set_rounded_from_selection",
+      "label": "Set Rounded Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop",
+      "category": "loop"
+    },
+    {
+      "id": "help.show_detailed_help",
+      "label": "Show Detailed Help",
+      "category": "help"
+    },
+    {
+      "id": "window.toggle_assistant",
+      "label": "Show/Hide Assistant",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_audio_file_editor",
+      "label": "Show/Hide Audio File Editor",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_colors",
+      "label": "Show/Hide Colors",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_event_float",
+      "label": "Show/Hide Event Float",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_groups",
+      "label": "Show/Hide Groups Window",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_piano_roll",
+      "label": "Show/Hide Piano Roll",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_play_surface",
+      "label": "Show/Hide Play Surface",
+      "category": "window"
+    },
+    {
+      "id": "help.toggle_quick_help",
+      "label": "Show/Hide Quick Help",
+      "category": "help"
+    },
+    {
+      "id": "window.toggle_score_editor",
+      "label": "Show/Hide Score Editor",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_score_sets",
+      "label": "Show/Hide Score Sets Window",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_smart_controls",
+      "label": "Show/Hide Smart Controls",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_staff_style",
+      "label": "Show/Hide Staff Style Window",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_step_input_keyboard",
+      "label": "Show/Hide Step Input Keyboard",
+      "category": "window"
+    },
+    {
+      "id": "edit.spot_erase",
+      "label": "Spot Erase",
+      "category": "edit"
+    },
+    {
+      "id": "session.stop_all",
+      "label": "Stop All Cells",
+      "category": "session"
+    },
+    {
+      "id": "midi.sustain_inserted_notes",
+      "label": "Sustain inserted notes",
+      "category": "midi"
+    },
+    {
+      "id": "track.toggle_activation_all",
+      "label": "Toggle Activation of All Tracks",
+      "category": "track"
+    },
+    {
+      "id": "automation.toggle_quick_access",
+      "label": "Toggle Automation Quick Access",
+      "category": "automation"
+    },
+    {
+      "id": "transport.toggle_autopunch",
+      "label": "Toggle Autopunch Mode",
+      "category": "transport"
+    },
+    {
+      "id": "channel.toggle_format",
+      "label": "Toggle Channel Strip Format (mono/stereo)",
+      "category": "channel"
+    },
+    {
+      "id": "track.toggle_input_monitoring",
+      "label": "Toggle Channel Strip Input Monitoring",
+      "category": "track"
+    },
+    {
+      "id": "transport.toggle_count_in",
+      "label": "Toggle Count-in",
+      "category": "transport"
+    },
+    {
+      "id": "loop.toggle_preview",
+      "label": "Toggle Cycle Preview",
+      "category": "loop"
+    },
+    {
+      "id": "group.toggle_hide_one",
+      "label": "Toggle Hide Group 1",
+      "category": "group"
+    },
+    {
+      "id": "group.toggle_hide_two",
+      "label": "Toggle Hide Group 2",
+      "category": "group"
+    },
+    {
+      "id": "group.toggle_hide_three",
+      "label": "Toggle Hide Group 3",
+      "category": "group"
+    },
+    {
+      "id": "group.toggle_hide_four",
+      "label": "Toggle Hide Group 4",
+      "category": "group"
+    },
+    {
+      "id": "group.toggle_hide_five",
+      "label": "Toggle Hide Group 5",
+      "category": "group"
+    },
+    {
+      "id": "group.toggle_hide_six",
+      "label": "Toggle Hide Group 6",
+      "category": "group"
+    },
+    {
+      "id": "group.toggle_hide_seven",
+      "label": "Toggle Hide Group 7",
+      "category": "group"
+    },
+    {
+      "id": "group.toggle_hide_eight",
+      "label": "Toggle Hide Group 8",
+      "category": "group"
+    },
+    {
+      "id": "group.toggle_hide_nine",
+      "label": "Toggle Hide Group 9",
+      "category": "group"
+    },
+    {
+      "id": "automation.toggle_latch_touch",
+      "label": "Toggle Selected Tracks or Channel Strips Automation Latch/Read",
+      "category": "automation"
+    },
+    {
+      "id": "automation.toggle_off_read",
+      "label": "Toggle Selected Tracks or Channel Strips Automation Off/Read",
+      "category": "automation"
+    },
+    {
+      "id": "automation.show_event_list",
+      "label": "Track Automation Event List",
+      "category": "automation"
+    },
+    {
+      "id": "window.zoom_window",
+      "label": "Zoom Window",
+      "category": "window"
+    },
+    {
+      "id": "mode.learn_controller",
+      "label": "Learn new Controller Assignment",
+      "category": "mode"
+    },
+    {
+      "id": "window.open_controller_assignments",
+      "label": "Open Controller Assignments",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_catch_playhead",
+      "label": "Catch Playhead Position",
+      "category": "view"
+    },
+    {
+      "id": "value.last_clicked_down_one",
+      "label": "Decrease Last Clicked Parameter by 1",
+      "category": "value"
+    },
+    {
+      "id": "value.last_clicked_down_ten",
+      "label": "Decrease Last Clicked Parameter by 10",
+      "category": "value"
+    },
+    {
+      "id": "edit.deselect_all",
+      "label": "Deselect All",
+      "category": "edit"
+    },
+    {
+      "id": "value.last_clicked_up_one",
+      "label": "Increase Last Clicked Parameter by 1",
+      "category": "value"
+    },
+    {
+      "id": "value.last_clicked_up_ten",
+      "label": "Increase Last Clicked Parameter by 10",
+      "category": "value"
+    },
+    {
+      "id": "edit.invert_selection",
+      "label": "Invert Selection",
+      "category": "edit"
+    },
+    {
+      "id": "view.navigation_back",
+      "label": "Navigation: Back",
+      "category": "view"
+    },
+    {
+      "id": "view.navigation_forward",
+      "label": "Navigation: Forward",
+      "category": "view"
+    },
+    {
+      "id": "view.page_down",
+      "label": "Page Down",
+      "category": "view"
+    },
+    {
+      "id": "view.page_left",
+      "label": "Page Left",
+      "category": "view"
+    },
+    {
+      "id": "view.page_right",
+      "label": "Page Right",
+      "category": "view"
+    },
+    {
+      "id": "view.page_up",
+      "label": "Page Up",
+      "category": "view"
+    },
+    {
+      "id": "audio.preview",
+      "label": "Preview",
+      "category": "audio"
+    },
+    {
+      "id": "view.recall_zoom_one",
+      "label": "Recall Zoom 1",
+      "category": "view"
+    },
+    {
+      "id": "view.recall_zoom_two",
+      "label": "Recall Zoom 2",
+      "category": "view"
+    },
+    {
+      "id": "view.recall_zoom_three",
+      "label": "Recall Zoom 3",
+      "category": "view"
+    },
+    {
+      "id": "view.save_zoom_one",
+      "label": "Save as Zoom 1",
+      "category": "view"
+    },
+    {
+      "id": "view.save_zoom_two",
+      "label": "Save as Zoom 2",
+      "category": "view"
+    },
+    {
+      "id": "view.save_zoom_three",
+      "label": "Save as Zoom 3",
+      "category": "view"
+    },
+    {
+      "id": "window.search_add_plugin",
+      "label": "Search and Add Plug-in",
+      "category": "window"
+    },
+    {
+      "id": "edit.next_tool",
+      "label": "Set Next Tool or Edit Mode",
+      "category": "edit"
+    },
+    {
+      "id": "edit.previous_tool",
+      "label": "Set Previous Tool or Edit Mode",
+      "category": "edit"
+    },
+    {
+      "id": "edit.show_tool_menu",
+      "label": "Show Tool Menu",
+      "category": "edit"
+    },
+    {
+      "id": "window.toggle_local_inspector",
+      "label": "Show/Hide Local Inspector",
+      "category": "window"
+    },
+    {
+      "id": "view.store_snapshot",
+      "label": "Store Navigation Snapshot",
+      "category": "view"
+    },
+    {
+      "id": "midi.toggle_step_record",
+      "label": "Toggle MIDI In (Step Record)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_note_preview",
+      "label": "Toggle MIDI Out (Note Preview)",
+      "category": "midi"
+    },
+    {
+      "id": "view.toggle_zoom_focused_track",
+      "label": "Toggle Zoom Focused Track or Row",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_zoom_to_fit",
+      "label": "Toggle Zoom to Fit Selection or All Contents",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_to_locators",
+      "label": "Zoom to Fit Locators, Store Navigation Snapshot",
+      "category": "view"
+    },
+    {
+      "id": "audio.add_to_tracks",
+      "label": "Add to Tracks",
+      "category": "audio"
+    },
+    {
+      "id": "audio.apply_processing_again",
+      "label": "Apply Selection-based Processing Again",
+      "category": "audio"
+    },
+    {
+      "id": "audio.remove_silence",
+      "label": "Remove Silence from Audio Region",
+      "category": "audio"
+    },
+    {
+      "id": "file.show_in_finder",
+      "label": "Show Files in Finder",
+      "category": "file"
+    },
+    {
+      "id": "window.toggle_selection_processing",
+      "label": "Show/Hide Selection-based Processing",
+      "category": "window"
     }
   ]
 }
