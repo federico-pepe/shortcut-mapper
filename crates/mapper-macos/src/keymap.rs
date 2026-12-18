@@ -17,7 +17,8 @@ pub fn physical_keycode(key: Key) -> Option<u16> {
         F17 => 0x40, F18 => 0x4F, F19 => 0x50, F20 => 0x5A,
         F5 => 0x60, F6 => 0x61, F7 => 0x62, F3 => 0x63, F8 => 0x64, F9 => 0x65, F11 => 0x67,
         F13 => 0x69, F16 => 0x6A, F14 => 0x6B, F10 => 0x6D, F12 => 0x6F, F15 => 0x71,
-        Home => 0x73, Delete => 0x75, F4 => 0x76, F2 => 0x78, F1 => 0x7A,
+        Insert => 0x72, Home => 0x73, PageUp => 0x74, Delete => 0x75, End => 0x77, PageDown => 0x79,
+        F4 => 0x76, F2 => 0x78, F1 => 0x7A,
         ArrowLeft => 0x7B, ArrowRight => 0x7C, ArrowDown => 0x7D, ArrowUp => 0x7E,
         _ => return None,
     })
@@ -59,11 +60,15 @@ mod tests {
                 assert!(seen.insert(code), "duplicate keycode {code:#x}");
             }
         }
-        assert_eq!(seen.len(), 31, "Enter/Tab/Space/Backspace/Escape, F1-F20, Home, Delete, 4 arrows");
+        assert_eq!(seen.len(), 35, "Enter/Tab/Space/Backspace/Escape, F1-F20, Home, End, PageUp, PageDown, Insert, Delete, 4 arrows");
     }
 
     #[test]
     fn spot_values_match_events_h() {
+        assert_eq!(physical_keycode(Key::PageUp), Some(0x74));
+        assert_eq!(physical_keycode(Key::PageDown), Some(0x79));
+        assert_eq!(physical_keycode(Key::End), Some(0x77));
+        assert_eq!(physical_keycode(Key::Insert), Some(0x72)); // kVK_Help, the PC Insert key
         assert_eq!(physical_keycode(Key::Enter), Some(0x24));
         assert_eq!(physical_keycode(Key::Backspace), Some(0x33)); // kVK_Delete (the backspace key)
         assert_eq!(physical_keycode(Key::Delete), Some(0x75)); // kVK_ForwardDelete

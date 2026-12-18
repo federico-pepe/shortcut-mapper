@@ -66,6 +66,10 @@ pub fn reaper_key(chord: Chord) -> (u32, u32) {
         Escape => (true, 27),
         Backspace => (true, 8),
         Home => (true, 63268),
+        End => (true, 63267),
+        PageUp => (true, 63265),
+        PageDown => (true, 63266),
+        Insert => (true, 63277),
         Delete => (true, 63278),
         ArrowLeft => (true, 63269),
         ArrowUp => (true, 63270),
@@ -181,6 +185,10 @@ mod tests {
             ("right", 1, 63271),
             ("down", 1, 63272),
             ("home", 1, 63268),
+            ("pageup", 1, 63265),
+            ("pagedown", 1, 63266),
+            ("end", 1, 63267),
+            ("insert", 1, 63277),
             ("delete", 1, 63278),
         ] {
             assert_eq!(reaper_key(chord(c)), (m, code), "{c}");
