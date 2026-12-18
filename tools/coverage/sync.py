@@ -94,7 +94,9 @@ def main():
 
     reaper_names = {str(r["id"]): r["name"] for r in src_r.values()}
     live_claimed = {}
-    for key, d in load("data/coverage/live.json")["decisions"].items():
+    all_live = load("data/coverage/live.json")["decisions"]
+    ordered = [(k, v) for k, v in all_live.items() if not v.get("alias")] + [(k, v) for k, v in all_live.items() if v.get("alias")]
+    for key, d in ordered:
         if "action" not in d:
             continue
         row = src_l[key]
@@ -140,6 +142,14 @@ def main():
     table["actions"] = dict(sorted(table["actions"].items()))
     save("data/export/reaper_actions.json", table)
     print(f"{len(vocab['actions'])} actions in the vocabulary")
+    for name, preset in (("live", live), ("reaper", reaper)):
+        by_chord = {}
+        for action, e in preset["actions"].items():
+            if "keys" in e and not e.get("context"):
+                by_chord.setdefault(e["keys"], []).append(action)
+        for chord, actions in sorted(by_chord.items()):
+            if len(actions) > 1:
+                print(f"CONFLICT {name} {chord}: {', '.join(actions)}")
 
 
 if __name__ == "__main__":

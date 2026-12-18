@@ -1225,6 +1225,401 @@
       "id": "edit.rename",
       "label": "Rename",
       "category": "edit"
+    },
+    {
+      "id": "view.switch_editor_tab",
+      "label": "Switch Between Sample/Envelopes Tabs",
+      "category": "view"
+    },
+    {
+      "id": "view.show_envelopes_tab",
+      "label": "Switch to Envelopes Tab",
+      "category": "view"
+    },
+    {
+      "id": "view.show_mpe_tab",
+      "label": "Switch to MPE Tab",
+      "category": "view"
+    },
+    {
+      "id": "view.show_sample_notes_tab",
+      "label": "Switch to Sample/Notes Tab",
+      "category": "view"
+    },
+    {
+      "id": "transient.delete",
+      "label": "Delete Transient",
+      "category": "transient"
+    },
+    {
+      "id": "warp.delete_marker",
+      "label": "Delete Warp Marker",
+      "category": "warp"
+    },
+    {
+      "id": "view.fit_content_height",
+      "label": "Fit Content to View Height",
+      "category": "view"
+    },
+    {
+      "id": "view.fit_content_width",
+      "label": "Fit Content to View Width",
+      "category": "view"
+    },
+    {
+      "id": "transient.insert",
+      "label": "Insert Transient",
+      "category": "transient"
+    },
+    {
+      "id": "warp.insert_marker",
+      "label": "Insert Warp Marker",
+      "category": "warp"
+    },
+    {
+      "id": "clip.move_region_right",
+      "label": "Move Clip Region with Start Marker",
+      "category": "clip"
+    },
+    {
+      "id": "clip.move_region_left",
+      "label": "Move Clip Region with Start Marker (move_region_left)",
+      "category": "clip"
+    },
+    {
+      "id": "warp.move_marker_right",
+      "label": "Move Selected Warp Marker",
+      "category": "warp"
+    },
+    {
+      "id": "warp.move_marker_left",
+      "label": "Move Selected Warp Marker (move_marker_left)",
+      "category": "warp"
+    },
+    {
+      "id": "clip.quantize_settings",
+      "label": "Quantize Settings…",
+      "category": "clip"
+    },
+    {
+      "id": "warp.select_marker_right",
+      "label": "Select Warp Marker",
+      "category": "warp"
+    },
+    {
+      "id": "warp.select_marker_left",
+      "label": "Select Warp Marker (select_marker_left)",
+      "category": "warp"
+    },
+    {
+      "id": "view.zoom_back",
+      "label": "Zoom Back from Clip Selection",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_to_clip_selection",
+      "label": "Zoom to Clip Selection",
+      "category": "view"
+    },
+    {
+      "id": "midi.chance_up",
+      "label": "Adjust Note Selection Chance",
+      "category": "midi"
+    },
+    {
+      "id": "midi.chance_down",
+      "label": "Adjust Note Selection Chance (chance_down)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_up",
+      "label": "Adjust Note Selection Velocity",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_down",
+      "label": "Adjust Note Selection Velocity (velocity_down)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_deviation_up",
+      "label": "Adjust Note Selection Velocity Deviation",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_deviation_down",
+      "label": "Adjust Note Selection Velocity Deviation (velocity_deviation_down)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.apply_tool",
+      "label": "Apply Current MIDI Tool Settings",
+      "category": "midi"
+    },
+    {
+      "id": "midi.fit_notes_to_range",
+      "label": "Fit Notes to Time Range",
+      "category": "midi"
+    },
+    {
+      "id": "midi.group_notes",
+      "label": "Group Notes (Play All)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.highlight_scale",
+      "label": "Highlight Scale",
+      "category": "midi"
+    },
+    {
+      "id": "midi.invert_selection",
+      "label": "Invert Note Selection",
+      "category": "midi"
+    },
+    {
+      "id": "midi.join_notes",
+      "label": "Join Notes",
+      "category": "midi"
+    },
+    {
+      "id": "editor.scroll_left",
+      "label": "Scroll Editor Horizontally",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_right",
+      "label": "Scroll Editor Horizontally (scroll_right)",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_up",
+      "label": "Scroll Editor Vertically",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_down",
+      "label": "Scroll Editor Vertically (scroll_down)",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_up_fine",
+      "label": "Scroll Editor Vertically in Fine Increments",
+      "category": "editor"
+    },
+    {
+      "id": "editor.scroll_down_fine",
+      "label": "Scroll Editor Vertically in Fine Increments (scroll_down_fine)",
+      "category": "editor"
+    },
+    {
+      "id": "midi.select_next_note",
+      "label": "Select Next/Previous Note",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_previous_note",
+      "label": "Select Next/Previous Note (select_previous_note)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_next_note_same_key",
+      "label": "Select Next/Previous Note in Same Key Track",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_previous_note_same_key",
+      "label": "Select Next/Previous Note in Same Key Track (select_previous_note_same_key)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_note_filters",
+      "label": "Show/Hide MIDI Note Filters",
+      "category": "midi"
+    },
+    {
+      "id": "view.toggle_full_size_clip_view",
+      "label": "Toggle Full-Size Clip View",
+      "category": "view"
+    },
+    {
+      "id": "midi.ungroup_notes",
+      "label": "Ungroup Notes",
+      "category": "midi"
+    },
+    {
+      "id": "grid.toggle_fixed",
+      "label": "Fixed/Zoom-Adaptive Grid",
+      "category": "grid"
+    },
+    {
+      "id": "grid.narrow",
+      "label": "Narrow Grid",
+      "category": "grid"
+    },
+    {
+      "id": "edit.toggle_draw_mode",
+      "label": "Toggle Draw Mode (Pitch Lock Off)",
+      "category": "edit"
+    },
+    {
+      "id": "grid.toggle_triplet",
+      "label": "Triplet Grid",
+      "category": "grid"
+    },
+    {
+      "id": "grid.widen",
+      "label": "Widen Grid",
+      "category": "grid"
+    },
+    {
+      "id": "quantize.bar",
+      "label": "1-Bar Quantization",
+      "category": "quantize"
+    },
+    {
+      "id": "quantize.eighth",
+      "label": "Eighth-Note Quantization",
+      "category": "quantize"
+    },
+    {
+      "id": "quantize.off",
+      "label": "Quantization Off",
+      "category": "quantize"
+    },
+    {
+      "id": "quantize.quarter",
+      "label": "Quarter-Note Quantization",
+      "category": "quantize"
+    },
+    {
+      "id": "quantize.sixteenth",
+      "label": "Sixteenth-Note Quantization",
+      "category": "quantize"
+    },
+    {
+      "id": "value.cancel_entry",
+      "label": "Cancel Value Entry",
+      "category": "value"
+    },
+    {
+      "id": "value.confirm_entry",
+      "label": "Confirm Value Entry",
+      "category": "value"
+    },
+    {
+      "id": "value.increment",
+      "label": "Decrement/Increment",
+      "category": "value"
+    },
+    {
+      "id": "value.decrement",
+      "label": "Decrement/Increment (decrement)",
+      "category": "value"
+    },
+    {
+      "id": "value.increment_fine",
+      "label": "Decrement/Increment in Octaves or Fine Adjustments",
+      "category": "value"
+    },
+    {
+      "id": "value.decrement_fine",
+      "label": "Decrement/Increment in Octaves or Fine Adjustments (decrement_fine)",
+      "category": "value"
+    },
+    {
+      "id": "value.next_field",
+      "label": "Go to Next Field (Bar/Beat/16th)",
+      "category": "value"
+    },
+    {
+      "id": "value.previous_field",
+      "label": "Go to Next Field (Bar/Beat/16th) (previous_field)",
+      "category": "value"
+    },
+    {
+      "id": "automation.delete_envelope",
+      "label": "Delete Selected Breakpoint Envelope",
+      "category": "automation"
+    },
+    {
+      "id": "automation.toggle_fade_controls",
+      "label": "Momentarily Toggle Fade Controls",
+      "category": "automation"
+    },
+    {
+      "id": "automation.toggle_mode",
+      "label": "Toggle Automation Mode",
+      "category": "automation"
+    },
+    {
+      "id": "loop.length_halve",
+      "label": "Halve/Double Loop Length",
+      "category": "loop"
+    },
+    {
+      "id": "loop.length_double",
+      "label": "Halve/Double Loop Length (length_double)",
+      "category": "loop"
+    },
+    {
+      "id": "loop.move_up",
+      "label": "Move Loop by Loop Length",
+      "category": "loop"
+    },
+    {
+      "id": "loop.move_down",
+      "label": "Move Loop by Loop Length (move_down)",
+      "category": "loop"
+    },
+    {
+      "id": "loop.nudge_right",
+      "label": "Nudge Loop Brace Left/Right",
+      "category": "loop"
+    },
+    {
+      "id": "loop.nudge_left",
+      "label": "Nudge Loop Brace Left/Right (nudge_left)",
+      "category": "loop"
+    },
+    {
+      "id": "loop.select_material",
+      "label": "Select Material in Loop",
+      "category": "loop"
+    },
+    {
+      "id": "arrangement.set_end_marker",
+      "label": "Set End Marker",
+      "category": "arrangement"
+    },
+    {
+      "id": "loop.set_end",
+      "label": "Set Loop Brace End",
+      "category": "loop"
+    },
+    {
+      "id": "loop.set_start",
+      "label": "Set Loop Brace Start",
+      "category": "loop"
+    },
+    {
+      "id": "arrangement.set_start_marker",
+      "label": "Set Start Marker",
+      "category": "arrangement"
+    },
+    {
+      "id": "loop.shorten",
+      "label": "Shorten/Lengthen Loop",
+      "category": "loop"
+    },
+    {
+      "id": "loop.lengthen",
+      "label": "Shorten/Lengthen Loop (lengthen)",
+      "category": "loop"
+    },
+    {
+      "id": "view.toggle_follow",
+      "label": "Scroll Display to Follow Playback",
+      "category": "view"
     }
   ]
 }

@@ -20,7 +20,7 @@
     },
     "transport.rewind": {
       "keys": "home",
-      "note": "Move Insert Marker to Beginning"
+      "note": "Move Insert Marker to Beginning; same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key); same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key); same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key); same function in another view: 43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning (Home or Function left arrow key)"
     },
     "transport.metronome_toggle": {
       "keys": "o"
@@ -53,7 +53,7 @@
     },
     "clip.split": {
       "keys": "cmd+e",
-      "note": "Split Clip at Selection"
+      "note": "Split Clip at Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E); same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E); same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E); same function in another view: 43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd E)"
     },
     "clip.duplicate": {
       "keys": "cmd+d",
@@ -68,7 +68,8 @@
       "note": "Consolidate Selection into Clip"
     },
     "clip.quantize": {
-      "keys": "cmd+u"
+      "keys": "cmd+u",
+      "note": "43.11 Clip View Sample Editor|Quantize; same function in another view: 43.12 Clip View MIDI Note Editor|Quantize (Cmd U)"
     },
     "edit.undo": {
       "keys": "cmd+z",
@@ -92,7 +93,7 @@
     },
     "edit.select_all": {
       "keys": "cmd+a",
-      "note": "43.5 Editing|Select All"
+      "note": "43.5 Editing|Select All; same function in another view: 43.12 Clip View MIDI Note Editor|Select All Notes (Cmd A)"
     },
     "file.save": {
       "keys": "cmd+s",
@@ -108,11 +109,11 @@
     },
     "view.zoom_in": {
       "keys": "cmd+plus",
-      "note": "Zoom In Window (UI zoom); manual lists Cmd+ (the plus character)"
+      "note": "43.9 Zooming, Display and Selections|Zoom In Window; same function in another view: 43.12 Clip View MIDI Note Editor|Zoom In/Out Horizontally (+ -); same function in another view: 43.9 Zooming, Display and Selections|Zoom In Time Ruler (+)"
     },
     "view.zoom_out": {
       "keys": "cmd+minus",
-      "note": "Zoom Out Window (UI zoom); manual lists Cmd- (the minus character)"
+      "note": "43.9 Zooming, Display and Selections|Zoom Out Window; same function in another view: 43.9 Zooming, Display and Selections|Zoom Out Time Ruler (-)"
     },
     "view.toggle_browser": {
       "keys": "cmd+alt+b",
@@ -499,8 +500,9 @@
       "note": "not decided yet"
     },
     "clip.split_at_time_selection": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+shift+e",
+      "note": "43.12 Clip View MIDI Note Editor|Split Arrangement Clip Based on Time Selection",
+      "context": "arrangement"
     },
     "clip.normalize_each": {
       "unsupported": true,
@@ -651,8 +653,8 @@
       "note": "not decided yet"
     },
     "grid.toggle_snap": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "cmd+4",
+      "note": "43.13 Grid Snapping and Drawing|Snap to Grid"
     },
     "file.quit_app": {
       "keys": "cmd+q",
@@ -687,8 +689,8 @@
       "note": "not decided yet"
     },
     "transport.go_to_end": {
-      "unsupported": true,
-      "note": "not decided yet"
+      "keys": "end",
+      "note": "43.12 Clip View MIDI Note Editor|Move Insert Marker to End"
     },
     "grid.show_settings": {
       "unsupported": true,
@@ -970,7 +972,7 @@
     },
     "device.reset_parameter": {
       "keys": "backspace",
-      "note": "43.4 Working with Devices and Plug-Ins|Reset Parameter Value; Backspace also deletes (edit/clip delete)",
+      "note": "43.4 Working with Devices and Plug-Ins|Reset Parameter Value; Backspace also deletes (edit/clip delete); same function in another view: 43.6 Adjusting Values|Return to Default (Delete)",
       "context": "devices"
     },
     "device.ungroup": {
@@ -985,6 +987,337 @@
     "edit.rename": {
       "keys": "cmd+r",
       "note": "43.5 Editing|Rename; Reaper's nearest command renames the last touched track only"
+    },
+    "view.switch_editor_tab": {
+      "keys": "alt+tab",
+      "note": "43.10 Clip View Editor View Modes|Switch Between Sample/Envelopes Tabs; same function in another view: 43.10 Clip View Editor View Modes|Switch Between Notes/Envelopes/MPE Tabs (Option Tab)",
+      "context": "clip_view"
+    },
+    "view.show_envelopes_tab": {
+      "keys": "alt+shift+2",
+      "note": "43.10 Clip View Editor View Modes|Switch to Envelopes Tab"
+    },
+    "view.show_mpe_tab": {
+      "keys": "alt+shift+3",
+      "note": "43.10 Clip View Editor View Modes|Switch to MPE Tab"
+    },
+    "view.show_sample_notes_tab": {
+      "keys": "alt+shift+1",
+      "note": "43.10 Clip View Editor View Modes|Switch to Sample/Notes Tab"
+    },
+    "transient.delete": {
+      "keys": "cmd+shift+backspace",
+      "note": "43.11 Clip View Sample Editor|Delete Transient"
+    },
+    "warp.delete_marker": {
+      "keys": "backspace",
+      "note": "43.11 Clip View Sample Editor|Delete Warp Marker",
+      "context": "sample_editor"
+    },
+    "view.fit_content_height": {
+      "keys": "h",
+      "note": "43.11 Clip View Sample Editor|Fit Content to View Height; same function in another view: 43.12 Clip View MIDI Note Editor|Fit Content to View Height (H)"
+    },
+    "view.fit_content_width": {
+      "keys": "w",
+      "note": "43.11 Clip View Sample Editor|Fit Content to View Width; same function in another view: 43.12 Clip View MIDI Note Editor|Fit Content to View Width (W)"
+    },
+    "transient.insert": {
+      "keys": "cmd+shift+i",
+      "note": "43.11 Clip View Sample Editor|Insert Transient"
+    },
+    "warp.insert_marker": {
+      "keys": "cmd+i",
+      "note": "43.11 Clip View Sample Editor|Insert Warp Marker"
+    },
+    "clip.move_region_right": {
+      "keys": "shift+right",
+      "note": "43.11 Clip View Sample Editor|Move Clip Region with Start Marker; pair order follows the manual's key order; same function in another view: 43.12 Clip View MIDI Note Editor|Move Clip Region with Start Marker (Shift right and left arrow keys)"
+    },
+    "clip.move_region_left": {
+      "keys": "shift+left",
+      "note": "43.11 Clip View Sample Editor|Move Clip Region with Start Marker; pair order follows the manual's key order"
+    },
+    "warp.move_marker_right": {
+      "keys": "right",
+      "note": "43.11 Clip View Sample Editor|Move Selected Warp Marker; pair order follows the manual's key order",
+      "context": "sample_editor"
+    },
+    "warp.move_marker_left": {
+      "keys": "left",
+      "note": "43.11 Clip View Sample Editor|Move Selected Warp Marker; pair order follows the manual's key order",
+      "context": "sample_editor"
+    },
+    "clip.quantize_settings": {
+      "keys": "cmd+shift+u",
+      "note": "43.11 Clip View Sample Editor|Quantize Settings…; same function in another view: 43.12 Clip View MIDI Note Editor|Quantize Settings… (Cmd Shift U)"
+    },
+    "warp.select_marker_right": {
+      "keys": "cmd+right",
+      "note": "43.11 Clip View Sample Editor|Select Warp Marker; pair order follows the manual's key order",
+      "context": "sample_editor"
+    },
+    "warp.select_marker_left": {
+      "keys": "cmd+left",
+      "note": "43.11 Clip View Sample Editor|Select Warp Marker; pair order follows the manual's key order",
+      "context": "sample_editor"
+    },
+    "view.zoom_back": {
+      "keys": "x",
+      "note": "43.11 Clip View Sample Editor|Zoom Back from Clip Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Zoom Back from Clip Selection (X)"
+    },
+    "view.zoom_to_clip_selection": {
+      "keys": "z",
+      "note": "43.11 Clip View Sample Editor|Zoom to Clip Selection; same function in another view: 43.12 Clip View MIDI Note Editor|Zoom to Clip Selection (Z)"
+    },
+    "midi.chance_up": {
+      "keys": "cmd+alt+up",
+      "note": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Chance; pair order follows the manual's key order"
+    },
+    "midi.chance_down": {
+      "keys": "cmd+alt+down",
+      "note": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Chance; pair order follows the manual's key order"
+    },
+    "midi.velocity_up": {
+      "keys": "cmd+up",
+      "note": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity; pair order follows the manual's key order",
+      "context": "midi_editor"
+    },
+    "midi.velocity_down": {
+      "keys": "cmd+down",
+      "note": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity; pair order follows the manual's key order",
+      "context": "midi_editor"
+    },
+    "midi.velocity_deviation_up": {
+      "keys": "cmd+shift+up",
+      "note": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity Deviation; pair order follows the manual's key order"
+    },
+    "midi.velocity_deviation_down": {
+      "keys": "cmd+shift+down",
+      "note": "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity Deviation; pair order follows the manual's key order"
+    },
+    "midi.apply_tool": {
+      "keys": "cmd+enter",
+      "note": "43.12 Clip View MIDI Note Editor|Apply Current MIDI Tool Settings"
+    },
+    "midi.fit_notes_to_range": {
+      "keys": "cmd+alt+j",
+      "note": "43.12 Clip View MIDI Note Editor|Fit Notes to Time Range"
+    },
+    "midi.group_notes": {
+      "keys": "cmd+g",
+      "note": "43.12 Clip View MIDI Note Editor|Group Notes (Play All)",
+      "context": "midi_editor"
+    },
+    "midi.highlight_scale": {
+      "keys": "k",
+      "note": "43.12 Clip View MIDI Note Editor|Highlight Scale"
+    },
+    "midi.invert_selection": {
+      "keys": "cmd+shift+a",
+      "note": "43.12 Clip View MIDI Note Editor|Invert Note Selection"
+    },
+    "midi.join_notes": {
+      "keys": "cmd+j",
+      "note": "43.12 Clip View MIDI Note Editor|Join Notes",
+      "context": "midi_editor"
+    },
+    "editor.scroll_left": {
+      "keys": "cmd+pageup",
+      "note": "43.12 Clip View MIDI Note Editor|Scroll Editor Horizontally; pair order follows the manual's key order"
+    },
+    "editor.scroll_right": {
+      "keys": "cmd+pagedown",
+      "note": "43.12 Clip View MIDI Note Editor|Scroll Editor Horizontally; pair order follows the manual's key order"
+    },
+    "editor.scroll_up": {
+      "keys": "pageup",
+      "note": "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically; pair order follows the manual's key order"
+    },
+    "editor.scroll_down": {
+      "keys": "pagedown",
+      "note": "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically; pair order follows the manual's key order"
+    },
+    "editor.scroll_up_fine": {
+      "keys": "shift+pageup",
+      "note": "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically in Fine Increments; pair order follows the manual's key order"
+    },
+    "editor.scroll_down_fine": {
+      "keys": "shift+pagedown",
+      "note": "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically in Fine Increments; pair order follows the manual's key order"
+    },
+    "midi.select_next_note": {
+      "keys": "alt+up",
+      "note": "43.12 Clip View MIDI Note Editor|Select Next/Previous Note; pair order follows the manual's key order"
+    },
+    "midi.select_previous_note": {
+      "keys": "alt+down",
+      "note": "43.12 Clip View MIDI Note Editor|Select Next/Previous Note; pair order follows the manual's key order"
+    },
+    "midi.select_next_note_same_key": {
+      "keys": "alt+left",
+      "note": "43.12 Clip View MIDI Note Editor|Select Next/Previous Note in Same Key Track; pair order follows the manual's key order"
+    },
+    "midi.select_previous_note_same_key": {
+      "keys": "alt+right",
+      "note": "43.12 Clip View MIDI Note Editor|Select Next/Previous Note in Same Key Track; pair order follows the manual's key order"
+    },
+    "midi.toggle_note_filters": {
+      "keys": "cmd+shift+f",
+      "note": "43.12 Clip View MIDI Note Editor|Show/Hide MIDI Note Filters"
+    },
+    "view.toggle_full_size_clip_view": {
+      "keys": "cmd+alt+e",
+      "note": "43.12 Clip View MIDI Note Editor|Toggle Full-Size Clip View"
+    },
+    "midi.ungroup_notes": {
+      "keys": "cmd+shift+g",
+      "note": "43.12 Clip View MIDI Note Editor|Ungroup Notes",
+      "context": "midi_editor"
+    },
+    "grid.toggle_fixed": {
+      "keys": "cmd+5",
+      "note": "43.13 Grid Snapping and Drawing|Fixed/Zoom-Adaptive Grid"
+    },
+    "grid.narrow": {
+      "keys": "cmd+1",
+      "note": "43.13 Grid Snapping and Drawing|Narrow Grid"
+    },
+    "edit.toggle_draw_mode": {
+      "keys": "b",
+      "note": "43.13 Grid Snapping and Drawing|Toggle Draw Mode (Pitch Lock Off)"
+    },
+    "grid.toggle_triplet": {
+      "keys": "cmd+3",
+      "note": "43.13 Grid Snapping and Drawing|Triplet Grid"
+    },
+    "grid.widen": {
+      "keys": "cmd+2",
+      "note": "43.13 Grid Snapping and Drawing|Widen Grid"
+    },
+    "quantize.bar": {
+      "keys": "cmd+9",
+      "note": "43.14 Global Quantization|1-Bar Quantization"
+    },
+    "quantize.eighth": {
+      "keys": "cmd+7",
+      "note": "43.14 Global Quantization|Eighth-Note Quantization"
+    },
+    "quantize.off": {
+      "keys": "cmd+0",
+      "note": "43.14 Global Quantization|Quantization Off"
+    },
+    "quantize.quarter": {
+      "keys": "cmd+8",
+      "note": "43.14 Global Quantization|Quarter-Note Quantization"
+    },
+    "quantize.sixteenth": {
+      "keys": "cmd+6",
+      "note": "43.14 Global Quantization|Sixteenth-Note Quantization"
+    },
+    "value.cancel_entry": {
+      "keys": "escape",
+      "note": "43.6 Adjusting Values|Cancel Value Entry",
+      "context": "value_entry"
+    },
+    "value.confirm_entry": {
+      "keys": "enter",
+      "note": "43.6 Adjusting Values|Confirm Value Entry",
+      "context": "value_entry"
+    },
+    "value.increment": {
+      "keys": "up",
+      "note": "43.6 Adjusting Values|Decrement/Increment; pair order follows the manual's key order (up, down)"
+    },
+    "value.decrement": {
+      "keys": "down",
+      "note": "43.6 Adjusting Values|Decrement/Increment; pair order follows the manual's key order (up, down)"
+    },
+    "value.increment_fine": {
+      "keys": "shift+up",
+      "note": "43.6 Adjusting Values|Decrement/Increment in Octaves or Fine Adjustments; pair order follows the manual's key order"
+    },
+    "value.decrement_fine": {
+      "keys": "shift+down",
+      "note": "43.6 Adjusting Values|Decrement/Increment in Octaves or Fine Adjustments; pair order follows the manual's key order"
+    },
+    "value.next_field": {
+      "keys": "period",
+      "note": "43.6 Adjusting Values|Go to Next Field (Bar/Beat/16th); pair order follows the manual's key order"
+    },
+    "value.previous_field": {
+      "keys": "comma",
+      "note": "43.6 Adjusting Values|Go to Next Field (Bar/Beat/16th); pair order follows the manual's key order"
+    },
+    "automation.delete_envelope": {
+      "keys": "cmd+backspace",
+      "note": "43.7 Commands for Breakpoint Envelopes|Delete Selected Breakpoint Envelope"
+    },
+    "automation.toggle_fade_controls": {
+      "keys": "f",
+      "note": "43.7 Commands for Breakpoint Envelopes|Momentarily Toggle Fade Controls"
+    },
+    "automation.toggle_mode": {
+      "keys": "a",
+      "note": "43.7 Commands for Breakpoint Envelopes|Toggle Automation Mode"
+    },
+    "loop.length_halve": {
+      "keys": "cmd+up",
+      "note": "43.8 Loop Brace and Start/End Markers|Halve/Double Loop Length; pair order follows the manual's key order (cmd+up, cmd+down)"
+    },
+    "loop.length_double": {
+      "keys": "cmd+down",
+      "note": "43.8 Loop Brace and Start/End Markers|Halve/Double Loop Length; pair order follows the manual's key order (cmd+up, cmd+down)"
+    },
+    "loop.move_up": {
+      "keys": "up",
+      "note": "43.8 Loop Brace and Start/End Markers|Move Loop by Loop Length; pair order follows the manual's key order",
+      "context": "loop_brace"
+    },
+    "loop.move_down": {
+      "keys": "down",
+      "note": "43.8 Loop Brace and Start/End Markers|Move Loop by Loop Length; pair order follows the manual's key order",
+      "context": "loop_brace"
+    },
+    "loop.nudge_right": {
+      "keys": "right",
+      "note": "43.8 Loop Brace and Start/End Markers|Nudge Loop Brace Left/Right; pair order follows the manual's key order"
+    },
+    "loop.nudge_left": {
+      "keys": "left",
+      "note": "43.8 Loop Brace and Start/End Markers|Nudge Loop Brace Left/Right; pair order follows the manual's key order"
+    },
+    "loop.select_material": {
+      "keys": "cmd+shift+l",
+      "note": "43.8 Loop Brace and Start/End Markers|Select Material in Loop"
+    },
+    "arrangement.set_end_marker": {
+      "keys": "cmd+f12",
+      "note": "43.8 Loop Brace and Start/End Markers|Set End Marker"
+    },
+    "loop.set_end": {
+      "keys": "cmd+f11",
+      "note": "43.8 Loop Brace and Start/End Markers|Set Loop Brace End"
+    },
+    "loop.set_start": {
+      "keys": "cmd+f10",
+      "note": "43.8 Loop Brace and Start/End Markers|Set Loop Brace Start"
+    },
+    "arrangement.set_start_marker": {
+      "keys": "cmd+f9",
+      "note": "43.8 Loop Brace and Start/End Markers|Set Start Marker"
+    },
+    "loop.shorten": {
+      "keys": "cmd+right",
+      "note": "43.8 Loop Brace and Start/End Markers|Shorten/Lengthen Loop; pair order follows the manual's key order (cmd+right, cmd+left)"
+    },
+    "loop.lengthen": {
+      "keys": "cmd+left",
+      "note": "43.8 Loop Brace and Start/End Markers|Shorten/Lengthen Loop; pair order follows the manual's key order (cmd+right, cmd+left)"
+    },
+    "view.toggle_follow": {
+      "keys": "alt+shift+f",
+      "note": "43.9 Zooming, Display and Selections|Scroll Display to Follow Playback; Reaper's nearest command is continuous scrolling during playback; same function in another view: 43.11 Clip View Sample Editor|Scroll Display to Follow Playback (Option Shift F); same function in another view: 43.12 Clip View MIDI Note Editor|Scroll Display to Follow Playback (Option Shift F)"
     }
   }
 }

@@ -46,14 +46,26 @@ def parse_line(line):
     return key, d
 
 
+def resolve(daw, key, keys):
+    """Live keys may be given as a unique prefix of the real key."""
+    if daw != "live" or key in keys:
+        return key
+    hits = [k for k in keys if k.startswith(key)]
+    if len(hits) != 1:
+        raise SystemExit(f"cannot resolve row {key!r}: {len(hits)} candidates {hits[:3]}")
+    return hits[0]
+
+
 def main(daw):
     path = f"{ROOT}/data/coverage/{daw}.json"
     doc = json.load(open(path, encoding="utf8"))
+    keys = [r["key"] for r in json.load(open(f"{ROOT}/data/sources/live-12-mac.json"))["rows"]] if daw == "live" else []
     n = 0
     for line in sys.stdin.read().splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         key, d = parse_line(line)
+        key = resolve(daw, key, keys)
         doc["decisions"][key] = d
         n += 1
     doc["decisions"] = dict(sorted(doc["decisions"].items(), key=lambda kv: (len(kv[0]) if daw == "reaper" else 0, kv[0])))

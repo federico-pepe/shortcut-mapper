@@ -62,6 +62,279 @@
   "43.1 Showing and Hiding Views|Toggle Session/Arrangement View": {
    "action": "view.toggle_session_arrangement"
   },
+  "43.10 Clip View Editor View Modes|Switch Between Notes/Envelopes/MPE Tabs": {
+   "action": "view.switch_editor_tab",
+   "alias": true
+  },
+  "43.10 Clip View Editor View Modes|Switch Between Sample/Envelopes Tabs": {
+   "action": "view.switch_editor_tab",
+   "context": "clip_view"
+  },
+  "43.10 Clip View Editor View Modes|Switch to Envelopes Tab": {
+   "action": "view.show_envelopes_tab"
+  },
+  "43.10 Clip View Editor View Modes|Switch to MPE Tab": {
+   "action": "view.show_mpe_tab"
+  },
+  "43.10 Clip View Editor View Modes|Switch to Sample/Notes Tab": {
+   "action": "view.show_sample_notes_tab"
+  },
+  "43.11 Clip View Sample Editor|Delete Transient": {
+   "action": "transient.delete"
+  },
+  "43.11 Clip View Sample Editor|Delete Warp Marker": {
+   "action": "warp.delete_marker",
+   "context": "sample_editor"
+  },
+  "43.11 Clip View Sample Editor|Fit Content to View Height": {
+   "action": "view.fit_content_height"
+  },
+  "43.11 Clip View Sample Editor|Fit Content to View Width": {
+   "action": "view.fit_content_width"
+  },
+  "43.11 Clip View Sample Editor|Insert Transient": {
+   "action": "transient.insert"
+  },
+  "43.11 Clip View Sample Editor|Insert Warp Marker": {
+   "action": "warp.insert_marker"
+  },
+  "43.11 Clip View Sample Editor|Move Clip Region with Start Marker": {
+   "action": "clip.move_region_right",
+   "also": [
+    "clip.move_region_left"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.11 Clip View Sample Editor|Move Selected Warp Marker": {
+   "action": "warp.move_marker_right",
+   "also": [
+    "warp.move_marker_left"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "sample_editor"
+  },
+  "43.11 Clip View Sample Editor|Quantize": {
+   "action": "clip.quantize",
+   "reaper_command": 40316
+  },
+  "43.11 Clip View Sample Editor|Quantize Settings…": {
+   "action": "clip.quantize_settings"
+  },
+  "43.11 Clip View Sample Editor|Scroll Display to Follow Playback": {
+   "action": "view.toggle_follow",
+   "alias": true
+  },
+  "43.11 Clip View Sample Editor|Select Warp Marker": {
+   "action": "warp.select_marker_right",
+   "also": [
+    "warp.select_marker_left"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "sample_editor"
+  },
+  "43.11 Clip View Sample Editor|Zoom Back from Clip Selection": {
+   "action": "view.zoom_back"
+  },
+  "43.11 Clip View Sample Editor|Zoom to Clip Selection": {
+   "action": "view.zoom_to_clip_selection"
+  },
+  "43.12 Clip View MIDI Note Editor|Adjust Note Selection Chance": {
+   "action": "midi.chance_up",
+   "also": [
+    "midi.chance_down"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity": {
+   "action": "midi.velocity_up",
+   "also": [
+    "midi.velocity_down"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "midi_editor"
+  },
+  "43.12 Clip View MIDI Note Editor|Adjust Note Selection Velocity Deviation": {
+   "action": "midi.velocity_deviation_up",
+   "also": [
+    "midi.velocity_deviation_down"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Apply Current MIDI Tool Settings": {
+   "action": "midi.apply_tool"
+  },
+  "43.12 Clip View MIDI Note Editor|Change Velocity from MIDI Note Editor": {
+   "excluded": "mouse drag"
+  },
+  "43.12 Clip View MIDI Note Editor|Chop Notes in Increments of 1": {
+   "excluded": "mouse drag"
+  },
+  "43.12 Clip View MIDI Note Editor|Chop Notes in Increments of 2": {
+   "excluded": "mouse drag"
+  },
+  "43.12 Clip View MIDI Note Editor|Chop Selected Notes on Grid or Split Notes at Time Selection Start/End": {
+   "action": "clip.split",
+   "alias": true,
+   "doubt": "chops or splits notes; same key as Split Clip"
+  },
+  "43.12 Clip View MIDI Note Editor|Copy Notes": {
+   "excluded": "mouse drag"
+  },
+  "43.12 Clip View MIDI Note Editor|Fit Content to View Height": {
+   "action": "view.fit_content_height",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Fit Content to View Width": {
+   "action": "view.fit_content_width",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Fit Notes to Time Range": {
+   "action": "midi.fit_notes_to_range"
+  },
+  "43.12 Clip View MIDI Note Editor|Group Notes (Play All)": {
+   "action": "midi.group_notes",
+   "context": "midi_editor"
+  },
+  "43.12 Clip View MIDI Note Editor|Highlight Scale": {
+   "action": "midi.highlight_scale"
+  },
+  "43.12 Clip View MIDI Note Editor|Invert Note Selection": {
+   "action": "midi.invert_selection"
+  },
+  "43.12 Clip View MIDI Note Editor|Join Notes": {
+   "action": "midi.join_notes",
+   "context": "midi_editor"
+  },
+  "43.12 Clip View MIDI Note Editor|Move Clip Region with Start Marker": {
+   "action": "clip.move_region_right",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Move Insert Marker to Beginning": {
+   "action": "transport.rewind",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Move Insert Marker to End": {
+   "action": "transport.go_to_end"
+  },
+  "43.12 Clip View MIDI Note Editor|Quantize": {
+   "action": "clip.quantize",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Quantize Settings…": {
+   "action": "clip.quantize_settings",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Scroll Display to Follow Playback": {
+   "action": "view.toggle_follow",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Scroll Editor Horizontally": {
+   "action": "editor.scroll_left",
+   "also": [
+    "editor.scroll_right"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically": {
+   "action": "editor.scroll_up",
+   "also": [
+    "editor.scroll_down"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Scroll Editor Vertically in Fine Increments": {
+   "action": "editor.scroll_up_fine",
+   "also": [
+    "editor.scroll_down_fine"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Select All Notes": {
+   "action": "edit.select_all",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Select Next/Previous Note": {
+   "action": "midi.select_next_note",
+   "also": [
+    "midi.select_previous_note"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Select Next/Previous Note in Same Key Track": {
+   "action": "midi.select_next_note_same_key",
+   "also": [
+    "midi.select_previous_note_same_key"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.12 Clip View MIDI Note Editor|Set Note Selection Velocity": {
+   "excluded": "typing a number then Enter"
+  },
+  "43.12 Clip View MIDI Note Editor|Show/Hide MIDI Note Filters": {
+   "action": "midi.toggle_note_filters"
+  },
+  "43.12 Clip View MIDI Note Editor|Split Arrangement Clip Based on Time Selection": {
+   "action": "clip.split_at_time_selection",
+   "context": "arrangement"
+  },
+  "43.12 Clip View MIDI Note Editor|Split Notes at Exact Location": {
+   "excluded": "mouse click"
+  },
+  "43.12 Clip View MIDI Note Editor|Toggle Full-Size Clip View": {
+   "action": "view.toggle_full_size_clip_view"
+  },
+  "43.12 Clip View MIDI Note Editor|Ungroup Notes": {
+   "action": "midi.ungroup_notes",
+   "context": "midi_editor"
+  },
+  "43.12 Clip View MIDI Note Editor|Zoom Back from Clip Selection": {
+   "action": "view.zoom_back",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Zoom In/Out Horizontally": {
+   "action": "view.zoom_in",
+   "alias": true
+  },
+  "43.12 Clip View MIDI Note Editor|Zoom to Clip Selection": {
+   "action": "view.zoom_to_clip_selection",
+   "alias": true
+  },
+  "43.13 Grid Snapping and Drawing|Bypass Snapping While Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.13 Grid Snapping and Drawing|Fixed/Zoom-Adaptive Grid": {
+   "action": "grid.toggle_fixed"
+  },
+  "43.13 Grid Snapping and Drawing|Narrow Grid": {
+   "action": "grid.narrow"
+  },
+  "43.13 Grid Snapping and Drawing|Snap to Grid": {
+   "action": "grid.toggle_snap"
+  },
+  "43.13 Grid Snapping and Drawing|Toggle Draw Mode (Pitch Lock Off)": {
+   "action": "edit.toggle_draw_mode"
+  },
+  "43.13 Grid Snapping and Drawing|Triplet Grid": {
+   "action": "grid.toggle_triplet"
+  },
+  "43.13 Grid Snapping and Drawing|Widen Grid": {
+   "action": "grid.widen"
+  },
+  "43.14 Global Quantization|1-Bar Quantization": {
+   "action": "quantize.bar"
+  },
+  "43.14 Global Quantization|Eighth-Note Quantization": {
+   "action": "quantize.eighth"
+  },
+  "43.14 Global Quantization|Quantization Off": {
+   "action": "quantize.off"
+  },
+  "43.14 Global Quantization|Quarter-Note Quantization": {
+   "action": "quantize.quarter"
+  },
+  "43.14 Global Quantization|Sixteenth-Note Quantization": {
+   "action": "quantize.sixteenth"
+  },
   "43.2 Keyboard Focus and Navigation|Move Focus to the Arrangement View": {
    "action": "focus.arrangement_view"
   },
@@ -222,6 +495,151 @@
   },
   "43.5 Editing|Undo": {
    "action": "edit.undo"
+  },
+  "43.6 Adjusting Values|Cancel Value Entry": {
+   "action": "value.cancel_entry",
+   "context": "value_entry"
+  },
+  "43.6 Adjusting Values|Confirm Value Entry": {
+   "action": "value.confirm_entry",
+   "context": "value_entry"
+  },
+  "43.6 Adjusting Values|Decrement/Increment": {
+   "action": "value.increment",
+   "also": [
+    "value.decrement"
+   ],
+   "doubt": "pair order follows the manual's key order (up, down)"
+  },
+  "43.6 Adjusting Values|Decrement/Increment in Octaves or Fine Adjustments": {
+   "action": "value.increment_fine",
+   "also": [
+    "value.decrement_fine"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.6 Adjusting Values|Finer Resolution When Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.6 Adjusting Values|Go to Next Field (Bar/Beat/16th)": {
+   "action": "value.next_field",
+   "also": [
+    "value.previous_field"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.6 Adjusting Values|Return to Default": {
+   "action": "device.reset_parameter",
+   "alias": true
+  },
+  "43.6 Adjusting Values|Type In Value": {
+   "excluded": "range of digit keys (0 to 9) for typing a number"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Create Curved Automation Segment": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Delete Selected Breakpoint Envelope": {
+   "action": "automation.delete_envelope"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Finer Resolution When Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Ignore Grid Quantization When Dragging": {
+   "excluded": "modifier held while dragging"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Momentarily Toggle Fade Controls": {
+   "action": "automation.toggle_fade_controls"
+  },
+  "43.7 Commands for Breakpoint Envelopes|Toggle Automation Mode": {
+   "action": "automation.toggle_mode"
+  },
+  "43.8 Loop Brace and Start/End Markers|Halve/Double Loop Length": {
+   "action": "loop.length_halve",
+   "also": [
+    "loop.length_double"
+   ],
+   "doubt": "pair order follows the manual's key order (cmd+up, cmd+down)"
+  },
+  "43.8 Loop Brace and Start/End Markers|Move End Marker to Position": {
+   "excluded": "mouse click"
+  },
+  "43.8 Loop Brace and Start/End Markers|Move Loop by Loop Length": {
+   "action": "loop.move_up",
+   "also": [
+    "loop.move_down"
+   ],
+   "doubt": "pair order follows the manual's key order",
+   "context": "loop_brace"
+  },
+  "43.8 Loop Brace and Start/End Markers|Move Start Marker to Position": {
+   "excluded": "mouse click"
+  },
+  "43.8 Loop Brace and Start/End Markers|Nudge Loop Brace Left/Right": {
+   "action": "loop.nudge_right",
+   "also": [
+    "loop.nudge_left"
+   ],
+   "doubt": "pair order follows the manual's key order"
+  },
+  "43.8 Loop Brace and Start/End Markers|Select Material in Loop": {
+   "action": "loop.select_material"
+  },
+  "43.8 Loop Brace and Start/End Markers|Set End Marker": {
+   "action": "arrangement.set_end_marker"
+  },
+  "43.8 Loop Brace and Start/End Markers|Set Loop Brace End": {
+   "action": "loop.set_end",
+   "reaper_command": 40223
+  },
+  "43.8 Loop Brace and Start/End Markers|Set Loop Brace Start": {
+   "action": "loop.set_start",
+   "reaper_command": 40222
+  },
+  "43.8 Loop Brace and Start/End Markers|Set Start Marker": {
+   "action": "arrangement.set_start_marker"
+  },
+  "43.8 Loop Brace and Start/End Markers|Shorten/Lengthen Loop": {
+   "action": "loop.shorten",
+   "also": [
+    "loop.lengthen"
+   ],
+   "doubt": "pair order follows the manual's key order (cmd+right, cmd+left)"
+  },
+  "43.9 Zooming, Display and Selections|Add Adjacent Clips/Tracks/Scenes to Multi-Selection": {
+   "excluded": "mouse click"
+  },
+  "43.9 Zooming, Display and Selections|Add Items to a Selection": {
+   "excluded": "mouse click"
+  },
+  "43.9 Zooming, Display and Selections|Add Nonadjacent Clips/Tracks/Scenes to a Multi-Selection": {
+   "excluded": "mouse click"
+  },
+  "43.9 Zooming, Display and Selections|Pan Left/Right of Selection": {
+   "excluded": "modifiers held while dragging"
+  },
+  "43.9 Zooming, Display and Selections|Scroll Display to Follow Playback": {
+   "action": "view.toggle_follow",
+   "reaper_command": 41817,
+   "doubt": "Reaper's nearest command is continuous scrolling during playback"
+  },
+  "43.9 Zooming, Display and Selections|Scroll Left/Right": {
+   "excluded": "mouse scroll"
+  },
+  "43.9 Zooming, Display and Selections|Zoom In Time Ruler": {
+   "action": "view.zoom_in",
+   "alias": true
+  },
+  "43.9 Zooming, Display and Selections|Zoom In Window": {
+   "action": "view.zoom_in",
+   "use": 0
+  },
+  "43.9 Zooming, Display and Selections|Zoom Out Time Ruler": {
+   "action": "view.zoom_out",
+   "alias": true
+  },
+  "43.9 Zooming, Display and Selections|Zoom Out Window": {
+   "action": "view.zoom_out",
+   "use": 0
   }
  }
 }

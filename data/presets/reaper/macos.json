@@ -74,7 +74,7 @@
     },
     "clip.quantize": {
       "unsupported": true,
-      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Item: Quantize item positions to grid... (40316)"
+      "note": "no default key in Reaper; command 40316: Item: Quantize item positions to grid..."
     },
     "edit.undo": {
       "keys": "cmd+z",
@@ -987,6 +987,322 @@
     "edit.rename": {
       "unsupported": true,
       "note": "no default key in Reaper; command 40696: Track: Rename last touched track"
+    },
+    "view.switch_editor_tab": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.show_envelopes_tab": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.show_mpe_tab": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.show_sample_notes_tab": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transient.delete": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.delete_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.fit_content_height": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.fit_content_width": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transient.insert": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.insert_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.move_region_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.move_region_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.move_marker_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.move_marker_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.quantize_settings": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.select_marker_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "warp.select_marker_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.zoom_back": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.zoom_to_clip_selection": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.chance_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.chance_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.velocity_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.velocity_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.velocity_deviation_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.velocity_deviation_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.apply_tool": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.fit_notes_to_range": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.group_notes": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.highlight_scale": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.invert_selection": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.join_notes": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "editor.scroll_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "editor.scroll_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "editor.scroll_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "editor.scroll_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "editor.scroll_up_fine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "editor.scroll_down_fine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.select_next_note": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.select_previous_note": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.select_next_note_same_key": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.select_previous_note_same_key": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.toggle_note_filters": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_full_size_clip_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.ungroup_notes": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "grid.toggle_fixed": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "grid.narrow": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "edit.toggle_draw_mode": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "grid.toggle_triplet": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "grid.widen": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.bar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.eighth": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.off": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.quarter": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "quantize.sixteenth": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.cancel_entry": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.confirm_entry": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.increment": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.decrement": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.increment_fine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.decrement_fine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.next_field": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "value.previous_field": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "automation.delete_envelope": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "automation.toggle_fade_controls": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "automation.toggle_mode": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.length_halve": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.length_double": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.move_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.move_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.nudge_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.nudge_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.select_material": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "arrangement.set_end_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.set_end": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40223: Loop points: Set end point"
+    },
+    "loop.set_start": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 40222: Loop points: Set start point"
+    },
+    "arrangement.set_start_marker": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.shorten": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.lengthen": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_follow": {
+      "unsupported": true,
+      "note": "no default key in Reaper; command 41817: View: Continuous scrolling during playback"
     }
   }
 }
