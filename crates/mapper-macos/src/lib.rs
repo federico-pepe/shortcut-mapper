@@ -5,6 +5,7 @@ pub mod active_app;
 pub mod emitter;
 pub mod hook;
 pub mod keymap;
+pub mod menu;
 pub mod platform;
 pub mod permissions;
 
