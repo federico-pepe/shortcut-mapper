@@ -1,12 +1,12 @@
 {
   "$schema": "../../../schemas/preset.schema.json",
   "daw": "reaper",
-  "version": "7.x",
+  "version": "7.86",
   "platform": "macos",
   "app_ids": [
     "com.cockos.reaper"
   ],
-  "note": "Source: REAPER User Guide v7.86 (https://www.reaper.fm/userguide.php). Guide lists Windows keys; mapped per its table: Ctrl->Cmd, Alt->Option, Win->Control. app_ids not verified: REAPER not installed on the authoring machine.",
+  "note": "Source: REAPER 7.86 (macOS arm64) action list and shortcuts, read from the running app with a read-only ReaScript (kbd_enumerateActions / GetActionShortcutDesc), cross-checked against the REAPER User Guide v7.86. Numeric ids in notes are REAPER command ids. app_ids verified from the installed app (com.cockos.reaper).",
   "actions": {
     "transport.play_stop": {
       "keys": "space"
@@ -15,64 +15,64 @@
       "keys": "cmd+r"
     },
     "transport.loop_toggle": {
-      "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "keys": "r",
+      "note": "Transport: Toggle repeat (1068)"
     },
     "transport.rewind": {
       "keys": "w",
-      "note": "Guide: Home or W"
+      "note": "Transport: Go to start of project (40042); also Home"
     },
     "transport.metronome_toggle": {
       "unsupported": true,
-      "note": "Guide states: no default shortcut."
+      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Options: Toggle metronome (40364)"
     },
     "track.new_audio": {
       "keys": "cmd+t",
-      "note": "Insert new track"
+      "note": "Track: Insert new track (40001)"
     },
     "track.new_midi": {
       "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Insert virtual instrument on new track... (40701)"
     },
     "track.delete": {
       "unsupported": true,
-      "note": "Delete key is shared with clip.delete and depends on selection; MVP has no view-context detection."
+      "note": "Track: Remove tracks (40005) has no default shortcut; the Delete key removes items (clip.delete)."
     },
     "track.duplicate": {
       "unsupported": true,
-      "note": "Guide describes copy/paste of tracks only; no dedicated default shortcut."
+      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Track: Duplicate tracks (40062)"
     },
     "track.mute": {
       "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Track: Toggle mute for selected tracks (6)"
     },
     "track.solo": {
       "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Track: Toggle solo for selected tracks (7)"
     },
     "track.arm": {
       "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Track: Toggle record arm for selected tracks (9)"
     },
     "clip.split": {
       "keys": "s",
-      "note": "Split items at edit cursor"
+      "note": "Item: Split items at edit or play cursor (select right) (40012)"
     },
     "clip.duplicate": {
-      "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "keys": "cmd+d",
+      "note": "Item: Duplicate items (41295)"
     },
     "clip.delete": {
       "keys": "backspace",
-      "note": "Delete selected items (Delete key)"
+      "note": "Remove items/tracks/envelope points (depending on focus) (40697); Delete and Backspace"
     },
     "clip.consolidate": {
       "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Item: Glue items, expanding to time selection if any (41588)"
     },
     "clip.quantize": {
       "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "note": "REAPER has no default shortcut for this (verified in the 7.86 action list). Item: Quantize item positions to grid... (40316)"
     },
     "edit.undo": {
       "keys": "cmd+z"
@@ -81,17 +81,20 @@
       "keys": "cmd+shift+z"
     },
     "edit.cut": {
-      "keys": "cmd+x"
+      "keys": "cmd+x",
+      "note": "(40059)"
     },
     "edit.copy": {
-      "keys": "cmd+c"
+      "keys": "cmd+c",
+      "note": "(40057)"
     },
     "edit.paste": {
-      "keys": "cmd+v"
+      "keys": "cmd+v",
+      "note": "Item: Paste items/tracks (42398)"
     },
     "edit.select_all": {
       "keys": "cmd+a",
-      "note": "Guide verifies for track selection"
+      "note": "Select all items/tracks/envelope points (depending on focus) (40035)"
     },
     "file.save": {
       "keys": "cmd+s"
@@ -100,15 +103,16 @@
       "keys": "cmd+n"
     },
     "file.open": {
-      "keys": "cmd+o"
+      "keys": "cmd+o",
+      "note": "File: Open project (40025)"
     },
     "view.zoom_in": {
       "keys": "up",
-      "note": "Guide: + or up arrow"
+      "note": "View: Zoom in horizontal (1012); also + and ="
     },
     "view.zoom_out": {
       "keys": "down",
-      "note": "Guide: - or down arrow"
+      "note": "View: Zoom out horizontal (1011); also -"
     },
     "view.toggle_browser": {
       "keys": "cmd+alt+x",
