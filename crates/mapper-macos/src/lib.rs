@@ -2,7 +2,9 @@
 #![cfg(target_os = "macos")]
 
 pub mod active_app;
+pub mod ax;
 pub mod emitter;
+pub mod focus;
 pub mod hook;
 pub mod keymap;
 pub mod menu;

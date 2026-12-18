@@ -1,12 +1,9 @@
 //! Menu-item fallback: find a menu item by title path and press it via Accessibility.
 
-use core_foundation::array::{CFArray, CFArrayRef};
-use core_foundation::base::{CFType, CFTypeRef, TCFType};
-use core_foundation::string::{CFString, CFStringRef};
+use crate::ax::{ax_application, AxNode};
 use mapper_platform::traits::{AppId, MenuError, MenuInvoker};
 use objc2_app_kit::NSRunningApplication;
 use objc2_foundation::NSString;
-use std::ffi::c_void;
 
 /// A node in a menu hierarchy, abstracted so path lookup can be tested without AX.
 pub trait MenuNode: Sized {
@@ -32,54 +29,6 @@ pub fn resolve_path<N: MenuNode>(top: Vec<N>, path: &[String]) -> Result<N, Menu
     found.ok_or_else(|| MenuError::NotFound("(empty menu path)".into()))
 }
 
-type AxRef = *const c_void;
-
-#[link(name = "ApplicationServices", kind = "framework")]
-extern "C" {
-    fn AXUIElementCreateApplication(pid: i32) -> AxRef;
-    fn AXUIElementCopyAttributeValue(el: AxRef, attr: CFStringRef, value: *mut CFTypeRef) -> i32;
-    fn AXUIElementPerformAction(el: AxRef, action: CFStringRef) -> i32;
-}
-
-const AX_API_DISABLED: i32 = -25211;
-
-struct AxNode(CFType);
-
-impl AxNode {
-    fn attr(&self, name: &'static str) -> Option<CFType> {
-        let key = CFString::from_static_string(name);
-        let mut out: CFTypeRef = std::ptr::null();
-        let err = unsafe { AXUIElementCopyAttributeValue(self.0.as_CFTypeRef(), key.as_concrete_TypeRef(), &mut out) };
-        if err != 0 || out.is_null() {
-            return None;
-        }
-        Some(unsafe { CFType::wrap_under_create_rule(out) })
-    }
-
-    fn string_attr(&self, name: &'static str) -> Option<String> {
-        let v = self.attr(name)?;
-        let s = v.downcast::<CFString>()?;
-        Some(s.to_string())
-    }
-
-    fn raw_children(&self) -> Vec<AxNode> {
-        let Some(v) = self.attr("AXChildren") else { return Vec::new() };
-        let ptr = v.as_CFTypeRef() as CFArrayRef;
-        let arr: CFArray<CFType> = unsafe { CFArray::wrap_under_get_rule(ptr) };
-        arr.iter().map(|item| AxNode((*item).clone())).collect()
-    }
-
-    fn press(&self) -> Result<(), MenuError> {
-        let action = CFString::from_static_string("AXPress");
-        let err = unsafe { AXUIElementPerformAction(self.0.as_CFTypeRef(), action.as_concrete_TypeRef()) };
-        match err {
-            0 => Ok(()),
-            AX_API_DISABLED => Err(MenuError::Unavailable("Accessibility permission not granted".into())),
-            e => Err(MenuError::Unavailable(format!("AXPress failed with error {e}"))),
-        }
-    }
-}
-
 impl MenuNode for AxNode {
     fn title(&self) -> Option<String> {
         self.string_attr("AXTitle")
@@ -100,6 +49,7 @@ impl MenuNode for AxNode {
     }
 }
 
+
 fn pid_for(app: &AppId) -> Result<i32, MenuError> {
     let apps = NSRunningApplication::runningApplicationsWithBundleIdentifier(&NSString::from_str(&app.0));
     apps.iter()
@@ -113,15 +63,12 @@ pub struct MacMenuInvoker;
 impl MacMenuInvoker {
     fn locate(&self, app: &AppId, path: &[String]) -> Result<AxNode, MenuError> {
         let pid = pid_for(app)?;
-        let root = unsafe { AXUIElementCreateApplication(pid) };
-        if root.is_null() {
-            return Err(MenuError::Unavailable("could not create accessibility element".into()));
-        }
-        let root = AxNode(unsafe { CFType::wrap_under_create_rule(root) });
+        let root = ax_application(pid)
+            .ok_or_else(|| MenuError::Unavailable("could not create accessibility element".into()))?;
         let bar = root
             .attr("AXMenuBar")
             .ok_or_else(|| MenuError::Unavailable("menu bar not readable (is Accessibility granted?)".into()))?;
-        resolve_path(AxNode(bar).children(), path)
+        resolve_path(AxNode::new(bar).children(), path)
     }
 }
 
