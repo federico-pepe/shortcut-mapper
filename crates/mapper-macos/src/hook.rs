@@ -1,6 +1,7 @@
 //! Global key event tap.
 
-use crate::keymap::{keycode_to_key, mods_from_flags};
+use crate::keymap::mods_from_flags;
+use crate::layout::SharedLayout;
 use crate::permissions::{check_permissions, missing_message, PermissionStatus};
 use crate::EVENT_TAG;
 use core_foundation::mach_port::CFMachPortRef;
@@ -32,7 +33,15 @@ pub fn tap_failure(perms: PermissionStatus, tap_enabled: bool) -> Option<String>
     None
 }
 
-pub struct MacHook;
+pub struct MacHook {
+    layout: SharedLayout,
+}
+
+impl MacHook {
+    pub fn new(layout: SharedLayout) -> MacHook {
+        MacHook { layout }
+    }
+}
 
 impl InputHook for MacHook {
     fn run(&mut self, handler: &mut dyn FnMut(KeyInput) -> HookDecision) -> Result<(), HookError> {
@@ -64,7 +73,7 @@ impl InputHook for MacHook {
                 _ => return CallbackResult::Keep,
             }
             let code = event.get_integer_value_field(EventField::KEYBOARD_EVENT_KEYCODE) as u16;
-            let Some(key) = keycode_to_key(code) else {
+            let Some(key) = self.layout.snapshot().key_for_keycode(code) else {
                 return CallbackResult::Keep;
             };
             let input = KeyInput {

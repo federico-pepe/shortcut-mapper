@@ -27,6 +27,8 @@ enum Command {
         #[arg(long)]
         presets: Option<PathBuf>,
     },
+    /// Show which physical key types each printable key on the active keyboard layout.
+    Layout,
     /// Pause a running remapper.
     Pause,
     /// Resume a paused remapper.
@@ -70,6 +72,7 @@ fn run(cli: Cli) -> Result<()> {
             println!("resumed");
             Ok(())
         }
+        Command::Layout => print_layout(),
         Command::Run { usermap, presets } => run_remapper(usermap, presets),
     }
 }
@@ -95,12 +98,36 @@ fn run_remapper(usermap: Option<PathBuf>, presets: Option<PathBuf>) -> Result<()
         });
     }
     eprintln!("shortcut-mapper running with `{}`. Press Ctrl-C to quit.", loaded.name);
-    let mut engine = Engine::new(loaded.resolver, MacPlatform::new(), loaded.app_to_daw, paused);
-    MacHook.run(&mut |input| engine.handle(input))?;
+    // TIS (keyboard layout) calls are main-thread only; this is the main thread.
+    let layout = mapper_macos::layout_provider::install_layout_tracking();
+    let mut engine = Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
+    MacHook::new(layout).run(&mut |input| engine.handle(input))?;
     Ok(())
 }
 
 #[cfg(not(target_os = "macos"))]
 fn run_remapper(_usermap: Option<PathBuf>, _presets: Option<PathBuf>) -> Result<()> {
+    anyhow::bail!("this platform is not supported yet (macOS only for the prototype)")
+}
+
+#[cfg(target_os = "macos")]
+fn print_layout() -> Result<()> {
+    use mapper_core::key::Key;
+    let layout = mapper_macos::layout_provider::current_layout();
+    for &key in Key::ALL {
+        if mapper_macos::keymap::physical_keycode(key).is_some() {
+            continue; // non-printing keys do not depend on the layout
+        }
+        match layout.keycode_for(key) {
+            Some((code, false)) => println!("{:<14} 0x{code:02x}", key.name()),
+            Some((code, true)) => println!("{:<14} 0x{code:02x}  +shift", key.name()),
+            None => println!("{:<14} unavailable", key.name()),
+        }
+    }
+    Ok(())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn print_layout() -> Result<()> {
     anyhow::bail!("this platform is not supported yet (macOS only for the prototype)")
 }

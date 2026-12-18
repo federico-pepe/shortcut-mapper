@@ -16,9 +16,15 @@ pub trait Focus {
     fn text_focused(&self) -> bool;
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum EmitError {
+    #[error("`{0}` cannot be typed on the active keyboard layout")]
+    KeyUnavailable(String),
+}
+
 pub trait Emitter {
     /// Post a synthetic key event, tagged so the hook reports it with `synthetic: true`.
-    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool);
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) -> Result<(), EmitError>;
 }
 
 #[derive(Debug, thiserror::Error)]

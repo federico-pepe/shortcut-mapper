@@ -75,3 +75,15 @@ fn run_with_unknown_base_names_available_bases() {
     let e = text(&out.stderr);
     assert!(e.contains("nope") && e.contains("ableton-live") && e.contains("reaper"), "{e}");
 }
+
+#[cfg(target_os = "macos")]
+#[test]
+fn layout_command_lists_every_printable_key() {
+    let out = cli(&["layout"]);
+    assert!(out.status.success(), "{}", text(&out.stderr));
+    let s = text(&out.stdout);
+    let line = s.lines().find(|l| l.split_whitespace().next() == Some("a")).expect("a is listed");
+    assert!(line.contains("0x"), "{line}");
+    assert!(s.lines().any(|l| l.split_whitespace().next() == Some("plus")), "plus is listed");
+    assert!(!s.lines().any(|l| l.split_whitespace().next() == Some("space")), "non-printing keys are not layout-dependent");
+}

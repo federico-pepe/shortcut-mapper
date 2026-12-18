@@ -3,9 +3,10 @@
 use crate::active_app::MacActiveApp;
 use crate::emitter::MacEmitter;
 use crate::focus::MacFocus;
+use crate::layout::SharedLayout;
 use crate::menu::MacMenuInvoker;
 use mapper_core::chord::Chord;
-use mapper_platform::traits::{ActiveApp, AppId, Emitter, Focus, MenuError, MenuInvoker};
+use mapper_platform::traits::{ActiveApp, AppId, EmitError, Emitter, Focus, MenuError, MenuInvoker};
 
 pub struct MacPlatform {
     app: MacActiveApp,
@@ -14,14 +15,8 @@ pub struct MacPlatform {
 }
 
 impl MacPlatform {
-    pub fn new() -> MacPlatform {
-        MacPlatform { app: MacActiveApp, emitter: MacEmitter, focus: MacFocus::new() }
-    }
-}
-
-impl Default for MacPlatform {
-    fn default() -> Self {
-        Self::new()
+    pub fn new(layout: SharedLayout) -> MacPlatform {
+        MacPlatform { app: MacActiveApp, emitter: MacEmitter::new(layout), focus: MacFocus::new() }
     }
 }
 
@@ -32,7 +27,7 @@ impl ActiveApp for MacPlatform {
 }
 
 impl Emitter for MacPlatform {
-    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) {
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) -> Result<(), EmitError> {
         self.emitter.emit(chord, is_down, is_repeat)
     }
 }

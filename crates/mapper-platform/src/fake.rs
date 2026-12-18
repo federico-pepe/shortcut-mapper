@@ -1,6 +1,8 @@
 //! In-memory platform for tests: scripted state in, recorded actions out.
 
-use crate::traits::{ActiveApp, AppId, Emitter, Focus, MenuError, MenuInvoker};
+use crate::traits::{ActiveApp, AppId, EmitError, Emitter, Focus, MenuError, MenuInvoker};
+use mapper_core::key::Key;
+use std::collections::HashSet;
 use mapper_core::chord::Chord;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -12,6 +14,8 @@ pub struct FakePlatform {
     pub emitted: Mutex<Vec<(Chord, bool)>>,
     pub emitted_repeats: Mutex<Vec<bool>>,
     pub focus_queries: AtomicUsize,
+    /// Keys the fake layout cannot type; emitting them fails.
+    pub untypable: Mutex<HashSet<Key>>,
     pub menu_calls: Mutex<Vec<(AppId, Vec<String>)>>,
 }
 
@@ -38,9 +42,13 @@ impl Focus for FakePlatform {
     }
 }
 impl Emitter for FakePlatform {
-    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) {
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) -> Result<(), EmitError> {
+        if self.untypable.lock().unwrap().contains(&chord.key) {
+            return Err(EmitError::KeyUnavailable(chord.key.name().to_string()));
+        }
         self.emitted.lock().unwrap().push((chord, is_down));
         self.emitted_repeats.lock().unwrap().push(is_repeat);
+        Ok(())
     }
 }
 impl MenuInvoker for FakePlatform {

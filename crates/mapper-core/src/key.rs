@@ -39,7 +39,7 @@ keys! {
     F7 => "f7", F8 => "f8", F9 => "f9", F10 => "f10", F11 => "f11", F12 => "f12",
     F13 => "f13", F14 => "f14", F15 => "f15", F16 => "f16", F17 => "f17",
     F18 => "f18", F19 => "f19", F20 => "f20",
-    Minus => "minus", Equal => "equal", BracketLeft => "bracketleft",
+    Minus => "minus", Plus => "plus", Equal => "equal", BracketLeft => "bracketleft",
     BracketRight => "bracketright", Comma => "comma", Period => "period",
     Slash => "slash", Backslash => "backslash", Semicolon => "semicolon",
     Quote => "quote", Backquote => "backquote",

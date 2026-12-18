@@ -98,12 +98,12 @@
       "keys": "cmd+o"
     },
     "view.zoom_in": {
-      "keys": "cmd+equal",
-      "note": "Zoom In Window (UI zoom), manual lists Cmd+"
+      "keys": "cmd+plus",
+      "note": "Zoom In Window (UI zoom); manual lists Cmd+ (the plus character)"
     },
     "view.zoom_out": {
       "keys": "cmd+minus",
-      "note": "Zoom Out Window (UI zoom)"
+      "note": "Zoom Out Window (UI zoom); manual lists Cmd- (the minus character)"
     },
     "view.toggle_browser": {
       "keys": "cmd+alt+b"

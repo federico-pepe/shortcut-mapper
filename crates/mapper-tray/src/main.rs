@@ -100,14 +100,17 @@ mod mac {
             let _ = proxy.send_event(UserEvent::Menu(e));
         })));
 
+        // The layout snapshot (and its change observer) must be set up on the main thread.
+        let layout = mapper_macos::layout_provider::install_layout_tracking();
         let paused = Arc::new(AtomicBool::new(false));
         {
             // The remapper runs on its own thread with its own CFRunLoop.
             let paused = paused.clone();
+            let layout = layout.clone();
             let proxy = event_loop.create_proxy();
             std::thread::spawn(move || {
-                let mut engine = Engine::new(loaded.resolver, MacPlatform::new(), loaded.app_to_daw, paused);
-                if let Err(e) = MacHook.run(&mut |input| engine.handle(input)) {
+                let mut engine = Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
+                if let Err(e) = MacHook::new(layout).run(&mut |input| engine.handle(input)) {
                     let _ = proxy.send_event(UserEvent::Fatal(e.to_string()));
                 }
             });

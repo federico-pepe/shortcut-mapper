@@ -1,5 +1,5 @@
-//! Physical key <-> macOS virtual keycode (ANSI layout positions, from HIToolbox/Events.h)
-//! and CGEventFlags <-> modifier conversion.
+//! Non-printing keys (physical, from HIToolbox/Events.h) and CGEventFlags <-> modifier conversion.
+//! Printable keys go through `layout::Layout` instead.
 
 use mapper_core::chord::Mods;
 use mapper_core::key::Key;
@@ -9,29 +9,22 @@ const FLAG_CONTROL: u64 = 0x0004_0000;
 const FLAG_ALT: u64 = 0x0008_0000;
 const FLAG_COMMAND: u64 = 0x0010_0000;
 
-pub fn key_to_keycode(key: Key) -> u16 {
+/// Keycode of a key that does not depend on the keyboard layout (everything non-printing).
+pub fn physical_keycode(key: Key) -> Option<u16> {
     use Key::*;
-    match key {
-        KeyA => 0x00, KeyS => 0x01, KeyD => 0x02, KeyF => 0x03, KeyH => 0x04, KeyG => 0x05,
-        KeyZ => 0x06, KeyX => 0x07, KeyC => 0x08, KeyV => 0x09, KeyB => 0x0B, KeyQ => 0x0C,
-        KeyW => 0x0D, KeyE => 0x0E, KeyR => 0x0F, KeyY => 0x10, KeyT => 0x11,
-        Digit1 => 0x12, Digit2 => 0x13, Digit3 => 0x14, Digit4 => 0x15, Digit6 => 0x16,
-        Digit5 => 0x17, Equal => 0x18, Digit9 => 0x19, Digit7 => 0x1A, Minus => 0x1B,
-        Digit8 => 0x1C, Digit0 => 0x1D, BracketRight => 0x1E, KeyO => 0x1F, KeyU => 0x20,
-        BracketLeft => 0x21, KeyI => 0x22, KeyP => 0x23, Enter => 0x24, KeyL => 0x25,
-        KeyJ => 0x26, Quote => 0x27, KeyK => 0x28, Semicolon => 0x29, Backslash => 0x2A,
-        Comma => 0x2B, Slash => 0x2C, KeyN => 0x2D, KeyM => 0x2E, Period => 0x2F,
-        Tab => 0x30, Space => 0x31, Backquote => 0x32, Backspace => 0x33, Escape => 0x35,
+    Some(match key {
+        Enter => 0x24, Tab => 0x30, Space => 0x31, Backspace => 0x33, Escape => 0x35,
         F17 => 0x40, F18 => 0x4F, F19 => 0x50, F20 => 0x5A,
         F5 => 0x60, F6 => 0x61, F7 => 0x62, F3 => 0x63, F8 => 0x64, F9 => 0x65, F11 => 0x67,
         F13 => 0x69, F16 => 0x6A, F14 => 0x6B, F10 => 0x6D, F12 => 0x6F, F15 => 0x71,
         Home => 0x73, Delete => 0x75, F4 => 0x76, F2 => 0x78, F1 => 0x7A,
         ArrowLeft => 0x7B, ArrowRight => 0x7C, ArrowDown => 0x7D, ArrowUp => 0x7E,
-    }
+        _ => return None,
+    })
 }
 
-pub fn keycode_to_key(code: u16) -> Option<Key> {
-    Key::ALL.iter().copied().find(|k| key_to_keycode(*k) == code)
+pub fn physical_key(code: u16) -> Option<Key> {
+    Key::ALL.iter().copied().find(|k| physical_keycode(*k) == Some(code))
 }
 
 pub fn mods_from_flags(flags: u64) -> Mods {
@@ -58,31 +51,29 @@ mod tests {
     use std::collections::HashSet;
 
     #[test]
-    fn keycode_round_trips_for_every_key() {
+    fn physical_keys_round_trip_and_are_unique() {
+        let mut seen = HashSet::new();
         for &k in Key::ALL {
-            assert_eq!(keycode_to_key(key_to_keycode(k)), Some(k), "{k:?}");
+            if let Some(code) = physical_keycode(k) {
+                assert_eq!(physical_key(code), Some(k), "{k:?}");
+                assert!(seen.insert(code), "duplicate keycode {code:#x}");
+            }
         }
-    }
-
-    #[test]
-    fn keycodes_are_unique() {
-        let codes: HashSet<u16> = Key::ALL.iter().map(|k| key_to_keycode(*k)).collect();
-        assert_eq!(codes.len(), Key::ALL.len());
+        assert_eq!(seen.len(), 31, "Enter/Tab/Space/Backspace/Escape, F1-F20, Home, Delete, 4 arrows");
     }
 
     #[test]
     fn spot_values_match_events_h() {
-        assert_eq!(key_to_keycode(Key::KeyA), 0x00);
-        assert_eq!(key_to_keycode(Key::KeyZ), 0x06);
-        assert_eq!(key_to_keycode(Key::Enter), 0x24);
-        assert_eq!(key_to_keycode(Key::Backspace), 0x33); // kVK_Delete (the ⌫ key)
-        assert_eq!(key_to_keycode(Key::Delete), 0x75); // kVK_ForwardDelete
-        assert_eq!(key_to_keycode(Key::ArrowUp), 0x7E);
+        assert_eq!(physical_keycode(Key::Enter), Some(0x24));
+        assert_eq!(physical_keycode(Key::Backspace), Some(0x33)); // kVK_Delete (the backspace key)
+        assert_eq!(physical_keycode(Key::Delete), Some(0x75)); // kVK_ForwardDelete
+        assert_eq!(physical_keycode(Key::ArrowUp), Some(0x7E));
+        assert_eq!(physical_keycode(Key::KeyA), None, "printable keys depend on the layout");
     }
 
     #[test]
-    fn unknown_keycode_is_none() {
-        assert_eq!(keycode_to_key(0x37), None); // kVK_Command, a modifier
+    fn modifier_keycode_is_not_a_key() {
+        assert_eq!(physical_key(0x37), None); // kVK_Command
     }
 
     #[test]

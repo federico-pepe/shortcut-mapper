@@ -144,6 +144,11 @@ mod tests {
     }
 
     #[test]
+    fn parses_plus_as_a_key() {
+        assert_eq!(Chord::parse("cmd+plus").unwrap(), Chord { key: Key::Plus, mods: Mods::CMD });
+    }
+
+    #[test]
     fn rejects_two_keys() {
         assert_eq!(Chord::parse("a+b"), Err(ChordError::MultipleKeys));
     }

@@ -1,6 +1,6 @@
 //! Glue between a platform and the pure resolver.
 
-use crate::traits::{ActiveApp, Emitter, Focus, HookDecision, MenuInvoker};
+use crate::traits::{ActiveApp, EmitError, Emitter, Focus, HookDecision, MenuInvoker};
 use mapper_core::preset::{Fallback, Preset};
 use mapper_core::resolver::{Env, KeyInput, Outcome, Resolver};
 use mapper_core::actions::ActionId;
@@ -15,6 +15,7 @@ pub struct Engine<P> {
     paused: Arc<AtomicBool>,
     notice: Box<dyn FnMut(&str) + Send>,
     noticed: HashSet<(String, ActionId)>,
+    noticed_keys: HashSet<(String, String)>,
 }
 
 /// Frontmost-app id -> DAW id, built from each preset's `app_ids`.
@@ -39,6 +40,7 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
             paused,
             notice: Box::new(|m| eprintln!("{m}")),
             noticed: HashSet::new(),
+            noticed_keys: HashSet::new(),
         }
     }
 
@@ -84,7 +86,14 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
                 HookDecision::Suppress
             }
             Outcome::Emit(chord) => {
-                self.platform.emit(chord, input.is_down, input.is_repeat);
+                if let Err(EmitError::KeyUnavailable(key)) = self.platform.emit(chord, input.is_down, input.is_repeat) {
+                    let daw = env.daw.clone().unwrap_or_default();
+                    if self.noticed_keys.insert((daw.clone(), key.clone())) {
+                        (self.notice)(&format!(
+                            "`{key}` cannot be typed on the active keyboard layout, so actions that need it are skipped in {daw}."
+                        ));
+                    }
+                }
                 HookDecision::Suppress
             }
             Outcome::RunFallback(Fallback::Menu { path }) => {
@@ -211,6 +220,23 @@ mod tests {
         let got = notices.lock().unwrap().clone();
         assert_eq!(got.len(), 1, "{got:?}");
         assert!(got[0].contains("clip.consolidate") && got[0].contains("reaper"), "{got:?}");
+    }
+
+    #[test]
+    fn unproducible_key_is_reported_once_and_swallowed() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        e.platform().untypable.lock().unwrap().insert(mapper_core::key::Key::KeyS);
+        let notices = Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+        let sink = notices.clone();
+        e.set_notice_handler(Box::new(move |m| sink.lock().unwrap().push(m.to_string())));
+        for _ in 0..2 {
+            assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Suppress);
+            assert_eq!(e.handle(key("cmd+e", false)), HookDecision::Suppress);
+        }
+        assert!(e.platform().emitted().is_empty(), "nothing wrong is typed");
+        let got = notices.lock().unwrap().clone();
+        assert_eq!(got.len(), 1, "{got:?}");
+        assert!(got[0].contains('s') && got[0].contains("keyboard layout"), "{got:?}");
     }
 
     #[test]
