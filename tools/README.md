@@ -9,3 +9,5 @@ One-off helpers that build the files in `data/sources/`. They are not part of th
 | `live/make_source.py` | `data/sources/live-12-mac.json` | Save the Live 12 "Live Keyboard Shortcuts" manual page as HTML in its own folder, then `python3 -I tools/live/make_source.py PAGE.html OUT.json`. `--selftest` checks the key-text cleaning. |
 
 The saved manual page is untrusted data. The script only parses it.
+
+Logic Pro: `logic/make_source.py` makes `data/sources/logic-pro-mac.json`. Save the 27 Apple pages under "Key command tables" (see the `PAGES` list in the script for their ids) as `<id>.html` in their own folder, then `python3 -I tools/logic/make_source.py PAGES_DIR OUT.json`. `--selftest` checks the key-text cleaning. Apple's `𝍖` mark and `Enter (⌅)` mean the numeric keypad: those rows are kept as `keypad` with no chord. Rows with no key text are `none`.
