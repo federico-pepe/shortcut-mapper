@@ -1,2 +1,12 @@
-//! macOS platform implementation.
+//! macOS platform implementation: event tap, emitter, active app, permissions.
 #![cfg(target_os = "macos")]
+
+pub mod active_app;
+pub mod emitter;
+pub mod hook;
+pub mod keymap;
+pub mod permissions;
+
+/// Value stored in `EVENT_SOURCE_USER_DATA` on every event we post, so the hook can
+/// recognise and ignore our own output. ASCII "SHMP".
+pub const EVENT_TAG: i64 = 0x5348_4D50;
