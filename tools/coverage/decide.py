@@ -1,10 +1,11 @@
 """Record decisions in data/coverage/<daw>.json.
 
-Usage: python3 -I tools/coverage/decide.py reaper|live < lines.txt
+Usage: python3 -I tools/coverage/decide.py reaper|live|logic < lines.txt
 Each line:   <source key> => <action id> [also=a,b] [use=N] [cmd=N] [ctx=view] [label=Text_with_underscores] [alias] [doubt=text...]
              (alias = same function as another row in a different view; its key is not the binding)
        or:   <source key> => x <reason>
-For Reaper the source key is the command id. For Live it is "<section>|<function>".
+For Reaper the source key is the command id. For Live it is "<section>|<function>"; for Logic "<page>|<function>".
+Put doubt=... LAST: it takes the rest of the line.
 Re-recording a key replaces its earlier decision.
 """
 import json
@@ -15,11 +16,15 @@ ROOT = __file__.rsplit("/tools/", 1)[0]
 
 
 def parse_line(line):
+    if " => " not in line:
+        raise SystemExit(f"missing ' => ' in: {line}")
     key, _, rest = line.partition(" => ")
     key, rest = key.strip(), rest.strip()
     if rest.startswith("x ") or rest == "x":
         return key, {"excluded": rest[2:].strip()}
     parts = rest.split(" ")
+    if not re.fullmatch(r"[a-z]+(\.[a-z_]+)+", parts[0]):
+        raise SystemExit(f"bad action id {parts[0]!r} in: {line}")
     d = {"action": parts[0]}
     doubt = []
     for p in parts[1:]:
@@ -48,7 +53,7 @@ def parse_line(line):
 
 def resolve(daw, key, keys):
     """Live keys may be given as a unique prefix of the real key."""
-    if daw != "live" or key in keys:
+    if daw == "reaper" or key in keys:
         return key
     hits = [k for k in keys if k.startswith(key)]
     if len(hits) != 1:
@@ -59,7 +64,8 @@ def resolve(daw, key, keys):
 def main(daw):
     path = f"{ROOT}/data/coverage/{daw}.json"
     doc = json.load(open(path, encoding="utf8"))
-    keys = [r["key"] for r in json.load(open(f"{ROOT}/data/sources/live-12-mac.json"))["rows"]] if daw == "live" else []
+    src = {"live": "live-12-mac", "logic": "logic-pro-mac"}.get(daw)
+    keys = [r["key"] for r in json.load(open(f"{ROOT}/data/sources/{src}.json"))["rows"]] if src else []
     n = 0
     for line in sys.stdin.read().splitlines():
         if not line.strip() or line.lstrip().startswith("#"):

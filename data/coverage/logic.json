@@ -1,0 +1,88 @@
+{
+ "decisions": {
+  "Global Commands|Go to Beginning": {
+   "action": "transport.rewind"
+  },
+  "Global Commands|New from Template": {
+   "action": "file.new"
+  },
+  "Global Commands|Open": {
+   "action": "file.open"
+  },
+  "Global Commands|Play or Stop": {
+   "action": "transport.play_stop"
+  },
+  "Global Commands|Record": {
+   "action": "transport.record"
+  },
+  "Global Commands|Save": {
+   "action": "file.save"
+  },
+  "Global Commands|Show/Hide Browser": {
+   "action": "view.toggle_browser"
+  },
+  "Global Commands|Show/Hide Mixer": {
+   "action": "view.toggle_mixer"
+  },
+  "Global Commands|Toggle Channel Strip Mute": {
+   "action": "track.mute"
+  },
+  "Global Commands|Toggle Channel Strip Solo": {
+   "action": "track.solo"
+  },
+  "Global Commands|Toggle Cycle Mode": {
+   "action": "transport.loop_toggle"
+  },
+  "Global Commands|Toggle Metronome Click": {
+   "action": "transport.metronome_toggle"
+  },
+  "Main Window Tracks|Toggle Track Record Enable": {
+   "action": "track.arm"
+  },
+  "Main Windows Tracks and Various Editors|Delete Track": {
+   "action": "track.delete"
+  },
+  "Main Windows Tracks and Various Editors|Join Regions/Notes": {
+   "action": "clip.consolidate"
+  },
+  "Main Windows Tracks and Various Editors|New Audio Track": {
+   "action": "track.new_audio"
+  },
+  "Main Windows Tracks and Various Editors|New Software Instrument Track": {
+   "action": "track.new_midi"
+  },
+  "Main Windows Tracks and Various Editors|New Track with Duplicate Settings": {
+   "action": "track.duplicate"
+  },
+  "Main Windows Tracks and Various Editors|Quantize Selected Regions/Cells/Events": {
+   "action": "clip.quantize"
+  },
+  "Main Windows Tracks and Various Editors|Split Regions/Events at Playhead Position": {
+   "action": "clip.split"
+  },
+  "Various Windows|Copy": {
+   "action": "edit.copy"
+  },
+  "Various Windows|Cut": {
+   "action": "edit.cut"
+  },
+  "Various Windows|Paste": {
+   "action": "edit.paste"
+  },
+  "Various Windows|Redo": {
+   "action": "edit.redo"
+  },
+  "Various Windows|Select All": {
+   "action": "edit.select_all"
+  },
+  "Various Windows|Undo": {
+   "action": "edit.undo"
+  },
+  "Various Windows|Zoom Horizontal In": {
+   "action": "view.zoom_in"
+  },
+  "Various Windows|Zoom Horizontal Out": {
+   "action": "view.zoom_out"
+  }
+ }
+}

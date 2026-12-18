@@ -32,6 +32,14 @@ fn presets() -> (Preset, Preset) {
     (live, reaper)
 }
 
+fn logic_preset() -> Preset {
+    Preset::load(include_str!("../../../data/presets/logic-pro/macos.json"), &ActionVocab::bundled()).unwrap()
+}
+
+fn rows_by_key(file: &str) -> HashMap<String, Value> {
+    read(file)["rows"].as_array().unwrap().iter().map(|r| (r["key"].as_str().unwrap().to_string(), r.clone())).collect()
+}
+
 /// REAPER's display text for one shortcut -> chord. `None` for numpad and anything we cannot name.
 fn reaper_chord(text: &str) -> Option<Chord> {
     let mut rest = text;
@@ -201,7 +209,8 @@ fn reaper_command_ids_exist() {
 fn no_two_actions_share_a_chord_and_context() {
     // `Profile::build` rejects two actions on the same (chord, context), so a complete preset must not have any.
     let (live, reaper) = presets();
-    for (name, p) in [("ableton-live", &live), ("reaper", &reaper)] {
+    let logic = logic_preset();
+    for (name, p) in [("ableton-live", &live), ("reaper", &reaper), ("logic-pro", &logic)] {
         let mut seen: HashMap<(Chord, Option<String>), &ActionId> = HashMap::new();
         for (id, b) in &p.actions {
             if let Binding::Keys { chord, context } = b {
@@ -291,4 +300,84 @@ fn live_commands_are_in_the_export_table() {
             assert_eq!(table.get(action), Some(cmd), "live `{key}`: export table entry for {action}");
         }
     }
+}
+
+#[test]
+fn logic_decisions_refer_to_real_rows_and_actions() {
+    let vocab = ActionVocab::bundled();
+    let rows = rows_by_key("data/sources/logic-pro-mac.json");
+    for (key, d) in decisions("logic") {
+        assert!(rows.contains_key(&key), "logic: decision for unknown source row `{key}`");
+        if let Some(reason) = d.get("excluded") {
+            assert!(!reason.as_str().unwrap_or("").trim().is_empty(), "logic: `{key}` excluded without a reason");
+        } else {
+            let mut ids = vec![d["action"].as_str().unwrap_or_else(|| panic!("logic: `{key}` has neither action nor excluded"))];
+            ids.extend(d["also"].as_array().into_iter().flatten().map(|v| v.as_str().unwrap()));
+            for id in ids {
+                assert!(vocab.contains(&ActionId::new(id)), "logic: `{key}` names unknown action {id}");
+            }
+        }
+        if let Some(cmd) = d.get("reaper_command") {
+            let ids: std::collections::HashSet<u64> = read("data/sources/reaper-7-86-main.json")["rows"]
+                .as_array().unwrap().iter().map(|r| r["id"].as_u64().unwrap()).collect();
+            assert!(ids.contains(&cmd.as_u64().unwrap()), "logic `{key}`: unknown Reaper command {cmd}");
+        }
+    }
+}
+
+#[test]
+fn decided_logic_keys_match_the_preset() {
+    let logic = logic_preset();
+    let rows = rows_by_key("data/sources/logic-pro-mac.json");
+    for (key, d) in decisions("logic") {
+        let Some(action) = d["action"].as_str() else { continue };
+        if d["alias"] == true {
+            continue;
+        }
+        let chords: Vec<Chord> = rows[&key]["chords"].as_array().unwrap().iter().map(|c| Chord::parse(c.as_str().unwrap()).unwrap()).collect();
+        let also: Vec<&str> = d["also"].as_array().into_iter().flatten().map(|v| v.as_str().unwrap()).collect();
+        let ids: Vec<&str> = std::iter::once(action).chain(also.iter().copied()).collect();
+        for (i, id) in ids.iter().enumerate() {
+            let want = if ids.len() == 1 { chords.get(use_index(&d)) } else { chords.get(i) };
+            let want = want.unwrap_or_else(|| panic!("logic `{key}` ({id}): no chord to bind"));
+            assert_eq!(bound_chord(&logic, id), Some(*want), "logic preset key for {id} (row {key})");
+            if let Some(ctx) = d["context"].as_str() {
+                assert!(matches!(logic.actions.get(&ActionId::new(id)), Some(Binding::Keys { context: Some(c), .. }) if c == ctx),
+                    "logic: {id} should be scoped to {ctx}");
+            }
+        }
+    }
+}
+
+#[test]
+fn logic_keypad_and_typing_rows_are_never_mapped() {
+    let rows = rows_by_key("data/sources/logic-pro-mac.json");
+    for (key, d) in decisions("logic") {
+        if d.get("action").is_none() {
+            continue;
+        }
+        let kind = rows[&key]["kind"].as_str().unwrap();
+        assert!(kind == "keys", "logic `{key}` maps a `{kind}` row");
+        let page = rows[&key]["page"].as_str().unwrap();
+        if page.contains("Step Input Keyboard") || page.contains("Caps Lock") {
+            for c in rows[&key]["chords"].as_array().unwrap() {
+                let chord = Chord::parse(c.as_str().unwrap()).unwrap();
+                assert!(chord.mods != mapper_core::chord::Mods::NONE, "`{key}` maps a plain typing key ({c})");
+            }
+        }
+    }
+}
+
+#[test]
+fn every_logic_row_is_decided() {
+    let decided = decisions("logic");
+    let missing: Vec<String> = read("data/sources/logic-pro-mac.json")["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|r| r["kind"] == "keys")
+        .map(|r| r["key"].as_str().unwrap().to_string())
+        .filter(|k| !decided.contains_key(k))
+        .collect();
+    assert!(missing.is_empty(), "{} undecided Logic rows with a key, first: {:?}", missing.len(), &missing[..missing.len().min(8)]);
 }
