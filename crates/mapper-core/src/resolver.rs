@@ -1,5 +1,6 @@
 //! Pure key -> action -> native-key resolution. No OS access.
 
+use crate::actions::ActionId;
 use crate::chord::Chord;
 use crate::key::Key;
 use crate::preset::{Binding, Fallback};
@@ -30,6 +31,8 @@ pub enum Outcome {
     PassThrough,
     /// Swallow the original event, emit nothing.
     Suppress,
+    /// Swallow the event because the target DAW has no binding for this action.
+    Unavailable(ActionId),
     /// Swallow the original event and emit this native chord (down or up, as the input).
     Emit(Chord),
     RunFallback(Fallback),
@@ -103,7 +106,7 @@ impl Resolver {
             }
             Some(Binding::Unsupported { .. }) | None => {
                 self.suppressed.insert(chord.key, None);
-                Outcome::Suppress
+                Outcome::Unavailable(action.clone())
             }
         }
     }
@@ -215,7 +218,10 @@ mod tests {
 
     #[test]
     fn unsupported_action_suppresses_without_emit() {
-        assert_eq!(resolver().resolve(&down("cmd+j"), &env()), Outcome::Suppress);
+        let mut r = resolver();
+        assert_eq!(r.resolve(&down("cmd+j"), &env()), Outcome::Unavailable(ActionId::new("clip.consolidate")));
+        // Its key-up is swallowed silently so no stray key-up reaches the app.
+        assert_eq!(r.resolve(&up("cmd+j"), &env()), Outcome::Suppress);
     }
 
     #[test]

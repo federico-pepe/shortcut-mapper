@@ -3,7 +3,8 @@
 use crate::traits::{ActiveApp, Emitter, Focus, HookDecision, MenuInvoker};
 use mapper_core::preset::{Fallback, Preset};
 use mapper_core::resolver::{Env, KeyInput, Outcome, Resolver};
-use std::collections::HashMap;
+use mapper_core::actions::ActionId;
+use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
@@ -12,6 +13,8 @@ pub struct Engine<P> {
     platform: P,
     app_to_daw: HashMap<String, String>,
     paused: Arc<AtomicBool>,
+    notice: Box<dyn FnMut(&str) + Send>,
+    noticed: HashSet<(String, ActionId)>,
 }
 
 /// Frontmost-app id -> DAW id, built from each preset's `app_ids`.
@@ -29,7 +32,19 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
         app_to_daw: HashMap<String, String>,
         paused: Arc<AtomicBool>,
     ) -> Engine<P> {
-        Engine { resolver, platform, app_to_daw, paused }
+        Engine {
+            resolver,
+            platform,
+            app_to_daw,
+            paused,
+            notice: Box::new(|m| eprintln!("{m}")),
+            noticed: HashSet::new(),
+        }
+    }
+
+    /// Where user-facing notices go (default: stderr).
+    pub fn set_notice_handler(&mut self, handler: Box<dyn FnMut(&str) + Send>) {
+        self.notice = handler;
     }
 
     pub fn platform(&self) -> &P {
@@ -60,6 +75,14 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
         match self.resolver.resolve(&input, &env) {
             Outcome::PassThrough => HookDecision::Pass,
             Outcome::Suppress => HookDecision::Suppress,
+            Outcome::Unavailable(action) => {
+                // Tell the user once why their key does nothing, instead of failing silently.
+                let daw = env.daw.clone().unwrap_or_default();
+                if self.noticed.insert((daw.clone(), action.clone())) {
+                    (self.notice)(&format!("`{action}` has no binding in {daw}; its key does nothing there."));
+                }
+                HookDecision::Suppress
+            }
             Outcome::Emit(chord) => {
                 self.platform.emit(chord, input.is_down, input.is_repeat);
                 HookDecision::Suppress
@@ -171,6 +194,23 @@ mod tests {
         e.handle(key("cmd+e", true));
         e.handle(KeyInput { is_repeat: true, ..key("cmd+e", true) });
         assert_eq!(*e.platform().emitted_repeats.lock().unwrap(), vec![false, true]);
+    }
+
+    #[test]
+    fn unavailable_action_is_reported_once_per_daw_and_action() {
+        let live = LIVE.replace(r#""view.toggle_browser":{"keys":"cmd+alt+b"}"#, r#""view.toggle_browser":{"keys":"cmd+alt+b"},"clip.consolidate":{"keys":"cmd+j"}"#);
+        let reaper = REAPER.replace(r#""clip.split""#, r#""clip.consolidate":{"unsupported":true},"clip.split""#);
+        let (mut e, _) = engine("com.cockos.reaper", &live, &reaper);
+        let notices = Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+        let sink = notices.clone();
+        e.set_notice_handler(Box::new(move |m| sink.lock().unwrap().push(m.to_string())));
+        for _ in 0..3 {
+            assert_eq!(e.handle(key("cmd+j", true)), HookDecision::Suppress);
+            e.handle(key("cmd+j", false));
+        }
+        let got = notices.lock().unwrap().clone();
+        assert_eq!(got.len(), 1, "{got:?}");
+        assert!(got[0].contains("clip.consolidate") && got[0].contains("reaper"), "{got:?}");
     }
 
     #[test]
