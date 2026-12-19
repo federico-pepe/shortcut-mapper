@@ -3,9 +3,19 @@
 use crate::actions::{ActionId, ActionVocab};
 use crate::chord::{Chord, ChordError};
 use crate::preset::Preset;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 const USERMAP_SCHEMA: &str = include_str!("../../../schemas/usermap.schema.json");
+
+/// What to do with a key whose action the front DAW does not have.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum OnUnavailable {
+    /// Swallow the key and show a one-time notice (plain navigation keys still pass through).
+    #[default]
+    Swallow,
+    /// Leave the key alone so the front DAW handles it.
+    Pass,
+}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UserMap {
@@ -13,6 +23,11 @@ pub struct UserMap {
     /// Preset id (its `daw` field) whose default keys the user starts from.
     pub base: String,
     pub overrides: BTreeMap<ActionId, Chord>,
+    pub on_unavailable: OnUnavailable,
+    /// Chords that always reach the front DAW when their action is unavailable there.
+    pub pass_keys: HashSet<Chord>,
+    /// Chords that are always swallowed (with the notice) when their action is unavailable there.
+    pub swallow_keys: HashSet<Chord>,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -25,6 +40,10 @@ pub enum UserMapError {
     UnknownAction(ActionId),
     #[error("bad chord for `{action}`: {source}")]
     BadChord { action: ActionId, source: ChordError },
+    #[error("bad chord in `{field}`: {source}")]
+    BadSetting { field: &'static str, source: ChordError },
+    #[error("key `{0}` is in both `pass_keys` and `swallow_keys`")]
+    ChordInBothLists(Chord),
 }
 
 impl UserMap {
@@ -35,6 +54,11 @@ impl UserMap {
             base: String,
             #[serde(default)]
             overrides: BTreeMap<String, String>,
+            on_unavailable: Option<String>,
+            #[serde(default)]
+            pass_keys: Vec<String>,
+            #[serde(default)]
+            swallow_keys: Vec<String>,
         }
         let value: serde_json::Value = serde_json::from_str(json)?;
         crate::schema::validate(USERMAP_SCHEMA, &value)
@@ -50,7 +74,22 @@ impl UserMap {
                 .map_err(|source| UserMapError::BadChord { action: id.clone(), source })?;
             overrides.insert(id, chord);
         }
-        Ok(UserMap { name: raw.name, base: raw.base, overrides })
+        let chords = |field: &'static str, list: Vec<String>| -> Result<HashSet<Chord>, UserMapError> {
+            list.iter()
+                .map(|c| Chord::parse(c).map_err(|source| UserMapError::BadSetting { field, source }))
+                .collect()
+        };
+        let pass_keys = chords("pass_keys", raw.pass_keys)?;
+        let swallow_keys = chords("swallow_keys", raw.swallow_keys)?;
+        if let Some(both) = pass_keys.intersection(&swallow_keys).next() {
+            return Err(UserMapError::ChordInBothLists(*both));
+        }
+        // The schema only lets "swallow" and "pass" through.
+        let on_unavailable = match raw.on_unavailable.as_deref() {
+            Some("pass") => OnUnavailable::Pass,
+            _ => OnUnavailable::Swallow,
+        };
+        Ok(UserMap { name: raw.name, base: raw.base, overrides, on_unavailable, pass_keys, swallow_keys })
     }
 }
 
@@ -67,6 +106,9 @@ pub enum ProfileError {
 pub struct Profile {
     pub user_keys: HashMap<(Chord, Option<String>), ActionId>,
     pub preset: Preset,
+    pub on_unavailable: OnUnavailable,
+    pub pass_keys: HashSet<Chord>,
+    pub swallow_keys: HashSet<Chord>,
 }
 
 impl Profile {
@@ -99,7 +141,13 @@ impl Profile {
                 return Err(ProfileError::Conflict { chord, first, second: id });
             }
         }
-        Ok(Profile { user_keys, preset: target })
+        Ok(Profile {
+            user_keys,
+            preset: target,
+            on_unavailable: user.on_unavailable,
+            pass_keys: user.pass_keys.clone(),
+            swallow_keys: user.swallow_keys.clone(),
+        })
     }
 }
 
@@ -137,6 +185,53 @@ mod tests {
     fn usermap_rejects_unknown_action() {
         let json = r#"{"name":"m","base":"ableton-live","overrides":{"transport.teleport":"cmd+t"}}"#;
         assert!(matches!(UserMap::load(json, &vocab()), Err(UserMapError::UnknownAction(_))));
+    }
+
+    fn load(extra: &str) -> Result<UserMap, UserMapError> {
+        UserMap::load(&format!(r#"{{"name":"m","base":"ableton-live"{extra}}}"#), &vocab())
+    }
+
+    #[test]
+    fn usermap_without_the_new_fields_keeps_the_defaults() {
+        let um = load("").unwrap();
+        assert_eq!(um.on_unavailable, OnUnavailable::Swallow);
+        assert!(um.pass_keys.is_empty() && um.swallow_keys.is_empty());
+    }
+
+    #[test]
+    fn usermap_reads_the_unavailable_settings() {
+        let um = load(r#","on_unavailable":"pass","pass_keys":["cmd+m"],"swallow_keys":["tab"]"#).unwrap();
+        assert_eq!(um.on_unavailable, OnUnavailable::Pass);
+        assert_eq!(um.pass_keys, HashSet::from([Chord::parse("cmd+m").unwrap()]));
+        assert_eq!(um.swallow_keys, HashSet::from([Chord::parse("tab").unwrap()]));
+    }
+
+    #[test]
+    fn usermap_rejects_a_bad_value_or_chord() {
+        assert!(matches!(load(r#","on_unavailable":"ignore""#), Err(UserMapError::Schema { .. })));
+        assert!(matches!(
+            load(r#","pass_keys":["cmd+"]"#),
+            Err(UserMapError::BadSetting { field: "pass_keys", .. })
+        ));
+        assert!(matches!(
+            load(r#","swallow_keys":["nope"]"#),
+            Err(UserMapError::BadSetting { field: "swallow_keys", .. })
+        ));
+    }
+
+    #[test]
+    fn usermap_rejects_a_chord_in_both_lists() {
+        let err = load(r#","pass_keys":["cmd+m"],"swallow_keys":["cmd+m"]"#).unwrap_err();
+        assert!(matches!(err, UserMapError::ChordInBothLists(c) if c == Chord::parse("cmd+m").unwrap()));
+    }
+
+    #[test]
+    fn profile_carries_the_settings() {
+        let um = load(r#","on_unavailable":"pass","pass_keys":["cmd+m"],"swallow_keys":["tab"]"#).unwrap();
+        let p = Profile::build(&um, &live(), reaper(), &vocab()).unwrap();
+        assert_eq!(p.on_unavailable, OnUnavailable::Pass);
+        assert!(p.pass_keys.contains(&Chord::parse("cmd+m").unwrap()));
+        assert!(p.swallow_keys.contains(&Chord::parse("tab").unwrap()));
     }
 
     #[test]

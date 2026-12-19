@@ -8,6 +8,9 @@
     "name": { "type": "string", "minLength": 1 },
     "base": { "type": "string", "minLength": 1 },
     "note": { "type": "string" },
+    "on_unavailable": { "type": "string", "enum": ["swallow", "pass"] },
+    "pass_keys": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "swallow_keys": { "type": "array", "items": { "type": "string", "minLength": 1 } },
     "overrides": {
       "type": "object",
       "additionalProperties": { "type": "string", "minLength": 1 }
