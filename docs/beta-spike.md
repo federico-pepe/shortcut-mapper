@@ -12,4 +12,8 @@ Question: the app is ad-hoc signed, so every build has a different signature. Do
 
 ## Result
 
-Pending. Version 1 plan if the grants are lost: the setup page detects missing permissions at every start and explains how to remove the old entry and grant again.
+**Confirmed on 2026-12-19: the grants are lost.** After every rebuild the owner had to add the app to Accessibility again. Cause: an ad-hoc signature identifies the app only by a hash of its contents (`codesign -dr -` shows `designated => cdhash H"..."`), and every build has a new hash.
+
+What the app does today: the setup page detects missing permissions at every start and explains how to remove the old entry and grant again.
+
+Possible fix, not done (the owner declined for now): sign every build with one stable self-signed code-signing certificate. The app's identity then becomes its bundle id plus that certificate, which does not change between builds, so grants should survive updates. It needs the certificate in the keychain for local builds (`tools/app/bundle.sh` would use it when present) and, for releases, as a GitHub secret. Switching costs everyone one more re-grant, so do it before the first tag. If the certificate is lost, testers re-grant once more. Gatekeeper still warns, because the app is not notarized.
