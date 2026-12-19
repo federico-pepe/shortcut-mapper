@@ -1,119 +1,4478 @@
 {
   "$schema": "../../../schemas/preset.schema.json",
   "daw": "logic-pro",
-  "version": "unverified (docs list Logic Pro for Mac 13.0 first)",
+  "version": "unverified (Apple Logic Pro User Guide key command tables)",
   "platform": "macos",
   "app_ids": [
     "com.apple.logic10"
   ],
-  "note": "Source: Apple Logic Pro User Guide key command tables on support.apple.com/guide/logicpro (global commands, tracks/editors, various windows, mixer, undo/redo pages). app_ids not verified: Logic not installed on the authoring machine.",
+  "note": "Source: Apple Logic Pro User Guide, key command tables (support.apple.com/en-gb/guide/logicpro). Generated from data/coverage/logic.json. Neither the keys nor app_ids are checked in the real app: Logic is not installed here.",
   "actions": {
-    "transport.play_stop": {
-      "keys": "space"
+    "arrangement.cut_sections": {
+      "keys": "alt+cmd+delete",
+      "note": "Main Window Tracks|Cut Sections of Selected Arrangement Markers"
     },
-    "transport.record": {
-      "keys": "r"
+    "arrangement.set_end_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "transport.loop_toggle": {
-      "keys": "c",
-      "note": "Toggle Cycle Mode"
+    "arrangement.set_start_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "transport.rewind": {
-      "keys": "enter",
-      "note": "Go to Beginning (Return)"
+    "audio.add_to_tracks": {
+      "keys": "cmd+semicolon",
+      "note": "Windows Showing Audio Files|Add to Tracks"
     },
-    "transport.metronome_toggle": {
-      "keys": "k",
-      "note": "Toggle Metronome Click"
+    "audio.apply_processing_again": {
+      "keys": "ctrl+alt+p",
+      "note": "Windows Showing Audio Files|Apply Selection-based Processing Again"
     },
-    "track.new_audio": {
-      "keys": "cmd+alt+a"
+    "audio.drum_replacement": {
+      "keys": "ctrl+d",
+      "note": "Main Window Tracks|Drum Replacement/Doubling"
     },
-    "track.new_midi": {
-      "keys": "cmd+alt+s",
-      "note": "New Software Instrument Track"
+    "audio.preview": {
+      "keys": "alt+space",
+      "note": "Various Windows|Preview"
     },
-    "track.delete": {
-      "keys": "cmd+backspace"
+    "audio.preview_processing": {
+      "keys": "alt+shift+space",
+      "note": "Global Commands|Preview Selection-Based Processing"
     },
-    "track.duplicate": {
-      "keys": "cmd+d",
-      "note": "New Track with Duplicate Settings"
+    "audio.remove_silence": {
+      "keys": "ctrl+x",
+      "note": "Windows Showing Audio Files|Remove Silence from Audio Region"
     },
-    "track.mute": {
-      "keys": "m",
-      "note": "Toggle Channel Strip Mute"
+    "audio.toggle_engine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "track.solo": {
-      "keys": "s",
-      "note": "Toggle Channel Strip Solo"
+    "audiofile.change_gain": {
+      "keys": "ctrl+g",
+      "note": "Audio File Editor|Change Gain",
+      "context": "audio_file_editor"
     },
-    "track.arm": {
+    "audiofile.create_backup": {
+      "keys": "ctrl+b",
+      "note": "Audio File Editor|Create Backup",
+      "context": "audio_file_editor"
+    },
+    "audiofile.create_region": {
       "keys": "ctrl+r",
-      "note": "Toggle Track Record Enable"
+      "note": "Audio File Editor|Create New Region",
+      "context": "audio_file_editor"
     },
-    "clip.split": {
-      "keys": "cmd+t",
-      "note": "Split Regions/Events at Playhead Position"
+    "audiofile.fade_in": {
+      "keys": "ctrl+i",
+      "note": "Audio File Editor|Fade In",
+      "context": "audio_file_editor"
     },
-    "clip.duplicate": {
+    "audiofile.fade_out": {
+      "keys": "ctrl+o",
+      "note": "Audio File Editor|Fade Out",
+      "context": "audio_file_editor"
+    },
+    "audiofile.fewer_transients": {
+      "keys": "ctrl+minus",
+      "note": "Audio File Editor|Decrease Number of Transients",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_next_transient": {
+      "keys": "alt+right",
+      "note": "Audio File Editor|Go to Next Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_previous_transient": {
+      "keys": "alt+left",
+      "note": "Audio File Editor|Go to Previous Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_region_anchor": {
+      "keys": "ctrl+alt+down",
+      "note": "Audio File Editor|Go to Region Anchor",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_region_end": {
+      "keys": "ctrl+alt+right",
+      "note": "Audio File Editor|Go to Region End",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_region_start": {
+      "keys": "ctrl+alt+left",
+      "note": "Audio File Editor|Go to Region Start",
+      "context": "audio_file_editor"
+    },
+    "audiofile.invert": {
+      "keys": "ctrl+shift+i",
+      "note": "Audio File Editor|Invert",
+      "context": "audio_file_editor"
+    },
+    "audiofile.lock_position": {
+      "keys": "ctrl+a",
+      "note": "Audio File Editor|Lock Position in Track when Moving Anchor",
+      "context": "audio_file_editor"
+    },
+    "audiofile.more_transients": {
+      "keys": "ctrl+equal",
+      "note": "Audio File Editor|Increase Number of Transients",
+      "context": "audio_file_editor"
+    },
+    "audiofile.normalize": {
+      "keys": "ctrl+n",
+      "note": "Audio File Editor|Normalize",
+      "context": "audio_file_editor"
+    },
+    "audiofile.play_stop_all": {
+      "keys": "ctrl+alt+cmd+space",
+      "note": "Audio File Editor|Play/Stop All"
+    },
+    "audiofile.play_stop_from_anchor": {
+      "keys": "ctrl+shift+right",
+      "note": "Audio File Editor|Play/Stop Region from Anchor"
+    },
+    "audiofile.play_stop_region": {
+      "keys": "ctrl+shift+space",
+      "note": "Audio File Editor|Play/Stop Region"
+    },
+    "audiofile.play_stop_to_anchor": {
+      "keys": "ctrl+shift+left",
+      "note": "Audio File Editor|Play/Stop Region to Anchor"
+    },
+    "audiofile.region_to_selection": {
+      "keys": "pageup",
+      "note": "Audio File Editor|Region -> Selection",
+      "context": "audio_file_editor"
+    },
+    "audiofile.remove_dc_offset": {
+      "keys": "ctrl+d",
+      "note": "Audio File Editor|Remove DC Offset",
+      "context": "audio_file_editor"
+    },
+    "audiofile.reverse": {
+      "keys": "ctrl+shift+r",
+      "note": "Audio File Editor|Reverse",
+      "context": "audio_file_editor"
+    },
+    "audiofile.revert_to_backup": {
+      "keys": "ctrl+alt+cmd+b",
+      "note": "Audio File Editor|Revert to Backup"
+    },
+    "audiofile.save_selection_as": {
+      "keys": "alt+cmd+s",
+      "note": "Audio File Editor|Save Selection As",
+      "context": "audio_file_editor"
+    },
+    "audiofile.search_peak": {
+      "keys": "shift+p",
+      "note": "Audio File Editor|Search Peak",
+      "context": "audio_file_editor"
+    },
+    "audiofile.search_silence": {
+      "keys": "shift+s",
+      "note": "Audio File Editor|Search Silence",
+      "context": "audio_file_editor"
+    },
+    "audiofile.select_all_following": {
+      "keys": "ctrl+alt+shift+right",
+      "note": "Audio File Editor|Select All Following Samples"
+    },
+    "audiofile.select_all_previous": {
+      "keys": "ctrl+alt+shift+left",
+      "note": "Audio File Editor|Select All Previous Samples"
+    },
+    "audiofile.selection_end_to_next_transient": {
+      "keys": "right",
+      "note": "Audio File Editor|Set Selection End to Next Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_end_to_previous_transient": {
+      "keys": "left",
+      "note": "Audio File Editor|Set Selection End to Previous Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_start_to_next_transient": {
+      "keys": "shift+right",
+      "note": "Audio File Editor|Set Selection Start to Next Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_start_to_previous_transient": {
+      "keys": "shift+left",
+      "note": "Audio File Editor|Set Selection Start to Previous Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_to_next_transient": {
+      "keys": "shift+cmd+right",
+      "note": "Audio File Editor|Selection Start and End to Next Transient"
+    },
+    "audiofile.selection_to_next_transient_and_play": {
+      "keys": "alt+cmd+right",
+      "note": "Audio File Editor|Selection Start and End to Next Transient and Play",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_to_previous_transient": {
+      "keys": "shift+cmd+left",
+      "note": "Audio File Editor|Selection Start and End to Previous Transient"
+    },
+    "audiofile.selection_to_previous_transient_and_play": {
+      "keys": "alt+cmd+left",
+      "note": "Audio File Editor|Selection Start and End to Previous Transient and Play",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_to_region": {
+      "keys": "pagedown",
+      "note": "Audio File Editor|Selection -> Region",
+      "context": "audio_file_editor"
+    },
+    "audiofile.silence": {
+      "keys": "ctrl+backspace",
+      "note": "Audio File Editor|Silence",
+      "context": "audio_file_editor"
+    },
+    "audiofile.time_pitch_machine": {
+      "keys": "ctrl+p",
+      "note": "Audio File Editor|Time and Pitch Machine",
+      "context": "audio_file_editor"
+    },
+    "audiofile.toggle_transient_editing": {
+      "keys": "ctrl+t",
+      "note": "Audio File Editor|Toggle Transient Editing Mode",
+      "context": "audio_file_editor"
+    },
+    "audiofile.trim": {
+      "keys": "ctrl+shift+t",
+      "note": "Audio File Editor|Trim",
+      "context": "audio_file_editor"
+    },
+    "audiofiles.add_file": {
+      "keys": "ctrl+f",
+      "note": "Project Audio|Add Audio File",
+      "context": "project_audio"
+    },
+    "audiofiles.add_region": {
+      "keys": "ctrl+r",
+      "note": "Project Audio|Add Region",
+      "context": "project_audio"
+    },
+    "audiofiles.backup_files": {
+      "keys": "ctrl+b",
+      "note": "Project Audio|Backup Files",
+      "context": "project_audio"
+    },
+    "audiofiles.copy_convert_files": {
+      "keys": "ctrl+k",
+      "note": "Project Audio|Copy/Convert Files"
+    },
+    "audiofiles.create_group": {
+      "keys": "ctrl+cmd+g",
+      "note": "Project Audio|Create Group",
+      "context": "project_audio"
+    },
+    "audiofiles.delete_files": {
+      "keys": "cmd+backspace",
+      "note": "Project Audio|Delete Files",
+      "context": "project_audio"
+    },
+    "audiofiles.export_region_info": {
+      "keys": "ctrl+e",
+      "note": "Project Audio|Export Region Information",
+      "context": "project_audio"
+    },
+    "audiofiles.hide_all_regions": {
+      "keys": "alt+up",
+      "note": "Project Audio|Hide All Regions",
+      "context": "project_audio"
+    },
+    "audiofiles.import_region_info": {
+      "keys": "ctrl+i",
+      "note": "Project Audio|Import Region Information",
+      "context": "project_audio"
+    },
+    "audiofiles.optimize_files": {
+      "keys": "ctrl+o",
+      "note": "Project Audio|Optimize Files"
+    },
+    "audiofiles.rename": {
+      "keys": "shift+enter",
+      "note": "Project Audio|Rename",
+      "context": "project_audio"
+    },
+    "audiofiles.select_next": {
+      "keys": "down",
+      "note": "Project Audio|Select Next Audio File",
+      "context": "project_audio"
+    },
+    "audiofiles.select_previous": {
+      "keys": "up",
+      "note": "Project Audio|Select Previous Audio File",
+      "context": "project_audio"
+    },
+    "audiofiles.select_unused": {
+      "keys": "shift+u",
+      "note": "Project Audio|Select Unused",
+      "context": "project_audio"
+    },
+    "audiofiles.show_all_regions": {
+      "keys": "alt+down",
+      "note": "Project Audio|Show All Regions",
+      "context": "project_audio"
+    },
+    "automation.all_latch": {
+      "keys": "ctrl+shift+cmd+l",
+      "note": "Global Commands|Set All Tracks to Automation Latch"
+    },
+    "automation.all_off": {
+      "keys": "ctrl+shift+cmd+o",
+      "note": "Global Commands|Set All Tracks to Automation Off"
+    },
+    "automation.all_read": {
+      "keys": "ctrl+shift+cmd+r",
+      "note": "Global Commands|Set All Tracks to Automation Read"
+    },
+    "automation.all_touch": {
+      "keys": "ctrl+shift+cmd+t",
+      "note": "Global Commands|Set All Tracks to Automation Touch"
+    },
+    "automation.create_one_point_at_every_border": {
+      "keys": "ctrl+cmd+1",
+      "note": "Main Window Tracks|Create 1 Track Automation Point at Every Region Border"
+    },
+    "automation.create_one_point_at_region_borders": {
+      "keys": "ctrl+shift+cmd+1",
+      "note": "Main Window Tracks|Create 1 Track Automation Point at Region Borders"
+    },
+    "automation.create_two_points_at_every_border": {
+      "keys": "ctrl+cmd+2",
+      "note": "Main Window Tracks|Create 2 Track Automation Points at Every Region Border"
+    },
+    "automation.create_two_points_at_region_borders": {
+      "keys": "ctrl+shift+cmd+2",
+      "note": "Main Window Tracks|Create 2 Track Automation Points at Region Borders"
+    },
+    "automation.cycle_parameters": {
+      "keys": "cmd+y",
+      "note": "Views Showing Automation|Automation: Cycle Through Used Parameters"
+    },
+    "automation.delete_all": {
+      "keys": "ctrl+shift+cmd+backspace",
+      "note": "Main Window Tracks|Delete All Automation on Selected Track"
+    },
+    "automation.delete_envelope": {
       "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "clip.delete": {
+    "automation.delete_orphaned": {
+      "keys": "ctrl+shift+backspace",
+      "note": "Main Window Tracks|Delete Orphaned Automation on Selected Track"
+    },
+    "automation.delete_redundant_points": {
+      "keys": "ctrl+backspace",
+      "note": "Main Window Tracks|Delete Redundant Automation Points"
+    },
+    "automation.delete_visible": {
+      "keys": "ctrl+cmd+backspace",
+      "note": "Main Window Tracks|Delete Visible Automation on Selected Track"
+    },
+    "automation.display_off": {
+      "keys": "shift+cmd+y",
+      "note": "Views Showing Automation|Automation: Display Off"
+    },
+    "automation.move_all_region_to_track": {
+      "keys": "ctrl+shift+cmd+up",
+      "note": "Main Window Tracks|Move All Region Data to Track Automation"
+    },
+    "automation.move_all_track_to_region": {
+      "keys": "ctrl+shift+cmd+down",
+      "note": "Main Window Tracks|Move All Track Automation to Region"
+    },
+    "automation.move_visible_region_to_track": {
+      "keys": "ctrl+cmd+up",
+      "note": "Main Window Tracks|Move Visible Region Data to Track Automation"
+    },
+    "automation.move_visible_track_to_region": {
+      "keys": "ctrl+cmd+down",
+      "note": "Main Window Tracks|Move Visible Track Automation to Region"
+    },
+    "automation.show_event_list": {
+      "keys": "ctrl+cmd+e",
+      "note": "Global Commands|Track Automation Event List"
+    },
+    "automation.toggle_fade_controls": {
       "unsupported": true,
-      "note": "Default shortcut not verified in the official documentation read for this preset."
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "automation.toggle_latch_touch": {
+      "keys": "ctrl+cmd+a",
+      "note": "Global Commands|Toggle Selected Tracks or Channel Strips Automation Latch/Read"
+    },
+    "automation.toggle_mode": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "automation.toggle_off_read": {
+      "keys": "ctrl+cmd+o",
+      "note": "Global Commands|Toggle Selected Tracks or Channel Strips Automation Off/Read"
+    },
+    "automation.toggle_quick_access": {
+      "keys": "ctrl+alt+cmd+a",
+      "note": "Global Commands|Toggle Automation Quick Access"
+    },
+    "automation.toggle_show": {
+      "keys": "a",
+      "note": "Main Windows Tracks and Various Editors|Show/Hide Automation; same function in another view: Main Window Tracks|Hide/Show Track Automation (A)"
+    },
+    "browser.close_folder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.history_back": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.history_forward": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.jump_to_results": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.load_selected_device": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.move_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.move_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.open_folder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.preview_file": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.reset_colors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.search": {
+      "keys": "cmd+f",
+      "note": "Global Commands|Search in Browser"
+    },
+    "browser.show_similar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "channel.copy_setting": {
+      "keys": "alt+cmd+c",
+      "note": "Global Commands|Copy Channel Strip Setting"
+    },
+    "channel.next_patch": {
+      "keys": "bracketright",
+      "note": "Global Commands|Next Patch, Plug-in Setting or Sampler Instrument"
+    },
+    "channel.next_setting": {
+      "keys": "shift+bracketright",
+      "note": "Global Commands|Next Channel Strip Setting of Focused Track"
+    },
+    "channel.paste_setting": {
+      "keys": "alt+cmd+v",
+      "note": "Global Commands|Paste Channel Strip Setting"
+    },
+    "channel.previous_patch": {
+      "keys": "bracketleft",
+      "note": "Global Commands|Previous Patch, Plug-in Setting or Sampler Instrument"
+    },
+    "channel.previous_setting": {
+      "keys": "shift+bracketleft",
+      "note": "Global Commands|Previous Channel Strip Setting of Focused Track"
+    },
+    "channel.toggle_format": {
+      "keys": "ctrl+shift+s",
+      "note": "Global Commands|Toggle Channel Strip Format (mono/stereo)"
+    },
+    "clip.add_stretch_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.add_to_loop_library": {
+      "keys": "ctrl+shift+o",
+      "note": "Main Window Tracks|Add Region/Cell to Loop Library"
+    },
+    "clip.apply_default_crossfade": {
+      "keys": "ctrl+alt+x",
+      "note": "Main Window Tracks|Apply Default Crossfade"
+    },
+    "clip.apply_last_fade": {
+      "keys": "alt+shift+x",
+      "note": "Main Window Tracks|Apply Last Edited Fade Again"
+    },
+    "clip.apply_parameters_permanently": {
+      "keys": "ctrl+n",
+      "note": "Main Window Tracks|Apply All Region/Cell Parameters Permanently"
+    },
+    "clip.apply_quantization_permanently": {
+      "keys": "ctrl+q",
+      "note": "Main Window Tracks|Apply Quantization Permanently"
+    },
+    "clip.bounce_in_place": {
+      "keys": "ctrl+b",
+      "note": "Main Window Tracks|Bounce Regions/Cells in Place"
+    },
+    "clip.color_by_track": {
+      "keys": "alt+shift+c",
+      "note": "Main Window Tracks|Color Regions/Cells by Track Color"
     },
     "clip.consolidate": {
       "keys": "cmd+j",
-      "note": "Join Regions/Notes"
+      "note": "Main Windows Tracks and Various Editors|Join Regions/Notes"
+    },
+    "clip.convert_alias": {
+      "keys": "ctrl+a",
+      "note": "Main Window Tracks|Convert Alias to a Region Copy"
+    },
+    "clip.convert_loops_to_regions": {
+      "keys": "ctrl+cmd+l",
+      "note": "Main Window Tracks|Convert Loops to Regions"
+    },
+    "clip.convert_to_midi": {
+      "keys": "ctrl+alt+cmd+m",
+      "note": "Main Windows Tracks and Various Editors|Convert to MIDI Region/Cell"
+    },
+    "clip.convert_to_new_audio_files": {
+      "keys": "alt+cmd+f",
+      "note": "Main Window Tracks|Convert Regions to New Audio Files"
+    },
+    "clip.convert_to_new_regions": {
+      "keys": "alt+cmd+r",
+      "note": "Main Window Tracks|Convert Regions to New Regions"
+    },
+    "clip.convert_to_sampler_track": {
+      "keys": "ctrl+e",
+      "note": "Main Window Tracks|Convert Regions to New Sampler Track"
+    },
+    "clip.copy_loop_of_area": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.create_fade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.crop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.crop_to_locators": {
+      "keys": "cmd+backslash",
+      "note": "Main Window Tracks|Crop Regions/Cells outside Locators/Playable Range or Marquee Selection"
+    },
+    "clip.crossfade_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.crossfade_options": {
+      "keys": "alt+x",
+      "note": "Main Window Tracks|Audio Crossfade Options for Merge"
+    },
+    "clip.cut_selected_area": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.delete_fades": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.dequantize": {
+      "keys": "alt+cmd+q",
+      "note": "Main Windows Tracks and Various Editors|Dequantize"
+    },
+    "clip.duplicate": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.duplicate_selected_area": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.dynamic_split": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.glue_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.insert_time_and_paste": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.join_per_track": {
+      "keys": "j",
+      "note": "Main Window Tracks|Join Regions per Tracks / Fill Cell"
+    },
+    "clip.lock_smpte": {
+      "keys": "cmd+pagedown",
+      "note": "Main Windows Tracks and Various Editors|Lock SMPTE Position"
+    },
+    "clip.move_cursor_to_left_edge": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.move_cursor_to_right_edge": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.move_region_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.move_region_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.move_to_focused_track": {
+      "keys": "ctrl+shift+t",
+      "note": "Main Window Tracks|Move Selected Regions to Focused Track"
+    },
+    "clip.move_to_playhead": {
+      "keys": "semicolon",
+      "note": "Main Windows Tracks and Various Editors|Move Region/Event to Playhead Position (Pickup Clock)"
+    },
+    "clip.move_to_playhead_select_next": {
+      "keys": "shift+semicolon",
+      "note": "Main Windows Tracks and Various Editors|Move Region/Event to Playhead Position and Select Next Region/Event (Pickup Clock+)"
+    },
+    "clip.move_to_recorded_position": {
+      "keys": "alt+shift+cmd+r",
+      "note": "Main Window Tracks|Move Region to Recorded Position"
+    },
+    "clip.name_by_track": {
+      "keys": "alt+shift+n",
+      "note": "Main Window Tracks|Name Regions/Cells by Track Name"
+    },
+    "clip.normalize_each": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.normalize_gain": {
+      "keys": "ctrl+alt+g",
+      "note": "Main Window Tracks|Normalize Region/Cell Gain"
+    },
+    "clip.normalize_gain_again": {
+      "keys": "ctrl+g",
+      "note": "Main Window Tracks|Apply Normalize Region/Cell Gain Again"
+    },
+    "clip.normalize_to_loudest": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.open_in_external_editor": {
+      "keys": "shift+w",
+      "note": "Global Commands|Open in External Sample Editor"
+    },
+    "clip.open_inline_editors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.pitch_down_cent": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.pitch_down_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.pitch_up_cent": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.pitch_up_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "clip.quantize": {
-      "keys": "q"
+      "keys": "q",
+      "note": "Main Windows Tracks and Various Editors|Quantize Selected Regions/Cells/Events"
     },
-    "edit.undo": {
-      "keys": "cmd+z"
+    "clip.quantize_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "edit.redo": {
-      "keys": "cmd+shift+z"
+    "clip.rate_down_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "edit.cut": {
-      "keys": "cmd+x"
+    "clip.rate_down_ten_cents": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.rate_up_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.rate_up_ten_cents": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.remove_overlaps": {
+      "keys": "backslash",
+      "note": "Main Window Tracks|Remove Overlaps",
+      "context": "main_window_tracks"
+    },
+    "clip.rename": {
+      "keys": "shift+n",
+      "note": "Main Window Tracks|Rename Regions/Cells/Scenes"
+    },
+    "clip.repeat": {
+      "keys": "cmd+r",
+      "note": "Main Windows Tracks and Various Editors|Repeat Regions/Cells/Events"
+    },
+    "clip.reverse": {
+      "keys": "ctrl+shift+r",
+      "note": "Main Windows Tracks and Various Editors|Reverse On/Off"
+    },
+    "clip.rotate_left": {
+      "keys": "ctrl+alt+cmd+left",
+      "note": "Main Windows Tracks and Various Editors|Rotate Left by Nudge Value"
+    },
+    "clip.rotate_right": {
+      "keys": "ctrl+alt+cmd+right",
+      "note": "Main Windows Tracks and Various Editors|Rotate Right by Nudge Value"
+    },
+    "clip.select_aliases": {
+      "keys": "alt+shift+a",
+      "note": "Main Window Tracks|Select All Aliases of Region"
+    },
+    "clip.select_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.set_end_to_playhead": {
+      "keys": "cmd+bracketright",
+      "note": "Main Windows Tracks and Various Editors|Set Region/Event/Marquee End to Playhead Position"
+    },
+    "clip.set_optimal_lengths": {
+      "keys": "ctrl+backslash",
+      "note": "Main Windows Tracks and Various Editors|Set Optimal Region/Cell Lengths Rounded by Bar"
+    },
+    "clip.set_start_to_playhead": {
+      "keys": "cmd+bracketleft",
+      "note": "Main Windows Tracks and Various Editors|Set Region/Event/Marquee Start to Playhead Position"
+    },
+    "clip.show_fx_chain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.show_source_properties": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.shuffle_left": {
+      "keys": "alt+bracketleft",
+      "note": "Main Windows Tracks and Various Editors|Shuffle Left"
+    },
+    "clip.shuffle_right": {
+      "keys": "alt+bracketright",
+      "note": "Main Windows Tracks and Various Editors|Shuffle Right"
+    },
+    "clip.slip_left": {
+      "keys": "ctrl+alt+left",
+      "note": "Main Windows Tracks and Various Editors|Slip Left by Nudge Value"
+    },
+    "clip.slip_right": {
+      "keys": "ctrl+alt+right",
+      "note": "Main Windows Tracks and Various Editors|Slip Right by Nudge Value"
+    },
+    "clip.split": {
+      "keys": "cmd+t",
+      "note": "Main Windows Tracks and Various Editors|Split Regions/Events at Playhead Position"
+    },
+    "clip.split_at_play_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.split_at_previous_zero_crossing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.split_at_time_selection": {
+      "keys": "alt+cmd+t",
+      "note": "Main Windows Tracks and Various Editors|Split Regions/Events at Locators or Marquee Selection"
+    },
+    "clip.split_ignore_grouping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.time_stretch_to_bar": {
+      "keys": "alt+cmd+b",
+      "note": "Main Window Tracks|Time Stretch Region Length to Nearest Bar"
+    },
+    "clip.time_stretch_to_locators": {
+      "keys": "alt+cmd+l",
+      "note": "Main Window Tracks|Time Stretch Region Length to Locators"
+    },
+    "clip.toggle_flex": {
+      "keys": "ctrl+f",
+      "note": "Main Windows Tracks and Various Editors|Flex On/Off"
+    },
+    "clip.toggle_loop": {
+      "keys": "ctrl+l",
+      "note": "Main Windows Tracks and Various Editors|Loop Regions/Cells/Folder On/Off"
+    },
+    "clip.toggle_mute": {
+      "keys": "ctrl+m",
+      "note": "Main Windows Tracks and Various Editors|Mute Notes/Regions/Cells/Folders On/Off"
+    },
+    "clip.toggle_nudge_dialog": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.toggle_properties": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.trim_behind": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.trim_end_to_next": {
+      "keys": "shift+backslash",
+      "note": "Main Window Tracks|Trim Region End to Next Region",
+      "context": "main_window_tracks"
+    },
+    "clip.trim_end_to_next_transient": {
+      "keys": "ctrl+bracketright",
+      "note": "Main Window Tracks|Trim Region End to Next Transient"
+    },
+    "clip.trim_end_to_previous_transient": {
+      "keys": "ctrl+bracketleft",
+      "note": "Main Window Tracks|Trim Region End to Previous Transient"
+    },
+    "clip.trim_start_to_next_transient": {
+      "keys": "ctrl+shift+bracketright",
+      "note": "Main Window Tracks|Trim Region Start to Next Transient"
+    },
+    "clip.trim_start_to_previous_transient": {
+      "keys": "ctrl+shift+bracketleft",
+      "note": "Main Window Tracks|Trim Region Start to Previous Transient"
+    },
+    "clip.trim_to_fill_locators": {
+      "keys": "alt+backslash",
+      "note": "Main Window Tracks|Trim Regions to Fill within Locators"
+    },
+    "clip.ungroup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.unlock_smpte": {
+      "keys": "cmd+pageup",
+      "note": "Main Windows Tracks and Various Editors|Unlock SMPTE Position"
+    },
+    "comping.show_take_lanes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "cursor.go_to_selection_end": {
+      "keys": "ctrl+end",
+      "note": "Global Commands|Go to Selection End"
+    },
+    "cursor.go_to_selection_start": {
+      "keys": "ctrl+home",
+      "note": "Global Commands|Go to Selection Start"
+    },
+    "cursor.move_left_grid": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "cursor.move_left_pixel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "cursor.move_right_grid": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "cursor.move_right_pixel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "cursor.move_to_next_transient": {
+      "keys": "ctrl+period",
+      "note": "Global Commands|Forward by Transient"
+    },
+    "cursor.move_to_next_zero_crossing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "cursor.move_to_previous_transient": {
+      "keys": "ctrl+comma",
+      "note": "Global Commands|Rewind by Transient"
+    },
+    "cursor.move_to_previous_zero_crossing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "device.compare_ab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "device.group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "device.reset_parameter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "device.toggle_drum_rack_pad": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "device.toggle_hot_swap": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "device.ungroup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "docker.next_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "edit.copy": {
-      "keys": "cmd+c"
+      "keys": "cmd+c",
+      "note": "Various Windows|Copy"
+    },
+    "edit.copy_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "edit.cut": {
+      "keys": "cmd+x",
+      "note": "Various Windows|Cut"
+    },
+    "edit.cut_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "edit.deselect_all": {
+      "keys": "shift+d",
+      "note": "Various Windows|Deselect All"
+    },
+    "edit.extend_selection_next": {
+      "keys": "shift+right",
+      "note": "Main Windows Tracks and Various Editors|Toggle Next Region/Cell/Event or Move Marquee Start (or Extend Marquee Selection) to Next Transient"
+    },
+    "edit.extend_selection_previous": {
+      "keys": "shift+left",
+      "note": "Main Windows Tracks and Various Editors|Toggle Previous Region/Cell/Event or Move Marquee Start (or Extend Marquee Selection) to Previous Transient"
+    },
+    "edit.invert_selection": {
+      "keys": "shift+i",
+      "note": "Various Windows|Invert Selection"
+    },
+    "edit.next_chord": {
+      "keys": "tab",
+      "note": "Main Window Tracks|Move to next chord in chord group or create new chord after the last chord",
+      "context": "main_window_tracks"
+    },
+    "edit.next_tool": {
+      "keys": "alt+pagedown",
+      "note": "Various Windows|Set Next Tool or Edit Mode"
     },
     "edit.paste": {
-      "keys": "cmd+v"
+      "keys": "cmd+v",
+      "note": "Various Windows|Paste"
+    },
+    "edit.paste_bounced_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "edit.paste_replace": {
+      "keys": "shift+cmd+v",
+      "note": "Main Windows Tracks and Various Editors|Paste Replace"
+    },
+    "edit.plugin_redo": {
+      "keys": "ctrl+shift+cmd+z",
+      "note": "Global Commands|Plug-in Redo"
+    },
+    "edit.plugin_undo": {
+      "keys": "ctrl+cmd+z",
+      "note": "Global Commands|Plug-in Undo"
+    },
+    "edit.previous_chord": {
+      "keys": "shift+tab",
+      "note": "Main Window Tracks|Move to previous chord in chord group when Edit Chord dialog is open",
+      "context": "main_window_tracks"
+    },
+    "edit.previous_tool": {
+      "keys": "alt+pageup",
+      "note": "Various Windows|Set Previous Tool or Edit Mode"
+    },
+    "edit.redo": {
+      "keys": "shift+cmd+z",
+      "note": "Various Windows|Redo"
+    },
+    "edit.rename": {
+      "keys": "shift+enter",
+      "note": "Main Window Tracks|Rename Track"
+    },
+    "edit.rename_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "edit.select_all": {
-      "keys": "cmd+a"
+      "keys": "cmd+a",
+      "note": "Various Windows|Select All"
     },
-    "file.save": {
-      "keys": "cmd+s"
+    "edit.select_all_following": {
+      "keys": "shift+f",
+      "note": "Main Windows Tracks and Various Editors|Select All Following"
+    },
+    "edit.select_equal": {
+      "keys": "shift+e",
+      "note": "Main Windows Tracks and Various Editors|Select Equal Regions/Events"
+    },
+    "edit.select_first": {
+      "keys": "shift+home",
+      "note": "Main Windows Tracks and Various Editors|Select First, or Shift Marquee Selection Left"
+    },
+    "edit.select_following_same_track": {
+      "keys": "ctrl+shift+f",
+      "note": "Main Windows Tracks and Various Editors|Select All Following of Same Track/Pitch"
+    },
+    "edit.select_inside_locators": {
+      "keys": "shift+l",
+      "note": "Main Windows Tracks and Various Editors|Select All Inside Locators"
+    },
+    "edit.select_last": {
+      "keys": "shift+end",
+      "note": "Main Windows Tracks and Various Editors|Select Last, or Shift Marquee Selection Right"
+    },
+    "edit.select_muted": {
+      "keys": "shift+m",
+      "note": "Main Windows Tracks and Various Editors|Select Muted Regions/Cells/Events"
+    },
+    "edit.select_next": {
+      "keys": "right",
+      "note": "Main Windows Tracks and Various Editors|Select Next Region/Cell/Event or Move Marquee End (or Marquee Point) to Next Transient"
+    },
+    "edit.select_next_on_track": {
+      "keys": "right",
+      "note": "Main Window Tracks|Select Next Region/Cell on Focused Track",
+      "context": "main_window_tracks"
+    },
+    "edit.select_overlapped": {
+      "keys": "shift+o",
+      "note": "Main Windows Tracks and Various Editors|Select Overlapped Regions/Events"
+    },
+    "edit.select_previous": {
+      "keys": "left",
+      "note": "Main Windows Tracks and Various Editors|Select Previous Region/Cell/Event or Move Marquee End (or Marquee Point) to Previous Transient"
+    },
+    "edit.select_previous_on_track": {
+      "keys": "left",
+      "note": "Main Window Tracks|Select Previous Region/Cell on Focused Track",
+      "context": "main_window_tracks"
+    },
+    "edit.select_same_articulation": {
+      "keys": "shift+a",
+      "note": "Tables. Various Editors|Select Same Articulation"
+    },
+    "edit.select_same_channels": {
+      "keys": "shift+h",
+      "note": "Tables. Various Editors|Select Same Channels"
+    },
+    "edit.select_same_colored": {
+      "keys": "shift+c",
+      "note": "Main Windows Tracks and Various Editors|Select Same-Colored Regions/Cells/Events"
+    },
+    "edit.select_same_subpositions": {
+      "keys": "shift+p",
+      "note": "Main Windows Tracks and Various Editors|Select Same Subpositions"
+    },
+    "edit.select_similar": {
+      "keys": "shift+s",
+      "note": "Main Windows Tracks and Various Editors|Select Similar Regions/Events"
+    },
+    "edit.show_tool_menu": {
+      "keys": "t",
+      "note": "Various Windows|Show Tool Menu"
+    },
+    "edit.show_undo_history": {
+      "keys": "ctrl+alt+cmd+z",
+      "note": "Various Windows|Undo History"
+    },
+    "edit.spot_erase": {
+      "keys": "ctrl+alt+backspace",
+      "note": "Global Commands|Spot Erase"
+    },
+    "edit.toggle_draw_mode": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "edit.transpose_chords_down": {
+      "keys": "alt+shift+cmd+down",
+      "note": "Views Showing Time Ruler|Transpose Chords –1 Semitone"
+    },
+    "edit.transpose_chords_up": {
+      "keys": "alt+shift+cmd+up",
+      "note": "Views Showing Time Ruler|Transpose Chords +1 Semitone"
+    },
+    "edit.transpose_down_octave": {
+      "keys": "alt+shift+down",
+      "note": "Main Windows Tracks and Various Editors|Transpose Region/Event -12 Semitone, Nudge Automation Down 10 Steps or Move Marquee Bottom Down 1 Track"
+    },
+    "edit.transpose_down_semitone": {
+      "keys": "alt+down",
+      "note": "Main Windows Tracks and Various Editors|Transpose KeySignature/Chord/Region/Event -1 Semitone, Nudge Automation Down 1 Step or Move Marquee Top Down 1 Track"
+    },
+    "edit.transpose_up_octave": {
+      "keys": "alt+shift+up",
+      "note": "Main Windows Tracks and Various Editors|Transpose Region/Event +12 Semitone, Nudge Automation Up 10 Steps or Move Marquee Bottom Up 1 Track"
+    },
+    "edit.transpose_up_semitone": {
+      "keys": "alt+up",
+      "note": "Main Windows Tracks and Various Editors|Transpose KeySignature/Chord/Region/Event +1 Semitone, Nudge Automation Up 1 Step or Move Marquee Top Up 1 Track"
+    },
+    "edit.undo": {
+      "keys": "cmd+z",
+      "note": "Various Windows|Undo"
+    },
+    "editor.scroll_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "editor.scroll_down_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "editor.scroll_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "editor.scroll_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "editor.scroll_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "editor.scroll_up_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "environment.cable_serially": {
+      "keys": "ctrl+s",
+      "note": "MIDI Environment|Cable serially",
+      "context": "midi_environment"
+    },
+    "environment.clear_cables": {
+      "keys": "ctrl+backspace",
+      "note": "MIDI Environment|Clear Cables only",
+      "context": "midi_environment"
+    },
+    "environment.define_bank_messages": {
+      "keys": "shift+i",
+      "note": "MIDI Environment|Define Custom Bank Messages",
+      "context": "midi_environment"
+    },
+    "environment.delete_layer": {
+      "keys": "cmd+backspace",
+      "note": "MIDI Environment|Delete Layer",
+      "context": "midi_environment"
+    },
+    "environment.height_decrease": {
+      "keys": "alt+shift+up",
+      "note": "MIDI Environment|Object Height -1 Pixel",
+      "context": "midi_environment"
+    },
+    "environment.height_increase": {
+      "keys": "alt+shift+down",
+      "note": "MIDI Environment|Object Height +1 Pixel",
+      "context": "midi_environment"
+    },
+    "environment.move_object_down": {
+      "keys": "alt+down",
+      "note": "MIDI Environment|Object move down",
+      "context": "midi_environment"
+    },
+    "environment.move_object_left": {
+      "keys": "alt+left",
+      "note": "MIDI Environment|Object move left",
+      "context": "midi_environment"
+    },
+    "environment.move_object_right": {
+      "keys": "alt+right",
+      "note": "MIDI Environment|Object move right",
+      "context": "midi_environment"
+    },
+    "environment.move_object_up": {
+      "keys": "alt+up",
+      "note": "MIDI Environment|Object move up",
+      "context": "midi_environment"
+    },
+    "environment.select_cable_destination": {
+      "keys": "shift+right",
+      "note": "MIDI Environment|Select Cable Destination",
+      "context": "midi_environment"
+    },
+    "environment.select_cable_origin": {
+      "keys": "shift+left",
+      "note": "MIDI Environment|Select Cable Origin",
+      "context": "midi_environment"
+    },
+    "environment.select_object_above": {
+      "keys": "up",
+      "note": "MIDI Environment|Select Next Object Above",
+      "context": "midi_environment"
+    },
+    "environment.select_object_below": {
+      "keys": "down",
+      "note": "MIDI Environment|Select Next Object Below",
+      "context": "midi_environment"
+    },
+    "environment.select_object_left": {
+      "keys": "left",
+      "note": "MIDI Environment|Select Next Object Left",
+      "context": "midi_environment"
+    },
+    "environment.select_object_right": {
+      "keys": "right",
+      "note": "MIDI Environment|Select Next Object Right",
+      "context": "midi_environment"
+    },
+    "environment.select_unused": {
+      "keys": "shift+u",
+      "note": "MIDI Environment|Select Unused Instruments"
+    },
+    "environment.send_fader_values": {
+      "keys": "ctrl+v",
+      "note": "MIDI Environment|Send Selected Fader Values"
+    },
+    "environment.toggle_cables": {
+      "keys": "ctrl+c",
+      "note": "MIDI Environment|Show/Hide Cables",
+      "context": "midi_environment"
+    },
+    "environment.toggle_protect": {
+      "keys": "ctrl+p",
+      "note": "MIDI Environment|Protect Cabling/Positions",
+      "context": "midi_environment"
+    },
+    "environment.width_decrease": {
+      "keys": "alt+shift+left",
+      "note": "MIDI Environment|Object Width -1 Pixel",
+      "context": "midi_environment"
+    },
+    "environment.width_increase": {
+      "keys": "alt+shift+right",
+      "note": "MIDI Environment|Object Width +1 Pixel",
+      "context": "midi_environment"
+    },
+    "event.copy_value_to_following": {
+      "keys": "shift+v",
+      "note": "Event Editor|Copy Value to All Following Events"
+    },
+    "event.duplicate": {
+      "keys": "cmd+d",
+      "note": "Event Editor|Duplicate Event and Numerical Edit",
+      "context": "event_editor"
+    },
+    "event.select_next": {
+      "keys": "down",
+      "note": "Event Editor|Select Next Event",
+      "context": "event_editor"
+    },
+    "event.select_previous": {
+      "keys": "up",
+      "note": "Event Editor|Select Previous Event",
+      "context": "event_editor"
+    },
+    "event.show_articulation": {
+      "keys": "ctrl+shift+d",
+      "note": "Event Editor|Articulation"
+    },
+    "event.toggle_length_absolute": {
+      "keys": "ctrl+shift+a",
+      "note": "Event Editor|Length as Absolute Position"
+    },
+    "event.toggle_relative_position": {
+      "keys": "ctrl+shift+r",
+      "note": "Event Editor|Relative Position",
+      "context": "event_editor"
+    },
+    "file.batch_converter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "file.bounce_live_output": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "file.close_project": {
+      "keys": "alt+cmd+w",
+      "note": "Global Commands|Close Project"
+    },
+    "file.close_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "file.export_all_tracks_audio": {
+      "keys": "shift+cmd+e",
+      "note": "Global Commands|Export All Tracks as Audio Files"
+    },
+    "file.export_midi": {
+      "keys": "alt+cmd+e",
+      "note": "Global Commands|Export Selection as MIDI File"
+    },
+    "file.export_track_audio": {
+      "keys": "cmd+e",
+      "note": "Global Commands|Export Track as Audio File"
+    },
+    "file.import_audio": {
+      "keys": "shift+cmd+i",
+      "note": "Main Windows Tracks and Various Editors|Import Audio File"
+    },
+    "file.insert_media": {
+      "keys": "cmd+i",
+      "note": "Global Commands|Import; Logic Import opens its import dialog; Reaper inserts media files"
     },
     "file.new": {
       "keys": "cmd+n",
-      "note": "New from Template"
+      "note": "Global Commands|New from Template"
+    },
+    "file.new_empty": {
+      "keys": "shift+cmd+n",
+      "note": "Global Commands|New Empty Project"
+    },
+    "file.new_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "file.open": {
-      "keys": "cmd+o"
+      "keys": "cmd+o",
+      "note": "Global Commands|Open"
     },
-    "view.zoom_in": {
-      "keys": "cmd+right",
-      "note": "Zoom Horizontal In"
+    "file.print": {
+      "keys": "cmd+p",
+      "note": "Global Commands|Print"
     },
-    "view.zoom_out": {
-      "keys": "cmd+left",
-      "note": "Zoom Horizontal Out"
+    "file.project_settings": {
+      "keys": "alt+p",
+      "note": "Global Commands|Project Settings"
+    },
+    "file.quit_app": {
+      "keys": "cmd+q",
+      "note": "Global Commands|Quit"
+    },
+    "file.render": {
+      "keys": "cmd+b",
+      "note": "Main Windows Tracks and Various Editors|Bounce"
+    },
+    "file.save": {
+      "keys": "cmd+s",
+      "note": "Global Commands|Save"
+    },
+    "file.save_as": {
+      "keys": "shift+cmd+s",
+      "note": "Global Commands|Save Project as"
+    },
+    "file.save_new_version": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "file.show_in_finder": {
+      "keys": "shift+cmd+r",
+      "note": "Windows Showing Audio Files|Show Files in Finder"
+    },
+    "focus.arrangement_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.browser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.clip_panels": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.clip_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.control_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.device_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.groove_pool": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.learn_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.mixer": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.next_control": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.next_neighbor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.previous_control": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.previous_neighbor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.selected_clip_panel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.session_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "focus.track_title_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "grid.narrow": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "grid.show_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "grid.toggle_fixed": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "grid.toggle_lines": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "grid.toggle_snap": {
+      "keys": "cmd+g",
+      "note": "Main Windows Tracks and Various Editors|Toggle Snap to Grid"
+    },
+    "grid.toggle_triplet": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "grid.widen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "group.create": {
+      "keys": "ctrl+cmd+g",
+      "note": "Global Commands|Create Group for Selected Channel Strips/Tracks"
+    },
+    "group.toggle_enabled": {
+      "keys": "shift+g",
+      "note": "Global Commands|Enable/Disable Groups"
+    },
+    "group.toggle_hide_eight": {
+      "keys": "ctrl+shift+8",
+      "note": "Global Commands|Toggle Hide Group 8"
+    },
+    "group.toggle_hide_five": {
+      "keys": "ctrl+shift+5",
+      "note": "Global Commands|Toggle Hide Group 5"
+    },
+    "group.toggle_hide_four": {
+      "keys": "ctrl+shift+4",
+      "note": "Global Commands|Toggle Hide Group 4"
+    },
+    "group.toggle_hide_nine": {
+      "keys": "ctrl+shift+9",
+      "note": "Global Commands|Toggle Hide Group 9"
+    },
+    "group.toggle_hide_one": {
+      "keys": "ctrl+shift+1",
+      "note": "Global Commands|Toggle Hide Group 1"
+    },
+    "group.toggle_hide_seven": {
+      "keys": "ctrl+shift+7",
+      "note": "Global Commands|Toggle Hide Group 7"
+    },
+    "group.toggle_hide_six": {
+      "keys": "ctrl+shift+6",
+      "note": "Global Commands|Toggle Hide Group 6"
+    },
+    "group.toggle_hide_three": {
+      "keys": "ctrl+shift+3",
+      "note": "Global Commands|Toggle Hide Group 3"
+    },
+    "group.toggle_hide_two": {
+      "keys": "ctrl+shift+2",
+      "note": "Global Commands|Toggle Hide Group 2"
+    },
+    "help.about_app": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "help.mouse_modifiers": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "help.show_detailed_help": {
+      "keys": "cmd+slash",
+      "note": "Global Commands|Show Detailed Help"
+    },
+    "help.toggle_quick_help": {
+      "keys": "shift+slash",
+      "note": "Global Commands|Show/Hide Quick Help"
+    },
+    "lane.copy": {
+      "keys": "ctrl+c",
+      "note": "Step Editor|Copy Lane",
+      "context": "step_editor"
+    },
+    "lane.create": {
+      "keys": "alt+cmd+n",
+      "note": "Step Editor|Create Lane",
+      "context": "step_editor"
+    },
+    "lane.delete": {
+      "keys": "cmd+backspace",
+      "note": "Step Editor|Delete Lane",
+      "context": "step_editor"
+    },
+    "lane.paste": {
+      "keys": "ctrl+v",
+      "note": "Step Editor|Paste Lane",
+      "context": "step_editor"
+    },
+    "lane.select_next": {
+      "keys": "down",
+      "note": "Step Editor|Select Next Lane",
+      "context": "step_editor"
+    },
+    "lane.select_previous": {
+      "keys": "up",
+      "note": "Step Editor|Select Previous Lane",
+      "context": "step_editor"
+    },
+    "lane.toggle_auto_define": {
+      "keys": "ctrl+a",
+      "note": "Step Editor|Toggle Auto Define",
+      "context": "step_editor"
+    },
+    "library.clear_tags": {
+      "keys": "cmd+backspace",
+      "note": "Library|Clear Applied Tags *",
+      "context": "library"
+    },
+    "library.new_track_with_item": {
+      "keys": "enter",
+      "note": "Library|New Track with Selected Item *",
+      "context": "library"
+    },
+    "library.replace_patch": {
+      "keys": "cmd+enter",
+      "note": "Library|Replace Patch *",
+      "context": "library"
+    },
+    "library.toggle_preview": {
+      "keys": "alt+space",
+      "note": "Library|Splay/Stop Preview *; Apple's table spells the function \"Splay/Stop Preview\"",
+      "context": "library"
+    },
+    "library.view_info": {
+      "keys": "cmd+i",
+      "note": "Library|View Info *",
+      "context": "library"
+    },
+    "loop.go_to_end": {
+      "keys": "ctrl+shift+period",
+      "note": "Global Commands|Go to Right Locator"
+    },
+    "loop.go_to_start": {
+      "keys": "ctrl+shift+comma",
+      "note": "Global Commands|Go to Left Locator"
+    },
+    "loop.length_double": {
+      "keys": "alt+shift+cmd+period",
+      "note": "Global Commands|Double Cycle/Loop Length"
+    },
+    "loop.length_halve": {
+      "keys": "alt+shift+cmd+comma",
+      "note": "Global Commands|Halve Cycle/Loop Length"
+    },
+    "loop.lengthen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.move_backward_by_length": {
+      "keys": "shift+cmd+comma",
+      "note": "Global Commands|Move Locators Backwards by Cycle Length / Loop Backwards by Loop Length"
+    },
+    "loop.move_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.move_forward_by_length": {
+      "keys": "shift+cmd+period",
+      "note": "Global Commands|Move Locators Forward by Cycle Length / Loop Forward by Loop Length"
+    },
+    "loop.move_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.nudge_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.nudge_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.select_material": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.set_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.set_from_selection_and_enable": {
+      "keys": "cmd+u",
+      "note": "Global Commands|Set Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop"
+    },
+    "loop.set_rounded_from_selection": {
+      "keys": "u",
+      "note": "Global Commands|Set Rounded Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop"
+    },
+    "loop.set_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.shorten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "loop.toggle_preview": {
+      "keys": "ctrl+c",
+      "note": "Global Commands|Toggle Cycle Preview"
+    },
+    "marker.add_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.add_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.delete": {
+      "keys": "alt+backspace",
+      "note": "Global Commands|Delete Marker"
+    },
+    "marker.go_to_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_next_set_locators": {
+      "keys": "alt+period",
+      "note": "Global Commands|Go to Next Marker and Set Locators"
+    },
+    "marker.go_to_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_number": {
+      "keys": "alt+slash",
+      "note": "Global Commands|Go to Marker Number"
+    },
+    "marker.go_to_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_previous_set_locators": {
+      "keys": "alt+comma",
+      "note": "Global Commands|Go to Previous Marker and Set Locators"
+    },
+    "marker.go_to_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.go_to_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.insert": {
+      "keys": "alt+quote",
+      "note": "Global Commands|Create Marker"
+    },
+    "marker.insert_and_edit": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.insert_for_selection": {
+      "keys": "alt+shift+quote",
+      "note": "Global Commands|Create Marker for Region/Marquee Selection"
+    },
+    "marker.insert_unrounded": {
+      "keys": "ctrl+alt+quote",
+      "note": "Global Commands|Create Marker Without Rounding"
+    },
+    "marker.rename": {
+      "keys": "shift+quote",
+      "note": "Global Commands|Rename Marker"
+    },
+    "marker.set_locators_and_enable_cycle": {
+      "keys": "ctrl+alt+c",
+      "note": "Global Commands|Set Locators by Marker and Enable Cycle"
+    },
+    "marker.set_locators_by_next": {
+      "keys": "ctrl+alt+period",
+      "note": "Global Commands|Set Locators by Next Marker and Enable Cycle"
+    },
+    "marker.set_locators_by_previous": {
+      "keys": "ctrl+alt+comma",
+      "note": "Global Commands|Set Locators by Previous Marker and Enable Cycle"
+    },
+    "midi.apply_tool": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.chance_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.chance_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.define_brush_pattern": {
+      "keys": "ctrl+shift+b",
+      "note": "Piano Roll|Define Brush Pattern and Set Brush Tool"
+    },
+    "midi.delete_duplicates": {
+      "keys": "alt+d",
+      "note": "Main Windows Tracks and Various Editors|Delete Duplicated MIDI Events"
+    },
+    "midi.fit_notes_to_range": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.group_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.highlight_scale": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.invert_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.join_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.note_repeat": {
+      "keys": "ctrl+alt+enter",
+      "note": "Global Commands|Note Repeat"
+    },
+    "midi.panic": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.reset_brush_pattern": {
+      "keys": "ctrl+shift+backspace",
+      "note": "Piano Roll|Reset Brush Pattern",
+      "context": "piano_roll"
+    },
+    "midi.select_highest": {
+      "keys": "shift+up",
+      "note": "Tables. Various Editors|Select Highest Notes",
+      "context": "tables_various_editors"
+    },
+    "midi.select_lowest": {
+      "keys": "shift+down",
+      "note": "Tables. Various Editors|Select Lowest Notes",
+      "context": "tables_various_editors"
+    },
+    "midi.select_next_note": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.select_next_note_same_key": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.select_previous_note": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.select_previous_note_same_key": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.sustain_inserted_notes": {
+      "keys": "minus",
+      "note": "Global Commands|Sustain inserted notes"
+    },
+    "midi.toggle_note_filters": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.toggle_note_preview": {
+      "keys": "alt+o",
+      "note": "Various Windows|Toggle MIDI Out (Note Preview)"
+    },
+    "midi.toggle_position_format": {
+      "keys": "ctrl+alt+r",
+      "note": "Tables. Various Editors|Show Event Position and Length as Time or Bars/Beats"
+    },
+    "midi.toggle_step_record": {
+      "keys": "alt+i",
+      "note": "Various Windows|Toggle MIDI In (Step Record)"
+    },
+    "midi.toggle_time_handles": {
+      "keys": "shift+t",
+      "note": "Piano Roll|Toggle Time Handles",
+      "context": "piano_roll"
+    },
+    "midi.trim_note_end": {
+      "keys": "shift+backslash",
+      "note": "Tables. Various Editors|Trim Note End to Following Notes (8 Ticks Gap)"
+    },
+    "midi.trim_note_end_remove_overlaps": {
+      "keys": "backslash",
+      "note": "Tables. Various Editors|Trim Note End to Remove Overlaps to Following Notes (8 Ticks Gap)"
+    },
+    "midi.ungroup_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.velocity_deviation_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.velocity_deviation_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.velocity_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.velocity_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "mixer.apply_default_configuration": {
+      "keys": "ctrl+shift+u",
+      "note": "Mixer|Apply Channel Strip Configuration User Default"
+    },
+    "mixer.configure_components": {
+      "keys": "alt+x",
+      "note": "Mixer|Configure Channel Strip Components",
+      "context": "mixer"
+    },
+    "mixer.create_tracks": {
+      "keys": "ctrl+t",
+      "note": "Mixer|Create Tracks for Selected Channel Strips"
+    },
+    "mixer.cycle_modes": {
+      "keys": "shift+x",
+      "note": "Mixer|Cycle Through Mixer Modes (Single, Track, All)"
+    },
+    "mixer.cycle_sends_on_faders": {
+      "keys": "ctrl+alt+cmd+s",
+      "note": "Mixer|Sends on Faders - Cycle Through Sends"
+    },
+    "mixer.new_auxiliary": {
+      "keys": "ctrl+n",
+      "note": "Mixer|Create New Auxiliary Channel Strip",
+      "context": "mixer"
+    },
+    "mixer.select_audio": {
+      "keys": "shift+a",
+      "note": "Mixer|Select Audio Channel Strips",
+      "context": "mixer"
+    },
+    "mixer.select_auxiliary": {
+      "keys": "shift+f",
+      "note": "Mixer|Select Auxiliary Channel Strips",
+      "context": "mixer"
+    },
+    "mixer.select_instrument": {
+      "keys": "shift+s",
+      "note": "Mixer|Select Instrument Channel Strips",
+      "context": "mixer"
+    },
+    "mixer.select_midi": {
+      "keys": "shift+e",
+      "note": "Mixer|Select MIDI Channel Strips",
+      "context": "mixer"
+    },
+    "mixer.select_muted": {
+      "keys": "shift+m",
+      "note": "Mixer|Select Muted Channel Strips",
+      "context": "mixer"
+    },
+    "mixer.select_next_strip": {
+      "keys": "right",
+      "note": "Mixer|Select Next (Right) Channel Strip",
+      "context": "mixer"
+    },
+    "mixer.select_output": {
+      "keys": "shift+o",
+      "note": "Mixer|Select Output Channel Strips",
+      "context": "mixer"
+    },
+    "mixer.select_previous_strip": {
+      "keys": "left",
+      "note": "Mixer|Select Previous (Left) Channel Strip",
+      "context": "mixer"
+    },
+    "mixer.select_same_colored": {
+      "keys": "shift+c",
+      "note": "Mixer|Select Same-Colored Channel Strips",
+      "context": "mixer"
+    },
+    "mixer.toggle_grouping": {
+      "keys": "ctrl+shift+g",
+      "note": "Mixer|Show/Hide Grouping"
+    },
+    "mixer.toggle_long_faders": {
+      "keys": "ctrl+shift+l",
+      "note": "Mixer|Show/Hide Long Faders"
+    },
+    "mixer.toggle_notes": {
+      "keys": "ctrl+shift+n",
+      "note": "Mixer|Show/Hide Notes"
+    },
+    "mixer.toggle_track_icon": {
+      "keys": "ctrl+shift+i",
+      "note": "Mixer|Show/Hide Track Icon"
+    },
+    "mixer.toggle_track_number": {
+      "keys": "ctrl+shift+x",
+      "note": "Mixer|Show/Hide Track Number"
+    },
+    "mixer.toggle_vca": {
+      "keys": "ctrl+shift+v",
+      "note": "Mixer|Show/Hide VCA"
+    },
+    "mode.learn_controller": {
+      "keys": "cmd+l",
+      "note": "Global Control Surfaces Commands|Learn new Controller Assignment"
+    },
+    "mode.toggle_key_map": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "mode.toggle_midi_map": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "nudge.set_bar": {
+      "keys": "ctrl+alt+m",
+      "note": "Global Commands|Set Nudge Value to Bar"
+    },
+    "nudge.set_beat": {
+      "keys": "ctrl+alt+b",
+      "note": "Global Commands|Set Nudge Value to Beat"
+    },
+    "nudge.set_division": {
+      "keys": "ctrl+alt+d",
+      "note": "Global Commands|Set Nudge Value to Division"
+    },
+    "nudge.set_half_smpte_frame": {
+      "keys": "ctrl+alt+h",
+      "note": "Global Commands|Set Nudge Value to 0.5 SMPTE Frame"
+    },
+    "nudge.set_one_ms": {
+      "keys": "ctrl+alt+1",
+      "note": "Global Commands|Set Nudge Value to 1 ms"
+    },
+    "nudge.set_sample": {
+      "keys": "ctrl+alt+s",
+      "note": "Global Commands|Set Nudge Value to Sample"
+    },
+    "nudge.set_smpte_frame": {
+      "keys": "ctrl+alt+f",
+      "note": "Global Commands|Set Nudge Value to SMPTE Frame"
+    },
+    "nudge.set_ten_ms": {
+      "keys": "ctrl+alt+0",
+      "note": "Global Commands|Set Nudge Value to 10 ms"
+    },
+    "nudge.set_tick": {
+      "keys": "ctrl+alt+t",
+      "note": "Global Commands|Set Nudge Value to Tick"
+    },
+    "options.cycle_ripple_mode": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "options.next_color_theme": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "options.previous_color_theme": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "options.show_all_takes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "options.show_lock_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "options.show_preferences": {
+      "keys": "cmd+comma",
+      "note": "Global Commands|Open Settings"
+    },
+    "options.toggle_auto_crossfade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "options.toggle_grouping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "options.toggle_locking": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "punch.set_in_at_playhead": {
+      "keys": "ctrl+alt+cmd+i",
+      "note": "Global Commands|Set Punch In Locator by Playhead"
+    },
+    "punch.set_in_at_rounded_playhead": {
+      "keys": "ctrl+alt+shift+cmd+i",
+      "note": "Global Commands|Set Punch In Locator by Rounded Playhead"
+    },
+    "punch.set_out_at_playhead": {
+      "keys": "ctrl+alt+cmd+o",
+      "note": "Global Commands|Set Punch Out Locator by Playhead"
+    },
+    "punch.set_out_at_rounded_playhead": {
+      "keys": "ctrl+alt+shift+cmd+o",
+      "note": "Global Commands|Set Punch Out Locator Point by Rounded Playhead"
+    },
+    "quantize.bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "quantize.eighth": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "quantize.off": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "quantize.quarter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "quantize.sixteenth": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.go_to_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "region.insert_from_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "sample.return_to_reference": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "sample.save_reference": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "sample.swap_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "sample.swap_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "sampler.automap": {
+      "keys": "ctrl+shift+e",
+      "note": "Sampler|Automap using Current Root Note"
+    },
+    "sampler.crop_loop": {
+      "keys": "alt+shift+cmd+x",
+      "note": "Sampler|Crop Loop"
+    },
+    "sampler.crop_sample": {
+      "keys": "alt+cmd+x",
+      "note": "Sampler|Crop Sample",
+      "context": "sampler"
+    },
+    "sampler.duplicate_group": {
+      "keys": "cmd+d",
+      "note": "Sampler|Duplicate Group",
+      "context": "sampler"
+    },
+    "sampler.horizontal_autozoom": {
+      "keys": "ctrl+alt+z",
+      "note": "Sampler|Horizontal Autozoom",
+      "context": "sampler"
+    },
+    "sampler.load_audio_file": {
+      "keys": "ctrl+f",
+      "note": "Sampler|Load or Replace Audio File",
+      "context": "sampler"
+    },
+    "sampler.load_multiple_files": {
+      "keys": "ctrl+o",
+      "note": "Sampler|Load Multiple Audio Files",
+      "context": "sampler"
+    },
+    "sampler.new_group": {
+      "keys": "ctrl+g",
+      "note": "Sampler|New Group",
+      "context": "sampler"
+    },
+    "sampler.new_mapping": {
+      "keys": "alt+cmd+n",
+      "note": "Sampler|New Mapping",
+      "context": "sampler"
+    },
+    "sampler.new_zone": {
+      "keys": "ctrl+z",
+      "note": "Sampler|New Zone",
+      "context": "sampler"
+    },
+    "sampler.open_in_audio_file_editor": {
+      "keys": "ctrl+w",
+      "note": "Sampler|Open in Audio File Editor"
+    },
+    "sampler.preview_zone": {
+      "keys": "alt+space",
+      "note": "Sampler|Preview Selected Zone",
+      "context": "sampler"
+    },
+    "sampler.shift_left": {
+      "keys": "alt+left",
+      "note": "Sampler|Shift Selected Zones/Groups Left",
+      "context": "sampler"
+    },
+    "sampler.shift_left_with_root": {
+      "keys": "alt+shift+left",
+      "note": "Sampler|Shift Selected Zones/Groups Left (Zones incl. Root Key)",
+      "context": "sampler"
+    },
+    "sampler.shift_right": {
+      "keys": "alt+right",
+      "note": "Sampler|Shift Selected Zones/Groups Right",
+      "context": "sampler"
+    },
+    "sampler.shift_right_with_root": {
+      "keys": "alt+shift+right",
+      "note": "Sampler|Shift Selected Zones/Groups Right (Zones incl. Root Key)",
+      "context": "sampler"
+    },
+    "sampler.toggle_snap": {
+      "keys": "cmd+g",
+      "note": "Sampler|Toggle Snap Mode",
+      "context": "sampler"
+    },
+    "sampler.toggle_view": {
+      "keys": "alt+v",
+      "note": "Sampler|Toggle Keyboard/Group/Zone View"
+    },
+    "sampler.vertical_autozoom": {
+      "keys": "ctrl+alt+shift+z",
+      "note": "Sampler|Vertical Autozoom"
+    },
+    "score.assign_channels_from_split": {
+      "keys": "ctrl+shift+c",
+      "note": "Score Editor|Assign MIDI Channels Based on Score Split"
+    },
+    "score.beam": {
+      "keys": "ctrl+b",
+      "note": "Score Editor|Beam Selected Notes",
+      "context": "score_editor"
+    },
+    "score.clear_finger": {
+      "keys": "ctrl+alt+shift+backspace",
+      "note": "Score Editor|Clear main finger"
+    },
+    "score.default_beams": {
+      "keys": "ctrl+d",
+      "note": "Score Editor|Default Beams",
+      "context": "score_editor"
+    },
+    "score.defeat_interpretation": {
+      "keys": "ctrl+i",
+      "note": "Score Editor|Defeat Interpretation",
+      "context": "score_editor"
+    },
+    "score.defeat_syncopation": {
+      "keys": "ctrl+y",
+      "note": "Score Editor|Defeat Syncopation"
+    },
+    "score.enharmonic_flat": {
+      "keys": "shift+b",
+      "note": "Score Editor|Enharmonic Shift: b"
+    },
+    "score.enharmonic_sharp": {
+      "keys": "shift+3",
+      "note": "Score Editor|Enharmonic Shift: #"
+    },
+    "score.explode_folders": {
+      "keys": "ctrl+f",
+      "note": "Score Editor|Explode Folders",
+      "context": "score_editor"
+    },
+    "score.explode_polyphony": {
+      "keys": "ctrl+x",
+      "note": "Score Editor|Explode Polyphony",
+      "context": "score_editor"
+    },
+    "score.force_interpretation": {
+      "keys": "ctrl+shift+i",
+      "note": "Score Editor|Force Interpretation",
+      "context": "score_editor"
+    },
+    "score.force_syncopation": {
+      "keys": "ctrl+shift+y",
+      "note": "Score Editor|Force Syncopation"
+    },
+    "score.go_to_page": {
+      "keys": "ctrl+slash",
+      "note": "Score Editor|Go to Page"
+    },
+    "score.insert_crescendo": {
+      "keys": "ctrl+shift+comma",
+      "note": "Score Editor|Insert: Crescendo",
+      "context": "score_editor"
+    },
+    "score.insert_decrescendo": {
+      "keys": "ctrl+shift+period",
+      "note": "Score Editor|Insert: Decrescendo",
+      "context": "score_editor"
+    },
+    "score.next_staff": {
+      "keys": "down",
+      "note": "Score Editor|Next Staff",
+      "context": "score_editor"
+    },
+    "score.nudge_down": {
+      "keys": "ctrl+alt+cmd+down",
+      "note": "Score Editor|Nudge Position Down"
+    },
+    "score.nudge_left": {
+      "keys": "ctrl+alt+cmd+left",
+      "note": "Score Editor|Nudge Position Left",
+      "context": "score_editor"
+    },
+    "score.nudge_right": {
+      "keys": "ctrl+alt+cmd+right",
+      "note": "Score Editor|Nudge Position Right",
+      "context": "score_editor"
+    },
+    "score.nudge_up": {
+      "keys": "ctrl+alt+cmd+up",
+      "note": "Score Editor|Nudge Position Up"
+    },
+    "score.page_view": {
+      "keys": "ctrl+p",
+      "note": "Score Editor|Page View",
+      "context": "score_editor"
+    },
+    "score.paste_multiple": {
+      "keys": "alt+shift+cmd+v",
+      "note": "Score Editor|Paste Multiple"
+    },
+    "score.previous_staff": {
+      "keys": "up",
+      "note": "Score Editor|Previous Staff",
+      "context": "score_editor"
+    },
+    "score.reset_note_attributes": {
+      "keys": "ctrl+shift+backspace",
+      "note": "Score Editor|Reset Note Attributes",
+      "context": "score_editor"
+    },
+    "score.set_finger_five": {
+      "keys": "ctrl+alt+shift+5",
+      "note": "Score Editor|Set main finger 5"
+    },
+    "score.set_finger_four": {
+      "keys": "ctrl+alt+shift+4",
+      "note": "Score Editor|Set main finger 4"
+    },
+    "score.set_finger_one": {
+      "keys": "ctrl+alt+shift+1",
+      "note": "Score Editor|Set main finger 1"
+    },
+    "score.set_finger_three": {
+      "keys": "ctrl+alt+shift+3",
+      "note": "Score Editor|Set main finger 3"
+    },
+    "score.set_finger_two": {
+      "keys": "ctrl+alt+shift+2",
+      "note": "Score Editor|Set main finger 2"
+    },
+    "score.settings_chords_grids": {
+      "keys": "ctrl+alt+shift+c",
+      "note": "Score Editor|Settings: Chords and Grids"
+    },
+    "score.settings_clefs_signatures": {
+      "keys": "ctrl+alt+shift+l",
+      "note": "Score Editor|Settings: Clefs and Signatures"
+    },
+    "score.settings_colors": {
+      "keys": "ctrl+alt+shift+o",
+      "note": "Score Editor|Settings: Score Colors"
+    },
+    "score.settings_extended_layout": {
+      "keys": "ctrl+alt+shift+x",
+      "note": "Score Editor|Settings: Extended Layout"
+    },
+    "score.settings_global_format": {
+      "keys": "ctrl+alt+shift+f",
+      "note": "Score Editor|Settings: Global Format"
+    },
+    "score.settings_midi_meaning": {
+      "keys": "ctrl+alt+shift+m",
+      "note": "Score Editor|Settings: MIDI Meaning"
+    },
+    "score.settings_numbers_names": {
+      "keys": "ctrl+alt+shift+n",
+      "note": "Score Editor|Settings: Numbers and Names"
+    },
+    "score.settings_tablature": {
+      "keys": "ctrl+alt+shift+g",
+      "note": "Score Editor|Settings: Guitar Tablature"
+    },
+    "score.stem_end_down": {
+      "keys": "alt+cmd+down",
+      "note": "Score Editor|Stem End: Move Down",
+      "context": "score_editor"
+    },
+    "score.stem_end_up": {
+      "keys": "alt+cmd+up",
+      "note": "Score Editor|Stem End: Move Up",
+      "context": "score_editor"
+    },
+    "score.stems_down": {
+      "keys": "ctrl+alt+down",
+      "note": "Score Editor|Stems: Down",
+      "context": "score_editor"
+    },
+    "score.stems_up": {
+      "keys": "ctrl+alt+up",
+      "note": "Score Editor|Stems: Up",
+      "context": "score_editor"
+    },
+    "score.ties_down": {
+      "keys": "ctrl+alt+shift+down",
+      "note": "Score Editor|Ties: Down"
+    },
+    "score.ties_up": {
+      "keys": "ctrl+alt+shift+up",
+      "note": "Score Editor|Ties: Up"
+    },
+    "score.toggle_instrument_names": {
+      "keys": "ctrl+shift+n",
+      "note": "Score Editor|Hide/Show Instrument Names",
+      "context": "score_editor"
+    },
+    "score.toggle_page_rulers": {
+      "keys": "ctrl+shift+r",
+      "note": "Score Editor|Hide/Show Page Rulers",
+      "context": "score_editor"
+    },
+    "score.unbeam": {
+      "keys": "ctrl+u",
+      "note": "Score Editor|Unbeam Selected Notes"
+    },
+    "screenset.load_track_view_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.load_track_view_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.load_track_view_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.load_window_set_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.load_window_set_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.load_window_set_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.recall_eight": {
+      "keys": "8",
+      "note": "Global Commands|Recall Screenset 8"
+    },
+    "screenset.recall_eighteen": {
+      "keys": "ctrl+8",
+      "note": "Global Commands|Recall Screenset 8x"
+    },
+    "screenset.recall_eleven": {
+      "keys": "ctrl+1",
+      "note": "Global Commands|Recall Screenset 1x"
+    },
+    "screenset.recall_fifteen": {
+      "keys": "ctrl+5",
+      "note": "Global Commands|Recall Screenset 5x"
+    },
+    "screenset.recall_five": {
+      "keys": "5",
+      "note": "Global Commands|Recall Screenset 5"
+    },
+    "screenset.recall_four": {
+      "keys": "4",
+      "note": "Global Commands|Recall Screenset 4"
+    },
+    "screenset.recall_fourteen": {
+      "keys": "ctrl+4",
+      "note": "Global Commands|Recall Screenset 4x"
+    },
+    "screenset.recall_nine": {
+      "keys": "9",
+      "note": "Global Commands|Recall Screenset 9"
+    },
+    "screenset.recall_nineteen": {
+      "keys": "ctrl+9",
+      "note": "Global Commands|Recall Screenset 9x"
+    },
+    "screenset.recall_one": {
+      "keys": "1",
+      "note": "Global Commands|Recall Screenset 1"
+    },
+    "screenset.recall_seven": {
+      "keys": "7",
+      "note": "Global Commands|Recall Screenset 7"
+    },
+    "screenset.recall_seventeen": {
+      "keys": "ctrl+7",
+      "note": "Global Commands|Recall Screenset 7x"
+    },
+    "screenset.recall_six": {
+      "keys": "6",
+      "note": "Global Commands|Recall Screenset 6"
+    },
+    "screenset.recall_sixteen": {
+      "keys": "ctrl+6",
+      "note": "Global Commands|Recall Screenset 6x"
+    },
+    "screenset.recall_thirteen": {
+      "keys": "ctrl+3",
+      "note": "Global Commands|Recall Screenset 3x"
+    },
+    "screenset.recall_three": {
+      "keys": "3",
+      "note": "Global Commands|Recall Screenset 3"
+    },
+    "screenset.recall_twelve": {
+      "keys": "ctrl+2",
+      "note": "Global Commands|Recall Screenset 2x"
+    },
+    "screenset.recall_two": {
+      "keys": "2",
+      "note": "Global Commands|Recall Screenset 2"
+    },
+    "screenset.save_track_view_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.save_track_view_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.save_track_view_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.save_window_set_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.save_window_set_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "screenset.save_window_set_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "selection.nudge_left": {
+      "keys": "alt+left",
+      "note": "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Position Left by Nudge Value"
+    },
+    "selection.nudge_length_left": {
+      "keys": "alt+shift+left",
+      "note": "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Length Left by Nudge Value"
+    },
+    "selection.nudge_length_right": {
+      "keys": "alt+shift+right",
+      "note": "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Length Right by Nudge Value"
+    },
+    "selection.nudge_right": {
+      "keys": "alt+right",
+      "note": "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Position Right by Nudge Value"
+    },
+    "sequencer.clear_mode_values_all": {
+      "keys": "alt+shift+cmd+backspace",
+      "note": "Step Sequencer|Clear Current Edit Mode Values for All Rows",
+      "context": "step_sequencer"
+    },
+    "sequencer.clear_mode_values_row": {
+      "keys": "alt+cmd+backspace",
+      "note": "Step Sequencer|Clear Current Edit Mode Values for Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.clear_pattern": {
+      "keys": "ctrl+shift+cmd+backspace",
+      "note": "Step Sequencer|Clear Pattern",
+      "context": "step_sequencer"
+    },
+    "sequencer.clear_row": {
+      "keys": "ctrl+cmd+backspace",
+      "note": "Step Sequencer|Clear Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.clear_step": {
+      "keys": "ctrl+backspace",
+      "note": "Step Sequencer|Clear Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.copy_row": {
+      "keys": "ctrl+c",
+      "note": "Step Sequencer|Copy Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.delete_row": {
+      "keys": "cmd+backspace",
+      "note": "Step Sequencer|Delete Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.delete_unused_rows": {
+      "keys": "shift+cmd+backspace",
+      "note": "Step Sequencer|Delete Unused Rows"
+    },
+    "sequencer.duplicate_row": {
+      "keys": "cmd+d",
+      "note": "Step Sequencer|Duplicate Row with Next Assignment",
+      "context": "step_sequencer"
+    },
+    "sequencer.extend_selection_down": {
+      "keys": "shift+down",
+      "note": "Step Sequencer|Extend Selection Down",
+      "context": "step_sequencer"
+    },
+    "sequencer.extend_selection_left": {
+      "keys": "shift+left",
+      "note": "Step Sequencer|Extend Selection Left",
+      "context": "step_sequencer"
+    },
+    "sequencer.extend_selection_right": {
+      "keys": "shift+right",
+      "note": "Step Sequencer|Extend Selection Down (2); Apple's table labels this row Extend Selection Down but its key is Shift-Right Arrow",
+      "context": "step_sequencer"
+    },
+    "sequencer.extend_selection_up": {
+      "keys": "shift+up",
+      "note": "Step Sequencer|Extend Selection Up",
+      "context": "step_sequencer"
+    },
+    "sequencer.hide_subrows_all": {
+      "keys": "ctrl+shift+cmd+left",
+      "note": "Step Sequencer|Hide Subrows for All Rows"
+    },
+    "sequencer.hide_subrows_row": {
+      "keys": "ctrl+cmd+left",
+      "note": "Step Sequencer|Hide Subrows for Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.learn_add": {
+      "keys": "alt+cmd+l",
+      "note": "Step Sequencer|Learn (Add)",
+      "context": "step_sequencer"
+    },
+    "sequencer.live_record": {
+      "keys": "shift+r",
+      "note": "Step Sequencer|Live Record",
+      "context": "step_sequencer"
+    },
+    "sequencer.loop_end_down": {
+      "keys": "alt+cmd+minus",
+      "note": "Step Sequencer|Decrement Loop End for Row"
+    },
+    "sequencer.loop_end_up": {
+      "keys": "alt+cmd+equal",
+      "note": "Step Sequencer|Increment Loop End for Row"
+    },
+    "sequencer.loop_start_down": {
+      "keys": "ctrl+alt+minus",
+      "note": "Step Sequencer|Decrement Loop Start for Row"
+    },
+    "sequencer.loop_start_up": {
+      "keys": "ctrl+alt+equal",
+      "note": "Step Sequencer|Increment Loop Start for Row"
+    },
+    "sequencer.mode_chance": {
+      "keys": "ctrl+alt+c",
+      "note": "Step Sequencer|Set Global Edit Mode to Chance",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_gate": {
+      "keys": "ctrl+alt+g",
+      "note": "Step Sequencer|Set Global Edit Mode to Gate",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_loop": {
+      "keys": "ctrl+alt+l",
+      "note": "Step Sequencer|Set Global Edit Mode to Loop Start/End"
+    },
+    "sequencer.mode_note": {
+      "keys": "ctrl+alt+n",
+      "note": "Step Sequencer|Set Global Edit Mode to Note"
+    },
+    "sequencer.mode_note_repeat": {
+      "keys": "ctrl+alt+r",
+      "note": "Step Sequencer|Set Global Edit Mode to Note Repeat",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_octave": {
+      "keys": "ctrl+alt+o",
+      "note": "Step Sequencer|Set Global Edit Mode to Octave"
+    },
+    "sequencer.mode_skip": {
+      "keys": "ctrl+alt+k",
+      "note": "Step Sequencer|Set Global Edit Mode to Skip"
+    },
+    "sequencer.mode_start_offset": {
+      "keys": "ctrl+alt+f",
+      "note": "Step Sequencer|Set Global Edit Mode to Start Offset",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_step_rate": {
+      "keys": "ctrl+alt+a",
+      "note": "Step Sequencer|Set Global Edit Mode to Step Rate",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_steps": {
+      "keys": "ctrl+alt+s",
+      "note": "Step Sequencer|Set Global Edit Mode to Steps On/Off",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_tie": {
+      "keys": "ctrl+alt+t",
+      "note": "Step Sequencer|Set Global Edit Mode to Tie",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_velocity": {
+      "keys": "ctrl+alt+v",
+      "note": "Step Sequencer|Set Global Edit Mode to Velocity/Value"
+    },
+    "sequencer.mono_mode": {
+      "keys": "ctrl+shift+cmd+m",
+      "note": "Step Sequencer|Mono Mode"
+    },
+    "sequencer.mute_row": {
+      "keys": "ctrl+shift+m",
+      "note": "Step Sequencer|Mute Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.next_pattern_page": {
+      "keys": "alt+backquote",
+      "note": "Step Sequencer|Select Next Pattern Page"
+    },
+    "sequencer.paste_row": {
+      "keys": "ctrl+v",
+      "note": "Step Sequencer|Paste Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.paste_row_settings": {
+      "keys": "ctrl+alt+shift+v",
+      "note": "Step Sequencer|Paste Row Settings"
+    },
+    "sequencer.paste_steps": {
+      "keys": "alt+shift+v",
+      "note": "Step Sequencer|Paste Steps"
+    },
+    "sequencer.paste_to_new_row": {
+      "keys": "ctrl+shift+v",
+      "note": "Step Sequencer|Paste to New Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.pattern_mode_forward": {
+      "keys": "ctrl+alt+bracketright",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Forward"
+    },
+    "sequencer.pattern_mode_pendulum": {
+      "keys": "ctrl+alt+y",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Pendulum"
+    },
+    "sequencer.pattern_mode_ping_pong": {
+      "keys": "ctrl+alt+p",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Ping Pong",
+      "context": "step_sequencer"
+    },
+    "sequencer.pattern_mode_random": {
+      "keys": "ctrl+alt+j",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Random"
+    },
+    "sequencer.pattern_mode_reverse": {
+      "keys": "ctrl+alt+bracketleft",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Reverse"
+    },
+    "sequencer.pattern_mode_shuffle": {
+      "keys": "ctrl+alt+backslash",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Shuffle"
+    },
+    "sequencer.pattern_mode_wander": {
+      "keys": "ctrl+alt+u",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Wander"
+    },
+    "sequencer.pattern_rate_down": {
+      "keys": "ctrl+shift+minus",
+      "note": "Step Sequencer|Decrement Pattern Step Rate"
+    },
+    "sequencer.pattern_rate_up": {
+      "keys": "ctrl+shift+equal",
+      "note": "Step Sequencer|Increment Pattern Step Rate"
+    },
+    "sequencer.randomize_all_rows": {
+      "keys": "alt+cmd+r",
+      "note": "Step Sequencer|Randomize Current Edit Mode Values for All Rows",
+      "context": "step_sequencer"
+    },
+    "sequencer.randomize_selected_rows": {
+      "keys": "shift+cmd+r",
+      "note": "Step Sequencer|Randomize Current Edit Mode Values for Selected Rows",
+      "context": "step_sequencer"
+    },
+    "sequencer.randomize_selected_steps": {
+      "keys": "alt+shift+cmd+r",
+      "note": "Step Sequencer|Randomize Current Edit Mode Values for Selected Steps",
+      "context": "step_sequencer"
+    },
+    "sequencer.rename_row": {
+      "keys": "shift+enter",
+      "note": "Step Sequencer|Rename Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.repeat_step": {
+      "keys": "cmd+r",
+      "note": "Step Sequencer|Repeat Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.revert_default_template": {
+      "keys": "ctrl+alt+shift+d",
+      "note": "Step Sequencer|Revert to Default Pattern Template"
+    },
+    "sequencer.rotate_pattern_left": {
+      "keys": "ctrl+alt+cmd+left",
+      "note": "Step Sequencer|Rotate Pattern Left",
+      "context": "step_sequencer"
+    },
+    "sequencer.rotate_pattern_right": {
+      "keys": "ctrl+alt+cmd+right",
+      "note": "Step Sequencer|Rotate Pattern Right",
+      "context": "step_sequencer"
+    },
+    "sequencer.rotate_row_left": {
+      "keys": "alt+cmd+left",
+      "note": "Step Sequencer|Rotate Row Left"
+    },
+    "sequencer.rotate_row_right": {
+      "keys": "alt+cmd+right",
+      "note": "Step Sequencer|Rotate Row Right"
+    },
+    "sequencer.rotate_values_left": {
+      "keys": "alt+shift+left",
+      "note": "Step Sequencer|Rotate Values for Current Edit Mode Left",
+      "context": "step_sequencer"
+    },
+    "sequencer.rotate_values_right": {
+      "keys": "alt+shift+right",
+      "note": "Step Sequencer|Rotate Values for Current Edit Mode Right",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_forward": {
+      "keys": "ctrl+bracketright",
+      "note": "Step Sequencer|Set Row Playback Mode to Forward",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_pendulum": {
+      "keys": "ctrl+y",
+      "note": "Step Sequencer|Set Row Playback Mode to Pendulum",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_ping_pong": {
+      "keys": "ctrl+p",
+      "note": "Step Sequencer|Set Row Playback Mode to Ping Pong",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_random": {
+      "keys": "ctrl+j",
+      "note": "Step Sequencer|Set Row Playback Mode to Random"
+    },
+    "sequencer.row_mode_reverse": {
+      "keys": "ctrl+bracketleft",
+      "note": "Step Sequencer|Set Row Playback Mode to Reverse",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_shuffle": {
+      "keys": "ctrl+backslash",
+      "note": "Step Sequencer|Set Row Playback Mode to Shuffle",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_wander": {
+      "keys": "ctrl+u",
+      "note": "Step Sequencer|Set Row Playback Mode to Wander",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_rate_down": {
+      "keys": "ctrl+minus",
+      "note": "Step Sequencer|Decrement Row Step Rate"
+    },
+    "sequencer.row_rate_up": {
+      "keys": "ctrl+equal",
+      "note": "Step Sequencer|Increment Row Step Rate"
+    },
+    "sequencer.save_pattern": {
+      "keys": "shift+cmd+p",
+      "note": "Step Sequencer|Save Pattern"
+    },
+    "sequencer.save_template": {
+      "keys": "shift+cmd+t",
+      "note": "Step Sequencer|Save Template",
+      "context": "step_sequencer"
+    },
+    "sequencer.select_step_above": {
+      "keys": "up",
+      "note": "Step Sequencer|Select Step Above",
+      "context": "step_sequencer"
+    },
+    "sequencer.select_step_below": {
+      "keys": "down",
+      "note": "Step Sequencer|Select Step Below",
+      "context": "step_sequencer"
+    },
+    "sequencer.select_step_next": {
+      "keys": "right",
+      "note": "Step Sequencer|Select Next Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.select_step_previous": {
+      "keys": "left",
+      "note": "Step Sequencer|Select Previous Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.show_subrows_all": {
+      "keys": "ctrl+shift+cmd+right",
+      "note": "Step Sequencer|Show Subrows for All Rows"
+    },
+    "sequencer.show_subrows_row": {
+      "keys": "ctrl+cmd+right",
+      "note": "Step Sequencer|Show Subrows for Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.solo_row": {
+      "keys": "ctrl+shift+s",
+      "note": "Step Sequencer|Solo Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.store_default_template": {
+      "keys": "ctrl+alt+cmd+d",
+      "note": "Step Sequencer|Store as Default Pattern Template",
+      "context": "step_sequencer"
+    },
+    "sequencer.toggle_pattern_browser": {
+      "keys": "alt+shift+b",
+      "note": "Step Sequencer|Show/Hide Pattern Browser"
+    },
+    "sequencer.toggle_step": {
+      "keys": "quote",
+      "note": "Step Sequencer|Toggle Selected Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.transpose_down_octave": {
+      "keys": "alt+shift+down",
+      "note": "Step Sequencer|Transpose -1 Octave",
+      "context": "step_sequencer"
+    },
+    "sequencer.transpose_down_semitone": {
+      "keys": "alt+down",
+      "note": "Step Sequencer|Transpose -1 Semitone",
+      "context": "step_sequencer"
+    },
+    "sequencer.transpose_up_octave": {
+      "keys": "alt+shift+up",
+      "note": "Step Sequencer|Transpose +1 Octave",
+      "context": "step_sequencer"
+    },
+    "sequencer.transpose_up_semitone": {
+      "keys": "alt+up",
+      "note": "Step Sequencer|Transpose +1 Semitone",
+      "context": "step_sequencer"
+    },
+    "session.copy_playing_cells": {
+      "keys": "cmd+pageup",
+      "note": "Live Loops Grid|Copy Playing Cells Here",
+      "context": "live_loops_grid"
+    },
+    "session.copy_to_scene": {
+      "keys": "cmd+home",
+      "note": "Main Window Tracks|Copy to Live Loops Scene"
+    },
+    "session.create_follow_action_chain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.extend_selection_down": {
+      "keys": "shift+down",
+      "note": "Live Loops Grid|Extend Cell, or Track Selection Down",
+      "context": "live_loops_grid"
+    },
+    "session.extend_selection_up": {
+      "keys": "shift+up",
+      "note": "Live Loops Grid|Extend Cell, or Track Selection Up",
+      "context": "live_loops_grid"
+    },
+    "session.first_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.insert_captured_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.insert_midi_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.insert_scene": {
+      "keys": "cmd+pagedown",
+      "note": "Live Loops Grid|Insert Empty Scene",
+      "context": "live_loops_grid"
+    },
+    "session.insert_scenes_at_playhead": {
+      "keys": "cmd+end",
+      "note": "Main Window Tracks|Insert Scenes at Playhead"
+    },
+    "session.last_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.launch_clip": {
+      "keys": "enter",
+      "note": "Live Loops Grid|Trigger Cells or Scene",
+      "context": "live_loops_grid"
+    },
+    "session.launch_scene": {
+      "keys": "alt+cmd+enter",
+      "note": "Live Loops Grid|Trigger Focused Scene"
+    },
+    "session.move_scenes_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.move_scenes_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.queue_cell": {
+      "keys": "alt+enter",
+      "note": "Live Loops Grid|Queue Cell/Scene Playback",
+      "context": "live_loops_grid"
+    },
+    "session.retrigger": {
+      "keys": "ctrl+cmd+enter",
+      "note": "Live Loops Grid|Retrigger Selected Cells or Focused Scene"
+    },
+    "session.scene_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.scene_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.scenes_page_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.scenes_page_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.select_down": {
+      "keys": "down",
+      "note": "Live Loops Grid|Select Next Lower Cell, or Next Track",
+      "context": "live_loops_grid"
+    },
+    "session.select_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.select_next_scene": {
+      "keys": "alt+right",
+      "note": "Live Loops Grid|Select Next Scene",
+      "context": "live_loops_grid"
+    },
+    "session.select_playing_cells": {
+      "keys": "shift+p",
+      "note": "Live Loops Grid|Select Playing Cells",
+      "context": "live_loops_grid"
+    },
+    "session.select_previous_scene": {
+      "keys": "alt+left",
+      "note": "Live Loops Grid|Select Previous Scene",
+      "context": "live_loops_grid"
+    },
+    "session.select_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.select_up": {
+      "keys": "up",
+      "note": "Live Loops Grid|Select Next Upper Cell, or Previous Track",
+      "context": "live_loops_grid"
+    },
+    "session.stop_all": {
+      "keys": "cmd+enter",
+      "note": "Global Commands|Stop All Cells"
+    },
+    "session.stop_track_clips": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.toggle_follow_actions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.toggle_performance_recording": {
+      "keys": "ctrl+p",
+      "note": "Live Loops Grid|Enable Performance Recording On/Off"
+    },
+    "session.toggle_stop_button": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "session.unpack_take_to_existing": {
+      "keys": "ctrl+alt+cmd+u",
+      "note": "Live Loops Grid|Unpack Take Cell to Existing Scenes"
+    },
+    "session.unpack_take_to_new": {
+      "keys": "ctrl+alt+shift+cmd+u",
+      "note": "Live Loops Grid|Unpack Take Cell to New Scenes"
+    },
+    "take.activate_under_mouse": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.add_area_to_main_lane": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.add_lane": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.audition_lane": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.crop_to_active": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.delete_active": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.delete_comp": {
+      "keys": "alt+shift+backspace",
+      "note": "Main Window Tracks|Delete Take or Comp"
+    },
+    "take.duplicate_lane": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.flatten": {
+      "keys": "alt+shift+u",
+      "note": "Main Window Tracks|Flatten Take Folder/Cell"
+    },
+    "take.flatten_and_merge": {
+      "keys": "alt+u",
+      "note": "Main Window Tracks|Flatten and Merge Take Folder/Cell"
+    },
+    "take.pack_folder": {
+      "keys": "ctrl+shift+cmd+f",
+      "note": "Main Window Tracks|Pack Take Folder"
+    },
+    "take.rename": {
+      "keys": "shift+t",
+      "note": "Main Window Tracks|Rename Take or Comp"
+    },
+    "take.replace_main_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.replace_main_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "take.switch_to_next": {
+      "keys": "shift+cmd+down",
+      "note": "Main Window Tracks|Select Next Take or Comp"
+    },
+    "take.switch_to_previous": {
+      "keys": "shift+cmd+up",
+      "note": "Main Window Tracks|Select Previous Take or Comp"
+    },
+    "take.toggle_folder": {
+      "keys": "alt+f",
+      "note": "Main Window Tracks|Un/disclose Take Folder"
+    },
+    "take.toggle_quick_swipe": {
+      "keys": "alt+q",
+      "note": "Main Window Tracks|Toggle Take Folder Quick Swipe Comping Mode"
+    },
+    "take.unpack_to_existing_tracks": {
+      "keys": "ctrl+cmd+u",
+      "note": "Main Window Tracks|Unpack Take Folder to Existing Tracks"
+    },
+    "take.unpack_to_new_tracks": {
+      "keys": "ctrl+shift+cmd+u",
+      "note": "Main Window Tracks|Unpack Take Folder to New Tracks"
+    },
+    "tempo.center_on_playhead": {
+      "keys": "down",
+      "note": "Smart Tempo Editor|Center around Playhead",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.create_key_signature_change": {
+      "keys": "ctrl+alt+shift+k",
+      "note": "Main Windows Tracks and Various Editors|Create Key Signature Change"
+    },
+    "tempo.create_time_signature_change": {
+      "keys": "ctrl+alt+shift+t",
+      "note": "Main Windows Tracks and Various Editors|Create Time Signature Change"
+    },
+    "tempo.double": {
+      "keys": "2",
+      "note": "Smart Tempo Editor|Double Tempo",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.extend_first": {
+      "keys": "alt+left",
+      "note": "Smart Tempo Editor|Extend First Tempo in Selection to Beginning",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.extend_last": {
+      "keys": "alt+right",
+      "note": "Smart Tempo Editor|Extend Last Tempo in Selection to End",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.free_recording": {
+      "keys": "ctrl+alt+cmd+r",
+      "note": "Global Commands|Free Tempo Recording"
+    },
+    "tempo.half": {
+      "keys": "5",
+      "note": "Smart Tempo Editor|Half Tempo",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.insert_change_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "tempo.scroll_left": {
+      "keys": "left",
+      "note": "Smart Tempo Editor|Scroll Left",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.scroll_right": {
+      "keys": "right",
+      "note": "Smart Tempo Editor|Scroll Right",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.select_playhead_to_end": {
+      "keys": "shift+right",
+      "note": "Smart Tempo Editor|Select from Playhead to End",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.select_start_to_playhead": {
+      "keys": "shift+left",
+      "note": "Smart Tempo Editor|Select from Start to Playhead",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.set_average": {
+      "keys": "a",
+      "note": "Smart Tempo Editor|Set Average Tempo for Selection",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.set_downbeat": {
+      "keys": "ctrl+d",
+      "note": "Smart Tempo Editor|Set Downbeat to Playhead Position",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.tap": {
+      "keys": "t",
+      "note": "Smart Tempo Editor|Tap Tempo - Smart Tempo Editor",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.tap_downbeat": {
+      "keys": "d",
+      "note": "Smart Tempo Editor|Tap Tempo (Downbeat)",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.zoom_all": {
+      "keys": "up",
+      "note": "Smart Tempo Editor|Zoom All",
+      "context": "smart_tempo_editor"
+    },
+    "time.clear_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "time.create_measure_from_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "time.cut_section": {
+      "keys": "ctrl+cmd+x",
+      "note": "Main Window Tracks|Cut Section Between Locators (Global)"
+    },
+    "time.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "time.insert_section": {
+      "keys": "ctrl+cmd+v",
+      "note": "Main Window Tracks|Insert Section at Playhead (Global)"
+    },
+    "time.insert_silence": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "time.insert_silence_between_locators": {
+      "keys": "ctrl+cmd+i",
+      "note": "Main Window Tracks|Insert Silence Between Locators (Global)"
+    },
+    "time.nudge_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "time.nudge_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "time.repeat_section": {
+      "keys": "ctrl+cmd+r",
+      "note": "Main Window Tracks|Repeat Section Between Locators (Global)"
+    },
+    "time.select_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "time.select_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "toolbar.toggle_docker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.activate_next_alternative": {
+      "keys": "ctrl+alt+up",
+      "note": "Main Window Tracks|Activate Next Track Alternative"
+    },
+    "track.activate_previous_alternative": {
+      "keys": "ctrl+alt+down",
+      "note": "Main Window Tracks|Activate Previous Track Alternative"
+    },
+    "track.arm": {
+      "keys": "ctrl+r",
+      "note": "Main Window Tracks|Toggle Track Record Enable"
+    },
+    "track.bounce_in_place": {
+      "keys": "ctrl+cmd+b",
+      "note": "Main Window Tracks|Bounce Tracks in Place"
+    },
+    "track.bounce_to_new_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.clear_recall_solo": {
+      "keys": "alt+s",
+      "note": "Global Commands|Clear/Recall Solo"
+    },
+    "track.close_stack": {
+      "keys": "ctrl+cmd+left",
+      "note": "Main Windows Tracks and Various Editors|Close Track Stack"
+    },
+    "track.color_by_clip": {
+      "keys": "alt+shift+cmd+c",
+      "note": "Main Window Tracks|Color Tracks by Region/Cell Color"
+    },
+    "track.create_folder_stack": {
+      "keys": "shift+cmd+f",
+      "note": "Main Window Tracks|Create Folder Stack"
+    },
+    "track.create_stack": {
+      "keys": "shift+cmd+d",
+      "note": "Main Window Tracks|Create Track Stack"
+    },
+    "track.create_summing_stack": {
+      "keys": "shift+cmd+g",
+      "note": "Main Window Tracks|Create Summing Stack"
+    },
+    "track.delete": {
+      "keys": "cmd+backspace",
+      "note": "Main Windows Tracks and Various Editors|Delete Track"
+    },
+    "track.delete_inactive_alternatives": {
+      "keys": "ctrl+alt+cmd+delete",
+      "note": "Main Window Tracks|Delete Inactive Track Alternatives"
+    },
+    "track.delete_unused": {
+      "keys": "alt+cmd+backspace",
+      "note": "Main Windows Tracks and Various Editors|Delete unused Tracks"
+    },
+    "track.duplicate": {
+      "keys": "cmd+d",
+      "note": "Main Windows Tracks and Various Editors|New Track with Duplicate Settings"
+    },
+    "track.duplicate_alternative": {
+      "keys": "ctrl+alt+cmd+d",
+      "note": "Main Window Tracks|Duplicate Track Alternative"
+    },
+    "track.duplicate_with_content": {
+      "keys": "alt+shift+cmd+d",
+      "note": "Main Windows Tracks and Various Editors|New Track with Duplicate Settings and Content"
+    },
+    "track.extend_to_next": {
+      "keys": "shift+down",
+      "note": "Main Window Tracks|Extend Track Selection Down"
+    },
+    "track.extend_to_previous": {
+      "keys": "shift+up",
+      "note": "Main Window Tracks|Extend Track Selection Up"
+    },
+    "track.flatten_stack": {
+      "keys": "shift+cmd+u",
+      "note": "Main Window Tracks|Flatten Stack"
+    },
+    "track.fold_toggle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.freeze": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.go_to_next": {
+      "keys": "down",
+      "note": "Global Commands|Select Next Track"
+    },
+    "track.go_to_previous": {
+      "keys": "up",
+      "note": "Global Commands|Select Previous Track"
+    },
+    "track.group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.hide_grouped": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.move_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.move_nonadjacent_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.move_nonadjacent_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.move_nonadjacent_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.move_nonadjacent_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.move_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.mute": {
+      "keys": "m",
+      "note": "Global Commands|Toggle Channel Strip Mute"
+    },
+    "track.name_by_clip": {
+      "keys": "alt+shift+cmd+n",
+      "note": "Main Window Tracks|Name Tracks by Region/Cell Name"
+    },
+    "track.new": {
+      "keys": "alt+cmd+n",
+      "note": "Main Windows Tracks and Various Editors|New Tracks"
+    },
+    "track.new_alternative": {
+      "keys": "ctrl+alt+cmd+n",
+      "note": "Main Window Tracks|New Track Alternative"
+    },
+    "track.new_audio": {
+      "keys": "alt+cmd+a",
+      "note": "Main Windows Tracks and Various Editors|New Audio Track"
+    },
+    "track.new_external_midi": {
+      "keys": "alt+cmd+x",
+      "note": "Main Windows Tracks and Various Editors|New External MIDI Track"
+    },
+    "track.new_midi": {
+      "keys": "alt+cmd+s",
+      "note": "Main Windows Tracks and Various Editors|New Software Instrument Track"
+    },
+    "track.new_next_channel": {
+      "keys": "ctrl+enter",
+      "note": "Main Windows Tracks and Various Editors|New Track with Next Channel / MIDI Channel"
+    },
+    "track.new_return": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.new_same_channel_strip": {
+      "keys": "ctrl+shift+enter",
+      "note": "Main Windows Tracks and Various Editors|New Track with Same Channel Strip/Instrument"
+    },
+    "track.new_session_player": {
+      "keys": "alt+cmd+p",
+      "note": "Main Windows Tracks and Various Editors|New Session Player SI Track"
+    },
+    "track.nudge_volume_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.nudge_volume_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.open_stack": {
+      "keys": "ctrl+cmd+right",
+      "note": "Main Windows Tracks and Various Editors|Open Track Stack"
+    },
+    "track.rename_alternative": {
+      "keys": "ctrl+alt+cmd+enter",
+      "note": "Main Window Tracks|Rename Track Alternative"
+    },
+    "track.search_and_select": {
+      "keys": "ctrl+cmd+t",
+      "note": "Main Windows Tracks and Various Editors|Search and Select Track"
+    },
+    "track.set_grouping_parameters": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.show_grouped": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.solo": {
+      "keys": "s",
+      "note": "Global Commands|Toggle Channel Strip Solo"
+    },
+    "track.solo_selected_regions": {
+      "keys": "ctrl+s",
+      "note": "Global Commands|Engage Solo Tracks (Channel Strips) of Selected Regions/Cells"
+    },
+    "track.toggle_activation_all": {
+      "keys": "ctrl+alt+shift+a",
+      "note": "Global Commands|Toggle Activation of All Tracks"
+    },
+    "track.toggle_hide": {
+      "keys": "ctrl+h",
+      "note": "Main Window Tracks|Hide/Show Selected Tracks"
+    },
+    "track.toggle_inactive_alternatives": {
+      "keys": "ctrl+alt+a",
+      "note": "Main Window Tracks|Show/Hide Inactive Track Alternatives"
+    },
+    "track.toggle_input_monitoring": {
+      "keys": "ctrl+i",
+      "note": "Global Commands|Toggle Channel Strip Input Monitoring"
+    },
+    "track.toggle_on": {
+      "keys": "alt+m",
+      "note": "Main Window Tracks|Toggle Track On"
+    },
+    "track.toggle_pan_envelope": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.toggle_volume_envelope": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.unfold_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.ungroup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "track.unhide_all": {
+      "keys": "ctrl+shift+h",
+      "note": "Main Window Tracks|Unhide All Tracks"
+    },
+    "track.unmute_all": {
+      "keys": "ctrl+shift+m",
+      "note": "Global Commands|Mute Off for All"
+    },
+    "transient.adjust_sensitivity": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transient.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transient.insert": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.arm_arrangement_recording": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.continue_play": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.discard_recording": {
+      "keys": "cmd+period",
+      "note": "Global Commands|Discard Recording and Return to Last Play Position"
+    },
+    "transport.fast_forward_bit": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.fast_forward_hold": {
+      "keys": "shift+period",
+      "note": "Global Commands|Fast Forward"
+    },
+    "transport.fast_rewind_hold": {
+      "keys": "shift+comma",
+      "note": "Global Commands|Fast Rewind"
+    },
+    "transport.flashback_capture": {
+      "keys": "shift+r",
+      "note": "Global Commands|Flashback Capture as Recording"
+    },
+    "transport.forward_hold": {
+      "keys": "period",
+      "note": "Global Commands|Forward"
+    },
+    "transport.go_to_end": {
+      "keys": "alt+enter",
+      "note": "Global Commands|Go to End of Last Region; Logic goes to the end of the last region; Live and Reaper go to the project end"
+    },
+    "transport.go_to_position": {
+      "keys": "slash",
+      "note": "Global Commands|Go to Position"
+    },
+    "transport.loop_toggle": {
+      "keys": "c",
+      "note": "Global Commands|Toggle Cycle Mode"
+    },
+    "transport.metronome_toggle": {
+      "keys": "k",
+      "note": "Global Commands|Toggle Metronome Click; same function in another view: Smart Tempo Editor|Toggle Metronome Click - Smart Tempo Editor (M)"
+    },
+    "transport.move_insert_marker_to_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.play_from_insert_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.play_from_selection": {
+      "keys": "shift+space",
+      "note": "Global Commands|Play from Selection"
+    },
+    "transport.play_pause": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.play_skip_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.play_stop": {
+      "keys": "space",
+      "note": "Global Commands|Play or Stop"
+    },
+    "transport.record": {
+      "keys": "r",
+      "note": "Global Commands|Record"
+    },
+    "transport.record_into_cell": {
+      "keys": "alt+r",
+      "note": "Global Commands|Record Into Cell"
+    },
+    "transport.record_session": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.rewind": {
+      "keys": "enter",
+      "note": "Global Commands|Go to Beginning"
+    },
+    "transport.rewind_bit": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.rewind_hold": {
+      "keys": "comma",
+      "note": "Global Commands|Rewind"
+    },
+    "transport.toggle_autopunch": {
+      "keys": "ctrl+alt+cmd+p",
+      "note": "Global Commands|Toggle Autopunch Mode"
+    },
+    "transport.toggle_count_in": {
+      "keys": "shift+k",
+      "note": "Global Commands|Toggle Count-in"
+    },
+    "value.cancel_entry": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "value.confirm_entry": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "value.decrement": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "value.decrement_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "value.increment": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "value.increment_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "value.last_clicked_down_one": {
+      "keys": "minus",
+      "note": "Various Windows|Decrease Last Clicked Parameter by 1",
+      "context": "various_windows"
+    },
+    "value.last_clicked_down_ten": {
+      "keys": "shift+minus",
+      "note": "Various Windows|Decrease Last Clicked Parameter by 10"
+    },
+    "value.last_clicked_up_one": {
+      "keys": "equal",
+      "note": "Various Windows|Increase Last Clicked Parameter by 1"
+    },
+    "value.last_clicked_up_ten": {
+      "keys": "shift+equal",
+      "note": "Various Windows|Increase Last Clicked Parameter by 10"
+    },
+    "value.next_field": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "value.previous_field": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.back_to_arrangement": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.configure_global_tracks": {
+      "keys": "alt+g",
+      "note": "Views Showing Time Ruler|Configure Global Tracks"
+    },
+    "view.configure_track_header": {
+      "keys": "alt+t",
+      "note": "Main Window Tracks|Configure Track Header"
+    },
+    "view.fit_content_height": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.fit_content_width": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.go_to_play_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.jump_to_time": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.navigation_back": {
+      "keys": "alt+z",
+      "note": "Various Windows|Navigation: Back"
+    },
+    "view.navigation_forward": {
+      "keys": "alt+shift+z",
+      "note": "Various Windows|Navigation: Forward"
+    },
+    "view.page_down": {
+      "keys": "pagedown",
+      "note": "Various Windows|Page Down"
+    },
+    "view.page_left": {
+      "keys": "home",
+      "note": "Various Windows|Page Left"
+    },
+    "view.page_right": {
+      "keys": "end",
+      "note": "Various Windows|Page Right"
+    },
+    "view.page_up": {
+      "keys": "pageup",
+      "note": "Various Windows|Page Up"
+    },
+    "view.peaks_zoom_in": {
+      "keys": "cmd+equal",
+      "note": "Main Window Tracks|Waveform Vertical Zoom In"
+    },
+    "view.peaks_zoom_out": {
+      "keys": "cmd+minus",
+      "note": "Main Window Tracks|Waveform Vertical Zoom Out"
+    },
+    "view.recall_zoom_one": {
+      "keys": "ctrl+alt+cmd+1",
+      "note": "Various Windows|Recall Zoom 1"
+    },
+    "view.recall_zoom_three": {
+      "keys": "ctrl+alt+cmd+3",
+      "note": "Various Windows|Recall Zoom 3"
+    },
+    "view.recall_zoom_two": {
+      "keys": "ctrl+alt+cmd+2",
+      "note": "Various Windows|Recall Zoom 2"
+    },
+    "view.save_zoom_one": {
+      "keys": "ctrl+alt+shift+cmd+1",
+      "note": "Various Windows|Save as Zoom 1"
+    },
+    "view.save_zoom_three": {
+      "keys": "ctrl+alt+shift+cmd+3",
+      "note": "Various Windows|Save as Zoom 3"
+    },
+    "view.save_zoom_two": {
+      "keys": "ctrl+alt+shift+cmd+2",
+      "note": "Various Windows|Save as Zoom 2"
+    },
+    "view.scroll_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.scroll_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.scroll_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.scroll_to_selection": {
+      "keys": "shift+backquote",
+      "note": "Main Windows Tracks and Various Editors|Scroll to Selection"
+    },
+    "view.scroll_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.show_both_live_loops_tracks": {
+      "keys": "alt+l",
+      "note": "Main Window Tracks|Show Both, Live Loops Grid and Tracks View"
+    },
+    "view.show_envelopes_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.show_mpe_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.show_sample_notes_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.store_snapshot": {
+      "keys": "shift+z",
+      "note": "Various Windows|Store Navigation Snapshot"
+    },
+    "view.switch_editor_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.switch_live_loops_tracks": {
+      "keys": "l",
+      "note": "Main Window Tracks|Switch between Live Loops Grid and Tracks View"
+    },
+    "view.toggle_alignment_guides": {
+      "keys": "alt+cmd+g",
+      "note": "Main Window Tracks|Toggle Alignment Guides"
+    },
+    "view.toggle_arrangement_track": {
+      "keys": "shift+cmd+a",
+      "note": "Views Showing Time Ruler|Show/Hide Arrangement Track"
+    },
+    "view.toggle_beat_mapping_track": {
+      "keys": "shift+cmd+b",
+      "note": "Views Showing Time Ruler|Show/Hide Beat Mapping Track"
     },
     "view.toggle_browser": {
       "keys": "b",
-      "note": "Show/Hide Browser"
+      "note": "Global Commands|Show/Hide Browser"
+    },
+    "view.toggle_catch_playhead": {
+      "keys": "backquote",
+      "note": "Various Windows|Catch Playhead Position"
+    },
+    "view.toggle_chord_track": {
+      "keys": "shift+cmd+c",
+      "note": "Views Showing Time Ruler|Show/Hide Chord Track"
+    },
+    "view.toggle_clip_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_device_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_device_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_filter_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_flex": {
+      "keys": "f",
+      "note": "Main Window Tracks|Show/Hide Flex Pitch/Time"
+    },
+    "view.toggle_floating_windows": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_follow": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_full_size_clip_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_fullscreen": {
+      "keys": "ctrl+cmd+f",
+      "note": "Global Commands|Enter/Exit Full Screen"
+    },
+    "view.toggle_global_tracks": {
+      "keys": "g",
+      "note": "Views Showing Time Ruler|Show/Hide Global Tracks"
+    },
+    "view.toggle_grid_zoom": {
+      "keys": "ctrl+alt+z",
+      "note": "Live Loops Grid|Toggle Grid Horizontal Zoom"
+    },
+    "view.toggle_groove_pool": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_hide_view": {
+      "keys": "h",
+      "note": "Main Window Tracks|Toggle Hide View"
+    },
+    "view.toggle_in_out": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_learn_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_marker_track": {
+      "keys": "shift+cmd+k",
+      "note": "Views Showing Time Ruler|Show/Hide Marker Track"
+    },
+    "view.toggle_marker_track_only": {
+      "keys": "quote",
+      "note": "Views Showing Time Ruler|Show/Hide Marker Track Only"
+    },
+    "view.toggle_master_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "view.toggle_mixer": {
       "keys": "x",
-      "note": "Show/Hide Mixer"
+      "note": "Global Commands|Show/Hide Mixer"
+    },
+    "view.toggle_movie_track": {
+      "keys": "shift+cmd+o",
+      "note": "Views Showing Time Ruler|Show/Hide Movie Track"
+    },
+    "view.toggle_output_track": {
+      "keys": "shift+cmd+m",
+      "note": "Main Window Tracks|Show/Hide Output Track"
+    },
+    "view.toggle_overview": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_return_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_scroll_in_play": {
+      "keys": "ctrl+backquote",
+      "note": "Views Showing Time Ruler|Scroll in Play"
+    },
+    "view.toggle_secondary_ruler": {
+      "keys": "ctrl+alt+shift+r",
+      "note": "Views Showing Time Ruler|Secondary Ruler"
+    },
+    "view.toggle_sends": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_session_arrangement": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_single_global_track": {
+      "keys": "ctrl+alt+cmd+g",
+      "note": "Views Showing Time Ruler|Show Single Global Track On/Off"
+    },
+    "view.toggle_tag_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_tempo_envelope": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_tempo_track": {
+      "keys": "shift+cmd+t",
+      "note": "Views Showing Time Ruler|Show/Hide Tempo Track"
+    },
+    "view.toggle_track_height_minimum": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_track_zoom": {
+      "keys": "alt+cmd+z",
+      "note": "Main Window Tracks|Toggle Individual Track Zoom"
+    },
+    "view.toggle_transport": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.toggle_zoom_focused_track": {
+      "keys": "ctrl+z",
+      "note": "Various Windows|Toggle Zoom Focused Track or Row"
+    },
+    "view.toggle_zoom_to_fit": {
+      "keys": "z",
+      "note": "Various Windows|Toggle Zoom to Fit Selection or All Contents"
+    },
+    "view.track_height_decrease": {
+      "keys": "alt+cmd+up",
+      "note": "Main Window Tracks|Individual Track Zoom Out"
+    },
+    "view.track_height_increase": {
+      "keys": "alt+cmd+down",
+      "note": "Main Window Tracks|Individual Track Zoom In"
+    },
+    "view.track_zoom_reset": {
+      "keys": "alt+cmd+backspace",
+      "note": "Main Window Tracks|Reset Individual Track Zoom",
+      "context": "main_window_tracks"
+    },
+    "view.track_zoom_reset_all": {
+      "keys": "alt+shift+cmd+backspace",
+      "note": "Main Window Tracks|Individual Track Zoom Reset for All Tracks"
+    },
+    "view.zoom_back": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.zoom_in": {
+      "keys": "cmd+right",
+      "note": "Various Windows|Zoom Horizontal In"
+    },
+    "view.zoom_in_vertical": {
+      "keys": "cmd+down",
+      "note": "Various Windows|Zoom Vertical In"
+    },
+    "view.zoom_out": {
+      "keys": "cmd+left",
+      "note": "Various Windows|Zoom Horizontal Out"
+    },
+    "view.zoom_out_project": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.zoom_out_vertical": {
+      "keys": "cmd+up",
+      "note": "Various Windows|Zoom Vertical Out"
+    },
+    "view.zoom_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.zoom_to_clip_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "view.zoom_to_locators": {
+      "keys": "ctrl+shift+z",
+      "note": "Various Windows|Zoom to Fit Locators, Store Navigation Snapshot"
+    },
+    "warp.delete_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "warp.insert_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "warp.move_marker_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "warp.move_marker_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "warp.select_marker_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "warp.select_marker_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.close_dialog": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.close_window": {
+      "keys": "cmd+w",
+      "note": "Global Commands|Close Window"
+    },
+    "window.cycle_next": {
+      "keys": "cmd+backquote",
+      "note": "Global Commands|Cycle Through Windows"
+    },
+    "window.cycle_previous": {
+      "keys": "shift+cmd+backquote",
+      "note": "Global Commands|Cycle Through Windows (counterclockwise)"
+    },
+    "window.cycle_smart_controls_subviews": {
+      "keys": "ctrl+shift+o",
+      "note": "Smart Controls|Cycle Through Subviews",
+      "context": "smart_controls"
+    },
+    "window.cycle_views": {
+      "keys": "tab",
+      "note": "Global Commands|Cycle Through Window Views"
+    },
+    "window.cycle_views_reverse": {
+      "keys": "shift+tab",
+      "note": "Global Commands|Cycle Through Window Views (counterclockwise)"
+    },
+    "window.float_region_inspector": {
+      "keys": "alt+shift+r",
+      "note": "Global Commands|Region Inspector Float"
+    },
+    "window.hide_others": {
+      "keys": "alt+cmd+h",
+      "note": "Global Commands|Hide Others"
+    },
+    "window.minimize": {
+      "keys": "cmd+h",
+      "note": "Global Commands|Hide Logic Pro"
+    },
+    "window.minimize_all": {
+      "keys": "alt+cmd+m",
+      "note": "Global Commands|Minimize All Windows"
+    },
+    "window.minimize_window": {
+      "keys": "cmd+m",
+      "note": "Global Commands|Minimize Window"
+    },
+    "window.open_audio_file_editor": {
+      "keys": "cmd+6",
+      "note": "Global Commands|Open Audio File Editor"
+    },
+    "window.open_automation_settings": {
+      "keys": "alt+a",
+      "note": "Global Commands|Open Automation Settings"
+    },
+    "window.open_controller_assignments": {
+      "keys": "alt+shift+k",
+      "note": "Global Control Surfaces Commands|Open Controller Assignments"
+    },
+    "window.open_environment": {
+      "keys": "cmd+0",
+      "note": "Global Commands|Open Environment"
+    },
+    "window.open_event_list": {
+      "keys": "cmd+7",
+      "note": "Global Commands|Open Event List"
+    },
+    "window.open_key_commands": {
+      "keys": "alt+k",
+      "note": "Global Commands|Open Key Command Assignments"
+    },
+    "window.open_main_window": {
+      "keys": "cmd+1",
+      "note": "Global Commands|Open Main Window"
+    },
+    "window.open_mixer": {
+      "keys": "cmd+2",
+      "note": "Global Commands|Open Mixer"
+    },
+    "window.open_movie": {
+      "keys": "alt+cmd+o",
+      "note": "Global Commands|Open Movie"
+    },
+    "window.open_piano_roll": {
+      "keys": "cmd+4",
+      "note": "Global Commands|Open Piano Roll"
+    },
+    "window.open_project_audio": {
+      "keys": "cmd+8",
+      "note": "Global Commands|Open Project Audio"
+    },
+    "window.open_score_editor": {
+      "keys": "cmd+5",
+      "note": "Global Commands|Open Score Editor"
+    },
+    "window.open_step_sequencer": {
+      "keys": "cmd+3",
+      "note": "Global Commands|Open Step Sequencer"
+    },
+    "window.open_tempo_list": {
+      "keys": "alt+shift+t",
+      "note": "Global Commands|Open Tempo List"
+    },
+    "window.open_transform": {
+      "keys": "cmd+9",
+      "note": "Global Commands|Open Transform"
+    },
+    "window.search_add_plugin": {
+      "keys": "ctrl+cmd+p",
+      "note": "Various Windows|Search and Add Plug-in"
+    },
+    "window.show_big_clock": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_docker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_fx_browser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_grouping_matrix": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_marker_manager": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_navigator": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_performance_meter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_project_bay": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_routing_matrix": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_screensets": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_track_manager": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.show_virtual_keyboard": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.toggle_assistant": {
+      "keys": "alt+cmd+slash",
+      "note": "Global Commands|Show/Hide Assistant"
+    },
+    "window.toggle_audio_file_editor": {
+      "keys": "w",
+      "note": "Global Commands|Show/Hide Audio File Editor"
+    },
+    "window.toggle_colors": {
+      "keys": "alt+c",
+      "note": "Global Commands|Show/Hide Colors"
+    },
+    "window.toggle_editor": {
+      "keys": "e",
+      "note": "Main Window Tracks|Show/Hide Editor"
+    },
+    "window.toggle_event_float": {
+      "keys": "alt+e",
+      "note": "Global Commands|Show/Hide Event Float"
+    },
+    "window.toggle_groups": {
+      "keys": "alt+shift+g",
+      "note": "Global Commands|Show/Hide Groups Window"
+    },
+    "window.toggle_list_editors": {
+      "keys": "d",
+      "note": "Main Window Tracks|Show/Hide List Editors"
+    },
+    "window.toggle_local_inspector": {
+      "keys": "alt+shift+i",
+      "note": "Various Windows|Show/Hide Local Inspector"
+    },
+    "window.toggle_note_pad": {
+      "keys": "ctrl+shift+p",
+      "note": "Main Window Tracks|Show/Hide Note Pad"
+    },
+    "window.toggle_piano_roll": {
+      "keys": "p",
+      "note": "Global Commands|Show/Hide Piano Roll"
+    },
+    "window.toggle_play_surface": {
+      "keys": "cmd+k",
+      "note": "Global Commands|Show/Hide Play Surface"
+    },
+    "window.toggle_plugin_windows": {
+      "keys": "v",
+      "note": "Global Commands|Show/Hide All Plug-in Windows"
+    },
+    "window.toggle_project_files": {
+      "keys": "o",
+      "note": "Main Window Tracks|Show/Hide Project Files"
+    },
+    "window.toggle_score_editor": {
+      "keys": "n",
+      "note": "Global Commands|Show/Hide Score Editor"
+    },
+    "window.toggle_score_sets": {
+      "keys": "ctrl+alt+shift+i",
+      "note": "Global Commands|Show/Hide Score Sets Window"
+    },
+    "window.toggle_second_window": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.toggle_selection_processing": {
+      "keys": "alt+shift+p",
+      "note": "Windows Showing Audio Files|Show/Hide Selection-based Processing"
+    },
+    "window.toggle_smart_controls": {
+      "keys": "y",
+      "note": "Global Commands|Show/Hide Smart Controls"
+    },
+    "window.toggle_staff_style": {
+      "keys": "ctrl+alt+shift+s",
+      "note": "Global Commands|Show/Hide Staff Style Window"
+    },
+    "window.toggle_step_input_keyboard": {
+      "keys": "alt+cmd+k",
+      "note": "Global Commands|Show/Hide Step Input Keyboard"
+    },
+    "window.toggle_toolbar": {
+      "keys": "ctrl+alt+cmd+t",
+      "note": "Main Window Tracks|Show/Hide Toolbar"
+    },
+    "window.toggle_video": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.zoom_window": {
+      "keys": "ctrl+cmd+m",
+      "note": "Global Commands|Zoom Window"
     }
   }
 }

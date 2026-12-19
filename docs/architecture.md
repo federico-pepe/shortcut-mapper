@@ -83,9 +83,9 @@ Non-printing keys (space, enter, tab, backspace, delete, escape, home, arrows, F
 
 ## Data and checks
 
-- `data/actions.json`: the list of action names (404).
-- `data/sources/`: the two source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list). Not used at run time.
-- `data/coverage/{live,reaper}.json`: one decision per source row: the action it maps to, or why it was left out. See [coverage](coverage.md).
+- `data/actions.json`: the list of action names (1062).
+- `data/sources/`: the three source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list, Apple's Logic Pro key-command tables). Not used at run time.
+- `data/coverage/{live,reaper,logic}.json`: one decision per source row: the action it maps to, or why it was left out. See [coverage](coverage.md).
 - `data/presets/<daw>/<platform>.json`: one file per DAW and platform. Compiled into the program, and can be replaced with `--presets DIR`.
 - `schemas/*.schema.json`: JSON Schemas for the action list, presets and user maps. Files are checked on load.
 - `data/export/reaper_actions.json`: Reaper command IDs for the [export](reaper-export.md).

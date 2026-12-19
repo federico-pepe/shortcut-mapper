@@ -65,6 +65,7 @@ def main():
     src_r = {str(r["id"]): r for r in load("data/sources/reaper-7-86-main.json")["rows"]}
     src_l = {r["key"]: r for r in load("data/sources/live-12-mac.json")["rows"]}
     claimed = {}
+    claimed_all = {}  # daw -> {action: deciding row} for Live and Logic
     # Rebuild from the decisions alone, so a changed or removed decision never leaves an old key behind.
     live["actions"], reaper["actions"], table["actions"] = {}, {}, {}
 
@@ -72,6 +73,8 @@ def main():
         if action not in known:
             vocab["actions"].append({"id": action, "label": label, "category": action.split(".")[0]})
             known.add(action)
+            return True
+        return False
 
     def claim(action, daw, key):
         if action in claimed.get(daw, {}):
@@ -97,43 +100,66 @@ def main():
         table["actions"][action] = row["id"]
 
     reaper_names = {str(r["id"]): r["name"] for r in src_r.values()}
-    live_claimed = {}
-    all_live = load("data/coverage/live.json")["decisions"]
-    ordered = [(k, v) for k, v in all_live.items() if not v.get("alias")] + [(k, v) for k, v in all_live.items() if v.get("alias")]
-    for key, d in ordered:
-        if "action" not in d:
-            continue
-        row = src_l[key]
-        ids = [d["action"]] + d.get("also", [])
-        if d.get("alias"):
-            entry = live["actions"].get(d["action"])
-            if not entry or "keys" not in entry:
-                raise SystemExit(f"alias row {key}: {d['action']} has no Live binding yet (decide the main row first)")
-            entry["note"] += f"; same function in another view: {key} ({row['mac_text']})"
-            continue
-        chords = row["chords"]
-        if len(chords) < len(ids) or d.get("use", 0) >= len(chords):
-            raise SystemExit(f"{key}: needs {len(ids)} chords, row has {chords}")
-        for i, action in enumerate(ids):
-            if action in live_claimed:
-                raise SystemExit(f"Live: action {action} is decided by two rows: {live_claimed[action]} and {key}")
-            live_claimed[action] = key
-            chord = chords[i] if len(ids) > 1 else chords[d.get("use", 0)]
-            others = [c for j, c in enumerate(chords) if len(ids) == 1 and j != d.get("use", 0)]
-            note = key + (f"; also {', '.join(others)}" if others else "") + (f"; {d['doubt']}" if d.get("doubt") else "")
-            label = d.get("label") or (row["function"] if i == 0 else f"{row['function']} ({action.split('.')[-1]})")
-            ensure_action(action, label)
-            entry = {"keys": chord, "note": note}
-            if d.get("context"):
-                entry["context"] = d["context"]
-            live["actions"][action] = entry
-            if action not in reaper["actions"]:
-                reaper["actions"][action] = {"unsupported": True, "note": "no equivalent in Reaper"}
-            if "reaper_command" in d and "keys" not in reaper["actions"][action]:
-                cmd = d["reaper_command"]
-                reaper["actions"][action] = {"unsupported": True,
-                    "note": f"no default key in Reaper; command {cmd}: {reaper_names[str(cmd)]}"}
-                table["actions"][action] = cmd
+
+    def apply_rows(daw, decisions_file, rows, preset, others):
+        """One DAW's decided rows -> `preset`. `others` are (preset, 'no equivalent in X') pairs that get an
+        `unsupported` entry for any action this DAW introduces."""
+        claimed_here = claimed_all.setdefault(daw, {})
+        all_rows = load(decisions_file)["decisions"]
+        ordered = [(k, v) for k, v in all_rows.items() if not v.get("alias")] + [(k, v) for k, v in all_rows.items() if v.get("alias")]
+        for key, d in ordered:
+            if "action" not in d:
+                continue
+            row = rows[key]
+            ids = [d["action"]] + d.get("also", [])
+            if d.get("alias"):
+                entry = preset["actions"].get(d["action"])
+                if not entry or "keys" not in entry:
+                    raise SystemExit(f"alias row {key}: {d['action']} has no {daw} binding yet (decide the main row first)")
+                entry["note"] += f"; same function in another view: {key} ({row['mac_text']})"
+                continue
+            chords = row["chords"]
+            if len(chords) < len(ids) or d.get("use", 0) >= len(chords):
+                raise SystemExit(f"{key}: needs {len(ids)} chords, row has {chords}")
+            for i, action in enumerate(ids):
+                if action in claimed_here:
+                    raise SystemExit(f"{daw}: action {action} is decided by two rows: {claimed_here[action]} and {key}")
+                claimed_here[action] = key
+                chord = chords[i] if len(ids) > 1 else chords[d.get("use", 0)]
+                others_txt = [c for j, c in enumerate(chords) if len(ids) == 1 and j != d.get("use", 0)]
+                note = key + (f"; also {', '.join(others_txt)}" if others_txt else "") + (f"; {d['doubt']}" if d.get("doubt") else "")
+                label = d.get("label") or (row["function"] if i == 0 else f"{row['function']} ({action.split('.')[-1]})")
+                is_new = ensure_action(action, label)
+                entry = {"keys": chord, "note": note}
+                if d.get("context"):
+                    entry["context"] = d["context"]
+                preset["actions"][action] = entry
+                for other, why in others:
+                    if is_new and action not in other["actions"]:
+                        other["actions"][action] = {"unsupported": True, "note": why}
+                if "reaper_command" in d and "keys" not in reaper["actions"].get(action, {}):
+                    cmd = d["reaper_command"]
+                    if table["actions"].get(action, cmd) != cmd:
+                        raise SystemExit(f"export table has {action} = {table['actions'][action]}, {daw} row {key} says {cmd}")
+                    reaper["actions"][action] = {"unsupported": True,
+                        "note": f"no default key in Reaper; command {cmd}: {reaper_names[str(cmd)]}"}
+                    table["actions"][action] = cmd
+
+    apply_rows("Live", "data/coverage/live.json", src_l, live, [(reaper, "no equivalent in Reaper")])
+    logic = load("data/presets/logic-pro/macos.json")
+    logic["actions"] = {}
+    logic["version"] = "unverified (Apple Logic Pro User Guide key command tables)"
+    logic["note"] = ("Source: Apple Logic Pro User Guide, key command tables (support.apple.com/en-gb/guide/logicpro). "
+                     "Generated from data/coverage/logic.json. Neither the keys nor app_ids are checked in the real app: Logic is not installed here.")
+    src_g = {r["key"]: r for r in load("data/sources/logic-pro-mac.json")["rows"]}
+    apply_rows("Logic", "data/coverage/logic.json", src_g, logic, [(live, "no equivalent in Live"), (reaper, "no equivalent in Reaper")])
+
+    # An action nobody decides (for example after its rows were excluded) leaves the vocabulary, so no dead IDs stay.
+    used = set(claimed.get("reaper", {})) | set().union(*claimed_all.values()) | set(load("data/coverage/reaper_extra_commands.json")["commands"])
+    vocab["actions"] = [a for a in vocab["actions"] if a["id"] in used]
+    known = {a["id"] for a in vocab["actions"]}
+    for daw_preset in (live, reaper, logic):
+        daw_preset["actions"] = {k: v for k, v in daw_preset["actions"].items() if k in known}
 
     for action, cmd in load("data/coverage/reaper_extra_commands.json")["commands"].items():
         if action not in known:
@@ -144,6 +170,7 @@ def main():
             table["actions"][action] = cmd
 
     for action in sorted(known):
+        logic["actions"].setdefault(action, {"unsupported": True, "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"})
         live["actions"].setdefault(action, {"unsupported": True, "note": "not decided yet"})
         reaper["actions"].setdefault(action, {"unsupported": True, "note": "no equivalent in Reaper"})
 
@@ -152,14 +179,17 @@ def main():
             if entry.get("note") == "not decided yet":
                 entry["note"] = "no keyboard shortcut for this in the Live 12 manual"
 
+    for preset in (reaper, live, logic):
+        preset["actions"] = dict(sorted(preset["actions"].items()))  # stable file order
     save("data/actions.json", vocab)
     save("data/presets/reaper/macos.json", reaper)
     save("data/presets/ableton-live/macos.json", live)
+    save("data/presets/logic-pro/macos.json", logic)
     table["actions"] = dict(sorted(table["actions"].items()))
     save("data/export/reaper_actions.json", table)
     print(f"{len(vocab['actions'])} actions in the vocabulary")
     conflicts = 0
-    for name, preset in (("live", live), ("reaper", reaper)):
+    for name, preset in (("live", live), ("reaper", reaper), ("logic", logic)):
         by_chord = {}
         for action, e in preset["actions"].items():
             if "keys" in e:

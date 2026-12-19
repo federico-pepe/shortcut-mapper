@@ -116,9 +116,9 @@ Read the full guide: [Customizing your shortcuts](docs/customizing.md).
 
 ## How much is covered
 
-The tool knows **404 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac) and every default shortcut in Reaper 7.86. Where both DAWs do the same thing, they share one action name. Where only one DAW has it, the other DAW marks it `unsupported`: you see a notice once and the key does nothing.
+The tool knows **1062 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, and every key command in Apple's Logic Pro key-command tables. Where DAWs do the same thing, they share one action name. Where a DAW has no such function, it marks the action `unsupported`: you see a notice once and the key does nothing.
 
-Many Live keys do different jobs in different views. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet. See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
+Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live and about 220 in Logic). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
 
 ## Supported DAWs
 
@@ -126,7 +126,7 @@ Many Live keys do different jobs in different views. The tool does not know whic
 | --- | --- | --- |
 | Ableton Live | 12 | Every keyboard shortcut in the manual (Mac column). |
 | Reaper | 7.86 | Every default shortcut in the Main section, read from the installed app. Can also be exported as a keymap file. |
-| Logic Pro | 13 docs | Keys from Apple's docs. Not tested in the real app yet. |
+| Logic Pro | 13 docs | Every key command in Apple's key-command tables (numeric-keypad keys and the Step Input Keyboard are left out). Not tested in the real app: there is no Logic install here. |
 
 Some actions have no shortcut in a DAW. When you press such a key, you see a notice once. The key is then ignored.
 

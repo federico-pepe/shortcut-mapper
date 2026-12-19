@@ -39,3 +39,39 @@ fn sources_are_well_formed() {
     assert!(toggle["key"].as_str().unwrap().starts_with("43.1 "));
     assert_eq!(toggle["chords"], serde_json::json!(["tab"]));
 }
+
+#[test]
+fn logic_source_is_well_formed() {
+    let logic = load("logic-pro-mac.json");
+    let rows = logic["rows"].as_array().expect("logic rows");
+    assert!(rows.len() >= 800, "logic rows: {}", rows.len());
+    let mut keys = std::collections::HashSet::new();
+    for r in rows {
+        let key = r["key"].as_str().unwrap();
+        assert!(keys.insert(key.to_string()), "duplicate logic key {key}");
+        let chords = r["chords"].as_array().unwrap();
+        match r["kind"].as_str().unwrap() {
+            "keys" => {
+                assert!(!chords.is_empty(), "{key}: kind keys without chords");
+                for c in chords {
+                    Chord::parse(c.as_str().unwrap()).unwrap_or_else(|e| panic!("{key}: bad chord {c}: {e}"));
+                }
+            }
+            "keypad" => {
+                assert!(chords.is_empty(), "{key}: keypad row with chords");
+                assert!(r["mac_text"].as_str().unwrap().contains('𝍖') || r["mac_text"].as_str().unwrap().contains('⌅'));
+            }
+            _ => assert!(chords.is_empty(), "{key}: non-key row with chords"),
+        }
+    }
+    let chords_of = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}"))["chords"].clone();
+    assert_eq!(chords_of("Global Commands|Play or Stop"), serde_json::json!(["space"]));
+    assert_eq!(chords_of("Global Commands|Record"), serde_json::json!(["r"]));
+    assert_eq!(
+        chords_of("Global Commands|Discard Recording and Return to Last Play Position"),
+        serde_json::json!(["cmd+period"])
+    );
+    assert_eq!(chords_of("Global Commands|Go to Beginning"), serde_json::json!(["enter"]));
+    let stop = rows.iter().find(|r| r["key"] == "Global Commands|Stop").unwrap();
+    assert_eq!(stop["kind"], "keypad");
+}

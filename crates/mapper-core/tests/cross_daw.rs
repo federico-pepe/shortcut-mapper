@@ -8,23 +8,41 @@ use mapper_core::usermap::{Profile, UserMap};
 use std::collections::HashMap;
 
 fn presets() -> (Preset, Preset) {
+    let all = all_presets();
+    (all[0].clone(), all[1].clone())
+}
+
+/// Live, Reaper, Logic Pro (in that order).
+fn all_presets() -> Vec<Preset> {
     let v = ActionVocab::bundled();
-    (
-        Preset::load(include_str!("../../../data/presets/ableton-live/macos.json"), &v).unwrap(),
-        Preset::load(include_str!("../../../data/presets/reaper/macos.json"), &v).unwrap(),
-    )
+    [
+        include_str!("../../../data/presets/ableton-live/macos.json"),
+        include_str!("../../../data/presets/reaper/macos.json"),
+        include_str!("../../../data/presets/logic-pro/macos.json"),
+    ]
+    .iter()
+    .map(|j| Preset::load(j, &v).unwrap())
+    .collect()
+}
+
+fn resolver_for(base: &Preset, target: &Preset) -> Resolver {
+    let v = ActionVocab::bundled();
+    let um = UserMap::load(&format!(r#"{{"name":"x","base":"{}"}}"#, base.daw), &v).unwrap();
+    let profile = Profile::build(&um, base, target.clone(), &v).unwrap_or_else(|e| panic!("{} -> {}: {e}", base.daw, target.daw));
+    Resolver::new(HashMap::from([(target.daw.clone(), profile)]))
 }
 
 fn resolver_live_keys_in_reaper() -> Resolver {
-    let v = ActionVocab::bundled();
-    let (live, reaper) = presets();
-    let um = UserMap::load(r#"{"name":"live-keys","base":"ableton-live"}"#, &v).unwrap();
-    let profile = Profile::build(&um, &live, reaper, &v).unwrap();
-    Resolver::new(HashMap::from([("reaper".to_string(), profile)]))
+    let all = all_presets();
+    resolver_for(&all[0], &all[1])
 }
 
 fn press(r: &mut Resolver, chord: Chord) -> Outcome {
-    let env = Env { daw: Some("reaper".into()), ..Env::default() };
+    press_in(r, "reaper", chord)
+}
+
+fn press_in(r: &mut Resolver, daw: &str, chord: Chord) -> Outcome {
+    let env = Env { daw: Some(daw.into()), ..Env::default() };
     let down = KeyInput { chord: Some(chord), is_down: true, is_repeat: false, synthetic: false };
     let out = r.resolve(&down, &env);
     let up = KeyInput { is_down: false, ..down };
@@ -37,22 +55,32 @@ fn chord(s: &str) -> Chord {
 }
 
 #[test]
-fn every_live_global_key_resolves_in_reaper_to_the_right_thing() {
-    let (live, reaper) = presets();
-    let mut r = resolver_live_keys_in_reaper();
+fn every_global_key_resolves_in_every_other_daw() {
+    let all = all_presets();
     let mut checked = 0;
-    for (action, binding) in &live.actions {
-        let Binding::Keys { chord: key, context: None } = binding else { continue };
-        let expected = match reaper.actions.get(action) {
-            Some(Binding::Keys { chord: native, .. }) if native == key => Outcome::PassThrough,
-            Some(Binding::Keys { chord: native, .. }) => Outcome::Emit(*native),
-            Some(Binding::Fallback(f)) => Outcome::RunFallback(f.clone()),
-            Some(Binding::Unsupported { .. }) | None => Outcome::Unavailable(action.clone()),
-        };
-        assert_eq!(press(&mut r, *key), expected, "{action}: Live key {key} while Reaper is in front");
-        checked += 1;
+    for base in &all {
+        for target in all.iter().filter(|t| t.daw != base.daw) {
+            let mut r = resolver_for(base, target);
+            for (action, binding) in &base.actions {
+                let Binding::Keys { chord: key, context: None } = binding else { continue };
+                let expected = match target.actions.get(action) {
+                    Some(Binding::Keys { chord: native, .. }) if native == key => Outcome::PassThrough,
+                    Some(Binding::Keys { chord: native, .. }) => Outcome::Emit(*native),
+                    Some(Binding::Fallback(f)) => Outcome::RunFallback(f.clone()),
+                    Some(Binding::Unsupported { .. }) | None => Outcome::Unavailable(action.clone()),
+                };
+                assert_eq!(
+                    press_in(&mut r, &target.daw, *key),
+                    expected,
+                    "{action}: {} key {key} while {} is in front",
+                    base.daw,
+                    target.daw
+                );
+                checked += 1;
+            }
+        }
     }
-    assert!(checked > 150, "only {checked} global Live keys were checked");
+    assert!(checked > 1500, "only {checked} global keys were checked");
 }
 
 #[test]
@@ -82,13 +110,38 @@ fn view_scoped_keys_stay_inert_and_the_global_action_wins() {
 }
 
 #[test]
-fn a_reaper_user_can_target_live_and_every_pair_builds() {
-    let v = ActionVocab::bundled();
-    let (live, reaper) = presets();
-    for (base, target) in [(&reaper, &live), (&live, &reaper)] {
-        let um = UserMap::load(&format!(r#"{{"name":"x","base":"{}"}}"#, base.daw), &v).unwrap();
-        Profile::build(&um, base, target.clone(), &v).unwrap_or_else(|e| panic!("{} -> {}: {e}", base.daw, target.daw));
+fn every_ordered_pair_of_daws_builds_a_profile() {
+    let all = all_presets();
+    for base in &all {
+        for target in all.iter().filter(|t| t.daw != base.daw) {
+            resolver_for(base, target);
+        }
     }
+}
+
+#[test]
+fn a_shared_action_sends_logics_own_key() {
+    let all = all_presets();
+    let mut r = resolver_for(&all[1], &all[2]); // Reaper keys, Logic in front
+    // Split: Reaper `s` -> Logic Cmd+T (Apple: "Split Regions/Events at Playhead Position").
+    assert_eq!(press_in(&mut r, "logic-pro", chord("s")), Outcome::Emit(chord("cmd+t")));
+}
+
+#[test]
+fn a_logic_only_key_is_swallowed_in_live_and_reaper() {
+    let all = all_presets();
+    // Logic's "Create Marker" is Option+' ; Live has no such action, so the key is swallowed with a notice.
+    let mut r = resolver_for(&all[2], &all[0]);
+    assert_eq!(
+        press_in(&mut r, "ableton-live", chord("alt+quote")),
+        Outcome::Unavailable(ActionId::new("marker.insert"))
+    );
+    let mut r = resolver_for(&all[2], &all[1]);
+    // "Go to Left Locator" (Control-Shift-Comma) is Logic-only: Reaper has no such action.
+    assert_eq!(
+        press_in(&mut r, "reaper", chord("ctrl+shift+comma")),
+        Outcome::Unavailable(ActionId::new("loop.go_to_start"))
+    );
 }
 
 #[test]
@@ -108,4 +161,25 @@ fn review_fixes_pin_the_right_reaper_commands_and_keys() {
     // `0` is Live's one "deactivate" function: the global key belongs to the item action.
     assert!(matches!(live.actions.get(&ActionId::new("clip.toggle_mute")), Some(Binding::Keys { context: None, .. })));
     assert!(matches!(live.actions.get(&ActionId::new("track.mute")), Some(Binding::Keys { context: Some(_), .. })));
+}
+
+#[test]
+fn review_fixes_logic_keys_hold_the_right_actions() {
+    let logic = &all_presets()[2];
+    let key = |a: &str| match logic.actions.get(&ActionId::new(a)) {
+        Some(Binding::Keys { chord, context }) => Some((chord.to_string(), context.clone())),
+        _ => None,
+    };
+    // Shift+Up/Down extend the track selection (shared with Reaper); the MIDI note pickers are window-scoped.
+    assert_eq!(key("track.extend_to_next"), Some(("shift+down".into(), None)));
+    assert_eq!(key("track.extend_to_previous"), Some(("shift+up".into(), None)));
+    assert!(matches!(key("midi.select_lowest"), Some((_, Some(_)))));
+    assert!(matches!(key("midi.select_highest"), Some((_, Some(_)))));
+    // Same function as Live and Reaper: Bounce = Render/Export, waveform zoom = peaks zoom, track zoom = track height.
+    assert_eq!(key("file.render"), Some(("cmd+b".into(), None)));
+    assert!(key("view.peaks_zoom_in").is_some() && key("view.peaks_zoom_out").is_some());
+    assert!(key("view.track_height_increase").is_some() && key("view.track_height_decrease").is_some());
+    // The Tool Menu letters only work while the Tool menu is open: they must not hold plain global keys.
+    let vocab = ActionVocab::bundled();
+    assert!(vocab.all().all(|d| !d.id.0.starts_with("tool.")), "tool.* actions should be gone");
 }

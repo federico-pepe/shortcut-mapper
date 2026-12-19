@@ -15,6 +15,9 @@ def load(rel):
 def main():
     live = load("data/presets/ableton-live/macos.json")["actions"]
     reaper = load("data/presets/reaper/macos.json")["actions"]
+    logic = load("data/presets/logic-pro/macos.json")["actions"]
+    gd = load("data/coverage/logic.json")["decisions"]
+    grows = {r["key"]: r for r in load("data/sources/logic-pro-mac.json")["rows"]}
     vocab = {a["id"]: a for a in load("data/actions.json")["actions"]}
     ld = load("data/coverage/live.json")["decisions"]
     rd = load("data/coverage/reaper.json")["decisions"]
@@ -28,7 +31,10 @@ def main():
     live_only = [a for a in vocab if has_key(live, a) and not has_key(reaper, a)]
     reaper_only = [a for a in vocab if has_key(reaper, a) and not has_key(live, a)]
     scoped = [(a, e) for a, e in live.items() if e.get("context")]
-    reaper_cmd_only = [a for a in live_only if "command" in reaper.get(a, {}).get("note", "")]
+    all3 = [a for a in vocab if has_key(live, a) and has_key(reaper, a) and has_key(logic, a)]
+    logic_only = [a for a in vocab if has_key(logic, a) and not has_key(live, a) and not has_key(reaper, a)]
+    logic_scoped = [(a, e) for a, e in logic.items() if e.get("context")]
+    logic_keys = sum(1 for e in logic.values() if "keys" in e)
 
     out = []
     w = out.append
@@ -43,10 +49,18 @@ def main():
     w(f"| Reaper actions with a default shortcut | {len(rd)} |")
     w(f"| Reaper actions mapped to an action | {sum(1 for d in rd.values() if 'action' in d)} |")
     w(f"| Reaper actions left out | {sum(1 for d in rd.values() if 'excluded' in d)} |")
-    w(f"| Actions with a key in **both** DAWs | {len(both)} |")
-    w(f"| Actions with a key only in Live | {len(live_only)} |")
-    w(f"| Actions with a key only in Reaper | {len(reaper_only)} |")
+    w(f"| Actions with a key in **both** Live and Reaper | {len(both)} |")
+    w(f"| Actions with a Live key but no Reaper key | {len(live_only)} |")
+    w(f"| Actions with a Reaper key but no Live key | {len(reaper_only)} |")
     w(f"| Live keys that are view-scoped (stored, not used yet) | {len(scoped)} |")
+    w(f"| Logic Pro rows read from Apple's key-command tables | {len(grows)} |")
+    w(f"| Logic rows mapped to an action | {sum(1 for d in gd.values() if 'action' in d)} |")
+    w(f"| Logic rows left out (decided) | {sum(1 for d in gd.values() if 'excluded' in d)} |")
+    w(f"| Logic rows not decided because they have no key or are keypad-only | {sum(1 for r in grows.values() if r['kind'] != 'keys')} |")
+    w(f"| Actions with a Logic key | {logic_keys} |")
+    w(f"| Actions with a key in all three DAWs | {len(all3)} |")
+    w(f"| Actions with a Logic key but no Live or Reaper key | {len(logic_only)} |")
+    w(f"| Logic keys that are view-scoped (stored, not used yet) | {len(logic_scoped)} |")
     w("")
     w("## How rows were matched\n")
     w("1. Same function, same effect: one shared action ID, even if the DAWs use different keys.")
@@ -56,6 +70,7 @@ def main():
     w("5. Reaper has the function but no default key: the Reaper preset says `unsupported` and names the command ID. The Reaper export can still bind your key to it.")
     w("6. When two Live functions use one key, the legacy action or the function first in the manual keeps the global key. The others get a `context` (their view). The tool does not know the current view, so those keys are stored but do nothing.")
     w("7. When a pair is written as \"X/Y\" with two keys (for example \"Halve/Double\"), the manual's key order is used. The manual's function order is not always the same, so a few Live-only direction names could be swapped. This only matters for the label, because Reaper has nothing for those actions.")
+    w("8. Logic Pro rows follow the same rules. When two Logic functions share a key, the legacy 28 keys and the earlier page in Apple's order keep the global key; later pages get a `context` named after their window. Numeric-keypad rows (Apple's \U0001D356 mark and `Enter (⌅)`) and rows with no key are not decided. The Step Input Keyboard page is left out because it is a typing keyboard.")
     w("")
 
     def table(title, daw, decisions, rows, namef):
@@ -68,10 +83,11 @@ def main():
 
     table("Live rows", "live", ld, lrows, lambda r: f"{r['section'].split(' ',1)[0]} {r['function']} ({r['mac_text']})")
     table("Reaper actions", "reaper", rd, rrows, lambda r: f"{r['name']} ({', '.join(r['shortcuts'])})")
+    table("Logic Pro rows", "logic", gd, grows, lambda r: f"{r['page']}: {r['function']} ({r['mac_text']})")
 
     w("## Matches to check (doubts)\n")
     w("| Source row | Action | Note |\n| --- | --- | --- |")
-    for src, ds in (("live", ld), ("reaper", rd)):
+    for src, ds in (("live", ld), ("reaper", rd), ("logic", gd)):
         for k, d in ds.items():
             if d.get("doubt"):
                 w(f"| {k} | `{d['action']}` | {d['doubt']} |")
@@ -93,9 +109,12 @@ def main():
             w(f"- **{cat}**: " + ", ".join(f"`{a}`" for a in sorted(by[cat])))
         w("")
 
-    grouped("Actions that exist only in Live (Reaper has no default key)", live_only)
-    grouped("Actions that exist only in Reaper (Live has no keyboard shortcut)", reaper_only)
-    grouped("Actions with a key in both DAWs", both)
+    w("## View-scoped Logic keys\n")
+    w(f"{len(logic_scoped)} Logic functions share a key with a function on an earlier page, so they are stored with their window but not used yet. The names and windows are in `data/presets/logic-pro/macos.json` (`context`).\n")
+    grouped("Actions with a Live key but no Reaper key", live_only)
+    grouped("Actions with a Reaper key but no Live key", reaper_only)
+    grouped("Actions with a key in both Live and Reaper", both)
+    grouped("Actions with a key in all three DAWs", all3)
 
     with open(f"{ROOT}/docs/coverage.md", "w", encoding="utf8") as f:
         f.write("\n".join(out) + "\n")
