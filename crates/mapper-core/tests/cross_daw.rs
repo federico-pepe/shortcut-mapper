@@ -187,3 +187,17 @@ fn review_fixes_logic_keys_hold_the_right_actions() {
     let vocab = ActionVocab::bundled();
     assert!(vocab.all().all(|d| !d.id.0.starts_with("tool.")), "tool.* actions should be gone");
 }
+
+#[test]
+fn a_pass_key_reaches_the_front_daw() {
+    let presets = all_presets();
+    let um = UserMap::load(
+        r#"{"name":"m","base":"ableton-live","pass_keys":["cmd+m"]}"#,
+        &ActionVocab::bundled(),
+    )
+    .unwrap();
+    let profile = Profile::build(&um, &presets[0], presets[1].clone(), &ActionVocab::bundled()).unwrap();
+    let mut r = Resolver::new(std::collections::HashMap::from([(presets[1].daw.clone(), profile)]));
+    // Without the setting Cmd+M (Live's MIDI map mode) is swallowed in Reaper; with it, Reaper keeps its own Cmd+M.
+    assert_eq!(press_in(&mut r, &presets[1].daw, chord("cmd+m")), Outcome::PassThrough);
+}

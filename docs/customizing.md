@@ -44,7 +44,7 @@ The shortcut the tool **sends** comes from the DAW that is in front. In Reaper t
 - Two actions cannot share one key. The tool stops with an error that names both actions. Live already uses many keys, so check the [coverage report](coverage.md) before you choose one. If your override hits a key Live uses for something else, you get this error and can pick another key.
 - You may **swap** two keys. For example, give `edit.undo` the key that `clip.split` had, and the other way round.
 - If the DAW in front already uses your key for the same action, the key passes straight through.
-- If the DAW in front has no shortcut for an action, you see a notice once and the key is ignored. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they pass through to the DAW unchanged. A setting to choose this per key is not built yet (see the [roadmap](roadmap.md)).
+- If the DAW in front has no shortcut for an action, you see a notice once and the key is ignored. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they pass through to the DAW unchanged. You can change this in your user map: see [Keys the front DAW cannot handle](#keys-the-front-daw-cannot-handle).
 
 ### Check your file
 
@@ -150,3 +150,25 @@ A file there replaces the built-in preset with the same `daw` name. Start by cop
 To add a new DAW, add a preset file that names its `app_ids`. Only actions found in `data/actions.json` are allowed.
 
 **Always check a shortcut in the real DAW or its official manual.** Say where it came from in `note`.
+
+## Keys the front DAW cannot handle
+
+Sometimes you press a key whose action the DAW in front does not have. By default the key is swallowed and you see a notice once. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they always pass through.
+
+Three optional settings in your user map change this:
+
+```json
+{
+  "name": "my-live-style",
+  "base": "ableton-live",
+  "on_unavailable": "swallow",
+  "pass_keys": ["cmd+m"],
+  "swallow_keys": ["tab"]
+}
+```
+
+- `on_unavailable`: `"swallow"` (the default) or `"pass"`. With `"pass"`, every such key reaches the DAW in front.
+- `pass_keys`: keys that always reach the DAW in front, even with `"swallow"`.
+- `swallow_keys`: keys that are always swallowed with the notice, even plain navigation keys.
+
+The order is: `swallow_keys`, then `pass_keys`, then `on_unavailable`, then the navigation rule. A key in both lists is an error. These settings never change a key whose action the DAW does have.

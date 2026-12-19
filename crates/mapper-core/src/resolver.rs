@@ -4,7 +4,7 @@ use crate::actions::ActionId;
 use crate::chord::Chord;
 use crate::key::Key;
 use crate::preset::{Binding, Fallback};
-use crate::usermap::Profile;
+use crate::usermap::{OnUnavailable, Profile};
 use std::collections::HashMap;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -42,6 +42,15 @@ pub struct Resolver {
     profiles: HashMap<String, Profile>,
     /// Physical keys whose key-down we swallowed; value is the native chord to release.
     suppressed: HashMap<Key, Option<Chord>>,
+}
+
+/// For a key whose action the front DAW lacks: should the key reach the DAW instead of being swallowed?
+/// Order: `swallow_keys`, then `pass_keys`, then `on_unavailable`, then plain navigation keys.
+fn passes_when_unavailable(profile: &Profile, chord: &Chord) -> bool {
+    if profile.swallow_keys.contains(chord) {
+        return false;
+    }
+    profile.pass_keys.contains(chord) || profile.on_unavailable == OnUnavailable::Pass || chord.is_plain_navigation()
 }
 
 impl Resolver {
@@ -104,7 +113,7 @@ impl Resolver {
                     Outcome::RunFallback(f.clone())
                 }
             }
-            Some(Binding::Unsupported { .. }) | None if chord.is_plain_navigation() => Outcome::PassThrough,
+            Some(Binding::Unsupported { .. }) | None if passes_when_unavailable(profile, &chord) => Outcome::PassThrough,
             Some(Binding::Unsupported { .. }) | None => {
                 self.suppressed.insert(chord.key, None);
                 Outcome::Unavailable(action.clone())
@@ -155,6 +164,68 @@ mod tests {
         "clip.consolidate":{"unsupported":true}}}"#;
     fn resolver() -> Resolver {
         resolver_with(LIVE, REAPER)
+    }
+    /// Live keys on `cmd+m`, `tab`, `j`, `cmd+z`, `cmd+e`; Reaper has only undo (`cmd+z`) and split (`s`).
+    fn setting_resolver(extra: &str) -> Resolver {
+        let v = ActionVocab::bundled();
+        let live = Preset::load(
+            r#"{"daw":"ableton-live","version":"12","platform":"macos","actions":{
+            "mode.toggle_midi_map":{"keys":"cmd+m"},"view.toggle_session_arrangement":{"keys":"tab"},
+            "clip.consolidate":{"keys":"j"},"edit.undo":{"keys":"cmd+z"},"clip.split":{"keys":"cmd+e"}}}"#,
+            &v,
+        )
+        .unwrap();
+        let reaper = Preset::load(
+            r#"{"daw":"reaper","version":"7","platform":"macos","actions":{
+            "edit.undo":{"keys":"cmd+z"},"clip.split":{"keys":"s"}}}"#,
+            &v,
+        )
+        .unwrap();
+        let um = UserMap::load(&format!(r#"{{"name":"m","base":"ableton-live"{extra}}}"#), &v).unwrap();
+        let profile = Profile::build(&um, &live, reaper, &v).unwrap();
+        Resolver::new(HashMap::from([("reaper".to_string(), profile)]))
+    }
+
+    #[test]
+    fn pass_keys_let_a_swallowed_key_through() {
+        let mut r = setting_resolver(r#","pass_keys":["cmd+m"]"#);
+        assert_eq!(r.resolve(&down("cmd+m"), &env()), Outcome::PassThrough);
+        assert_eq!(r.resolve(&up("cmd+m"), &env()), Outcome::PassThrough);
+        assert_eq!(r.resolve(&down("j"), &env()), Outcome::Unavailable(ActionId::new("clip.consolidate")));
+    }
+
+    #[test]
+    fn on_unavailable_pass_lets_every_unavailable_key_through() {
+        let mut r = setting_resolver(r#","on_unavailable":"pass""#);
+        for k in ["cmd+m", "j"] {
+            assert_eq!(r.resolve(&down(k), &env()), Outcome::PassThrough, "{k} down");
+            assert_eq!(r.resolve(&up(k), &env()), Outcome::PassThrough, "{k} up");
+        }
+    }
+
+    #[test]
+    fn swallow_keys_beat_the_plain_navigation_rule() {
+        let mut r = setting_resolver(r#","swallow_keys":["tab"]"#);
+        assert_eq!(
+            r.resolve(&down("tab"), &env()),
+            Outcome::Unavailable(ActionId::new("view.toggle_session_arrangement"))
+        );
+        assert_eq!(r.resolve(&up("tab"), &env()), Outcome::Suppress);
+    }
+
+    #[test]
+    fn swallow_keys_beat_on_unavailable_pass() {
+        let mut r = setting_resolver(r#","on_unavailable":"pass","swallow_keys":["cmd+m"]"#);
+        assert_eq!(r.resolve(&down("cmd+m"), &env()), Outcome::Unavailable(ActionId::new("mode.toggle_midi_map")));
+        assert_eq!(r.resolve(&down("j"), &env()), Outcome::PassThrough);
+    }
+
+    #[test]
+    fn the_lists_do_not_touch_an_available_action() {
+        let mut r = setting_resolver(r#","pass_keys":["cmd+z","cmd+e"]"#);
+        // Undo is the same key in both DAWs: left alone as before. Split still becomes Reaper's `s`.
+        assert_eq!(r.resolve(&down("cmd+z"), &env()), Outcome::PassThrough);
+        assert_eq!(r.resolve(&down("cmd+e"), &env()), Outcome::Emit(chord("s")));
     }
 
     #[test]
