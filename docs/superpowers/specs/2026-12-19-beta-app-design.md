@@ -1,6 +1,6 @@
 # Beta app (design)
 
-Status: draft for the user's approval, 2026-12-19. Decisions marked **(user)** were made by the user in conversation. Everything marked **(my call)** is a proposal.
+Status: user answered the open questions on 2026-12-19; plan next. Decisions marked **(user)** were made by the user in conversation. Everything marked **(my call)** is a proposal.
 
 ## Why
 
@@ -110,10 +110,15 @@ How the window is built:
 - **Platform floor.** macOS 12 (Monterey) or later, a universal (arm64 and x86_64) build from a macOS runner.
 - **CLI and tray.** The tray app is the front end for testers. `mapper-cli` stays for development and for the Reaper keymap export. Config loading and live reload live in the shared `mapper-cli` library so neither duplicates the other. The pause file behaves as it does today (the tray ignores it).
 
-## Open questions for the user
+## Decisions from the user
 
-1. **Where can testers download and report?** The repository is private, so testers without access cannot open Releases or Issues. Options: make the repository public, or create a small public repository only for releases and issues.
-2. **Bundle id and name.** The bundle id is the permission identity: changing it later resets every tester's grants. Proposal: name "Shortcut Mapper", id `io.github.federico-pepe.shortcut-mapper`.
+1. **The repository is public** (done on 2026-12-19, after a scan found no secrets, emails or work details). Releases and Issues live in this repository. **(user)**
+2. **The app is called "DAW Shortcut Mapper".** **(user)** Bundle id (my derivation, now fixed): `io.github.federico-pepe.daw-shortcut-mapper`. It must not change after the first beta, because it is the permission identity.
+
+## Follow-ups from going public
+
+- There is no `LICENSE` file yet. Without one, the code is public but all rights are reserved. Choosing a license is the user's decision.
+- The shortcut tables in `data/sources/` come from the Live manual, Reaper's action list and Apple's Logic guide. Each preset note names its source. Check how the owners want these used before the first public announcement.
 
 ## Left to the builder
 

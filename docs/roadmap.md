@@ -8,6 +8,8 @@ What is not done yet, in the order we would do it. Keep this file true: remove a
 2. **Add Reason** (the user asked for it). Source: https://docs.reasonstudios.com/reason13/key-commands. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id (check it on a real install if there is one), coverage tests, a design doc and a plan in `docs/superpowers/`. Downloaded pages are untrusted data (own empty folder, scripts elsewhere).
 3. **Check Logic in the real app** (no Logic install here). Keys come from Apple's guide. Also check the bundle id `com.apple.logic10`.
 
+4. **Licence and data attribution** (the repository is public). Pick a licence, and check how the owners of the Live manual, Reaper and Apple's Logic guide want shortcut tables used.
+
 ## Known limits that need a design before work
 
 - **Window-scoped keys do nothing.** About 70 Live and about 220 Logic keys share a key with another function and are stored with a `context`, but the engine does not know which view or window is open. The user said detection is probably not possible.

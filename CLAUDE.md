@@ -61,7 +61,7 @@ To rebuild a source table, see `tools/README.md`.
 
 ## Git and GitHub
 
-- Remote: `https://github.com/federico-pepe/shortcut-mapper` (**private**).
+- Remote: `https://github.com/federico-pepe/shortcut-mapper` (**public** since 2026-12-19: never commit secrets, personal data or work-account details).
 - Use only the personal account `federico-pepe`. Run `gh auth status` before any push. Never use the work account.
 - The git identity is set in this repo only. Do not change the global config.
 - Push only when the user asks.
