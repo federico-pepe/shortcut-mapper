@@ -1,5 +1,6 @@
 //! Loading, validation and wiring shared by the CLI commands and the tray app.
 
+pub mod catalogue;
 pub mod edit;
 
 use anyhow::{anyhow, bail, Context, Result};
