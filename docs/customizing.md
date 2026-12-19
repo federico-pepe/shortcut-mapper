@@ -163,6 +163,12 @@ The **Keys** drop-down at the top picks whose keys you press: Ableton Live, Reap
 
 The editor applies every change at once. You do not need to restart the app.
 
+## Your own Reaper keys
+
+Reaper has about 18 functions that Live and Logic put on a key but that have no key in Reaper's default keymap (for example "Toggle metronome"). If you bound a key to such a function in Reaper yourself, the app reads it from `~/Library/Application Support/REAPER/reaper-kb.ini` and sends that key. The editor shows it as "(your own key in Reaper)". The file is only read on your Mac; nothing from it is logged or sent anywhere.
+
+Only gaps are filled: a key you moved away from one of Reaper's own defaults is not used (Reaper's default key is still what the app sends), and scripts, custom actions and mouse or MIDI bindings are ignored. The app notices a changed file within a few seconds. To use another file, set `SHORTCUT_MAPPER_REAPER_KB` to its path.
+
 ## Keys the front DAW cannot handle
 
 Sometimes you press a key whose action the DAW in front does not have. By default the key is swallowed and you see a notice once. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they always pass through.

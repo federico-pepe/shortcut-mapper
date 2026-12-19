@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 229 passed, 1 ignored
+cargo test --workspace          # all tests; expect 242 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -101,6 +101,7 @@ The plan for what comes next, including the beta app and Reason, is in `docs/roa
 - The app is not signed or notarized (no Apple Developer account). macOS may ask testers to grant the two permissions again after an update; see `docs/beta-spike.md`.
 - No autorelease pool in the event callback.
 - A crash in the callback, or quitting the tray at the wrong time, can leave a sent key stuck down.
+- Only keys you bound in Reaper to functions with no default key are read from `reaper-kb.ini` (`docs/customizing.md`); keys you moved over a default are not.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.

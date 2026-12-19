@@ -43,6 +43,12 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] **Send feedback** and **Check for updates** open the right GitHub pages.
 - [ ] **Paused** stops the remapping, and **Enabled** turns it back on.
 
+## Your own Reaper keys
+
+- [ ] In Reaper, bind a key to a function that has no default key (for example "Options: Toggle metronome"). Within a few seconds the editor shows that function with "(your own key in Reaper)" when you choose Show Reaper.
+- [ ] With Live's keys, pressing Live's key for that function in Reaper now does it. Before, the key did nothing and a note appeared.
+- [ ] A key you moved from one of Reaper's own defaults is NOT used (the editor keeps Reaper's default).
+
 ## Permissions
 
 - [ ] Turn one permission off in System Settings while the app runs. The app tells you and does not crash.

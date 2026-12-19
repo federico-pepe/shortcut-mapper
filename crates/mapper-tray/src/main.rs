@@ -306,6 +306,8 @@ mod mac {
         {
             let mut c = core.lock().expect("app core lock");
             c.macos_version = macos_version();
+            // The tester's own Reaper keys fill gaps in what Reaper receives; the file is watched below.
+            c.set_local_keys_path(mapper_cli::reaper_keymap_path());
             c.layout = layout.snapshot().describe();
             // Option and Shift keys are recorded by position, then named by the layout, as the engine does.
             let lookup_layout = layout.clone();
@@ -313,6 +315,16 @@ mod mac {
                 let keycode = mapper_macos::keymap::ansi_keycode_for_code(code)?;
                 lookup_layout.snapshot().key_for_keycode(keycode)
             }));
+        }
+        {
+            // Notice a changed Reaper keymap within a few seconds (one `stat` when nothing changed).
+            let core = core.clone();
+            std::thread::spawn(move || loop {
+                std::thread::sleep(std::time::Duration::from_secs(5));
+                if let Ok(mut c) = core.lock() {
+                    c.refresh_local_keys();
+                }
+            });
         }
         let mut ui: Option<Ui> = None;
         let mut engine_running = false;

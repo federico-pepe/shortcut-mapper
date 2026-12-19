@@ -116,7 +116,7 @@ async function finishSetup(force) {
 
 // ---------- editor ----------
 function nativeText(n) {
-  if (n.kind === "key") return `${dawName(daw)}: ${n.key}`;
+  if (n.kind === "key") return `${dawName(daw)}: ${n.key}${n.local ? " (your own key in " + dawName(daw) + ")" : ""}`;
   if (n.kind === "menu") return `${dawName(daw)}: menu ${n.path.join(" › ")}`;
   return `not available in ${dawName(daw)}`;
 }
