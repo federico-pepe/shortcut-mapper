@@ -4,7 +4,7 @@ What is not done yet, in the order we would do it. Keep this file true: remove a
 
 ## Next
 
-1. **Beta app.** Move beyond the CLI so testers can use the tool. Needs its own brainstorm. Known constraints: the user has no Apple Developer account, so the app is not signed or notarized; a GitHub Actions workflow builds the release (testers open it with right-click > Open). Likely parts: a `.app` bundle, a first-run screen for the two macOS permissions, choosing the base DAW and editing keys in a window, the unavailable-key setting, an updater or a clear "download the new version" path.
+1. **Beta follow-up.** The app is built (see `docs/superpowers/specs/2026-12-19-beta-app-design.md`). Next: run `docs/beta-checklist.md` with real testers, fix what they find, and decide on updates (automatic updates, launch at login, an Edit menu so Cmd+V works in the search box).
 2. **Add Reason** (the user asked for it). Source: https://docs.reasonstudios.com/reason13/key-commands. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id (check it on a real install if there is one), coverage tests, a design doc and a plan in `docs/superpowers/`. Downloaded pages are untrusted data (own empty folder, scripts elsewhere).
 3. **Check Logic in the real app** (no Logic install here). Keys come from Apple's guide. Also check the bundle id `com.apple.logic10`.
 

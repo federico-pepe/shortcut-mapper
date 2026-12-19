@@ -27,8 +27,8 @@ Use `--usermap FILE` to load a map from somewhere else. Set `SHORTCUT_MAPPER_HOM
 | Field | Needed | Meaning |
 | --- | --- | --- |
 | `name` | yes | A label for your map. |
-| `base` | yes | The DAW whose default keys you start from: `ableton-live`, `logic-pro` or `reaper`. |
-| `overrides` | no | Actions you want on a different key. |
+| `base` | yes | The DAW whose default keys you start from: `ableton-live`, `logic-pro` or `reaper`. Use `none` to start with no keys at all. |
+| `overrides` | no | Actions you want on a different key. A value of `null` means the action has no key. |
 | `note` | no | Text for you. The tool ignores it. |
 
 JSON has no comments, so use `note` instead.
@@ -150,6 +150,14 @@ A file there replaces the built-in preset with the same `daw` name. Start by cop
 To add a new DAW, add a preset file that names its `app_ids`. Only actions found in `data/actions.json` are allowed.
 
 **Always check a shortcut in the real DAW or its official manual.** Say where it came from in `note`.
+
+## The shortcut editor (the app)
+
+The menu bar app has a window, **Edit shortcuts…**, that writes this file for you. It lists every action (the common ones first, with a search box), shows your key, and has **Change**, **Reset** and **Remove** buttons. **Change** listens for the next key you press. If the key is used by another action, the editor says which one and offers to take it from there.
+
+What the buttons write: **Change** adds an entry to `overrides`; **Reset** deletes the entry; **Remove** writes `null`. The first setup writes `base` (your DAW, another DAW, or `none`). The editor never changes the built-in presets.
+
+The editor applies every change at once. You do not need to restart the app.
 
 ## Keys the front DAW cannot handle
 

@@ -6,7 +6,21 @@ Every DAW has its own shortcuts. If you know Ableton Live well, switching to Log
 
 Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
 
-> **Status: prototype.** It works on macOS with Ableton Live, Logic Pro and Reaper. Windows and Linux are planned but not built yet. This is a private project for now.
+> **Status: beta.** It works on macOS with Ableton Live, Logic Pro and Reaper. Windows and Linux are planned but not built yet.
+
+## For testers: the app
+
+**DAW Shortcut Mapper** is a menu bar app. You do not need Rust or a terminal.
+
+1. Download the latest `.zip` from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases), open it and move the app to Applications.
+2. Right-click the app and choose **Open**. (It is not signed by Apple, so macOS asks once. If there is no Open button, run `xattr -dr com.apple.quarantine "/Applications/DAW Shortcut Mapper.app"` in Terminal.)
+3. Follow the setup: allow **Accessibility** and **Input Monitoring**, pick your main DAW, pick the keys you want.
+4. Use **Edit shortcuts…** in the menu bar to change any key. It lists every action, with the common ones first, and there is a search box.
+5. Something wrong? Use **Send feedback** in the menu and paste what **Copy diagnostic info** gives you.
+
+After you install a new version, macOS may ask for the two permissions again. The setup window explains how. The full list of things to try is in [docs/beta-checklist.md](docs/beta-checklist.md).
+
+The rest of this page is for people who build or change the tool.
 
 ## How it works
 
