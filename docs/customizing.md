@@ -44,7 +44,7 @@ The shortcut the tool **sends** comes from the DAW that is in front. In Reaper t
 - Two actions cannot share one key. The tool stops with an error that names both actions. Live already uses many keys, so check the [coverage report](coverage.md) before you choose one. If your override hits a key Live uses for something else, you get this error and can pick another key.
 - You may **swap** two keys. For example, give `edit.undo` the key that `clip.split` had, and the other way round.
 - If the DAW in front already uses your key for the same action, the key passes straight through.
-- If the DAW in front has no shortcut for an action, you see a notice once and the key is ignored.
+- If the DAW in front has no shortcut for an action, you see a notice once and the key is ignored. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they pass through to the DAW unchanged. A setting to choose this per key is not built yet (see the [roadmap](roadmap.md)).
 
 ### Check your file
 

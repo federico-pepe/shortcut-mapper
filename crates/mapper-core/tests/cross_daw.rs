@@ -67,6 +67,8 @@ fn every_global_key_resolves_in_every_other_daw() {
                     Some(Binding::Keys { chord: native, .. }) if native == key => Outcome::PassThrough,
                     Some(Binding::Keys { chord: native, .. }) => Outcome::Emit(*native),
                     Some(Binding::Fallback(f)) => Outcome::RunFallback(f.clone()),
+                    // Plain navigation keys (Tab, arrows, Enter, Esc, ...) are left alone, never swallowed.
+                    Some(Binding::Unsupported { .. }) | None if key.is_plain_navigation() => Outcome::PassThrough,
                     Some(Binding::Unsupported { .. }) | None => Outcome::Unavailable(action.clone()),
                 };
                 assert_eq!(
@@ -93,8 +95,10 @@ fn a_shared_action_sends_reapers_own_key() {
 #[test]
 fn a_live_only_key_is_swallowed_with_a_notice_not_sent_on() {
     let mut r = resolver_live_keys_in_reaper();
-    // Tab toggles Session/Arrangement View in Live; Reaper has nothing for it (its own Tab is a different action).
-    assert_eq!(press(&mut r, chord("tab")), Outcome::Unavailable(ActionId::new("view.toggle_session_arrangement")));
+    // Cmd+M is Live's MIDI map mode; Reaper has nothing for it, and its own Cmd+M (mixer) must not fire.
+    assert_eq!(press(&mut r, chord("cmd+m")), Outcome::Unavailable(ActionId::new("mode.toggle_midi_map")));
+    // Tab is Live's Session/Arrangement toggle, but a plain navigation key stays Reaper's.
+    assert_eq!(press(&mut r, chord("tab")), Outcome::PassThrough);
 }
 
 #[test]
@@ -106,7 +110,7 @@ fn view_scoped_keys_stay_inert_and_the_global_action_wins() {
         Some(Binding::Keys { context: Some(c), .. }) if c == "session"
     ));
     let mut r = resolver_live_keys_in_reaper();
-    assert_eq!(press(&mut r, chord("enter")), Outcome::Unavailable(ActionId::new("browser.load_selected_device")));
+    assert_eq!(press(&mut r, chord("enter")), Outcome::PassThrough);
 }
 
 #[test]

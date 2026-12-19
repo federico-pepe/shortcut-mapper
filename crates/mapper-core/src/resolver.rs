@@ -104,6 +104,7 @@ impl Resolver {
                     Outcome::RunFallback(f.clone())
                 }
             }
+            Some(Binding::Unsupported { .. }) | None if chord.is_plain_navigation() => Outcome::PassThrough,
             Some(Binding::Unsupported { .. }) | None => {
                 self.suppressed.insert(chord.key, None);
                 Outcome::Unavailable(action.clone())
@@ -222,6 +223,26 @@ mod tests {
         assert_eq!(r.resolve(&down("cmd+j"), &env()), Outcome::Unavailable(ActionId::new("clip.consolidate")));
         // Its key-up is swallowed silently so no stray key-up reaches the app.
         assert_eq!(r.resolve(&up("cmd+j"), &env()), Outcome::Suppress);
+    }
+
+    #[test]
+    fn plain_navigation_keys_pass_through_when_the_action_is_unavailable() {
+        // Live-only actions on Tab, Esc, Enter and the arrows must not take those keys away from the front DAW.
+        let live = r#"{"daw":"ableton-live","version":"12","platform":"macos","actions":{
+            "view.toggle_session_arrangement":{"keys":"tab"},"window.close_dialog":{"keys":"escape"},
+            "session.launch_clip":{"keys":"enter"},"value.increment":{"keys":"up"},"loop.nudge_left":{"keys":"left"},
+            "session.scenes_page_down":{"keys":"pagedown"},"mode.toggle_midi_map":{"keys":"cmd+m"},
+            "midi.velocity_up":{"keys":"shift+up"},"clip.consolidate":{"keys":"j"}}}"#;
+        let reaper = r#"{"daw":"reaper","version":"7","platform":"macos","actions":{}}"#;
+        let mut r = resolver_with(live, reaper);
+        for key in ["tab", "escape", "enter", "up", "left", "pagedown"] {
+            assert_eq!(r.resolve(&down(key), &env()), Outcome::PassThrough, "{key} down");
+            assert_eq!(r.resolve(&up(key), &env()), Outcome::PassThrough, "{key} up");
+        }
+        // Anything else, including a modified navigation key, is still swallowed with a notice.
+        assert_eq!(r.resolve(&down("cmd+m"), &env()), Outcome::Unavailable(ActionId::new("mode.toggle_midi_map")));
+        assert_eq!(r.resolve(&down("shift+up"), &env()), Outcome::Unavailable(ActionId::new("midi.velocity_up")));
+        assert_eq!(r.resolve(&down("j"), &env()), Outcome::Unavailable(ActionId::new("clip.consolidate")));
     }
 
     #[test]
