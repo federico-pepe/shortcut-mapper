@@ -61,6 +61,11 @@ impl Resolver {
             || profile.user_keys.contains_key(&(*chord, None))
     }
 
+    /// Swap in new profiles (the user edited their map). Keys that are held down keep their release.
+    pub fn replace_profiles(&mut self, profiles: HashMap<String, Profile>) {
+        self.profiles = profiles;
+    }
+
     pub fn new(profiles: HashMap<String, Profile>) -> Resolver {
         Resolver { profiles, suppressed: HashMap::new() }
     }
@@ -184,6 +189,17 @@ mod tests {
         let um = UserMap::load(&format!(r#"{{"name":"m","base":"ableton-live"{extra}}}"#), &v).unwrap();
         let profile = Profile::build(&um, &live, reaper, &v).unwrap();
         Resolver::new(HashMap::from([("reaper".to_string(), profile)]))
+    }
+
+    #[test]
+    fn held_key_still_releases_after_replace_profiles() {
+        let mut r = resolver(); // user key cmd+d = split, Reaper's native key is `s`
+        assert_eq!(r.resolve(&down("cmd+d"), &env()), Outcome::Emit(chord("s")));
+        // The user edits their map while the key is held: the new map has nothing for Reaper.
+        r.replace_profiles(HashMap::new());
+        assert_eq!(r.resolve(&up("cmd+d"), &env()), Outcome::Emit(chord("s")), "the native key must be released");
+        // And the new (empty) set of profiles is in force for the next press.
+        assert_eq!(r.resolve(&down("cmd+d"), &env()), Outcome::PassThrough);
     }
 
     #[test]
