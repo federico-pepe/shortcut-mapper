@@ -5,7 +5,7 @@ use crate::catalogue;
 use crate::edit::{apply_edit, edit_file, save_atomic, Edit, EditError};
 use crate::setup::{diagnostics, initial_usermap, setup_needed, DiagInfo, KeyStart};
 use crate::webkey::{chord_from_web, WebKey};
-use crate::{build_profiles, load_presets};
+use crate::{build_profiles, load_presets, read_local_keys, LocalKeys};
 use mapper_core::actions::{ActionId, ActionVocab};
 use mapper_core::key::Key;
 use mapper_core::preset::Preset;
@@ -19,6 +19,11 @@ use std::sync::{Arc, Mutex};
 pub const FEEDBACK_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/issues/new";
 pub const RELEASES_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/releases";
 
+fn file_stamp(path: &std::path::Path) -> Option<(std::time::SystemTime, u64)> {
+    let m = std::fs::metadata(path).ok()?;
+    Some((m.modified().ok()?, m.len()))
+}
+
 pub struct AppCore {
     config_dir: PathBuf,
     reload: Sender<HashMap<String, Profile>>,
@@ -27,6 +32,10 @@ pub struct AppCore {
     version: String,
     presets: Vec<Preset>,
     vocab: ActionVocab,
+    /// The tester's own keys in other DAWs, and the file they come from (size and time when last read).
+    local: LocalKeys,
+    local_path: Option<PathBuf>,
+    local_stamp: Option<(std::time::SystemTime, u64)>,
     /// Why the key listener is not running, if it stopped (the page shows it with a way out).
     engine_error: Option<String>,
     /// Which key sits at the position a browser key `code` names, on the tester's layout.
@@ -56,11 +65,41 @@ impl AppCore {
             version,
             presets,
             vocab,
+            local: LocalKeys::new(),
+            local_path: None,
+            local_stamp: None,
             engine_error: None,
             key_lookup: Box::new(Key::from_code),
             macos_version: String::new(),
             layout: String::new(),
             last_daw: Arc::new(Mutex::new(None)),
+        }
+    }
+
+    /// Where the tester's own Reaper keymap is (none: do not look). Reads it now; the engine is told by
+    /// the next `refresh_local_keys` or reload.
+    pub fn set_local_keys_path(&mut self, path: Option<PathBuf>) {
+        self.local_path = path;
+        self.local_stamp = self.local_path.as_deref().and_then(file_stamp);
+        self.local = read_local_keys(self.local_path.as_deref());
+    }
+
+    /// Re-read the keymap if the file changed. Returns true when the keys changed and the engine was sent
+    /// new profiles. Cheap when nothing changed (one `stat`).
+    pub fn refresh_local_keys(&mut self) -> bool {
+        let stamp = self.local_path.as_deref().and_then(file_stamp);
+        if stamp == self.local_stamp {
+            return false;
+        }
+        self.local_stamp = stamp;
+        let fresh = read_local_keys(self.local_path.as_deref());
+        if fresh == self.local {
+            return false;
+        }
+        self.local = fresh;
+        match self.read_usermap() {
+            Ok(json) => self.reload_engine(&json).is_ok(),
+            Err(_) => false, // no user map yet: the first setup builds the profiles with these keys
         }
     }
 
@@ -99,7 +138,7 @@ impl AppCore {
 
     /// Build the profiles for the saved user map and hand them to the engine.
     fn reload_engine(&self, usermap_json: &str) -> Result<(), String> {
-        let (_, profiles) = build_profiles(usermap_json, &self.presets, &self.vocab).map_err(|e| format!("{e:#}"))?;
+        let (_, profiles) = build_profiles(usermap_json, &self.presets, &self.vocab, &self.local).map_err(|e| format!("{e:#}"))?;
         // The engine may not be running yet (first setup); that is fine.
         let _ = self.reload.send(profiles);
         Ok(())
@@ -168,7 +207,7 @@ impl AppCore {
                     .or_else(|| self.main_daw())
                     .or_else(|| self.daw_ids().into_iter().next())
                     .ok_or_else(|| fail("no DAW presets".into()))?;
-                let rows = catalogue::rows(&json, &self.presets, &self.vocab, &daw).map_err(fail)?;
+                let rows = catalogue::rows(&json, &self.presets, &self.vocab, &daw, &self.local).map_err(fail)?;
                 let query = req["query"].as_str().unwrap_or("");
                 let mut found = catalogue::search(&rows, query);
                 if req["hide_unavailable"].as_bool().unwrap_or(false) {
@@ -377,6 +416,56 @@ mod tests {
         let r = call(&mut f, json!({"cmd":"edit","edit":{"type":"set_key","action":"clip.split","chord":"cmd+z","replace":true}}));
         assert_eq!(r["ok"], true, "{r}");
         assert!(f.rx.try_recv().is_ok());
+    }
+
+    fn kb_file(f: &Fixture, text: &str) -> PathBuf {
+        let p = f.dir.join("reaper-kb.ini");
+        std::fs::write(&p, text).unwrap();
+        p
+    }
+
+    #[test]
+    fn refresh_local_keys_reloads_only_when_the_file_changed() {
+        let mut f = fixture("local", (true, true));
+        setup(&mut f);
+        let p = kb_file(&f, "KEY 0 79 40364 0\n");
+        f.core.set_local_keys_path(Some(p.clone()));
+        while f.rx.try_recv().is_ok() {}
+        assert!(!f.core.refresh_local_keys(), "nothing changed since the path was set");
+        assert!(f.rx.try_recv().is_err());
+        std::fs::write(&p, "KEY 0 79 40364 0\nKEY 8 85 40316 0\n").unwrap();
+        assert!(f.core.refresh_local_keys(), "the file changed");
+        assert!(f.rx.try_recv().is_ok(), "new profiles reached the engine");
+        assert!(!f.core.refresh_local_keys(), "and only once");
+        // A touched file with the same keys changes nothing for the engine.
+        std::fs::write(&p, "KEY 0 79 40364 0\nKEY 8 85 40316 0\n# same keys, longer\n").unwrap();
+        assert!(!f.core.refresh_local_keys());
+        assert!(f.rx.try_recv().is_err());
+    }
+
+    #[test]
+    fn catalogue_marks_local_keys() {
+        let mut f = fixture("local-cat", (true, true));
+        setup(&mut f);
+        let before = call(&mut f, json!({"cmd":"catalogue","daw":"reaper","query":"metronome"}));
+        assert_eq!(before["rows"][0]["native"]["kind"], "unavailable");
+        let p = kb_file(&f, "KEY 0 79 40364 0\n");
+        f.core.set_local_keys_path(Some(p));
+        let after = call(&mut f, json!({"cmd":"catalogue","daw":"reaper","query":"metronome"}));
+        assert_eq!(after["rows"][0]["native"]["key"], "o");
+        assert_eq!(after["rows"][0]["native"]["local"], true);
+    }
+
+    #[test]
+    fn a_missing_or_broken_local_file_is_fine() {
+        let mut f = fixture("local-bad", (true, true));
+        setup(&mut f);
+        f.core.set_local_keys_path(Some(f.dir.join("does-not-exist.ini")));
+        assert!(!f.core.refresh_local_keys());
+        let p = kb_file(&f, "\u{0}\u{1}not a keymap at all\nKEY nonsense\n");
+        f.core.set_local_keys_path(Some(p));
+        assert!(!f.core.refresh_local_keys());
+        assert_eq!(call(&mut f, json!({"cmd":"catalogue","daw":"reaper"}))["ok"], true);
     }
 
     #[test]

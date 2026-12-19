@@ -2,6 +2,8 @@
 
 use mapper_core::actions::{ActionId, ActionVocab};
 use mapper_core::preset::{Binding, Fallback, Preset, NONE_BASE};
+use crate::LocalKeys;
+use mapper_core::reaper_keymap::overlay_gaps;
 use mapper_core::usermap::UserMap;
 
 const COMMON: &str = include_str!("../../../data/common_actions.json");
@@ -10,7 +12,8 @@ const COMMON: &str = include_str!("../../../data/common_actions.json");
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Native {
-    Key { key: String },
+    /// `local`: the tester's own key in that DAW (not the DAW's default).
+    Key { key: String, local: bool },
     Menu { path: Vec<String> },
     Unavailable,
 }
@@ -60,6 +63,7 @@ pub fn rows(
     presets: &[Preset],
     vocab: &ActionVocab,
     target_daw: &str,
+    local: &LocalKeys,
 ) -> Result<Vec<Row>, String> {
     let um = UserMap::load(usermap_json, vocab).map_err(|e| e.to_string())?;
     let base = if um.base == NONE_BASE {
@@ -75,6 +79,10 @@ pub fn rows(
         .iter()
         .find(|p| p.daw == target_daw)
         .ok_or_else(|| format!("`{target_daw}` is not a known DAW"))?;
+    let (target, filled) = match local.get(target_daw) {
+        Some(keys) => overlay_gaps(target, keys),
+        None => (target.clone(), Default::default()),
+    };
     let common = common_ids();
 
     let mut rows: Vec<Row> = vocab
@@ -94,7 +102,7 @@ pub fn rows(
                 }
             };
             let native = match target.actions.get(id) {
-                Some(Binding::Keys { chord, .. }) => Native::Key { key: chord.to_string() },
+                Some(Binding::Keys { chord, .. }) => Native::Key { key: chord.to_string(), local: filled.contains(id) },
                 Some(Binding::Fallback(Fallback::Menu { path })) => Native::Menu { path: path.clone() },
                 Some(Binding::Unsupported { .. }) | None => Native::Unavailable,
             };
@@ -152,7 +160,21 @@ mod tests {
     }
     const LIVE_MAP: &str = r#"{"name":"m","base":"ableton-live"}"#;
     fn rows_for(json: &str, daw: &str) -> Vec<Row> {
-        rows(json, &presets(), &vocab(), daw).unwrap()
+        rows(json, &presets(), &vocab(), daw, &LocalKeys::new()).unwrap()
+    }
+
+    #[test]
+    fn a_local_key_shows_as_the_native_key_and_is_marked() {
+        let id = mapper_core::actions::ActionId::new("transport.metronome_toggle");
+        let mut keys = std::collections::BTreeMap::new();
+        keys.insert(id, mapper_core::chord::Chord::parse("o").unwrap());
+        let local: LocalKeys = std::collections::HashMap::from([("reaper".to_string(), keys)]);
+        let rs = rows(LIVE_MAP, &presets(), &vocab(), "reaper", &local).unwrap();
+        assert_eq!(find(&rs, "transport.metronome_toggle").native, Native::Key { key: "o".into(), local: true });
+        assert_eq!(find(&rs, "clip.split").native, Native::Key { key: "s".into(), local: false });
+        let live = rows(LIVE_MAP, &presets(), &vocab(), "ableton-live", &local).unwrap();
+        assert_eq!(find(&live, "transport.metronome_toggle").native, Native::Key { key: "o".into(), local: false });
+        assert_eq!(find(&rows_for(LIVE_MAP, "reaper"), "transport.metronome_toggle").native, Native::Unavailable);
     }
     fn find<'a>(rows: &'a [Row], id: &str) -> &'a Row {
         rows.iter().find(|r| r.id == id).unwrap_or_else(|| panic!("no row {id}"))
@@ -202,10 +224,10 @@ mod tests {
     #[test]
     fn native_shows_the_target_daws_key_or_unavailable() {
         let r = rows_for(LIVE_MAP, "reaper");
-        assert_eq!(find(&r, "clip.split").native, Native::Key { key: "s".into() });
+        assert_eq!(find(&r, "clip.split").native, Native::Key { key: "s".into(), local: false });
         assert_eq!(find(&r, "loop.go_to_start").native, Native::Unavailable, "a Logic-only action");
         let l = rows_for(LIVE_MAP, "ableton-live");
-        assert_eq!(find(&l, "clip.split").native, Native::Key { key: "cmd+e".into() });
+        assert_eq!(find(&l, "clip.split").native, Native::Key { key: "cmd+e".into(), local: false });
     }
 
     #[test]
@@ -231,8 +253,8 @@ mod tests {
 
     #[test]
     fn unknown_daws_are_errors() {
-        assert!(rows(LIVE_MAP, &presets(), &vocab(), "nope").is_err());
-        assert!(rows(r#"{"name":"m","base":"nope"}"#, &presets(), &vocab(), "reaper").is_err());
+        assert!(rows(LIVE_MAP, &presets(), &vocab(), "nope", &LocalKeys::new()).is_err());
+        assert!(rows(r#"{"name":"m","base":"nope"}"#, &presets(), &vocab(), "reaper", &LocalKeys::new()).is_err());
     }
 
     #[test]
