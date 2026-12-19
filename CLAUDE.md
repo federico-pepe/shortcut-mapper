@@ -30,7 +30,7 @@ Rust is installed through rustup. Use `. "$HOME/.cargo/env"` in a fresh shell.
 | `mapper-platform` | Traits (`InputHook`, `Emitter`, `ActiveApp`, `Focus`, `MenuInvoker`), the `Engine` that joins them to the resolver, and a `FakePlatform` for tests. | Yes |
 | `mapper-macos` | The macOS versions of those traits (event tap, layout, Accessibility). | No |
 | `mapper-cli` | The `mapper-cli` program, config loading, and the app's logic: edit API, action catalogue, setup, key conversion, activity log, `AppCore` (`app.rs`). | Mostly |
-| `mapper-tray` | The menu bar app "DAW Shortcut Mapper": menu, web view window (`ui/`), engine thread. | No |
+| `mapper-tray` | The menu bar app "DAW Shortcuts Mapper": menu, web view window (`ui/`), engine thread. | No |
 
 Data lives in `data/` (actions, presets, sources, coverage decisions, export tables) and `schemas/`. Examples are in `examples/`. Presets are compiled in with `include_str!`.
 
@@ -64,8 +64,9 @@ To rebuild a source table, see `tools/README.md`.
 
 - **The page holds no rules.** All logic lives in `mapper-cli` (`AppCore` and its modules) and `mapper-core`, with tests. The page in `crates/mapper-tray/ui/` only renders replies and sends requests.
 - A user-map edit must go through `mapper_cli::edit` (it validates with `Profile::build` and saves atomically), then `AppCore` sends the new profiles to the engine. Do not write `usermap.json` any other way while the app runs.
-- The bundle id `io.github.federico-pepe.daw-shortcut-mapper` must not change: macOS ties the permissions to it.
-- Release: bump the version in `crates/mapper-tray/Cargo.toml`, tag `vX.Y.Z` and push the tag (only when the user asks). The `release.yml` workflow tests, builds and publishes a pre-release. Walk `docs/beta-checklist.md` before a release.
+- The app is called "DAW Shortcuts Mapper" (with the s). The bundle id `io.github.federico-pepe.daw-shortcut-mapper` and the executable name `daw-shortcut-mapper` keep the old spelling on purpose and must not change: macOS ties the permissions to the id.
+- The repo is MIT licensed (`LICENSE`, holder `federico-pepe`).
+- Release: bump the version in `crates/mapper-tray/Cargo.toml` (now `0.1.0-beta`), tag `vX.Y.Z[-beta]` (the tag must equal `v` plus that version: the workflow checks) and push the tag (only when the user asks). The `release.yml` workflow tests, builds and publishes a pre-release. Walk `docs/beta-checklist.md` before a release.
 
 ## Git and GitHub
 

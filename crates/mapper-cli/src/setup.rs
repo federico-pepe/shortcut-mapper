@@ -72,7 +72,7 @@ pub struct DiagInfo {
 pub fn diagnostics(d: &DiagInfo) -> String {
     let yes = |b: bool| if b { "yes" } else { "no" };
     let mut text = format!(
-        "DAW Shortcut Mapper {}\nmacOS: {}\nAccessibility: {}\nInput Monitoring: {}\nBase: {}\nDAW in front: {}\nChanged keys: {}\nKeyboard layout: {}\n",
+        "DAW Shortcuts Mapper {}\nmacOS: {}\nAccessibility: {}\nInput Monitoring: {}\nBase: {}\nDAW in front: {}\nChanged keys: {}\nKeyboard layout: {}\n",
         d.app_version,
         d.macos_version,
         yes(d.accessibility),

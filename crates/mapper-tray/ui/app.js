@@ -60,10 +60,10 @@ function renderSetup(step) {
       ok ? el("span", { class: "muted" }, "Allowed") : el("button", { onclick: () => call({ cmd: "open_settings", pane }) }, "Open System Settings"));
     const ready = p.accessibility && p.input_monitoring;
     return show(el("div", { class: "page" },
-      el("h1", {}, "Welcome to DAW Shortcut Mapper"),
+      el("h1", {}, "Welcome to DAW Shortcuts Mapper"),
       el("p", {}, "One set of shortcuts for every DAW. You press your own key; the app sends the shortcut your DAW understands."),
       el("h2", {}, "1. Allow the app to see your keys"),
-      el("p", { class: "muted" }, "macOS needs two permissions. Turn on DAW Shortcut Mapper in both lists. If a switch is already on but it still says not allowed after an update, remove the entry with the − button and add the app again. You may need to reopen the app after allowing."),
+      el("p", { class: "muted" }, "macOS needs two permissions. Turn on DAW Shortcuts Mapper in both lists. If a switch is already on but it still says not allowed after an update, remove the entry with the − button and add the app again. You may need to reopen the app after allowing."),
       row("Accessibility", p.accessibility, "accessibility"),
       row("Input Monitoring", p.input_monitoring, "input_monitoring"),
       el("div", { class: "actions" },

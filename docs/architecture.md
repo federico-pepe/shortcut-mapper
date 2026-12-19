@@ -78,7 +78,11 @@ The menu bar app (`mapper-tray`) shows a window with a web view (`wry`). The pag
 
 An edit sends new profiles to the engine over a channel. The engine swaps them in before its next event, so there is no lock on the key path and a key that is held down still gets its release.
 
-The app is built into `DAW Shortcut Mapper.app` by `tools/app/bundle.sh` (universal, ad-hoc signed) and released by the GitHub Actions workflow `release.yml` when a tag such as `v0.1.0` is pushed.
+An action that Reaper has a command for but no default key (the metronome, for example) is filled from the tester's own `reaper-kb.ini`: `mapper-core::reaper_keymap` decodes the file (the inverse of the exporter's encoder) and `build_profiles` lays the keys over the *target* preset only, never the user's own keys, so they cannot cause a conflict. `AppCore` checks the file every few seconds and reloads when it changes.
+
+The editor's **Keys** drop-down is `Edit::LoadPreset`: it sets `base` and clears the overrides, after copying the old map to `usermap.backup.json`. "Hide actions this DAW doesn't have" is a filter in the `catalogue` command, and the Activity log stamps each line with local time and can be cleared.
+
+The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (universal, ad-hoc signed) and released by the GitHub Actions workflow `release.yml` when a tag such as `v0.1.0` is pushed.
 
 ## The macOS layer
 

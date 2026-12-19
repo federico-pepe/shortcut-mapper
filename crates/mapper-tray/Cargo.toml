@@ -1,7 +1,8 @@
 [package]
 name = "mapper-tray"
-version = "0.1.0"
+version = "0.1.0-beta"
 edition.workspace = true
+license.workspace = true
 
 [[bin]]
 name = "daw-shortcut-mapper"

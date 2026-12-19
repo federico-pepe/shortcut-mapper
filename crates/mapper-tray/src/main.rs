@@ -202,7 +202,7 @@ mod mac {
             return;
         }
         let window = WindowBuilder::new()
-            .with_title("DAW Shortcut Mapper")
+            .with_title("DAW Shortcuts Mapper")
             .with_inner_size(LogicalSize::new(780.0, 680.0))
             .build(target)
             .expect("window builds");
@@ -357,7 +357,7 @@ mod mac {
         let tray = TrayIconBuilder::new()
             .with_menu(Box::new(menu))
             .with_icon_templated(icon())
-            .with_tooltip("DAW Shortcut Mapper")
+            .with_tooltip("DAW Shortcuts Mapper")
             .build()
             .expect("tray icon builds (must run on the main thread)");
 

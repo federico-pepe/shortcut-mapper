@@ -1,5 +1,5 @@
 name: Release
-# Push a tag such as v0.1.0 to build the app and publish it as a GitHub pre-release.
+# Push a tag such as v0.1.0-beta (it must match the version in crates/mapper-tray/Cargo.toml) to build the app and publish it as a GitHub pre-release.
 on:
   push:
     tags: ["v*"]
@@ -14,6 +14,11 @@ jobs:
         run: |
           rustup toolchain install stable --profile minimal
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Tag matches the app version
+        run: |
+          VERSION="$(cargo metadata --no-deps --format-version 1 |
+            python3 -I -c 'import json,sys; print(next(p["version"] for p in json.load(sys.stdin)["packages"] if p["name"]=="mapper-tray"))')"
+          [ "$GITHUB_REF_NAME" = "v$VERSION" ] || { echo "tag $GITHUB_REF_NAME does not match version v$VERSION"; exit 1; }
       - name: Test
         run: cargo test --workspace
       - name: Build the app
@@ -22,6 +27,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/out/DAW-Shortcut-Mapper-*.zip \
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/out/DAW-Shortcuts-Mapper-*.zip \
             --prerelease --generate-notes \
-            --title "DAW Shortcut Mapper $GITHUB_REF_NAME"
+            --title "DAW Shortcuts Mapper $GITHUB_REF_NAME"
