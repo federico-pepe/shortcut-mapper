@@ -85,6 +85,17 @@ impl Resolver {
             };
         }
 
+        // A repeat of a key we already decided about keeps that decision, whatever has changed since
+        // (an edit, a pause, another app in front): otherwise the raw key leaks or the native key sticks.
+        if input.is_repeat {
+            if let Some(decision) = self.suppressed.get(&chord.key) {
+                return match decision {
+                    Some(native) => Outcome::Emit(*native),
+                    None => Outcome::Suppress,
+                };
+            }
+        }
+
         // A fresh press means any earlier key-down for this key is over; a key-up that
         // never reached us must not make this press's key-up look suppressed.
         if !input.is_repeat {
@@ -200,6 +211,37 @@ mod tests {
         assert_eq!(r.resolve(&up("cmd+d"), &env()), Outcome::Emit(chord("s")), "the native key must be released");
         // And the new (empty) set of profiles is in force for the next press.
         assert_eq!(r.resolve(&down("cmd+d"), &env()), Outcome::PassThrough);
+    }
+
+    fn repeat(s: &str) -> KeyInput {
+        KeyInput { is_repeat: true, ..down(s) }
+    }
+
+    #[test]
+    fn a_repeat_follows_the_decision_made_at_key_down_even_after_a_reload() {
+        let mut r = resolver(); // user key cmd+d = split, Reaper's native key is `s`
+        assert_eq!(r.resolve(&down("cmd+d"), &env()), Outcome::Emit(chord("s")));
+        r.replace_profiles(HashMap::new());
+        assert_eq!(r.resolve(&repeat("cmd+d"), &env()), Outcome::Emit(chord("s")), "no leak of the raw key");
+        assert_eq!(r.resolve(&up("cmd+d"), &env()), Outcome::Emit(chord("s")));
+    }
+
+    #[test]
+    fn a_repeat_keeps_its_decision_while_paused_or_after_the_daw_changes() {
+        let mut r = resolver();
+        assert_eq!(r.resolve(&down("cmd+d"), &env()), Outcome::Emit(chord("s")));
+        let paused = Env { paused: true, ..env() };
+        assert_eq!(r.resolve(&repeat("cmd+d"), &paused), Outcome::Emit(chord("s")));
+        let elsewhere = Env { daw: Some("somewhere-else".into()), ..env() };
+        assert_eq!(r.resolve(&repeat("cmd+d"), &elsewhere), Outcome::Emit(chord("s")));
+    }
+
+    #[test]
+    fn a_repeat_of_a_swallowed_key_stays_swallowed() {
+        let mut r = resolver();
+        assert_eq!(r.resolve(&down("cmd+j"), &env()), Outcome::Unavailable(ActionId::new("clip.consolidate")));
+        assert_eq!(r.resolve(&repeat("cmd+j"), &env()), Outcome::Suppress);
+        assert_eq!(r.resolve(&up("cmd+j"), &env()), Outcome::Suppress);
     }
 
     #[test]

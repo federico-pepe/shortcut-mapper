@@ -32,7 +32,9 @@ let daw = null;           // the DAW whose native keys the editor shows
 let query = "";
 let recording = null;     // action id being recorded
 let message = null;       // a short status line
-let conflict = null;      // { action, chord, other }
+let conflict = null;      // { action, chord, other, label }
+let setupError = null;    // shown on the last setup page
+let askReplace = false;   // the 'Replace your saved shortcuts?' question on the last setup page
 
 async function refresh() {
   state = await call({ cmd: "state" });
@@ -85,18 +87,23 @@ function renderSetup(step) {
     radio("other", "Use another DAW's keys: ", el("select", { onchange: (e) => { setupChoice.other = e.target.value; } },
       others.map((d) => el("option", { value: d, selected: d === setupChoice.other }, dawName(d))))),
     radio("empty", "Start with no keys and set my own"),
+    setupError ? el("p", { class: "bad panel" }, setupError) : "",
+    askReplace ? el("div", { class: "dialog panel" },
+      el("div", {}, "You already have shortcuts saved. Replace them with this choice?"),
+      el("div", { class: "btns", style: "margin-top:8px" },
+        el("button", { class: "primary", onclick: () => finishSetup(true) }, "Replace them"),
+        el("button", { onclick: () => { askReplace = false; renderSetup("keys"); } }, "Keep what I have"))) : "",
     el("div", { class: "actions" },
       el("button", { onclick: () => renderSetup("daw") }, "Back"),
-      el("button", { class: "primary", onclick: finishSetup }, "Finish"))));
+      el("button", { class: "primary", onclick: () => finishSetup(false) }, "Finish"))));
 }
 
-async function finishSetup() {
+async function finishSetup(force) {
   const start = setupChoice.start === "other" ? { type: "other", daw: setupChoice.other } : { type: setupChoice.start };
-  let r = await call({ cmd: "setup_apply", main_daw: setupChoice.daw, start });
-  if (!r.ok && /already exists/.test(r.error || "")) {
-    if (confirm("You already have shortcuts saved. Replace them?")) r = await call({ cmd: "setup_apply", main_daw: setupChoice.daw, start, force: true });
-  }
-  if (!r.ok) return alert(r.error);
+  setupError = null; askReplace = false;
+  const r = await call({ cmd: "setup_apply", main_daw: setupChoice.daw, start, force: force === true });
+  if (!r.ok && /already exists/.test(r.error || "")) { askReplace = true; return renderSetup("keys"); }
+  if (!r.ok) { setupError = r.error; return renderSetup("keys"); }
   daw = setupChoice.daw;
   show(el("div", { class: "page" },
     el("h1", {}, "You're set"),
@@ -117,6 +124,8 @@ async function renderEditor() {
   const tabs = el("div", { class: "tabs btns" }, ["shortcuts", "activity", "settings"].map((t) =>
     el("button", { class: view === t ? "on" : "", onclick: () => { view = t; renderEditor(); } }, t[0].toUpperCase() + t.slice(1))));
   const bar = el("div", { class: "bar" }, tabs);
+  const notice = el("div", { id: "notice", class: "notice" });
+  bar.append(notice);
   if (view === "shortcuts") {
     const search = el("input", { type: "search", placeholder: "Search actions or keys", value: query, id: "q" });
     let t = null;
@@ -127,6 +136,7 @@ async function renderEditor() {
   }
   const body = el("div", { id: "body" });
   show(bar, body);
+  renderNotice();
   if (view === "shortcuts") return renderList();
   if (view === "activity") return renderActivity(body);
   renderSettings(body);
@@ -137,15 +147,8 @@ async function renderList() {
   if (!body) return;
   const r = await call({ cmd: "catalogue", query, daw });
   if (!r.ok) return body.replaceChildren(el("p", { class: "bad panel" }, r.error));
+  renderNotice();
   const out = [];
-  if (message) out.push(el("p", { class: "panel muted" }, message));
-  if (conflict) {
-    out.push(el("div", { class: "dialog panel" },
-      el("div", {}, `${conflict.chord} is already used by ${conflict.other}.`),
-      el("div", { class: "btns", style: "margin-top:8px" },
-        el("button", { class: "primary", onclick: () => setKey(conflict.action, conflict.chord, true) }, `Use it here and remove it from ${conflict.other}`),
-        el("button", { onclick: () => { conflict = null; renderList(); } }, "Cancel"))));
-  }
   let last = null;
   for (const row of r.rows) {
     const g = row.common ? "Common" : row.group_name;
@@ -165,6 +168,30 @@ async function renderList() {
   body.replaceChildren(el("div", { class: "list" }, out));
 }
 
+// Messages live in the sticky bar, so they are visible wherever the list is scrolled to.
+function renderNotice() {
+  const n = document.getElementById("notice");
+  if (!n) return;
+  const parts = [];
+  if (state && state.engine_error) {
+    parts.push(el("div", { class: "dialog panel" },
+      el("div", {}, `The key listener is not running (${state.engine_error}). Check the two permissions in System Settings, then restart the app.`),
+      el("div", { class: "btns", style: "margin-top:8px" },
+        el("button", { onclick: () => call({ cmd: "open_settings", pane: "accessibility" }) }, "Open Accessibility"),
+        el("button", { onclick: () => call({ cmd: "open_settings", pane: "input_monitoring" }) }, "Open Input Monitoring"),
+        el("button", { class: "primary", onclick: () => call({ cmd: "restart" }) }, "Restart the app"))));
+  }
+  if (message) parts.push(el("p", { class: "panel bad" }, message));
+  if (conflict) {
+    parts.push(el("div", { class: "dialog panel" },
+      el("div", {}, `${conflict.chord} is already used by "${conflict.label}".`),
+      el("div", { class: "btns", style: "margin-top:8px" },
+        el("button", { class: "primary", onclick: () => setKey(conflict.action, conflict.chord, true) }, `Use it here and remove it from "${conflict.label}"`),
+        el("button", { onclick: () => { conflict = null; renderList(); } }, "Cancel"))));
+  }
+  n.replaceChildren(...parts);
+}
+
 async function edit(e) {
   conflict = null; message = null; recording = null;
   const r = await call({ cmd: "edit", edit: e });
@@ -174,19 +201,27 @@ async function edit(e) {
 async function setKey(action, chord, replace) {
   conflict = null; message = null; recording = null;
   const r = await call({ cmd: "edit", edit: { type: "set_key", action, chord, replace: !!replace } });
-  if (!r.ok && r.conflict) conflict = { action, chord: r.conflict.chord, other: r.conflict.other };
+  if (!r.ok && r.conflict) conflict = { action, chord: r.conflict.chord, other: r.conflict.other, label: r.conflict.other_label || r.conflict.other };
   else if (!r.ok) message = r.error;
   renderList();
 }
 function startRecording(id) { recording = id; conflict = null; message = null; renderList(); }
 
+// Clicking into the search box means "I want to type", not "record this key".
+document.addEventListener("focusin", (e) => {
+  if (recording && e.target && e.target.id === "q") { recording = null; renderList(); }
+}, true);
+
 window.addEventListener("keydown", async (e) => {
   if (!recording) return;
   e.preventDefault(); e.stopPropagation();
+  if (e.repeat) return;                      // holding a combo must not record it again
   if (e.key === "Escape" && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) { recording = null; return renderList(); }
+  const target = recording;                  // the await below must not lose which action this is for
   const r = await call({ cmd: "record", key: { key: e.key, code: e.code, meta: e.metaKey, ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey } });
+  if (recording !== target) return;          // cancelled or finished meanwhile
   if (!r.ok) { message = r.error; recording = null; return renderList(); }
-  if (r.chord) setKey(recording, r.chord, false);   // a modifier alone keeps waiting
+  if (r.chord) setKey(target, r.chord, false);   // a modifier alone keeps waiting
 }, true);
 
 async function renderActivity(body) {
@@ -201,8 +236,8 @@ function renderSettings(body) {
     el("option", { value: "swallow", selected: state.on_unavailable === "swallow" }, "Ignore the key and tell me (default)"),
     el("option", { value: "pass", selected: state.on_unavailable === "pass" }, "Let the DAW in front handle the key"));
   const copyBtn = el("button", { onclick: async () => {
-    const d = await call({ cmd: "diagnostics" });
-    try { await navigator.clipboard.writeText(d.text); copyBtn.textContent = "Copied"; } catch (_) { copyBtn.textContent = "Could not copy"; }
+    const r = await call({ cmd: "copy_diagnostics" });   // the app copies it; the page may not touch the clipboard
+    copyBtn.textContent = r.ok ? "Copied" : "Could not copy";
   } }, "Copy diagnostic information");
   const open = (which) => async () => { await call({ cmd: "open_url", which }); };
   body.replaceChildren(el("div", { class: "panel" },

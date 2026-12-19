@@ -110,6 +110,7 @@ mod mac {
     use mapper_cli::setup::setup_needed;
     use mapper_cli::{config_dir, load_all};
     use mapper_macos::hook::MacHook;
+    use mapper_macos::layout::SharedLayout;
     use mapper_macos::permissions::check_permissions;
     use mapper_macos::platform::MacPlatform;
     use super::{menu_title, NOTICE_SECONDS};
@@ -139,7 +140,7 @@ mod mac {
     }
 
     /// Requests only the tray can answer (they need the OS); everything else goes to `AppCore`.
-    fn tray_command(core: &Mutex<AppCore>, proxy: &EventLoopProxy<UserEvent>, request: &str) -> String {
+    fn tray_command(core: &Mutex<AppCore>, layout: &SharedLayout, proxy: &EventLoopProxy<UserEvent>, request: &str) -> String {
         let v: serde_json::Value = serde_json::from_str(request).unwrap_or(serde_json::Value::Null);
         match v["cmd"].as_str() {
             Some("open_settings") => {
@@ -153,7 +154,21 @@ mod mac {
                 r#"{"ok":true}"#.to_string()
             }
             Some("restart") => restart(),
+            Some("copy_diagnostics") => {
+                core.lock().expect("app core lock").layout = layout.snapshot().describe();
+                let reply = core.lock().expect("app core lock").handle(r#"{"cmd":"diagnostics"}"#);
+                match serde_json::from_str::<serde_json::Value>(&reply).ok().and_then(|r| r["text"].as_str().map(String::from)) {
+                    Some(text) => {
+                        copy_to_clipboard(&text);
+                        r#"{"ok":true}"#.to_string()
+                    }
+                    None => r#"{"ok":false,"error":"no diagnostic text"}"#.to_string(),
+                }
+            }
             _ => {
+                if v["cmd"] == "diagnostics" {
+                    core.lock().expect("app core lock").layout = layout.snapshot().describe();
+                }
                 let reply = core.lock().expect("app core lock").handle(request);
                 // A setup or a permission change may have made the engine startable.
                 let _ = proxy.send_event(UserEvent::MaybeStartEngine);
@@ -177,6 +192,7 @@ mod mac {
         ui: &mut Option<Ui>,
         target: &tao::event_loop::EventLoopWindowTarget<UserEvent>,
         core: &Arc<Mutex<AppCore>>,
+        layout: &SharedLayout,
         proxy: &EventLoopProxy<UserEvent>,
     ) {
         if let Some(ui) = ui {
@@ -190,13 +206,13 @@ mod mac {
             .with_inner_size(LogicalSize::new(780.0, 680.0))
             .build(target)
             .expect("window builds");
-        let (core, proxy) = (core.clone(), proxy.clone());
+        let (core, proxy, layout) = (core.clone(), proxy.clone(), layout.clone());
         let webview = WebViewBuilder::new()
             .with_html(super::page_html())
             .with_ipc_handler(move |req| {
                 let body = req.body();
                 let id = serde_json::from_str::<serde_json::Value>(body).ok().and_then(|v| v["id"].as_u64()).unwrap_or(0);
-                let reply = tray_command(&core, &proxy, body);
+                let reply = tray_command(&core, &layout, &proxy, body);
                 let _ = proxy.send_event(UserEvent::Eval(format!("window.__reply({id}, {reply})")));
             })
             .build(&window)
@@ -276,6 +292,7 @@ mod mac {
         let activity = ActivityLog::new(Some(config_dir().join("activity.log")), 50);
         let (reload_tx, reload_rx) = std::sync::mpsc::channel();
         let mut reload_rx = Some(reload_rx);
+        let mut last_load_error: Option<String> = None;
         let core = Arc::new(Mutex::new(AppCore::new(
             config_dir(),
             reload_tx,
@@ -286,7 +303,17 @@ mod mac {
             }),
             env!("CARGO_PKG_VERSION").to_string(),
         )));
-        core.lock().expect("app core lock").macos_version = macos_version();
+        {
+            let mut c = core.lock().expect("app core lock");
+            c.macos_version = macos_version();
+            c.layout = layout.snapshot().describe();
+            // Option and Shift keys are recorded by position, then named by the layout, as the engine does.
+            let lookup_layout = layout.clone();
+            c.set_key_lookup(Box::new(move |code| {
+                let keycode = mapper_macos::keymap::ansi_keycode_for_code(code)?;
+                lookup_layout.snapshot().key_for_keycode(keycode)
+            }));
+        }
         let mut ui: Option<Ui> = None;
         let mut engine_running = false;
 
@@ -342,36 +369,63 @@ mod mac {
                     engine_running = false;
                     activity.push(&format!("The key listener stopped: {msg}"));
                     last_notice = Some((Instant::now(), "Key listener stopped: see Activity".to_string()));
-                    open_window(&mut ui, target, &core, &proxy);
+                    // The old engine took its channel with it: make a new one so a later start works,
+                    // and tell the page, which shows the reason with a Restart button.
+                    let (tx, rx) = std::sync::mpsc::channel();
+                    reload_rx = Some(rx);
+                    {
+                        let mut c = core.lock().expect("app core lock");
+                        c.set_reload_sender(tx);
+                        c.set_engine_error(Some(msg));
+                    }
+                    open_window(&mut ui, target, &core, &layout, &proxy);
                 }
                 Event::UserEvent(UserEvent::Notice(msg)) => {
+                    activity.push(&msg);
                     last_notice = Some((Instant::now(), msg));
                 }
-                Event::UserEvent(UserEvent::OpenEditor) => open_window(&mut ui, target, &core, &proxy),
+                Event::UserEvent(UserEvent::OpenEditor) => open_window(&mut ui, target, &core, &layout, &proxy),
                 Event::UserEvent(UserEvent::MaybeStartEngine) => {
                     if !engine_running && engine_prerequisites_met() {
                         let usermap = config_dir().join("usermap.json");
                         match load_all(&usermap, None) {
                             Ok(loaded) => {
+                                last_load_error = None;
                                 if let Some(rx) = reload_rx.take() {
                                     engine_running = true;
+                                    core.lock().expect("app core lock").set_engine_error(None);
                                     let (layout, paused, proxy2) = (layout.clone(), paused.clone(), proxy.clone());
-                                    let (log, notice_proxy) = (activity.clone(), proxy.clone());
+                                    let (notice_proxy, core2) = (proxy.clone(), core.clone());
                                     std::thread::spawn(move || {
-                                        let mut engine =
-                                            Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
-                                        engine.set_reload_receiver(rx);
-                                        engine.set_notice_handler(Box::new(move |m| {
-                                            log.push(m);
-                                            let _ = notice_proxy.send_event(UserEvent::Notice(m.to_string()));
+                                        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                                            let mut engine =
+                                                Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
+                                            engine.set_reload_receiver(rx);
+                                            core2.lock().expect("app core lock").last_daw = engine.last_daw_handle();
+                                            // No file work on this thread: the main thread logs the notice.
+                                            engine.set_notice_handler(Box::new(move |m| {
+                                                let _ = notice_proxy.send_event(UserEvent::Notice(m.to_string()));
+                                            }));
+                                            MacHook::new(layout).run(&mut |input| engine.handle(input))
                                         }));
-                                        if let Err(e) = MacHook::new(layout).run(&mut |input| engine.handle(input)) {
-                                            let _ = proxy2.send_event(UserEvent::Fatal(e.to_string()));
-                                        }
+                                        let reason = match result {
+                                            Ok(Ok(())) => "the key listener ended unexpectedly".to_string(),
+                                            Ok(Err(e)) => e.to_string(),
+                                            Err(_) => "the key listener crashed".to_string(),
+                                        };
+                                        let _ = proxy2.send_event(UserEvent::Fatal(reason));
                                     });
                                 }
                             }
-                            Err(e) => activity.push(&format!("Could not load your shortcuts: {e:#}")),
+                            Err(e) => {
+                                // Said once, not on every request the page makes.
+                                let text = format!("Could not load your shortcuts: {e:#}");
+                                if last_load_error.as_deref() != Some(text.as_str()) {
+                                    activity.push(&text);
+                                    last_notice = Some((Instant::now(), "Your shortcuts file has a problem: see Activity".to_string()));
+                                    last_load_error = Some(text);
+                                }
+                            }
                         }
                     }
                 }
@@ -388,21 +442,19 @@ mod mac {
                 }
                 Event::UserEvent(UserEvent::Menu(e)) => {
                     if e.id == edit_item.id() {
-                        open_window(&mut ui, target, &core, &proxy);
+                        open_window(&mut ui, target, &core, &layout, &proxy);
                     } else if e.id == quit_item.id() {
                         *control_flow = ControlFlow::Exit;
                     } else if e.id == open_item.id() {
                         let _ = std::process::Command::new("open").arg(config_dir()).spawn();
                     } else if e.id == copy_item.id() {
-                        let reply = core.lock().expect("app core lock").handle(r#"{"cmd":"diagnostics"}"#);
-                        if let Some(text) = serde_json::from_str::<serde_json::Value>(&reply).ok().and_then(|r| r["text"].as_str().map(String::from)) {
-                            copy_to_clipboard(&text);
+                        if tray_command(&core, &layout, &proxy, r#"{"cmd":"copy_diagnostics"}"#).contains("\"ok\":true") {
                             activity.push("Diagnostic information copied to the clipboard.");
                         }
                     } else if e.id == feedback_item.id() {
-                        tray_command(&core, &proxy, r#"{"cmd":"open_url","which":"feedback"}"#);
+                        tray_command(&core, &layout, &proxy, r#"{"cmd":"open_url","which":"feedback"}"#);
                     } else if e.id == update_item.id() {
-                        tray_command(&core, &proxy, r#"{"cmd":"open_url","which":"releases"}"#);
+                        tray_command(&core, &layout, &proxy, r#"{"cmd":"open_url","which":"releases"}"#);
                     } else if e.id == enabled_item.id() {
                         state.enabled = enabled_item.is_checked();
                         state.apply(&paused);

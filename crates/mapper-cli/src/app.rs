@@ -6,13 +6,15 @@ use crate::edit::{edit_file, save_atomic, Edit, EditError};
 use crate::setup::{diagnostics, initial_usermap, setup_needed, DiagInfo, KeyStart};
 use crate::webkey::{chord_from_web, WebKey};
 use crate::{build_profiles, load_presets};
-use mapper_core::actions::ActionVocab;
+use mapper_core::actions::{ActionId, ActionVocab};
+use mapper_core::key::Key;
 use mapper_core::preset::Preset;
 use mapper_core::usermap::{Profile, UserMap};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::mpsc::Sender;
+use std::sync::{Arc, Mutex};
 
 pub const FEEDBACK_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/issues/new";
 pub const RELEASES_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/releases";
@@ -25,10 +27,15 @@ pub struct AppCore {
     version: String,
     presets: Vec<Preset>,
     vocab: ActionVocab,
+    /// Why the key listener is not running, if it stopped (the page shows it with a way out).
+    engine_error: Option<String>,
+    /// Which key sits at the position a browser key `code` names, on the tester's layout.
+    key_lookup: Box<dyn Fn(&str) -> Option<Key> + Send>,
     /// Filled in by the tray: facts only the OS knows.
     pub macos_version: String,
     pub layout: String,
-    pub front_daw: Option<String>,
+    /// The DAW the engine saw in front most recently (the engine writes it).
+    pub last_daw: Arc<Mutex<Option<String>>>,
 }
 
 impl AppCore {
@@ -49,10 +56,27 @@ impl AppCore {
             version,
             presets,
             vocab,
+            engine_error: None,
+            key_lookup: Box::new(Key::from_code),
             macos_version: String::new(),
             layout: String::new(),
-            front_daw: None,
+            last_daw: Arc::new(Mutex::new(None)),
         }
+    }
+
+    /// Record (or clear) the reason the key listener stopped.
+    pub fn set_engine_error(&mut self, error: Option<String>) {
+        self.engine_error = error;
+    }
+
+    /// Use another channel to reach the engine (after the key listener was restarted).
+    pub fn set_reload_sender(&mut self, reload: Sender<HashMap<String, Profile>>) {
+        self.reload = reload;
+    }
+
+    /// How to find the key at a browser key position on the tester's layout (the default is the US layout).
+    pub fn set_key_lookup(&mut self, lookup: Box<dyn Fn(&str) -> Option<Key> + Send>) {
+        self.key_lookup = lookup;
     }
 
     fn usermap_path(&self) -> PathBuf {
@@ -127,6 +151,7 @@ impl AppCore {
                     "on_unavailable": on_unavailable,
                     "main_daw": self.main_daw(),
                     "daws": self.daw_ids(),
+                    "engine_error": self.engine_error,
                     "version": self.version,
                 }))
             }
@@ -151,17 +176,25 @@ impl AppCore {
                         self.reload_engine(&json).map_err(fail)?;
                         Ok(json!({}))
                     }
-                    Err(EditError::Conflict { chord, other }) => Err(json!({
-                        "ok": false,
-                        "error": format!("`{chord}` is already used by `{other}`"),
-                        "conflict": {"chord": chord, "other": other},
-                    })),
+                    Err(EditError::Conflict { chord, other }) => {
+                        let label = self
+                            .vocab
+                            .all()
+                            .find(|d| d.id == ActionId::new(&other))
+                            .map(|d| d.label.clone())
+                            .unwrap_or_else(|| other.clone());
+                        Err(json!({
+                            "ok": false,
+                            "error": format!("`{chord}` is already used by \"{label}\""),
+                            "conflict": {"chord": chord, "other": other, "other_label": label},
+                        }))
+                    }
                     Err(e) => Err(fail(e.to_string())),
                 }
             }
             "record" => {
                 let key: WebKey = serde_json::from_value(req["key"].clone()).map_err(|e| fail(format!("bad key: {e}")))?;
-                match chord_from_web(&key) {
+                match chord_from_web(&key, &*self.key_lookup) {
                     Ok(chord) => Ok(json!({"chord": chord.map(|c| c.to_string())})),
                     Err(e) => Err(fail(e)),
                 }
@@ -182,11 +215,12 @@ impl AppCore {
                     return Err(fail("a user map already exists; it was not replaced".into()));
                 }
                 let json = initial_usermap(main_daw, &start);
-                self.reload_engine(&json).map_err(fail)?;
+                // Save first: the engine must never run a map that is not on disk.
                 std::fs::create_dir_all(&self.config_dir).map_err(|e| fail(format!("cannot create the config folder: {e}")))?;
                 save_atomic(&self.usermap_path(), &json).map_err(|e| fail(format!("cannot save: {e}")))?;
                 let settings = format!("{}\n", json!({"main_daw": main_daw}));
                 save_atomic(&self.settings_path(), &settings).map_err(|e| fail(format!("cannot save: {e}")))?;
+                self.reload_engine(&json).map_err(fail)?;
                 Ok(json!({}))
             }
             "diagnostics" => {
@@ -198,7 +232,7 @@ impl AppCore {
                     accessibility,
                     input_monitoring,
                     base: um.as_ref().map(|u| u.base.clone()).unwrap_or_else(|| "none yet".into()),
-                    front_daw: self.front_daw.clone(),
+                    front_daw: self.last_daw.lock().expect("last daw lock").clone(),
                     override_count: um.as_ref().map(|u| u.overrides.len() + u.unbound.len()).unwrap_or(0),
                     layout: self.layout.clone(),
                     notices: self.activity.recent(),
@@ -339,6 +373,8 @@ mod tests {
         let wait = call(&mut f, json!({"cmd":"record","key":{"key":"Shift","code":"ShiftLeft","shift":true}}));
         assert_eq!(wait["ok"], true);
         assert!(wait["chord"].is_null());
+        assert_eq!(call(&mut f, json!({"cmd":"record","key":{"key":"–","code":"Minus","alt":true}}))["chord"], "alt+minus");
+        f.core.set_key_lookup(Box::new(|_| None));
         let bad = call(&mut f, json!({"cmd":"record","key":{"key":"–","code":"Minus","alt":true}}));
         assert_eq!(bad["ok"], false);
     }
@@ -363,6 +399,70 @@ mod tests {
         assert!(!text.contains("cmd+"));
         let a = call(&mut f, json!({"cmd":"activity"}));
         assert_eq!(a["entries"][0], "`x.y` has no binding in reaper");
+    }
+
+    #[test]
+    fn conflict_reply_has_the_other_actions_label() {
+        let mut f = fixture("label", (true, true));
+        setup(&mut f);
+        let r = call(&mut f, json!({"cmd":"edit","edit":{"type":"set_key","action":"clip.split","chord":"cmd+z"}}));
+        assert_eq!(r["conflict"]["other_label"], "Undo");
+    }
+
+    #[test]
+    fn state_reports_an_engine_error_until_it_is_cleared() {
+        let mut f = fixture("engine-error", (true, true));
+        assert!(call(&mut f, json!({"cmd":"state"}))["engine_error"].is_null());
+        f.core.set_engine_error(Some("the event tap could not start".into()));
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["engine_error"], "the event tap could not start");
+        f.core.set_engine_error(None);
+        assert!(call(&mut f, json!({"cmd":"state"}))["engine_error"].is_null());
+    }
+
+    #[test]
+    fn a_new_reload_sender_receives_later_edits() {
+        let mut f = fixture("new-sender", (true, true));
+        setup(&mut f);
+        f.rx.try_recv().unwrap();
+        let (tx2, rx2) = channel();
+        f.core.set_reload_sender(tx2);
+        let r = call(&mut f, json!({"cmd":"edit","edit":{"type":"set_key","action":"clip.split","chord":"ctrl+alt+shift+k"}}));
+        assert_eq!(r["ok"], true);
+        assert!(rx2.try_recv().is_ok(), "the new engine hears about the edit");
+        assert!(f.rx.try_recv().is_err(), "the old channel is not used any more");
+    }
+
+    #[test]
+    fn setup_apply_does_not_reload_the_engine_when_saving_fails() {
+        let blocker = std::env::temp_dir().join(format!("dsm-app-blocker-{}", std::process::id()));
+        std::fs::write(&blocker, "a file, not a folder").unwrap();
+        let (tx, rx) = channel();
+        let mut core = AppCore::new(blocker.join("config"), tx, ActivityLog::new(None, 5), Box::new(|| (true, true)), "0.1.0".into());
+        let reply: Value = serde_json::from_str(
+            &core.handle(&json!({"cmd":"setup_apply","main_daw":"ableton-live","start":{"type":"mine"}}).to_string()),
+        )
+        .unwrap();
+        assert_eq!(reply["ok"], false);
+        assert!(rx.try_recv().is_err(), "the engine must not run a map that is not on disk");
+        std::fs::remove_file(&blocker).ok();
+    }
+
+    #[test]
+    fn diagnostics_show_the_layout_and_the_last_daw() {
+        let mut f = fixture("diag2", (true, true));
+        setup(&mut f);
+        f.core.layout = "Q=q W=w Y=z".into();
+        *f.core.last_daw.lock().unwrap() = Some("reaper".into());
+        let text = call(&mut f, json!({"cmd":"diagnostics"}))["text"].as_str().unwrap().to_string();
+        assert!(text.contains("Y=z") && text.contains("reaper"), "{text}");
+    }
+
+    #[test]
+    fn record_uses_the_installed_key_lookup() {
+        let mut f = fixture("lookup", (true, true));
+        f.core.set_key_lookup(Box::new(|code| if code == "KeyZ" { Some(mapper_core::key::Key::KeyY) } else { None }));
+        let r = call(&mut f, json!({"cmd":"record","key":{"key":"Ω","code":"KeyZ","alt":true}}));
+        assert_eq!(r["chord"], "alt+y");
     }
 
     #[test]

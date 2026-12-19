@@ -19,7 +19,10 @@ pub struct WebKey {
 }
 
 /// `Ok(None)` for a modifier pressed alone (keep waiting); `Err` with a message for a key that cannot be recorded.
-pub fn chord_from_web(k: &WebKey) -> Result<Option<Chord>, String> {
+///
+/// `lookup` says which key (as the engine names it) sits at the position a browser `code` names on the
+/// tester's own layout; with Option or Shift held the typed character is no guide, but the position is.
+pub fn chord_from_web(k: &WebKey, lookup: &dyn Fn(&str) -> Option<Key>) -> Result<Option<Chord>, String> {
     const MODIFIERS: [&str; 8] = ["Meta", "Control", "Alt", "Shift", "CapsLock", "Fn", "AltGraph", "OS"];
     if MODIFIERS.contains(&k.key.as_str()) {
         return Ok(None);
@@ -37,15 +40,15 @@ pub fn chord_from_web(k: &WebKey) -> Result<Option<Chord>, String> {
     if k.shift {
         parts.push("shift");
     }
-    let name = key_name(k)?;
+    let name = key_name(k, lookup)?;
     parts.push(&name);
     Chord::parse(&parts.join("+")).map(Some).map_err(|e| format!("{e}"))
 }
 
-const FILE_HINT: &str = "this key cannot be recorded with Option or Shift here; you can type it into your user map file instead";
+const FILE_HINT: &str = "this key cannot be recorded with Option or Shift on your keyboard layout; you can type it into your user map file instead";
 
 /// The chord's key name for the page's key event.
-fn key_name(k: &WebKey) -> Result<String, String> {
+fn key_name(k: &WebKey, lookup: &dyn Fn(&str) -> Option<Key>) -> Result<String, String> {
     // Keys that do not type a character are named by the browser.
     let named = match k.key.as_str() {
         " " => Some("space"),
@@ -76,16 +79,13 @@ fn key_name(k: &WebKey) -> Result<String, String> {
         return Err(format!("`{}` is not a key we can use in a shortcut", k.key));
     };
     // With Option or Shift held the typed character is not the key's own (Option+Z types an Omega, Shift+1 a
-    // bang), so letters and digits are taken from the physical key; other keys cannot be told apart.
+    // bang), so the key is found by its position on the tester's layout, as the engine does.
     if k.alt || k.shift {
-        if c.is_ascii_alphabetic() && !k.alt {
+        if let Some(key) = lookup(&k.code) {
+            return Ok(key.name().to_string());
+        }
+        if k.shift && !k.alt && c.is_ascii_alphabetic() {
             return Ok(c.to_ascii_lowercase().to_string());
-        }
-        if let Some(l) = k.code.strip_prefix("Key").filter(|l| l.len() == 1) {
-            return Ok(l.to_ascii_lowercase());
-        }
-        if let Some(d) = k.code.strip_prefix("Digit").filter(|d| d.len() == 1) {
-            return Ok(d.to_string());
         }
         return Err(FILE_HINT.to_string());
     }
@@ -109,7 +109,7 @@ mod tests {
         }
     }
     fn chord(k: WebKey) -> String {
-        chord_from_web(&k).unwrap().unwrap().to_string()
+        chord_from_web(&k, &Key::from_code).unwrap().unwrap().to_string()
     }
 
     #[test]
@@ -127,7 +127,7 @@ mod tests {
     #[test]
     fn modifier_only_is_none() {
         for key in ["Meta", "Control", "Alt", "Shift", "CapsLock", "Fn"] {
-            assert_eq!(chord_from_web(&k(key, "", "")).unwrap(), None, "{key}");
+            assert_eq!(chord_from_web(&k(key, "", ""), &Key::from_code).unwrap(), None, "{key}");
         }
     }
 
@@ -140,10 +140,31 @@ mod tests {
     }
 
     #[test]
-    fn option_or_shift_punctuation_is_a_clear_error() {
-        let e = chord_from_web(&k("–", "Minus", "a")).unwrap_err();
+    fn option_and_shift_punctuation_are_recorded_through_the_layout() {
+        assert_eq!(chord(k("–", "Minus", "a")), "alt+minus");
+        assert_eq!(chord(k(":", "Semicolon", "s")), "shift+semicolon");
+    }
+
+    #[test]
+    fn a_key_the_layout_cannot_name_is_a_clear_error() {
+        let none = |_: &str| None;
+        let e = chord_from_web(&k("–", "Minus", "a"), &none).unwrap_err();
         assert!(e.contains("user map"), "tells the tester what to do: {e}");
-        assert!(chord_from_web(&k(":", "Semicolon", "s")).is_err());
+        assert!(chord_from_web(&k("!", "Digit1", "s"), &none).is_err());
+    }
+
+    #[test]
+    fn option_letters_follow_the_layouts_key_not_the_us_position() {
+        // German QWERTZ: the key at the US Z position types Y, and the other way round.
+        let qwertz = |code: &str| match code {
+            "KeyZ" => Some(Key::KeyY),
+            "KeyY" => Some(Key::KeyZ),
+            other => Key::from_code(other),
+        };
+        let z_position = chord_from_web(&k("Ω", "KeyZ", "a"), &qwertz).unwrap().unwrap().to_string();
+        assert_eq!(z_position, "alt+y", "the engine names the key by what it types");
+        let y_position = chord_from_web(&k("¥", "KeyY", "as"), &qwertz).unwrap().unwrap().to_string();
+        assert_eq!(y_position, "alt+shift+z");
     }
 
     #[test]
@@ -168,8 +189,8 @@ mod tests {
 
     #[test]
     fn unknown_or_unnamed_keys_are_errors() {
-        assert!(chord_from_web(&k("ò", "Semicolon", "")).is_err());
-        assert!(chord_from_web(&k("MediaPlayPause", "MediaPlayPause", "")).is_err());
-        assert!(chord_from_web(&k("Dead", "Quote", "")).is_err());
+        assert!(chord_from_web(&k("ò", "Semicolon", ""), &Key::from_code).is_err());
+        assert!(chord_from_web(&k("MediaPlayPause", "MediaPlayPause", ""), &Key::from_code).is_err());
+        assert!(chord_from_web(&k("Dead", "Quote", ""), &Key::from_code).is_err());
     }
 }

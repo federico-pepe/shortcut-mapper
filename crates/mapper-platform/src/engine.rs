@@ -8,7 +8,7 @@ use mapper_core::actions::ActionId;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 pub struct Engine<P> {
     resolver: Resolver,
@@ -20,6 +20,9 @@ pub struct Engine<P> {
     noticed_keys: HashSet<(String, String)>,
     reload_tx: Sender<HashMap<String, Profile>>,
     reload_rx: Receiver<HashMap<String, Profile>>,
+    /// The DAW most recently seen in front, for bug reports. Written only when it changes.
+    last_daw: Arc<Mutex<Option<String>>>,
+    seen_daw: Option<String>,
 }
 
 /// Frontmost-app id -> DAW id, built from each preset's `app_ids`.
@@ -48,7 +51,14 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
             noticed_keys: HashSet::new(),
             reload_tx,
             reload_rx,
+            last_daw: Arc::new(Mutex::new(None)),
+            seen_daw: None,
         }
+    }
+
+    /// The DAW most recently seen in front (none until one was).
+    pub fn last_daw_handle(&self) -> Arc<Mutex<Option<String>>> {
+        self.last_daw.clone()
     }
 
     /// Use a receiver made earlier, so edits can be sent before the engine starts.
@@ -82,6 +92,10 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
         }
         let app = self.platform.frontmost();
         let daw = app.as_ref().and_then(|a| self.app_to_daw.get(&a.0)).cloned();
+        if daw.is_some() && daw != self.seen_daw {
+            self.seen_daw = daw.clone();
+            *self.last_daw.lock().expect("last daw lock") = daw.clone();
+        }
         // Focus detection is a slow cross-process call made inside the system-wide tap, so
         // only ask when it can matter: a key-down for a key the user actually mapped.
         let text_focus = match (&daw, &input.chord) {
@@ -224,6 +238,15 @@ mod tests {
         e.set_reload_receiver(rx);
         assert_eq!(e.handle(key("cmd+d", true)), HookDecision::Suppress);
         assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass);
+    }
+
+    #[test]
+    fn the_last_daw_handle_follows_the_front_daw() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        let handle = e.last_daw_handle();
+        assert_eq!(*handle.lock().unwrap(), None);
+        e.handle(key("cmd+shift+q", true));
+        assert_eq!(handle.lock().unwrap().as_deref(), Some("reaper"));
     }
 
     #[test]

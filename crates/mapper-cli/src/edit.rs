@@ -106,10 +106,12 @@ pub fn apply_edit(
         Edit::Reset { action } => {
             check_action(vocab, action)?;
             overrides_mut(map)?.remove(action);
+            acting = Some((action.as_str(), false));
         }
         Edit::Remove { action } => {
             check_action(vocab, action)?;
             overrides_mut(map)?.insert(action.clone(), Value::Null);
+            acting = Some((action.as_str(), false));
         }
         Edit::SetOnUnavailable { value: v } => {
             if v != "swallow" && v != "pass" {
@@ -148,7 +150,12 @@ pub fn apply_edit(
 pub fn save_atomic(path: &Path, json: &str) -> std::io::Result<()> {
     let dir = path.parent().unwrap_or_else(|| Path::new("."));
     let tmp = dir.join(format!(".{}.tmp", path.file_name().and_then(|n| n.to_str()).unwrap_or("usermap")));
-    std::fs::write(&tmp, json)?;
+    {
+        use std::io::Write;
+        let mut file = std::fs::File::create(&tmp)?;
+        file.write_all(json.as_bytes())?;
+        file.sync_all()?; // on disk before the rename, so a power loss never leaves an empty file
+    }
     std::fs::rename(&tmp, path)
 }
 
@@ -208,6 +215,20 @@ mod tests {
         let removed = apply(LIVE_MAP, Edit::Remove { action: "clip.split".into() }).unwrap();
         let out = apply(&removed, Edit::Reset { action: "clip.split".into() }).unwrap();
         assert!(value(&out)["overrides"].get("clip.split").is_none());
+    }
+
+    #[test]
+    fn a_reset_that_conflicts_names_the_other_action() {
+        // clip.split moves away, edit.undo takes Live's split key, then resetting clip.split would clash.
+        let moved = apply(LIVE_MAP, set("clip.split", "ctrl+alt+shift+k", false)).unwrap();
+        let taken = apply(&moved, set("edit.undo", "cmd+e", false)).unwrap();
+        match apply(&taken, Edit::Reset { action: "clip.split".into() }).unwrap_err() {
+            EditError::Conflict { chord, other } => {
+                assert_eq!(chord, "cmd+e");
+                assert_eq!(other, "edit.undo", "not the action being reset");
+            }
+            e => panic!("wrong error {e:?}"),
+        }
     }
 
     #[test]
