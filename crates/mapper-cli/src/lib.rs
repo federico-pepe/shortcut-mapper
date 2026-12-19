@@ -1,4 +1,6 @@
-//! Loading, validation and wiring shared by the CLI commands.
+//! Loading, validation and wiring shared by the CLI commands and the tray app.
+
+pub mod edit;
 
 use anyhow::{anyhow, bail, Context, Result};
 use mapper_core::actions::ActionVocab;
