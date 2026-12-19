@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 121 passed, 1 ignored
+cargo test --workspace          # all tests; expect 130 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -47,11 +47,11 @@ Data lives in `data/` (actions, presets, sources, coverage decisions, export tab
 
 ## Changing shortcut data
 
-The presets for Live and Reaper are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
+The presets for Live, Reaper and Logic are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
 
-1. A source row is a Live manual row (`data/sources/live-12-mac.json`) or a Reaper action (`data/sources/reaper-7-86-main.json`).
-2. Record a decision for it: `python3 -I tools/coverage/decide.py live|reaper < lines.txt`. Line format is in the script's docstring (`row => action [also=..] [use=N] [cmd=N] [ctx=view] [alias]` or `row => x reason`).
-3. Run `python3 -I tools/coverage/sync.py --final`. It rebuilds from the decisions (a changed decision leaves nothing behind), exits non-zero on a key conflict, and updates `data/actions.json`, both presets and the Reaper export table, and prints any key conflict.
+1. A source row is a Live manual row (`data/sources/live-12-mac.json`), a Reaper action (`data/sources/reaper-7-86-main.json`) or a Logic key-command row (`data/sources/logic-pro-mac.json`).
+2. Record a decision for it: `python3 -I tools/coverage/decide.py live|reaper|logic < lines.txt`. Line format is in the script's docstring (`row => action [also=..] [use=N] [cmd=N] [ctx=view] [alias]` or `row => x reason`).
+3. Run `python3 -I tools/coverage/sync.py --final`. It rebuilds from the decisions (a changed decision leaves nothing behind), exits non-zero on a key conflict, and updates `data/actions.json`, the three presets and the Reaper export table, and prints any key conflict. Logic conflicts can be scoped by page order with `tools/logic/autoscope.py` (see `tools/README.md`).
 4. Run `python3 -I tools/coverage/report.py` to refresh `docs/coverage.md`.
 5. Run `cargo test --workspace`. The coverage tests check that every row is decided, that presets match the sources, and that no two actions share a key and view.
 
@@ -92,5 +92,5 @@ To rebuild a source table, see `tools/README.md`.
 - No autorelease pool in the event callback.
 - A crash in the callback, or quitting the tray at the wrong time, can leave a sent key stuck down.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open.
-- Logic Pro is not checked in the real app.
+- Logic Pro is not checked in the real app: its keys come from Apple's guide. About 240 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.
