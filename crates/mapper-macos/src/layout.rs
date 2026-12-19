@@ -10,25 +10,7 @@ use std::sync::{Arc, RwLock};
 
 /// The key a character belongs to (`'+'` -> `Key::Plus`); letters are case-insensitive.
 pub fn key_for_char(c: char) -> Option<Key> {
-    let c = c.to_ascii_lowercase();
-    if let Some(k) = Key::from_name(&c.to_string()) {
-        return Some(k); // letters and digits are named by themselves
-    }
-    Some(match c {
-        '-' => Key::Minus,
-        '+' => Key::Plus,
-        '=' => Key::Equal,
-        '[' => Key::BracketLeft,
-        ']' => Key::BracketRight,
-        ',' => Key::Comma,
-        '.' => Key::Period,
-        '/' => Key::Slash,
-        '\\' => Key::Backslash,
-        ';' => Key::Semicolon,
-        '\'' => Key::Quote,
-        '`' => Key::Backquote,
-        _ => return None,
-    })
+    Key::from_char(c)
 }
 
 /// `char_for(keycode, shift)`: the character that physical key types with (or without) Shift.

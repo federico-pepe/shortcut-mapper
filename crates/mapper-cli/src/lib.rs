@@ -1,7 +1,10 @@
 //! Loading, validation and wiring shared by the CLI commands and the tray app.
 
+pub mod activity;
 pub mod catalogue;
 pub mod edit;
+pub mod setup;
+pub mod webkey;
 
 use anyhow::{anyhow, bail, Context, Result};
 use mapper_core::actions::ActionVocab;

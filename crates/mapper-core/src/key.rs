@@ -46,9 +46,46 @@ keys! {
     Quote => "quote", Backquote => "backquote",
 }
 
+impl Key {
+    /// The key a typed character belongs to (`'+'` is `Key::Plus`, `'-'` is `Key::Minus`); letters are
+    /// case-insensitive. `None` for characters we have no key name for.
+    pub fn from_char(c: char) -> Option<Key> {
+        let c = c.to_ascii_lowercase();
+        if let Some(k) = Key::from_name(&c.to_string()) {
+            return Some(k); // letters and digits are named by themselves
+        }
+        Some(match c {
+            '-' => Key::Minus,
+            '+' => Key::Plus,
+            '=' => Key::Equal,
+            '[' => Key::BracketLeft,
+            ']' => Key::BracketRight,
+            ',' => Key::Comma,
+            '.' => Key::Period,
+            '/' => Key::Slash,
+            '\\' => Key::Backslash,
+            ';' => Key::Semicolon,
+            '\'' => Key::Quote,
+            '`' => Key::Backquote,
+            _ => return None,
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn characters_map_to_their_keys() {
+        assert_eq!(Key::from_char('Z'), Some(Key::KeyZ));
+        assert_eq!(Key::from_char('7'), Some(Key::Digit7));
+        assert_eq!(Key::from_char('-'), Some(Key::Minus));
+        assert_eq!(Key::from_char('+'), Some(Key::Plus));
+        assert_eq!(Key::from_char('\''), Some(Key::Quote));
+        assert_eq!(Key::from_char('ò'), None);
+        assert_eq!(Key::from_char('!'), None);
+    }
 
     #[test]
     fn navigation_keys_have_names_that_round_trip() {
