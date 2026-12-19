@@ -44,6 +44,27 @@ pub enum ChordError {
 }
 
 impl Chord {
+    /// An unmodified navigation key: Tab, Enter, Escape, the arrows, Page Up/Down, Home or End.
+    /// When the front DAW has no action for such a key, the key is left alone instead of swallowed,
+    /// so a Live-only function never takes basic navigation away from another DAW.
+    pub fn is_plain_navigation(&self) -> bool {
+        self.mods == Mods::NONE
+            && matches!(
+                self.key,
+                Key::Tab
+                    | Key::Enter
+                    | Key::Escape
+                    | Key::ArrowLeft
+                    | Key::ArrowRight
+                    | Key::ArrowUp
+                    | Key::ArrowDown
+                    | Key::PageUp
+                    | Key::PageDown
+                    | Key::Home
+                    | Key::End
+            )
+    }
+
     pub fn parse(s: &str) -> Result<Chord, ChordError> {
         let s = s.trim();
         if s.is_empty() {
