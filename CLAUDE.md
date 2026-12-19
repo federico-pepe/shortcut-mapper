@@ -86,6 +86,8 @@ To rebuild a source table, see `tools/README.md`.
 
 ## Known gaps
 
+The plan for what comes next, including Reason and a per-key setting for unavailable keys, is in `docs/roadmap.md`.
+
 - Repeats can leak if the environment changes while a key is held.
 - You cannot unbind an action in a user map.
 - The tray ignores the pause file and logs to stderr.

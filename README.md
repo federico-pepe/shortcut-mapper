@@ -142,6 +142,7 @@ One limit: characters that need the Option key (for example `[` on the Italian l
 - [How it works](docs/architecture.md): the parts of the code and the rules behind them.
 - [Reaper export](docs/reaper-export.md): how the keymap file works, and what we learned about Reaper.
 - [Coverage report](docs/coverage.md): what is covered, what was left out, and the doubts.
+- [Roadmap](docs/roadmap.md): what is not done yet.
 - [Design](docs/superpowers/specs/2026-12-18-shortcut-mapper-design.md): goals, non-goals and decisions.
 - [CLAUDE.md](CLAUDE.md): notes for people (and AI helpers) who work on the code.
 
