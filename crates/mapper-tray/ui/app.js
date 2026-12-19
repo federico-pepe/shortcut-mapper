@@ -34,6 +34,8 @@ let recording = null;     // action id being recorded
 let message = null;       // a short status line
 let conflict = null;      // { action, chord, other, label }
 let setupError = null;    // shown on the last setup page
+let hideUnavailable = false; // hide actions the shown DAW does not have
+let askLoad = null;       // a DAW id the tester picked while having changes: waiting for a yes
 let askReplace = false;   // the 'Replace your saved shortcuts?' question on the last setup page
 
 async function refresh() {
@@ -132,7 +134,12 @@ async function renderEditor() {
     search.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { query = search.value; renderList(); }, 120); });
     const sel = el("select", { onchange: (e) => { daw = e.target.value; renderList(); } },
       state.daws.map((d) => el("option", { value: d, selected: d === daw }, `Show ${dawName(d)}`)));
-    bar.append(search, sel);
+    const keysSel = el("select", { id: "keys", onchange: (e) => chooseKeys(e.target.value) });
+    fillKeys(keysSel);
+    const hide = el("label", { class: "check" },
+      el("input", { type: "checkbox", checked: hideUnavailable, onchange: (e) => { hideUnavailable = e.target.checked; renderList(); } }),
+      " Hide actions this DAW doesn't have");
+    bar.append(search, el("span", { class: "muted" }, "Keys:"), keysSel, sel, hide);
   }
   const body = el("div", { id: "body" });
   show(bar, body);
@@ -145,7 +152,7 @@ async function renderEditor() {
 async function renderList() {
   const body = document.getElementById("body");
   if (!body) return;
-  const r = await call({ cmd: "catalogue", query, daw });
+  const r = await call({ cmd: "catalogue", query, daw, hide_unavailable: hideUnavailable });
   if (!r.ok) return body.replaceChildren(el("p", { class: "bad panel" }, r.error));
   renderNotice();
   const out = [];
@@ -182,6 +189,14 @@ function renderNotice() {
         el("button", { class: "primary", onclick: () => call({ cmd: "restart" }) }, "Restart the app"))));
   }
   if (message) parts.push(el("p", { class: "panel bad" }, message));
+  if (askLoad) {
+    const name = askLoad === "none" ? "an empty set" : `${dawName(askLoad)}'s own keys`;
+    parts.push(el("div", { class: "dialog panel" },
+      el("div", {}, `Replace your changes with ${name}? Your current shortcuts are saved to usermap.backup.json in the config folder.`),
+      el("div", { class: "btns", style: "margin-top:8px" },
+        el("button", { class: "primary", onclick: () => loadPreset(askLoad) }, "Replace my changes"),
+        el("button", { onclick: () => { askLoad = null; renderEditor(); } }, "Cancel"))));
+  }
   if (conflict) {
     parts.push(el("div", { class: "dialog panel" },
       el("div", {}, `${conflict.chord} is already used by "${conflict.label}".`),
@@ -192,10 +207,36 @@ function renderNotice() {
   n.replaceChildren(...parts);
 }
 
+// The "Keys" picker: a DAW, "Empty", or "My preset (based on …)" once the tester changed something.
+function fillKeys(sel) {
+  sel.replaceChildren(
+    state.customized ? el("option", { value: "", selected: true, disabled: true }, `My preset (based on ${state.base === "none" ? "an empty set" : dawName(state.base)})`) : "",
+    ...state.daws.map((d) => el("option", { value: d, selected: !state.customized && d === state.base }, dawName(d))),
+    el("option", { value: "none", selected: !state.customized && state.base === "none" }, "Empty"));
+}
+async function refreshKeys() {
+  state = await call({ cmd: "state" });
+  const sel = document.getElementById("keys");
+  if (sel) fillKeys(sel);
+}
+
+function chooseKeys(base) {
+  conflict = null; message = null; recording = null;
+  if (state.customized) { askLoad = base; return renderEditor(); }   // asks first: the changes would be replaced
+  loadPreset(base);
+}
+async function loadPreset(base) {
+  askLoad = null; message = null;
+  const r = await call({ cmd: "load_preset", base });
+  if (!r.ok) message = r.error;
+  await refresh();
+}
+
 async function edit(e) {
   conflict = null; message = null; recording = null;
   const r = await call({ cmd: "edit", edit: e });
   if (!r.ok) message = r.error;
+  await refreshKeys();
   renderList();
 }
 async function setKey(action, chord, replace) {
@@ -203,6 +244,7 @@ async function setKey(action, chord, replace) {
   const r = await call({ cmd: "edit", edit: { type: "set_key", action, chord, replace: !!replace } });
   if (!r.ok && r.conflict) conflict = { action, chord: r.conflict.chord, other: r.conflict.other, label: r.conflict.other_label || r.conflict.other };
   else if (!r.ok) message = r.error;
+  await refreshKeys();
   renderList();
 }
 function startRecording(id) { recording = id; conflict = null; message = null; renderList(); }
@@ -228,7 +270,8 @@ async function renderActivity(body) {
   const r = await call({ cmd: "activity" });
   body.replaceChildren(el("div", { class: "panel" },
     el("h2", {}, "Recent notices"),
-    r.entries.length ? el("pre", {}, r.entries.join("\n")) : el("p", { class: "muted" }, "Nothing yet.")));
+    r.entries.length ? el("pre", {}, r.entries.join("\n")) : el("p", { class: "muted" }, "Nothing yet."),
+    r.entries.length ? el("button", { onclick: async () => { await call({ cmd: "activity_clear" }); renderEditor(); } }, "Clear all") : ""));
 }
 
 function renderSettings(body) {

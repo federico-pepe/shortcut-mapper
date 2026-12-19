@@ -27,13 +27,16 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] Press a key in your DAW: the new key works there without restarting the app.
 - [ ] Pressing a key that another action uses shows which action, and **Use it here and remove it from…** works.
 - [ ] **Reset** brings back the DAW's key. **Remove** leaves the action with no key.
+- [ ] **Keys** drop-down: pick Reaper. The keys you press are now Reaper's own. Change one key: the label becomes "My preset (based on Reaper)".
+- [ ] With changes made, pick a DAW in **Keys**: the page asks first, then reloads that DAW's original keys. `usermap.backup.json` in the config folder holds your old keys.
+- [ ] "Hide actions this DAW doesn't have" removes the rows that say "not available" (also when searching).
 - [ ] The drop-down "Show Reaper / Live / Logic Pro" changes the text under each action (the key that DAW receives, or "not available").
 - [ ] Pressing Cmd+W, Cmd+Q or Cmd+C while recording a key: write down what happened (the window may not receive these).
 - [ ] Pasting with Cmd+V in the search box: write down whether it works.
 
 ## Menu and notices
 
-- [ ] Press a key whose action the DAW in front does not have: the key does nothing and a short note appears next to the menu bar icon for about ten seconds. The same note is in the editor under **Activity**.
+- [ ] Press a key whose action the DAW in front does not have: the key does nothing and a short note appears next to the menu bar icon for about ten seconds. The same note is in the editor under **Activity**, with the date and time. **Clear all** empties the list and the log file.
 - [ ] Tab, Enter, Esc and the arrow keys still work in the DAW in front.
 - [ ] **Settings** > "Let the DAW in front handle the key" makes those keys reach the DAW.
 - [ ] **Copy diagnostic info** puts text on the clipboard. It has the version, macOS version and permissions, and no list of your keys.
