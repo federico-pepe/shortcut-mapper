@@ -30,14 +30,24 @@ impl ActivityLog {
     }
 
     pub fn push(&self, msg: &str) {
+        let line = format!("{}  {msg}", stamp(chrono::Local::now()));
         let mut inner = self.inner.lock().expect("activity lock");
-        inner.entries.push_back(msg.to_string());
+        inner.entries.push_back(line.clone());
         while inner.entries.len() > inner.capacity {
             inner.entries.pop_front();
         }
         if let Some(path) = inner.path.clone() {
             // A log that cannot be written must never break the app.
-            let _ = append_line(&path, &format!("[{}] {msg}\n", clock()), inner.max_file_bytes);
+            let _ = append_line(&path, &format!("{line}\n"), inner.max_file_bytes);
+        }
+    }
+
+    /// Forget every entry and empty the log file.
+    pub fn clear(&self) {
+        let mut inner = self.inner.lock().expect("activity lock");
+        inner.entries.clear();
+        if let Some(path) = inner.path.clone() {
+            let _ = std::fs::write(path, "");
         }
     }
 
@@ -53,14 +63,12 @@ impl ActivityLog {
     }
 }
 
-/// `HH:MM:SS` (UTC) of now, enough to tell lines apart in a bug report.
-fn clock() -> String {
-    let secs = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0)
-        % 86_400;
-    format!("{:02}:{:02}:{:02}", secs / 3600, secs % 3600 / 60, secs % 60)
+/// `YYYY-MM-DD HH:MM:SS` in the time zone of `dt`, the way console logs write it.
+fn stamp<Tz: chrono::TimeZone>(dt: chrono::DateTime<Tz>) -> String
+where
+    Tz::Offset: std::fmt::Display,
+{
+    dt.format("%Y-%m-%d %H:%M:%S").to_string()
 }
 
 fn append_line(path: &std::path::Path, line: &str, max_bytes: u64) -> std::io::Result<()> {
@@ -93,7 +101,8 @@ mod tests {
         for i in 1..=5 {
             log.push(&format!("m{i}"));
         }
-        assert_eq!(log.recent(), vec!["m3", "m4", "m5"]);
+        let messages: Vec<String> = log.recent().iter().map(|l| l.split("  ").nth(1).unwrap().to_string()).collect();
+        assert_eq!(messages, vec!["m3", "m4", "m5"]);
     }
 
     #[test]
@@ -117,13 +126,55 @@ mod tests {
         let log = ActivityLog::new(None, 5);
         let mut h = log.handler();
         h("a notice");
-        assert_eq!(log.recent(), vec!["a notice"]);
+        assert!(log.recent()[0].ends_with("  a notice"));
+    }
+
+    fn looks_stamped(line: &str, message: &str) -> bool {
+        let b = line.as_bytes();
+        let digit = |i: usize| b.get(i).is_some_and(|c| c.is_ascii_digit());
+        let at = |i: usize, c: u8| b.get(i) == Some(&c);
+        [0, 1, 2, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18].iter().all(|&i| digit(i))
+            && at(4, b'-') && at(7, b'-') && at(10, b' ') && at(13, b':') && at(16, b':')
+            && &line[19..] == format!("  {message}")
+    }
+
+    #[test]
+    fn stamp_formats_like_a_console_log() {
+        use chrono::TimeZone;
+        let tz = chrono::FixedOffset::east_opt(3600).unwrap();
+        let t = tz.with_ymd_and_hms(2026, 12, 19, 14, 3, 22).unwrap();
+        assert_eq!(stamp(t), "2026-12-19 14:03:22");
+    }
+
+    #[test]
+    fn entries_and_file_lines_carry_a_timestamp() {
+        let path = temp_file("stamp");
+        let log = ActivityLog::new(Some(path.clone()), 5);
+        log.push("hello");
+        assert!(looks_stamped(&log.recent()[0], "hello"), "{:?}", log.recent());
+        let file = std::fs::read_to_string(&path).unwrap();
+        assert_eq!(file, format!("{}\n", log.recent()[0]));
+        std::fs::remove_dir_all(path.parent().unwrap()).ok();
+    }
+
+    #[test]
+    fn clear_empties_the_list_and_the_file() {
+        let path = temp_file("clear");
+        let log = ActivityLog::new(Some(path.clone()), 5);
+        std::fs::write(&path, "[12:00:00] an old style line\n").unwrap();
+        log.push("one");
+        log.clear();
+        assert!(log.recent().is_empty());
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "");
+        log.push("after");
+        assert_eq!(std::fs::read_to_string(&path).unwrap().lines().count(), 1, "logging continues after a clear");
+        std::fs::remove_dir_all(path.parent().unwrap()).ok();
     }
 
     #[test]
     fn an_unwritable_path_never_panics() {
         let log = ActivityLog::new(Some(PathBuf::from("/nonexistent-dir-xyz/activity.log")), 3);
         log.push("still works");
-        assert_eq!(log.recent(), vec!["still works"]);
+        assert!(log.recent()[0].ends_with("  still works"));
     }
 }

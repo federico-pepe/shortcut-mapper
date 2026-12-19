@@ -240,6 +240,10 @@ impl AppCore {
                 Ok(json!({"text": diagnostics(&info)}))
             }
             "activity" => Ok(json!({"entries": self.activity.recent()})),
+            "activity_clear" => {
+                self.activity.clear();
+                Ok(json!({}))
+            }
             "open_url" => match req["which"].as_str() {
                 Some("feedback") => Ok(json!({"url": FEEDBACK_URL})),
                 Some("releases") => Ok(json!({"url": RELEASES_URL})),
@@ -398,7 +402,10 @@ mod tests {
         assert!(text.contains("0.1.0") && text.contains("26.0") && text.contains("x.y"));
         assert!(!text.contains("cmd+"));
         let a = call(&mut f, json!({"cmd":"activity"}));
-        assert_eq!(a["entries"][0], "`x.y` has no binding in reaper");
+        assert!(a["entries"][0].as_str().unwrap().ends_with("  `x.y` has no binding in reaper"));
+        let cleared = call(&mut f, json!({"cmd":"activity_clear"}));
+        assert_eq!(cleared["ok"], true);
+        assert!(call(&mut f, json!({"cmd":"activity"}))["entries"].as_array().unwrap().is_empty());
     }
 
     #[test]
