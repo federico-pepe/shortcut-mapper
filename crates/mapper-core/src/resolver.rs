@@ -222,8 +222,8 @@ mod tests {
 
     #[test]
     fn the_lists_do_not_touch_an_available_action() {
-        let mut r = setting_resolver(r#","pass_keys":["cmd+z","cmd+e"]"#);
-        // Undo is the same key in both DAWs: left alone as before. Split still becomes Reaper's `s`.
+        let mut r = setting_resolver(r#","swallow_keys":["cmd+z","cmd+e"]"#);
+        // Even listed in swallow_keys, undo (same key in both DAWs) is left alone and split still becomes Reaper's `s`.
         assert_eq!(r.resolve(&down("cmd+z"), &env()), Outcome::PassThrough);
         assert_eq!(r.resolve(&down("cmd+e"), &env()), Outcome::Emit(chord("s")));
     }

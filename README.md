@@ -128,7 +128,7 @@ Many keys do different jobs in different views or windows. The tool does not kno
 | Reaper | 7.86 | Every default shortcut in the Main section, read from the installed app. Can also be exported as a keymap file. |
 | Logic Pro | 13 docs | Every key command in Apple's key-command tables (numeric-keypad keys and the Step Input Keyboard are left out). Not tested in the real app: there is no Logic install here. |
 
-Some actions have no shortcut in a DAW. When you press such a key, you see a notice once and the key is ignored. The exception is plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home and End): these are always left alone, so the front DAW keeps its own use of them. You can change this per key in your user map (see [customizing](docs/customizing.md#keys-the-front-daw-cannot-handle)).
+Some actions have no shortcut in a DAW. When you press such a key, you see a notice once and the key is ignored. The exception is plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home and End): these are left alone by default, so the front DAW keeps its own use of them. You can change this per key in your user map (see [customizing](docs/customizing.md#keys-the-front-daw-cannot-handle)).
 
 ## Keyboards that are not US
 

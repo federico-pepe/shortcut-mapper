@@ -169,6 +169,6 @@ Three optional settings in your user map change this:
 
 - `on_unavailable`: `"swallow"` (the default) or `"pass"`. With `"pass"`, every such key reaches the DAW in front.
 - `pass_keys`: keys that always reach the DAW in front, even with `"swallow"`.
-- `swallow_keys`: keys that are always swallowed with the notice, even plain navigation keys.
+- `swallow_keys`: keys that are always swallowed with the notice when the DAW in front lacks the action, even plain navigation keys.
 
 The order is: `swallow_keys`, then `pass_keys`, then `on_unavailable`, then the navigation rule. A key in both lists is an error. These settings never change a key whose action the DAW does have.
