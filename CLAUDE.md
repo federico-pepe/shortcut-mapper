@@ -99,7 +99,7 @@ The plan for what comes next, including the beta app and Reason, is in `docs/roa
 
 - Repeats can leak if the environment changes while a key is held.
 - The tray ignores the pause file (`mapper-cli pause`); use the menu's Paused item.
-- The app is not signed or notarized (no Apple Developer account). macOS may ask testers to grant the two permissions again after an update; see `docs/beta-spike.md`.
+- The app is not signed or notarized (no Apple Developer account). macOS makes testers grant the two permissions again after every update (confirmed; ad-hoc signature changes with every build); see `docs/beta-spike.md`.
 - No autorelease pool in the event callback.
 - A crash in the callback, or quitting the tray at the wrong time, can leave a sent key stuck down.
 - Only keys you bound in Reaper to functions with no default key are read from `reaper-kb.ini` (`docs/customizing.md`); keys you moved over a default are not.

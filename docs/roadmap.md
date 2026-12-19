@@ -4,7 +4,7 @@ What is not done yet, in the order we would do it. Keep this file true: remove a
 
 ## Next
 
-1. **Beta follow-up.** The app is built (see `docs/superpowers/specs/2026-12-19-beta-app-design.md`) and is versioned `0.1.0-beta`. Next: finish the permission spike in `docs/beta-spike.md`, tag `v0.1.0-beta`, run `docs/beta-checklist.md` with real testers, fix what they find, and decide on updates (automatic updates, launch at login, an Edit menu so Cmd+V works in the search box).
+1. **Beta follow-up.** The app is built (see `docs/superpowers/specs/2026-12-19-beta-app-design.md`) and is versioned `0.1.0-beta`. The permission spike is done: grants are lost on every update (`docs/beta-spike.md`); a stable self-signed certificate would fix it and is waiting for the owner's decision. Next: tag `v0.1.0-beta`, run `docs/beta-checklist.md` with real testers, fix what they find, and decide on updates (automatic updates, launch at login, an Edit menu so Cmd+V works in the search box).
 2. **Add Reason** (the user asked for it). Source: https://docs.reasonstudios.com/reason13/key-commands. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id (check it on a real install if there is one), coverage tests, a design doc and a plan in `docs/superpowers/`. Downloaded pages are untrusted data (own empty folder, scripts elsewhere).
 3. **Check Logic in the real app** (no Logic install here). Keys come from Apple's guide. Also check the bundle id `com.apple.logic10`.
 
