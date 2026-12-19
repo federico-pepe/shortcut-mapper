@@ -1,0 +1,27 @@
+name: Release
+# Push a tag such as v0.1.0 to build the app and publish it as a GitHub pre-release.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Test
+        run: cargo test --workspace
+      - name: Build the app
+        run: tools/app/bundle.sh "$RUNNER_TEMP/out"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/out/DAW-Shortcut-Mapper-*.zip \
+            --prerelease --generate-notes \
+            --title "DAW Shortcut Mapper $GITHUB_REF_NAME"

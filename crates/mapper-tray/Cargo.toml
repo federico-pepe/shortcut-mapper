@@ -3,6 +3,10 @@ name = "mapper-tray"
 version = "0.1.0"
 edition.workspace = true
 
+[[bin]]
+name = "daw-shortcut-mapper"
+path = "src/main.rs"
+
 [dependencies]
 mapper-cli = { path = "../mapper-cli" }
 
