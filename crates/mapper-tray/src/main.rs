@@ -391,6 +391,8 @@ mod mac {
                         c.set_engine_error(Some(msg));
                     }
                     open_window(&mut ui, target, &core, &layout, &proxy);
+                    // An open window keeps its old state: make it ask again so the banner shows.
+                    let _ = proxy.send_event(UserEvent::Eval("window.__refresh && window.__refresh()".to_string()));
                 }
                 Event::UserEvent(UserEvent::Notice(msg)) => {
                     activity.push(&msg);

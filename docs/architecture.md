@@ -82,7 +82,7 @@ An action that Reaper has a command for but no default key (the metronome, for e
 
 The editor's **Keys** drop-down is `Edit::LoadPreset`: it sets `base` and clears the overrides, after copying the old map to `usermap.backup.json`. "Hide actions this DAW doesn't have" is a filter in the `catalogue` command, and the Activity log stamps each line with local time and can be cleared.
 
-The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (universal, ad-hoc signed) and released by the GitHub Actions workflow `release.yml` when a tag such as `v0.1.0` is pushed.
+The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (universal, ad-hoc signed) and released by the GitHub Actions workflow `release.yml` when a tag such as `v0.1.0-beta` is pushed.
 
 ## The macOS layer
 

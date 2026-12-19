@@ -155,12 +155,17 @@ pub fn build_profiles(
 }
 
 pub fn load_all(usermap_path: &Path, presets_dir: Option<&Path>) -> Result<Loaded> {
+    load_all_with(usermap_path, presets_dir, &read_local_keys(reaper_keymap_path().as_deref()))
+}
+
+/// `load_all` with the tester's own keys given (tests pass none, so they never read a real Reaper setup).
+pub fn load_all_with(usermap_path: &Path, presets_dir: Option<&Path>, local: &LocalKeys) -> Result<Loaded> {
     let vocab = ActionVocab::bundled();
     let json = std::fs::read_to_string(usermap_path)
         .with_context(|| format!("cannot read user map {}", usermap_path.display()))?;
     let presets = load_presets(presets_dir, &vocab)?;
     let (name, profiles) =
-        build_profiles(&json, &presets, &vocab, &read_local_keys(reaper_keymap_path().as_deref())).with_context(|| format!("user map {}", usermap_path.display()))?;
+        build_profiles(&json, &presets, &vocab, local).with_context(|| format!("user map {}", usermap_path.display()))?;
     Ok(Loaded {
         name,
         resolver: Resolver::new(profiles),
@@ -243,7 +248,7 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("usermap.json");
         std::fs::write(&path, r#"{"name":"m","base":"none","overrides":{"clip.split":"ctrl+k"}}"#).unwrap();
-        let mut loaded = load_all(&path, None).unwrap();
+        let mut loaded = load_all_with(&path, None, &LocalKeys::new()).unwrap();
         let input = KeyInput {
             chord: Some(Chord::parse("ctrl+k").unwrap()),
             is_down: true,
@@ -259,7 +264,7 @@ mod tests {
     #[test]
     fn example_usermap_maps_split_to_reapers_native_key() {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/usermap.json");
-        let mut loaded = load_all(&path, None).unwrap();
+        let mut loaded = load_all_with(&path, None, &LocalKeys::new()).unwrap();
         let input = KeyInput {
             chord: Some(Chord::parse("ctrl+shift+e").unwrap()),
             is_down: true,

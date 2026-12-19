@@ -28,7 +28,11 @@ fn decode(mods: u32, code: u32) -> Option<Chord> {
         return None;
     }
     let (key, needs_virtual) = *code_table().get(&code)?;
-    if needs_virtual && mods & 1 == 0 {
+    // Exactly the lines the exporter writes: bit 1 only for special keys and for chords with Shift, Opt
+    // or Ctrl. Anything else is not a line REAPER fires as we read it (keypad 0 is virtual key 0x60 with
+    // bit 1, not the backquote key; a Shift chord without bit 1 does not fire).
+    let expected_virtual = needs_virtual || mods & (4 | 16 | 32) != 0;
+    if (mods & 1 != 0) != expected_virtual {
         return None;
     }
     let mut m = Mods::NONE;
@@ -122,12 +126,22 @@ mod tests {
     #[test]
     fn the_users_real_default_overrides_decode() {
         // Lines as REAPER wrote them: Space is virtual, F9 is virtual, Cmd+Opt+M is plain letters.
-        let text = "KEY 1 32 40044 0\nKEY 1 120 1013 0\nKEY 24 77 40078 0\nKEY 13 84 40701 0\n";
+        let text = "KEY 1 32 40044 0\nKEY 1 120 1013 0\nKEY 25 77 40078 0\nKEY 13 84 40701 0\n";
         let p = parse_keymap(text);
         assert_eq!(p[&40044], chord("space"));
         assert_eq!(p[&1013], chord("f9"));
         assert_eq!(p[&40078], chord("cmd+alt+m"));
         assert_eq!(p[&40701], chord("cmd+shift+t"));
+    }
+
+    #[test]
+    fn lines_reaper_would_not_fire_or_would_read_differently_are_skipped() {
+        // Keypad 0 is virtual key 0x60 with bit 1: it is not the backquote key.
+        // A Shift/Opt/Ctrl chord without bit 1 does not fire in Reaper (docs/reaper-export.md).
+        let text = "KEY 1 96 40010 0\nKEY 9 96 40011 0\nKEY 12 84 40012 0\nKEY 24 77 40013 0\nKEY 4 65 40014 0\nKEY 8 96 40015 0\n";
+        let p = parse_keymap(text);
+        assert_eq!(p.len(), 1, "{p:?}");
+        assert_eq!(p[&40015], chord("cmd+backquote"), "a plain Cmd chord has no bit 1");
     }
 
     #[test]
