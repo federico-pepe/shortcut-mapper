@@ -48,6 +48,11 @@ impl ReaperCommands {
     pub fn get(&self, id: &ActionId) -> Option<u32> {
         self.0.get(id).copied()
     }
+
+    /// Every action with its REAPER command id.
+    pub fn iter(&self) -> impl Iterator<Item = (&ActionId, u32)> {
+        self.0.iter().map(|(a, id)| (a, *id))
+    }
 }
 
 /// `(modifier bits, key code)` exactly as written on a `KEY` line.
