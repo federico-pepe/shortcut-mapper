@@ -48,6 +48,275 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "audiofile.change_gain": {
+      "keys": "ctrl+g",
+      "note": "Audio File Editor|Change Gain",
+      "context": "audio_file_editor"
+    },
+    "audiofile.create_backup": {
+      "keys": "ctrl+b",
+      "note": "Audio File Editor|Create Backup",
+      "context": "audio_file_editor"
+    },
+    "audiofile.create_region": {
+      "keys": "ctrl+r",
+      "note": "Audio File Editor|Create New Region",
+      "context": "audio_file_editor"
+    },
+    "audiofile.fade_in": {
+      "keys": "ctrl+i",
+      "note": "Audio File Editor|Fade In",
+      "context": "audio_file_editor"
+    },
+    "audiofile.fade_out": {
+      "keys": "ctrl+o",
+      "note": "Audio File Editor|Fade Out",
+      "context": "audio_file_editor"
+    },
+    "audiofile.fewer_transients": {
+      "keys": "ctrl+minus",
+      "note": "Audio File Editor|Decrease Number of Transients",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_next_transient": {
+      "keys": "alt+right",
+      "note": "Audio File Editor|Go to Next Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_previous_transient": {
+      "keys": "alt+left",
+      "note": "Audio File Editor|Go to Previous Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_region_anchor": {
+      "keys": "ctrl+alt+down",
+      "note": "Audio File Editor|Go to Region Anchor",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_region_end": {
+      "keys": "ctrl+alt+right",
+      "note": "Audio File Editor|Go to Region End",
+      "context": "audio_file_editor"
+    },
+    "audiofile.go_to_region_start": {
+      "keys": "ctrl+alt+left",
+      "note": "Audio File Editor|Go to Region Start",
+      "context": "audio_file_editor"
+    },
+    "audiofile.invert": {
+      "keys": "ctrl+shift+i",
+      "note": "Audio File Editor|Invert",
+      "context": "audio_file_editor"
+    },
+    "audiofile.lock_position": {
+      "keys": "ctrl+a",
+      "note": "Audio File Editor|Lock Position in Track when Moving Anchor",
+      "context": "audio_file_editor"
+    },
+    "audiofile.more_transients": {
+      "keys": "ctrl+equal",
+      "note": "Audio File Editor|Increase Number of Transients",
+      "context": "audio_file_editor"
+    },
+    "audiofile.normalize": {
+      "keys": "ctrl+n",
+      "note": "Audio File Editor|Normalize",
+      "context": "audio_file_editor"
+    },
+    "audiofile.play_stop_all": {
+      "keys": "ctrl+alt+cmd+space",
+      "note": "Audio File Editor|Play/Stop All"
+    },
+    "audiofile.play_stop_from_anchor": {
+      "keys": "ctrl+shift+right",
+      "note": "Audio File Editor|Play/Stop Region from Anchor"
+    },
+    "audiofile.play_stop_region": {
+      "keys": "ctrl+shift+space",
+      "note": "Audio File Editor|Play/Stop Region"
+    },
+    "audiofile.play_stop_to_anchor": {
+      "keys": "ctrl+shift+left",
+      "note": "Audio File Editor|Play/Stop Region to Anchor"
+    },
+    "audiofile.region_to_selection": {
+      "keys": "pageup",
+      "note": "Audio File Editor|Region -> Selection",
+      "context": "audio_file_editor"
+    },
+    "audiofile.remove_dc_offset": {
+      "keys": "ctrl+d",
+      "note": "Audio File Editor|Remove DC Offset",
+      "context": "audio_file_editor"
+    },
+    "audiofile.reverse": {
+      "keys": "ctrl+shift+r",
+      "note": "Audio File Editor|Reverse",
+      "context": "audio_file_editor"
+    },
+    "audiofile.revert_to_backup": {
+      "keys": "ctrl+alt+cmd+b",
+      "note": "Audio File Editor|Revert to Backup"
+    },
+    "audiofile.save_selection_as": {
+      "keys": "alt+cmd+s",
+      "note": "Audio File Editor|Save Selection As",
+      "context": "audio_file_editor"
+    },
+    "audiofile.search_peak": {
+      "keys": "shift+p",
+      "note": "Audio File Editor|Search Peak",
+      "context": "audio_file_editor"
+    },
+    "audiofile.search_silence": {
+      "keys": "shift+s",
+      "note": "Audio File Editor|Search Silence",
+      "context": "audio_file_editor"
+    },
+    "audiofile.select_all_following": {
+      "keys": "ctrl+alt+shift+right",
+      "note": "Audio File Editor|Select All Following Samples"
+    },
+    "audiofile.select_all_previous": {
+      "keys": "ctrl+alt+shift+left",
+      "note": "Audio File Editor|Select All Previous Samples"
+    },
+    "audiofile.selection_end_to_next_transient": {
+      "keys": "right",
+      "note": "Audio File Editor|Set Selection End to Next Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_end_to_previous_transient": {
+      "keys": "left",
+      "note": "Audio File Editor|Set Selection End to Previous Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_start_to_next_transient": {
+      "keys": "shift+right",
+      "note": "Audio File Editor|Set Selection Start to Next Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_start_to_previous_transient": {
+      "keys": "shift+left",
+      "note": "Audio File Editor|Set Selection Start to Previous Transient",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_to_next_transient": {
+      "keys": "shift+cmd+right",
+      "note": "Audio File Editor|Selection Start and End to Next Transient"
+    },
+    "audiofile.selection_to_next_transient_and_play": {
+      "keys": "alt+cmd+right",
+      "note": "Audio File Editor|Selection Start and End to Next Transient and Play",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_to_previous_transient": {
+      "keys": "shift+cmd+left",
+      "note": "Audio File Editor|Selection Start and End to Previous Transient"
+    },
+    "audiofile.selection_to_previous_transient_and_play": {
+      "keys": "alt+cmd+left",
+      "note": "Audio File Editor|Selection Start and End to Previous Transient and Play",
+      "context": "audio_file_editor"
+    },
+    "audiofile.selection_to_region": {
+      "keys": "pagedown",
+      "note": "Audio File Editor|Selection -> Region",
+      "context": "audio_file_editor"
+    },
+    "audiofile.silence": {
+      "keys": "ctrl+backspace",
+      "note": "Audio File Editor|Silence",
+      "context": "audio_file_editor"
+    },
+    "audiofile.time_pitch_machine": {
+      "keys": "ctrl+p",
+      "note": "Audio File Editor|Time and Pitch Machine",
+      "context": "audio_file_editor"
+    },
+    "audiofile.toggle_transient_editing": {
+      "keys": "ctrl+t",
+      "note": "Audio File Editor|Toggle Transient Editing Mode",
+      "context": "audio_file_editor"
+    },
+    "audiofile.trim": {
+      "keys": "ctrl+shift+t",
+      "note": "Audio File Editor|Trim",
+      "context": "audio_file_editor"
+    },
+    "audiofiles.add_file": {
+      "keys": "ctrl+f",
+      "note": "Project Audio|Add Audio File",
+      "context": "project_audio"
+    },
+    "audiofiles.add_region": {
+      "keys": "ctrl+r",
+      "note": "Project Audio|Add Region",
+      "context": "project_audio"
+    },
+    "audiofiles.backup_files": {
+      "keys": "ctrl+b",
+      "note": "Project Audio|Backup Files",
+      "context": "project_audio"
+    },
+    "audiofiles.copy_convert_files": {
+      "keys": "ctrl+k",
+      "note": "Project Audio|Copy/Convert Files"
+    },
+    "audiofiles.create_group": {
+      "keys": "ctrl+cmd+g",
+      "note": "Project Audio|Create Group",
+      "context": "project_audio"
+    },
+    "audiofiles.delete_files": {
+      "keys": "cmd+backspace",
+      "note": "Project Audio|Delete Files",
+      "context": "project_audio"
+    },
+    "audiofiles.export_region_info": {
+      "keys": "ctrl+e",
+      "note": "Project Audio|Export Region Information",
+      "context": "project_audio"
+    },
+    "audiofiles.hide_all_regions": {
+      "keys": "alt+up",
+      "note": "Project Audio|Hide All Regions",
+      "context": "project_audio"
+    },
+    "audiofiles.import_region_info": {
+      "keys": "ctrl+i",
+      "note": "Project Audio|Import Region Information",
+      "context": "project_audio"
+    },
+    "audiofiles.optimize_files": {
+      "keys": "ctrl+o",
+      "note": "Project Audio|Optimize Files"
+    },
+    "audiofiles.rename": {
+      "keys": "shift+enter",
+      "note": "Project Audio|Rename",
+      "context": "project_audio"
+    },
+    "audiofiles.select_next": {
+      "keys": "down",
+      "note": "Project Audio|Select Next Audio File",
+      "context": "project_audio"
+    },
+    "audiofiles.select_previous": {
+      "keys": "up",
+      "note": "Project Audio|Select Previous Audio File",
+      "context": "project_audio"
+    },
+    "audiofiles.select_unused": {
+      "keys": "shift+u",
+      "note": "Project Audio|Select Unused",
+      "context": "project_audio"
+    },
+    "audiofiles.show_all_regions": {
+      "keys": "alt+down",
+      "note": "Project Audio|Show All Regions",
+      "context": "project_audio"
+    },
     "automation.all_latch": {
       "keys": "ctrl+shift+cmd+l",
       "note": "Global Commands|Set All Tracks to Automation Latch"
@@ -910,6 +1179,146 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "environment.cable_serially": {
+      "keys": "ctrl+s",
+      "note": "MIDI Environment|Cable serially",
+      "context": "midi_environment"
+    },
+    "environment.clear_cables": {
+      "keys": "ctrl+backspace",
+      "note": "MIDI Environment|Clear Cables only",
+      "context": "midi_environment"
+    },
+    "environment.define_bank_messages": {
+      "keys": "shift+i",
+      "note": "MIDI Environment|Define Custom Bank Messages",
+      "context": "midi_environment"
+    },
+    "environment.delete_layer": {
+      "keys": "cmd+backspace",
+      "note": "MIDI Environment|Delete Layer",
+      "context": "midi_environment"
+    },
+    "environment.height_decrease": {
+      "keys": "alt+shift+up",
+      "note": "MIDI Environment|Object Height -1 Pixel",
+      "context": "midi_environment"
+    },
+    "environment.height_increase": {
+      "keys": "alt+shift+down",
+      "note": "MIDI Environment|Object Height +1 Pixel",
+      "context": "midi_environment"
+    },
+    "environment.move_object_down": {
+      "keys": "alt+down",
+      "note": "MIDI Environment|Object move down",
+      "context": "midi_environment"
+    },
+    "environment.move_object_left": {
+      "keys": "alt+left",
+      "note": "MIDI Environment|Object move left",
+      "context": "midi_environment"
+    },
+    "environment.move_object_right": {
+      "keys": "alt+right",
+      "note": "MIDI Environment|Object move right",
+      "context": "midi_environment"
+    },
+    "environment.move_object_up": {
+      "keys": "alt+up",
+      "note": "MIDI Environment|Object move up",
+      "context": "midi_environment"
+    },
+    "environment.select_cable_destination": {
+      "keys": "shift+right",
+      "note": "MIDI Environment|Select Cable Destination",
+      "context": "midi_environment"
+    },
+    "environment.select_cable_origin": {
+      "keys": "shift+left",
+      "note": "MIDI Environment|Select Cable Origin",
+      "context": "midi_environment"
+    },
+    "environment.select_object_above": {
+      "keys": "up",
+      "note": "MIDI Environment|Select Next Object Above",
+      "context": "midi_environment"
+    },
+    "environment.select_object_below": {
+      "keys": "down",
+      "note": "MIDI Environment|Select Next Object Below",
+      "context": "midi_environment"
+    },
+    "environment.select_object_left": {
+      "keys": "left",
+      "note": "MIDI Environment|Select Next Object Left",
+      "context": "midi_environment"
+    },
+    "environment.select_object_right": {
+      "keys": "right",
+      "note": "MIDI Environment|Select Next Object Right",
+      "context": "midi_environment"
+    },
+    "environment.select_unused": {
+      "keys": "shift+u",
+      "note": "MIDI Environment|Select Unused Instruments"
+    },
+    "environment.send_fader_values": {
+      "keys": "ctrl+v",
+      "note": "MIDI Environment|Send Selected Fader Values"
+    },
+    "environment.toggle_cables": {
+      "keys": "ctrl+c",
+      "note": "MIDI Environment|Show/Hide Cables",
+      "context": "midi_environment"
+    },
+    "environment.toggle_protect": {
+      "keys": "ctrl+p",
+      "note": "MIDI Environment|Protect Cabling/Positions",
+      "context": "midi_environment"
+    },
+    "environment.width_decrease": {
+      "keys": "alt+shift+left",
+      "note": "MIDI Environment|Object Width -1 Pixel",
+      "context": "midi_environment"
+    },
+    "environment.width_increase": {
+      "keys": "alt+shift+right",
+      "note": "MIDI Environment|Object Width +1 Pixel",
+      "context": "midi_environment"
+    },
+    "event.copy_value_to_following": {
+      "keys": "shift+v",
+      "note": "Event Editor|Copy Value to All Following Events"
+    },
+    "event.duplicate": {
+      "keys": "cmd+d",
+      "note": "Event Editor|Duplicate Event and Numerical Edit",
+      "context": "event_editor"
+    },
+    "event.select_next": {
+      "keys": "down",
+      "note": "Event Editor|Select Next Event",
+      "context": "event_editor"
+    },
+    "event.select_previous": {
+      "keys": "up",
+      "note": "Event Editor|Select Previous Event",
+      "context": "event_editor"
+    },
+    "event.show_articulation": {
+      "keys": "ctrl+shift+d",
+      "note": "Event Editor|Articulation"
+    },
+    "event.toggle_length_absolute": {
+      "keys": "ctrl+shift+a",
+      "note": "Event Editor|Length as Absolute Position"
+    },
+    "event.toggle_relative_position": {
+      "keys": "ctrl+shift+r",
+      "note": "Event Editor|Relative Position",
+      "context": "event_editor"
+    },
     "file.batch_converter": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -1150,6 +1559,41 @@
       "keys": "shift+slash",
       "note": "Global Commands|Show/Hide Quick Help"
     },
+    "lane.copy": {
+      "keys": "ctrl+c",
+      "note": "Step Editor|Copy Lane",
+      "context": "step_editor"
+    },
+    "lane.create": {
+      "keys": "alt+cmd+n",
+      "note": "Step Editor|Create Lane",
+      "context": "step_editor"
+    },
+    "lane.delete": {
+      "keys": "cmd+backspace",
+      "note": "Step Editor|Delete Lane",
+      "context": "step_editor"
+    },
+    "lane.paste": {
+      "keys": "ctrl+v",
+      "note": "Step Editor|Paste Lane",
+      "context": "step_editor"
+    },
+    "lane.select_next": {
+      "keys": "down",
+      "note": "Step Editor|Select Next Lane",
+      "context": "step_editor"
+    },
+    "lane.select_previous": {
+      "keys": "up",
+      "note": "Step Editor|Select Previous Lane",
+      "context": "step_editor"
+    },
+    "lane.toggle_auto_define": {
+      "keys": "ctrl+a",
+      "note": "Step Editor|Toggle Auto Define",
+      "context": "step_editor"
+    },
     "loop.go_to_end": {
       "keys": "ctrl+shift+period",
       "note": "Global Commands|Go to Right Locator"
@@ -1370,6 +1814,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "midi.define_brush_pattern": {
+      "keys": "ctrl+shift+b",
+      "note": "Piano Roll|Define Brush Pattern and Set Brush Tool"
+    },
     "midi.delete_duplicates": {
       "keys": "alt+d",
       "note": "Main Windows Tracks and Various Editors|Delete Duplicated MIDI Events"
@@ -1401,6 +1849,11 @@
     "midi.panic": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.reset_brush_pattern": {
+      "keys": "ctrl+shift+backspace",
+      "note": "Piano Roll|Reset Brush Pattern",
+      "context": "piano_roll"
     },
     "midi.select_highest": {
       "keys": "shift+up",
@@ -1445,6 +1898,11 @@
     "midi.toggle_step_record": {
       "keys": "alt+i",
       "note": "Various Windows|Toggle MIDI In (Step Record)"
+    },
+    "midi.toggle_time_handles": {
+      "keys": "shift+t",
+      "note": "Piano Roll|Toggle Time Handles",
+      "context": "piano_roll"
     },
     "midi.trim_note_end": {
       "keys": "shift+backslash",
@@ -1749,6 +2207,210 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "score.assign_channels_from_split": {
+      "keys": "ctrl+shift+c",
+      "note": "Score Editor|Assign MIDI Channels Based on Score Split"
+    },
+    "score.beam": {
+      "keys": "ctrl+b",
+      "note": "Score Editor|Beam Selected Notes",
+      "context": "score_editor"
+    },
+    "score.clear_finger": {
+      "keys": "ctrl+alt+shift+backspace",
+      "note": "Score Editor|Clear main finger"
+    },
+    "score.default_beams": {
+      "keys": "ctrl+d",
+      "note": "Score Editor|Default Beams",
+      "context": "score_editor"
+    },
+    "score.defeat_interpretation": {
+      "keys": "ctrl+i",
+      "note": "Score Editor|Defeat Interpretation",
+      "context": "score_editor"
+    },
+    "score.defeat_syncopation": {
+      "keys": "ctrl+y",
+      "note": "Score Editor|Defeat Syncopation"
+    },
+    "score.enharmonic_flat": {
+      "keys": "shift+b",
+      "note": "Score Editor|Enharmonic Shift: b"
+    },
+    "score.enharmonic_sharp": {
+      "keys": "shift+3",
+      "note": "Score Editor|Enharmonic Shift: #"
+    },
+    "score.explode_folders": {
+      "keys": "ctrl+f",
+      "note": "Score Editor|Explode Folders",
+      "context": "score_editor"
+    },
+    "score.explode_polyphony": {
+      "keys": "ctrl+x",
+      "note": "Score Editor|Explode Polyphony",
+      "context": "score_editor"
+    },
+    "score.force_interpretation": {
+      "keys": "ctrl+shift+i",
+      "note": "Score Editor|Force Interpretation",
+      "context": "score_editor"
+    },
+    "score.force_syncopation": {
+      "keys": "ctrl+shift+y",
+      "note": "Score Editor|Force Syncopation"
+    },
+    "score.go_to_page": {
+      "keys": "ctrl+slash",
+      "note": "Score Editor|Go to Page"
+    },
+    "score.insert_crescendo": {
+      "keys": "ctrl+shift+comma",
+      "note": "Score Editor|Insert: Crescendo",
+      "context": "score_editor"
+    },
+    "score.insert_decrescendo": {
+      "keys": "ctrl+shift+period",
+      "note": "Score Editor|Insert: Decrescendo",
+      "context": "score_editor"
+    },
+    "score.next_staff": {
+      "keys": "down",
+      "note": "Score Editor|Next Staff",
+      "context": "score_editor"
+    },
+    "score.nudge_down": {
+      "keys": "ctrl+alt+cmd+down",
+      "note": "Score Editor|Nudge Position Down"
+    },
+    "score.nudge_left": {
+      "keys": "ctrl+alt+cmd+left",
+      "note": "Score Editor|Nudge Position Left",
+      "context": "score_editor"
+    },
+    "score.nudge_right": {
+      "keys": "ctrl+alt+cmd+right",
+      "note": "Score Editor|Nudge Position Right",
+      "context": "score_editor"
+    },
+    "score.nudge_up": {
+      "keys": "ctrl+alt+cmd+up",
+      "note": "Score Editor|Nudge Position Up"
+    },
+    "score.page_view": {
+      "keys": "ctrl+p",
+      "note": "Score Editor|Page View",
+      "context": "score_editor"
+    },
+    "score.paste_multiple": {
+      "keys": "alt+shift+cmd+v",
+      "note": "Score Editor|Paste Multiple"
+    },
+    "score.previous_staff": {
+      "keys": "up",
+      "note": "Score Editor|Previous Staff",
+      "context": "score_editor"
+    },
+    "score.reset_note_attributes": {
+      "keys": "ctrl+shift+backspace",
+      "note": "Score Editor|Reset Note Attributes",
+      "context": "score_editor"
+    },
+    "score.set_finger_five": {
+      "keys": "ctrl+alt+shift+5",
+      "note": "Score Editor|Set main finger 5"
+    },
+    "score.set_finger_four": {
+      "keys": "ctrl+alt+shift+4",
+      "note": "Score Editor|Set main finger 4"
+    },
+    "score.set_finger_one": {
+      "keys": "ctrl+alt+shift+1",
+      "note": "Score Editor|Set main finger 1"
+    },
+    "score.set_finger_three": {
+      "keys": "ctrl+alt+shift+3",
+      "note": "Score Editor|Set main finger 3"
+    },
+    "score.set_finger_two": {
+      "keys": "ctrl+alt+shift+2",
+      "note": "Score Editor|Set main finger 2"
+    },
+    "score.settings_chords_grids": {
+      "keys": "ctrl+alt+shift+c",
+      "note": "Score Editor|Settings: Chords and Grids"
+    },
+    "score.settings_clefs_signatures": {
+      "keys": "ctrl+alt+shift+l",
+      "note": "Score Editor|Settings: Clefs and Signatures"
+    },
+    "score.settings_colors": {
+      "keys": "ctrl+alt+shift+o",
+      "note": "Score Editor|Settings: Score Colors"
+    },
+    "score.settings_extended_layout": {
+      "keys": "ctrl+alt+shift+x",
+      "note": "Score Editor|Settings: Extended Layout"
+    },
+    "score.settings_global_format": {
+      "keys": "ctrl+alt+shift+f",
+      "note": "Score Editor|Settings: Global Format"
+    },
+    "score.settings_midi_meaning": {
+      "keys": "ctrl+alt+shift+m",
+      "note": "Score Editor|Settings: MIDI Meaning"
+    },
+    "score.settings_numbers_names": {
+      "keys": "ctrl+alt+shift+n",
+      "note": "Score Editor|Settings: Numbers and Names"
+    },
+    "score.settings_tablature": {
+      "keys": "ctrl+alt+shift+g",
+      "note": "Score Editor|Settings: Guitar Tablature"
+    },
+    "score.stem_end_down": {
+      "keys": "alt+cmd+down",
+      "note": "Score Editor|Stem End: Move Down",
+      "context": "score_editor"
+    },
+    "score.stem_end_up": {
+      "keys": "alt+cmd+up",
+      "note": "Score Editor|Stem End: Move Up",
+      "context": "score_editor"
+    },
+    "score.stems_down": {
+      "keys": "ctrl+alt+down",
+      "note": "Score Editor|Stems: Down",
+      "context": "score_editor"
+    },
+    "score.stems_up": {
+      "keys": "ctrl+alt+up",
+      "note": "Score Editor|Stems: Up",
+      "context": "score_editor"
+    },
+    "score.ties_down": {
+      "keys": "ctrl+alt+shift+down",
+      "note": "Score Editor|Ties: Down"
+    },
+    "score.ties_up": {
+      "keys": "ctrl+alt+shift+up",
+      "note": "Score Editor|Ties: Up"
+    },
+    "score.toggle_instrument_names": {
+      "keys": "ctrl+shift+n",
+      "note": "Score Editor|Hide/Show Instrument Names",
+      "context": "score_editor"
+    },
+    "score.toggle_page_rulers": {
+      "keys": "ctrl+shift+r",
+      "note": "Score Editor|Hide/Show Page Rulers",
+      "context": "score_editor"
+    },
+    "score.unbeam": {
+      "keys": "ctrl+u",
+      "note": "Score Editor|Unbeam Selected Notes"
+    },
     "screenset.load_track_view_one": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -1884,6 +2546,404 @@
     "selection.nudge_right": {
       "keys": "alt+right",
       "note": "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Position Right by Nudge Value"
+    },
+    "sequencer.clear_mode_values_all": {
+      "keys": "alt+shift+cmd+backspace",
+      "note": "Step Sequencer|Clear Current Edit Mode Values for All Rows",
+      "context": "step_sequencer"
+    },
+    "sequencer.clear_mode_values_row": {
+      "keys": "alt+cmd+backspace",
+      "note": "Step Sequencer|Clear Current Edit Mode Values for Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.clear_pattern": {
+      "keys": "ctrl+shift+cmd+backspace",
+      "note": "Step Sequencer|Clear Pattern",
+      "context": "step_sequencer"
+    },
+    "sequencer.clear_row": {
+      "keys": "ctrl+cmd+backspace",
+      "note": "Step Sequencer|Clear Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.clear_step": {
+      "keys": "ctrl+backspace",
+      "note": "Step Sequencer|Clear Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.copy_row": {
+      "keys": "ctrl+c",
+      "note": "Step Sequencer|Copy Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.delete_row": {
+      "keys": "cmd+backspace",
+      "note": "Step Sequencer|Delete Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.delete_unused_rows": {
+      "keys": "shift+cmd+backspace",
+      "note": "Step Sequencer|Delete Unused Rows"
+    },
+    "sequencer.duplicate_row": {
+      "keys": "cmd+d",
+      "note": "Step Sequencer|Duplicate Row with Next Assignment",
+      "context": "step_sequencer"
+    },
+    "sequencer.extend_selection_down": {
+      "keys": "shift+down",
+      "note": "Step Sequencer|Extend Selection Down",
+      "context": "step_sequencer"
+    },
+    "sequencer.extend_selection_left": {
+      "keys": "shift+left",
+      "note": "Step Sequencer|Extend Selection Left",
+      "context": "step_sequencer"
+    },
+    "sequencer.extend_selection_right": {
+      "keys": "shift+right",
+      "note": "Step Sequencer|Extend Selection Down (2); Apple's table labels this row Extend Selection Down but its key is Shift-Right Arrow",
+      "context": "step_sequencer"
+    },
+    "sequencer.extend_selection_up": {
+      "keys": "shift+up",
+      "note": "Step Sequencer|Extend Selection Up",
+      "context": "step_sequencer"
+    },
+    "sequencer.hide_subrows_all": {
+      "keys": "ctrl+shift+cmd+left",
+      "note": "Step Sequencer|Hide Subrows for All Rows"
+    },
+    "sequencer.hide_subrows_row": {
+      "keys": "ctrl+cmd+left",
+      "note": "Step Sequencer|Hide Subrows for Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.learn_add": {
+      "keys": "alt+cmd+l",
+      "note": "Step Sequencer|Learn (Add)",
+      "context": "step_sequencer"
+    },
+    "sequencer.live_record": {
+      "keys": "shift+r",
+      "note": "Step Sequencer|Live Record",
+      "context": "step_sequencer"
+    },
+    "sequencer.loop_end_down": {
+      "keys": "alt+cmd+minus",
+      "note": "Step Sequencer|Decrement Loop End for Row"
+    },
+    "sequencer.loop_end_up": {
+      "keys": "alt+cmd+equal",
+      "note": "Step Sequencer|Increment Loop End for Row"
+    },
+    "sequencer.loop_start_down": {
+      "keys": "ctrl+alt+minus",
+      "note": "Step Sequencer|Decrement Loop Start for Row"
+    },
+    "sequencer.loop_start_up": {
+      "keys": "ctrl+alt+equal",
+      "note": "Step Sequencer|Increment Loop Start for Row"
+    },
+    "sequencer.mode_chance": {
+      "keys": "ctrl+alt+c",
+      "note": "Step Sequencer|Set Global Edit Mode to Chance",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_gate": {
+      "keys": "ctrl+alt+g",
+      "note": "Step Sequencer|Set Global Edit Mode to Gate",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_loop": {
+      "keys": "ctrl+alt+l",
+      "note": "Step Sequencer|Set Global Edit Mode to Loop Start/End"
+    },
+    "sequencer.mode_note": {
+      "keys": "ctrl+alt+n",
+      "note": "Step Sequencer|Set Global Edit Mode to Note"
+    },
+    "sequencer.mode_note_repeat": {
+      "keys": "ctrl+alt+r",
+      "note": "Step Sequencer|Set Global Edit Mode to Note Repeat",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_octave": {
+      "keys": "ctrl+alt+o",
+      "note": "Step Sequencer|Set Global Edit Mode to Octave"
+    },
+    "sequencer.mode_skip": {
+      "keys": "ctrl+alt+k",
+      "note": "Step Sequencer|Set Global Edit Mode to Skip"
+    },
+    "sequencer.mode_start_offset": {
+      "keys": "ctrl+alt+f",
+      "note": "Step Sequencer|Set Global Edit Mode to Start Offset",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_step_rate": {
+      "keys": "ctrl+alt+a",
+      "note": "Step Sequencer|Set Global Edit Mode to Step Rate",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_steps": {
+      "keys": "ctrl+alt+s",
+      "note": "Step Sequencer|Set Global Edit Mode to Steps On/Off",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_tie": {
+      "keys": "ctrl+alt+t",
+      "note": "Step Sequencer|Set Global Edit Mode to Tie",
+      "context": "step_sequencer"
+    },
+    "sequencer.mode_velocity": {
+      "keys": "ctrl+alt+v",
+      "note": "Step Sequencer|Set Global Edit Mode to Velocity/Value"
+    },
+    "sequencer.mono_mode": {
+      "keys": "ctrl+shift+cmd+m",
+      "note": "Step Sequencer|Mono Mode"
+    },
+    "sequencer.mute_row": {
+      "keys": "ctrl+shift+m",
+      "note": "Step Sequencer|Mute Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.next_pattern_page": {
+      "keys": "alt+backquote",
+      "note": "Step Sequencer|Select Next Pattern Page"
+    },
+    "sequencer.paste_row": {
+      "keys": "ctrl+v",
+      "note": "Step Sequencer|Paste Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.paste_row_settings": {
+      "keys": "ctrl+alt+shift+v",
+      "note": "Step Sequencer|Paste Row Settings"
+    },
+    "sequencer.paste_steps": {
+      "keys": "alt+shift+v",
+      "note": "Step Sequencer|Paste Steps"
+    },
+    "sequencer.paste_to_new_row": {
+      "keys": "ctrl+shift+v",
+      "note": "Step Sequencer|Paste to New Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.pattern_mode_forward": {
+      "keys": "ctrl+alt+bracketright",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Forward"
+    },
+    "sequencer.pattern_mode_pendulum": {
+      "keys": "ctrl+alt+y",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Pendulum"
+    },
+    "sequencer.pattern_mode_ping_pong": {
+      "keys": "ctrl+alt+p",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Ping Pong",
+      "context": "step_sequencer"
+    },
+    "sequencer.pattern_mode_random": {
+      "keys": "ctrl+alt+j",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Random"
+    },
+    "sequencer.pattern_mode_reverse": {
+      "keys": "ctrl+alt+bracketleft",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Reverse"
+    },
+    "sequencer.pattern_mode_shuffle": {
+      "keys": "ctrl+alt+backslash",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Shuffle"
+    },
+    "sequencer.pattern_mode_wander": {
+      "keys": "ctrl+alt+u",
+      "note": "Step Sequencer|Set Pattern Playback Mode to Wander"
+    },
+    "sequencer.pattern_rate_down": {
+      "keys": "ctrl+shift+minus",
+      "note": "Step Sequencer|Decrement Pattern Step Rate"
+    },
+    "sequencer.pattern_rate_up": {
+      "keys": "ctrl+shift+equal",
+      "note": "Step Sequencer|Increment Pattern Step Rate"
+    },
+    "sequencer.randomize_all_rows": {
+      "keys": "alt+cmd+r",
+      "note": "Step Sequencer|Randomize Current Edit Mode Values for All Rows",
+      "context": "step_sequencer"
+    },
+    "sequencer.randomize_selected_rows": {
+      "keys": "shift+cmd+r",
+      "note": "Step Sequencer|Randomize Current Edit Mode Values for Selected Rows",
+      "context": "step_sequencer"
+    },
+    "sequencer.randomize_selected_steps": {
+      "keys": "alt+shift+cmd+r",
+      "note": "Step Sequencer|Randomize Current Edit Mode Values for Selected Steps",
+      "context": "step_sequencer"
+    },
+    "sequencer.rename_row": {
+      "keys": "shift+enter",
+      "note": "Step Sequencer|Rename Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.repeat_step": {
+      "keys": "cmd+r",
+      "note": "Step Sequencer|Repeat Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.revert_default_template": {
+      "keys": "ctrl+alt+shift+d",
+      "note": "Step Sequencer|Revert to Default Pattern Template"
+    },
+    "sequencer.rotate_pattern_left": {
+      "keys": "ctrl+alt+cmd+left",
+      "note": "Step Sequencer|Rotate Pattern Left",
+      "context": "step_sequencer"
+    },
+    "sequencer.rotate_pattern_right": {
+      "keys": "ctrl+alt+cmd+right",
+      "note": "Step Sequencer|Rotate Pattern Right",
+      "context": "step_sequencer"
+    },
+    "sequencer.rotate_row_left": {
+      "keys": "alt+cmd+left",
+      "note": "Step Sequencer|Rotate Row Left"
+    },
+    "sequencer.rotate_row_right": {
+      "keys": "alt+cmd+right",
+      "note": "Step Sequencer|Rotate Row Right"
+    },
+    "sequencer.rotate_values_left": {
+      "keys": "alt+shift+left",
+      "note": "Step Sequencer|Rotate Values for Current Edit Mode Left",
+      "context": "step_sequencer"
+    },
+    "sequencer.rotate_values_right": {
+      "keys": "alt+shift+right",
+      "note": "Step Sequencer|Rotate Values for Current Edit Mode Right",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_forward": {
+      "keys": "ctrl+bracketright",
+      "note": "Step Sequencer|Set Row Playback Mode to Forward",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_pendulum": {
+      "keys": "ctrl+y",
+      "note": "Step Sequencer|Set Row Playback Mode to Pendulum",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_ping_pong": {
+      "keys": "ctrl+p",
+      "note": "Step Sequencer|Set Row Playback Mode to Ping Pong",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_random": {
+      "keys": "ctrl+j",
+      "note": "Step Sequencer|Set Row Playback Mode to Random"
+    },
+    "sequencer.row_mode_reverse": {
+      "keys": "ctrl+bracketleft",
+      "note": "Step Sequencer|Set Row Playback Mode to Reverse",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_shuffle": {
+      "keys": "ctrl+backslash",
+      "note": "Step Sequencer|Set Row Playback Mode to Shuffle",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_mode_wander": {
+      "keys": "ctrl+u",
+      "note": "Step Sequencer|Set Row Playback Mode to Wander",
+      "context": "step_sequencer"
+    },
+    "sequencer.row_rate_down": {
+      "keys": "ctrl+minus",
+      "note": "Step Sequencer|Decrement Row Step Rate"
+    },
+    "sequencer.row_rate_up": {
+      "keys": "ctrl+equal",
+      "note": "Step Sequencer|Increment Row Step Rate"
+    },
+    "sequencer.save_pattern": {
+      "keys": "shift+cmd+p",
+      "note": "Step Sequencer|Save Pattern"
+    },
+    "sequencer.save_template": {
+      "keys": "shift+cmd+t",
+      "note": "Step Sequencer|Save Template",
+      "context": "step_sequencer"
+    },
+    "sequencer.select_step_above": {
+      "keys": "up",
+      "note": "Step Sequencer|Select Step Above",
+      "context": "step_sequencer"
+    },
+    "sequencer.select_step_below": {
+      "keys": "down",
+      "note": "Step Sequencer|Select Step Below",
+      "context": "step_sequencer"
+    },
+    "sequencer.select_step_next": {
+      "keys": "right",
+      "note": "Step Sequencer|Select Next Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.select_step_previous": {
+      "keys": "left",
+      "note": "Step Sequencer|Select Previous Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.show_subrows_all": {
+      "keys": "ctrl+shift+cmd+right",
+      "note": "Step Sequencer|Show Subrows for All Rows"
+    },
+    "sequencer.show_subrows_row": {
+      "keys": "ctrl+cmd+right",
+      "note": "Step Sequencer|Show Subrows for Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.solo_row": {
+      "keys": "ctrl+shift+s",
+      "note": "Step Sequencer|Solo Row",
+      "context": "step_sequencer"
+    },
+    "sequencer.store_default_template": {
+      "keys": "ctrl+alt+cmd+d",
+      "note": "Step Sequencer|Store as Default Pattern Template",
+      "context": "step_sequencer"
+    },
+    "sequencer.toggle_pattern_browser": {
+      "keys": "alt+shift+b",
+      "note": "Step Sequencer|Show/Hide Pattern Browser"
+    },
+    "sequencer.toggle_step": {
+      "keys": "quote",
+      "note": "Step Sequencer|Toggle Selected Step",
+      "context": "step_sequencer"
+    },
+    "sequencer.transpose_down_octave": {
+      "keys": "alt+shift+down",
+      "note": "Step Sequencer|Transpose -1 Octave",
+      "context": "step_sequencer"
+    },
+    "sequencer.transpose_down_semitone": {
+      "keys": "alt+down",
+      "note": "Step Sequencer|Transpose -1 Semitone",
+      "context": "step_sequencer"
+    },
+    "sequencer.transpose_up_octave": {
+      "keys": "alt+shift+up",
+      "note": "Step Sequencer|Transpose +1 Octave",
+      "context": "step_sequencer"
+    },
+    "sequencer.transpose_up_semitone": {
+      "keys": "alt+up",
+      "note": "Step Sequencer|Transpose +1 Semitone",
+      "context": "step_sequencer"
     },
     "session.copy_playing_cells": {
       "keys": "cmd+pageup",
@@ -2116,6 +3176,11 @@
       "keys": "ctrl+shift+cmd+u",
       "note": "Main Window Tracks|Unpack Take Folder to New Tracks"
     },
+    "tempo.center_on_playhead": {
+      "keys": "down",
+      "note": "Smart Tempo Editor|Center around Playhead",
+      "context": "smart_tempo_editor"
+    },
     "tempo.create_key_signature_change": {
       "keys": "ctrl+alt+shift+k",
       "note": "Main Windows Tracks and Various Editors|Create Key Signature Change"
@@ -2124,13 +3189,78 @@
       "keys": "ctrl+alt+shift+t",
       "note": "Main Windows Tracks and Various Editors|Create Time Signature Change"
     },
+    "tempo.double": {
+      "keys": "2",
+      "note": "Smart Tempo Editor|Double Tempo",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.extend_first": {
+      "keys": "alt+left",
+      "note": "Smart Tempo Editor|Extend First Tempo in Selection to Beginning",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.extend_last": {
+      "keys": "alt+right",
+      "note": "Smart Tempo Editor|Extend Last Tempo in Selection to End",
+      "context": "smart_tempo_editor"
+    },
     "tempo.free_recording": {
       "keys": "ctrl+alt+cmd+r",
       "note": "Global Commands|Free Tempo Recording"
     },
+    "tempo.half": {
+      "keys": "5",
+      "note": "Smart Tempo Editor|Half Tempo",
+      "context": "smart_tempo_editor"
+    },
     "tempo.insert_change_marker": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "tempo.scroll_left": {
+      "keys": "left",
+      "note": "Smart Tempo Editor|Scroll Left",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.scroll_right": {
+      "keys": "right",
+      "note": "Smart Tempo Editor|Scroll Right",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.select_playhead_to_end": {
+      "keys": "shift+right",
+      "note": "Smart Tempo Editor|Select from Playhead to End",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.select_start_to_playhead": {
+      "keys": "shift+left",
+      "note": "Smart Tempo Editor|Select from Start to Playhead",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.set_average": {
+      "keys": "a",
+      "note": "Smart Tempo Editor|Set Average Tempo for Selection",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.set_downbeat": {
+      "keys": "ctrl+d",
+      "note": "Smart Tempo Editor|Set Downbeat to Playhead Position",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.tap": {
+      "keys": "t",
+      "note": "Smart Tempo Editor|Tap Tempo - Smart Tempo Editor",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.tap_downbeat": {
+      "keys": "d",
+      "note": "Smart Tempo Editor|Tap Tempo (Downbeat)",
+      "context": "smart_tempo_editor"
+    },
+    "tempo.zoom_all": {
+      "keys": "up",
+      "note": "Smart Tempo Editor|Zoom All",
+      "context": "smart_tempo_editor"
     },
     "time.clear_selection": {
       "unsupported": true,
@@ -2496,7 +3626,7 @@
     },
     "transport.metronome_toggle": {
       "keys": "k",
-      "note": "Global Commands|Toggle Metronome Click"
+      "note": "Global Commands|Toggle Metronome Click; same function in another view: Smart Tempo Editor|Toggle Metronome Click - Smart Tempo Editor (M)"
     },
     "transport.move_insert_marker_to_playhead": {
       "unsupported": true,

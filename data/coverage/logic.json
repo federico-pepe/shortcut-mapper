@@ -1,5 +1,185 @@
 {
  "decisions": {
+  "Audio File Editor|Change Gain": {
+   "action": "audiofile.change_gain",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Create Backup": {
+   "action": "audiofile.create_backup",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Create New Region": {
+   "action": "audiofile.create_region",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Decrease Number of Transients": {
+   "action": "audiofile.fewer_transients",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Fade In": {
+   "action": "audiofile.fade_in",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Fade Out": {
+   "action": "audiofile.fade_out",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Go to Next Transient": {
+   "action": "audiofile.go_to_next_transient",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Go to Previous Transient": {
+   "action": "audiofile.go_to_previous_transient",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Go to Region Anchor": {
+   "action": "audiofile.go_to_region_anchor",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Go to Region End": {
+   "action": "audiofile.go_to_region_end",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Go to Region Start": {
+   "action": "audiofile.go_to_region_start",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Increase Number of Transients": {
+   "action": "audiofile.more_transients",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Invert": {
+   "action": "audiofile.invert",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Lock Position in Track when Moving Anchor": {
+   "action": "audiofile.lock_position",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Normalize": {
+   "action": "audiofile.normalize",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Play/Stop All": {
+   "action": "audiofile.play_stop_all"
+  },
+  "Audio File Editor|Play/Stop Region": {
+   "action": "audiofile.play_stop_region"
+  },
+  "Audio File Editor|Play/Stop Region from Anchor": {
+   "action": "audiofile.play_stop_from_anchor"
+  },
+  "Audio File Editor|Play/Stop Region to Anchor": {
+   "action": "audiofile.play_stop_to_anchor"
+  },
+  "Audio File Editor|Region -> Selection": {
+   "action": "audiofile.region_to_selection",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Remove DC Offset": {
+   "action": "audiofile.remove_dc_offset",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Reverse": {
+   "action": "audiofile.reverse",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Revert to Backup": {
+   "action": "audiofile.revert_to_backup"
+  },
+  "Audio File Editor|Save Selection As": {
+   "action": "audiofile.save_selection_as",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Search Peak": {
+   "action": "audiofile.search_peak",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Search Silence": {
+   "action": "audiofile.search_silence",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Select All Following Samples": {
+   "action": "audiofile.select_all_following"
+  },
+  "Audio File Editor|Select All Previous Samples": {
+   "action": "audiofile.select_all_previous"
+  },
+  "Audio File Editor|Selection -> Region": {
+   "action": "audiofile.selection_to_region",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Selection Start and End to Next Transient": {
+   "action": "audiofile.selection_to_next_transient"
+  },
+  "Audio File Editor|Selection Start and End to Next Transient and Play": {
+   "action": "audiofile.selection_to_next_transient_and_play",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Selection Start and End to Previous Transient": {
+   "action": "audiofile.selection_to_previous_transient"
+  },
+  "Audio File Editor|Selection Start and End to Previous Transient and Play": {
+   "action": "audiofile.selection_to_previous_transient_and_play",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Set Selection End to Next Transient": {
+   "action": "audiofile.selection_end_to_next_transient",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Set Selection End to Previous Transient": {
+   "action": "audiofile.selection_end_to_previous_transient",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Set Selection Start to Next Transient": {
+   "action": "audiofile.selection_start_to_next_transient",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Set Selection Start to Previous Transient": {
+   "action": "audiofile.selection_start_to_previous_transient",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Silence": {
+   "action": "audiofile.silence",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Time and Pitch Machine": {
+   "action": "audiofile.time_pitch_machine",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Toggle Transient Editing Mode": {
+   "action": "audiofile.toggle_transient_editing",
+   "context": "audio_file_editor"
+  },
+  "Audio File Editor|Trim": {
+   "action": "audiofile.trim",
+   "context": "audio_file_editor"
+  },
+  "Event Editor|Articulation": {
+   "action": "event.show_articulation"
+  },
+  "Event Editor|Copy Value to All Following Events": {
+   "action": "event.copy_value_to_following"
+  },
+  "Event Editor|Duplicate Event and Numerical Edit": {
+   "action": "event.duplicate",
+   "context": "event_editor"
+  },
+  "Event Editor|Length as Absolute Position": {
+   "action": "event.toggle_length_absolute"
+  },
+  "Event Editor|Relative Position": {
+   "action": "event.toggle_relative_position",
+   "context": "event_editor"
+  },
+  "Event Editor|Select Next Event": {
+   "action": "event.select_next",
+   "context": "event_editor"
+  },
+  "Event Editor|Select Previous Event": {
+   "action": "event.select_previous",
+   "context": "event_editor"
+  },
   "Global Commands|Clear/Recall Solo": {
    "action": "track.clear_recall_solo"
   },
@@ -591,6 +771,92 @@
   },
   "Live Loops Grid|Unpack Take Cell to New Scenes": {
    "action": "session.unpack_take_to_new"
+  },
+  "MIDI Environment|Cable serially": {
+   "action": "environment.cable_serially",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Clear Cables only": {
+   "action": "environment.clear_cables",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Define Custom Bank Messages": {
+   "action": "environment.define_bank_messages",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Delete Layer": {
+   "action": "environment.delete_layer",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Object Height +1 Pixel": {
+   "action": "environment.height_increase",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Object Height -1 Pixel": {
+   "action": "environment.height_decrease",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Object Width +1 Pixel": {
+   "action": "environment.width_increase",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Object Width -1 Pixel": {
+   "action": "environment.width_decrease",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Object move down": {
+   "action": "environment.move_object_down",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Object move left": {
+   "action": "environment.move_object_left",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Object move right": {
+   "action": "environment.move_object_right",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Object move up": {
+   "action": "environment.move_object_up",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Protect Cabling/Positions": {
+   "action": "environment.toggle_protect",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Select Cable Destination": {
+   "action": "environment.select_cable_destination",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Select Cable Origin": {
+   "action": "environment.select_cable_origin",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Select Next Object Above": {
+   "action": "environment.select_object_above",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Select Next Object Below": {
+   "action": "environment.select_object_below",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Select Next Object Left": {
+   "action": "environment.select_object_left",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Select Next Object Right": {
+   "action": "environment.select_object_right",
+   "context": "midi_environment"
+  },
+  "MIDI Environment|Select Unused Instruments": {
+   "action": "environment.select_unused"
+  },
+  "MIDI Environment|Send Selected Fader Values": {
+   "action": "environment.send_fader_values"
+  },
+  "MIDI Environment|Show/Hide Cables": {
+   "action": "environment.toggle_cables",
+   "context": "midi_environment"
   },
   "Main Window Tracks|Activate Next Track Alternative": {
    "action": "track.activate_next_alternative"
@@ -1206,6 +1472,634 @@
   },
   "Mixer|Show/Hide VCA": {
    "action": "mixer.toggle_vca"
+  },
+  "Piano Roll|Define Brush Pattern and Set Brush Tool": {
+   "action": "midi.define_brush_pattern"
+  },
+  "Piano Roll|Reset Brush Pattern": {
+   "action": "midi.reset_brush_pattern",
+   "context": "piano_roll"
+  },
+  "Piano Roll|Toggle Time Handles": {
+   "action": "midi.toggle_time_handles",
+   "context": "piano_roll"
+  },
+  "Project Audio|Add Audio File": {
+   "action": "audiofiles.add_file",
+   "context": "project_audio"
+  },
+  "Project Audio|Add Region": {
+   "action": "audiofiles.add_region",
+   "context": "project_audio"
+  },
+  "Project Audio|Backup Files": {
+   "action": "audiofiles.backup_files",
+   "context": "project_audio"
+  },
+  "Project Audio|Copy/Convert Files": {
+   "action": "audiofiles.copy_convert_files"
+  },
+  "Project Audio|Create Group": {
+   "action": "audiofiles.create_group",
+   "context": "project_audio"
+  },
+  "Project Audio|Delete Files": {
+   "action": "audiofiles.delete_files",
+   "context": "project_audio"
+  },
+  "Project Audio|Export Region Information": {
+   "action": "audiofiles.export_region_info",
+   "context": "project_audio"
+  },
+  "Project Audio|Hide All Regions": {
+   "action": "audiofiles.hide_all_regions",
+   "context": "project_audio"
+  },
+  "Project Audio|Import Region Information": {
+   "action": "audiofiles.import_region_info",
+   "context": "project_audio"
+  },
+  "Project Audio|Optimize Files": {
+   "action": "audiofiles.optimize_files"
+  },
+  "Project Audio|Rename": {
+   "action": "audiofiles.rename",
+   "context": "project_audio"
+  },
+  "Project Audio|Select Next Audio File": {
+   "action": "audiofiles.select_next",
+   "context": "project_audio"
+  },
+  "Project Audio|Select Previous Audio File": {
+   "action": "audiofiles.select_previous",
+   "context": "project_audio"
+  },
+  "Project Audio|Select Unused": {
+   "action": "audiofiles.select_unused",
+   "context": "project_audio"
+  },
+  "Project Audio|Show All Regions": {
+   "action": "audiofiles.show_all_regions",
+   "context": "project_audio"
+  },
+  "Score Editor|Assign MIDI Channels Based on Score Split": {
+   "action": "score.assign_channels_from_split"
+  },
+  "Score Editor|Beam Selected Notes": {
+   "action": "score.beam",
+   "context": "score_editor"
+  },
+  "Score Editor|Clear main finger": {
+   "action": "score.clear_finger"
+  },
+  "Score Editor|Default Beams": {
+   "action": "score.default_beams",
+   "context": "score_editor"
+  },
+  "Score Editor|Defeat Interpretation": {
+   "action": "score.defeat_interpretation",
+   "context": "score_editor"
+  },
+  "Score Editor|Defeat Syncopation": {
+   "action": "score.defeat_syncopation"
+  },
+  "Score Editor|Enharmonic Shift: #": {
+   "action": "score.enharmonic_sharp"
+  },
+  "Score Editor|Enharmonic Shift: b": {
+   "action": "score.enharmonic_flat"
+  },
+  "Score Editor|Explode Folders": {
+   "action": "score.explode_folders",
+   "context": "score_editor"
+  },
+  "Score Editor|Explode Polyphony": {
+   "action": "score.explode_polyphony",
+   "context": "score_editor"
+  },
+  "Score Editor|Force Interpretation": {
+   "action": "score.force_interpretation",
+   "context": "score_editor"
+  },
+  "Score Editor|Force Syncopation": {
+   "action": "score.force_syncopation"
+  },
+  "Score Editor|Go to Page": {
+   "action": "score.go_to_page"
+  },
+  "Score Editor|Hide/Show Instrument Names": {
+   "action": "score.toggle_instrument_names",
+   "context": "score_editor"
+  },
+  "Score Editor|Hide/Show Page Rulers": {
+   "action": "score.toggle_page_rulers",
+   "context": "score_editor"
+  },
+  "Score Editor|Insert: Crescendo": {
+   "action": "score.insert_crescendo",
+   "context": "score_editor"
+  },
+  "Score Editor|Insert: Decrescendo": {
+   "action": "score.insert_decrescendo",
+   "context": "score_editor"
+  },
+  "Score Editor|Next Staff": {
+   "action": "score.next_staff",
+   "context": "score_editor"
+  },
+  "Score Editor|Nudge Position Down": {
+   "action": "score.nudge_down"
+  },
+  "Score Editor|Nudge Position Left": {
+   "action": "score.nudge_left",
+   "context": "score_editor"
+  },
+  "Score Editor|Nudge Position Right": {
+   "action": "score.nudge_right",
+   "context": "score_editor"
+  },
+  "Score Editor|Nudge Position Up": {
+   "action": "score.nudge_up"
+  },
+  "Score Editor|Page View": {
+   "action": "score.page_view",
+   "context": "score_editor"
+  },
+  "Score Editor|Paste Multiple": {
+   "action": "score.paste_multiple"
+  },
+  "Score Editor|Previous Staff": {
+   "action": "score.previous_staff",
+   "context": "score_editor"
+  },
+  "Score Editor|Reset Note Attributes": {
+   "action": "score.reset_note_attributes",
+   "context": "score_editor"
+  },
+  "Score Editor|Set main finger 1": {
+   "action": "score.set_finger_one"
+  },
+  "Score Editor|Set main finger 2": {
+   "action": "score.set_finger_two"
+  },
+  "Score Editor|Set main finger 3": {
+   "action": "score.set_finger_three"
+  },
+  "Score Editor|Set main finger 4": {
+   "action": "score.set_finger_four"
+  },
+  "Score Editor|Set main finger 5": {
+   "action": "score.set_finger_five"
+  },
+  "Score Editor|Settings: Chords and Grids": {
+   "action": "score.settings_chords_grids"
+  },
+  "Score Editor|Settings: Clefs and Signatures": {
+   "action": "score.settings_clefs_signatures"
+  },
+  "Score Editor|Settings: Extended Layout": {
+   "action": "score.settings_extended_layout"
+  },
+  "Score Editor|Settings: Global Format": {
+   "action": "score.settings_global_format"
+  },
+  "Score Editor|Settings: Guitar Tablature": {
+   "action": "score.settings_tablature"
+  },
+  "Score Editor|Settings: MIDI Meaning": {
+   "action": "score.settings_midi_meaning"
+  },
+  "Score Editor|Settings: Numbers and Names": {
+   "action": "score.settings_numbers_names"
+  },
+  "Score Editor|Settings: Score Colors": {
+   "action": "score.settings_colors"
+  },
+  "Score Editor|Stem End: Move Down": {
+   "action": "score.stem_end_down",
+   "context": "score_editor"
+  },
+  "Score Editor|Stem End: Move Up": {
+   "action": "score.stem_end_up",
+   "context": "score_editor"
+  },
+  "Score Editor|Stems: Down": {
+   "action": "score.stems_down",
+   "context": "score_editor"
+  },
+  "Score Editor|Stems: Up": {
+   "action": "score.stems_up",
+   "context": "score_editor"
+  },
+  "Score Editor|Ties: Down": {
+   "action": "score.ties_down"
+  },
+  "Score Editor|Ties: Up": {
+   "action": "score.ties_up"
+  },
+  "Score Editor|Unbeam Selected Notes": {
+   "action": "score.unbeam"
+  },
+  "Smart Tempo Editor|Center around Playhead": {
+   "action": "tempo.center_on_playhead",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Double Tempo": {
+   "action": "tempo.double",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Extend First Tempo in Selection to Beginning": {
+   "action": "tempo.extend_first",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Extend Last Tempo in Selection to End": {
+   "action": "tempo.extend_last",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Half Tempo": {
+   "action": "tempo.half",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Scroll Left": {
+   "action": "tempo.scroll_left",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Scroll Right": {
+   "action": "tempo.scroll_right",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Select from Playhead to End": {
+   "action": "tempo.select_playhead_to_end",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Select from Start to Playhead": {
+   "action": "tempo.select_start_to_playhead",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Set Average Tempo for Selection": {
+   "action": "tempo.set_average",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Set Downbeat to Playhead Position": {
+   "action": "tempo.set_downbeat",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Tap Tempo (Downbeat)": {
+   "action": "tempo.tap_downbeat",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Tap Tempo - Smart Tempo Editor": {
+   "action": "tempo.tap",
+   "context": "smart_tempo_editor"
+  },
+  "Smart Tempo Editor|Toggle Metronome Click - Smart Tempo Editor": {
+   "action": "transport.metronome_toggle",
+   "alias": true
+  },
+  "Smart Tempo Editor|Zoom All": {
+   "action": "tempo.zoom_all",
+   "context": "smart_tempo_editor"
+  },
+  "Step Editor|Copy Lane": {
+   "action": "lane.copy",
+   "context": "step_editor"
+  },
+  "Step Editor|Create Lane": {
+   "action": "lane.create",
+   "context": "step_editor"
+  },
+  "Step Editor|Delete Lane": {
+   "action": "lane.delete",
+   "context": "step_editor"
+  },
+  "Step Editor|Paste Lane": {
+   "action": "lane.paste",
+   "context": "step_editor"
+  },
+  "Step Editor|Select Next Lane": {
+   "action": "lane.select_next",
+   "context": "step_editor"
+  },
+  "Step Editor|Select Previous Lane": {
+   "action": "lane.select_previous",
+   "context": "step_editor"
+  },
+  "Step Editor|Toggle Auto Define": {
+   "action": "lane.toggle_auto_define",
+   "context": "step_editor"
+  },
+  "Step Sequencer|Clear Current Edit Mode Values for All Rows": {
+   "action": "sequencer.clear_mode_values_all",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Clear Current Edit Mode Values for Row": {
+   "action": "sequencer.clear_mode_values_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Clear Pattern": {
+   "action": "sequencer.clear_pattern",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Clear Row": {
+   "action": "sequencer.clear_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Clear Step": {
+   "action": "sequencer.clear_step",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Copy Row": {
+   "action": "sequencer.copy_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Decrement Loop End for Row": {
+   "action": "sequencer.loop_end_down"
+  },
+  "Step Sequencer|Decrement Loop Start for Row": {
+   "action": "sequencer.loop_start_down"
+  },
+  "Step Sequencer|Decrement Pattern Step Rate": {
+   "action": "sequencer.pattern_rate_down"
+  },
+  "Step Sequencer|Decrement Row Step Rate": {
+   "action": "sequencer.row_rate_down"
+  },
+  "Step Sequencer|Delete Row": {
+   "action": "sequencer.delete_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Delete Unused Rows": {
+   "action": "sequencer.delete_unused_rows"
+  },
+  "Step Sequencer|Duplicate Row with Next Assignment": {
+   "action": "sequencer.duplicate_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Extend Selection Down": {
+   "action": "sequencer.extend_selection_down",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Extend Selection Down (2)": {
+   "action": "sequencer.extend_selection_right",
+   "doubt": "Apple's table labels this row Extend Selection Down but its key is Shift-Right Arrow",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Extend Selection Left": {
+   "action": "sequencer.extend_selection_left",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Extend Selection Up": {
+   "action": "sequencer.extend_selection_up",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Hide Subrows for All Rows": {
+   "action": "sequencer.hide_subrows_all"
+  },
+  "Step Sequencer|Hide Subrows for Row": {
+   "action": "sequencer.hide_subrows_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Increment Loop End for Row": {
+   "action": "sequencer.loop_end_up"
+  },
+  "Step Sequencer|Increment Loop Start for Row": {
+   "action": "sequencer.loop_start_up"
+  },
+  "Step Sequencer|Increment Pattern Step Rate": {
+   "action": "sequencer.pattern_rate_up"
+  },
+  "Step Sequencer|Increment Row Step Rate": {
+   "action": "sequencer.row_rate_up"
+  },
+  "Step Sequencer|Learn (Add)": {
+   "action": "sequencer.learn_add",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Live Record": {
+   "action": "sequencer.live_record",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Mono Mode": {
+   "action": "sequencer.mono_mode"
+  },
+  "Step Sequencer|Mute Row": {
+   "action": "sequencer.mute_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Paste Row": {
+   "action": "sequencer.paste_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Paste Row Settings": {
+   "action": "sequencer.paste_row_settings"
+  },
+  "Step Sequencer|Paste Steps": {
+   "action": "sequencer.paste_steps"
+  },
+  "Step Sequencer|Paste to New Row": {
+   "action": "sequencer.paste_to_new_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Randomize Current Edit Mode Values for All Rows": {
+   "action": "sequencer.randomize_all_rows",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Randomize Current Edit Mode Values for Selected Rows": {
+   "action": "sequencer.randomize_selected_rows",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Randomize Current Edit Mode Values for Selected Steps": {
+   "action": "sequencer.randomize_selected_steps",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Rename Row": {
+   "action": "sequencer.rename_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Repeat Step": {
+   "action": "sequencer.repeat_step",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Revert to Default Pattern Template": {
+   "action": "sequencer.revert_default_template"
+  },
+  "Step Sequencer|Rotate Pattern Left": {
+   "action": "sequencer.rotate_pattern_left",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Rotate Pattern Right": {
+   "action": "sequencer.rotate_pattern_right",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Rotate Row Left": {
+   "action": "sequencer.rotate_row_left"
+  },
+  "Step Sequencer|Rotate Row Right": {
+   "action": "sequencer.rotate_row_right"
+  },
+  "Step Sequencer|Rotate Values for Current Edit Mode Left": {
+   "action": "sequencer.rotate_values_left",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Rotate Values for Current Edit Mode Right": {
+   "action": "sequencer.rotate_values_right",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Save Pattern": {
+   "action": "sequencer.save_pattern"
+  },
+  "Step Sequencer|Save Template": {
+   "action": "sequencer.save_template",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Select Next Pattern Page": {
+   "action": "sequencer.next_pattern_page"
+  },
+  "Step Sequencer|Select Next Step": {
+   "action": "sequencer.select_step_next",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Select Previous Step": {
+   "action": "sequencer.select_step_previous",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Select Step Above": {
+   "action": "sequencer.select_step_above",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Select Step Below": {
+   "action": "sequencer.select_step_below",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Global Edit Mode to Chance": {
+   "action": "sequencer.mode_chance",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Global Edit Mode to Gate": {
+   "action": "sequencer.mode_gate",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Global Edit Mode to Loop Start/End": {
+   "action": "sequencer.mode_loop"
+  },
+  "Step Sequencer|Set Global Edit Mode to Note": {
+   "action": "sequencer.mode_note"
+  },
+  "Step Sequencer|Set Global Edit Mode to Note Repeat": {
+   "action": "sequencer.mode_note_repeat",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Global Edit Mode to Octave": {
+   "action": "sequencer.mode_octave"
+  },
+  "Step Sequencer|Set Global Edit Mode to Skip": {
+   "action": "sequencer.mode_skip"
+  },
+  "Step Sequencer|Set Global Edit Mode to Start Offset": {
+   "action": "sequencer.mode_start_offset",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Global Edit Mode to Step Rate": {
+   "action": "sequencer.mode_step_rate",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Global Edit Mode to Steps On/Off": {
+   "action": "sequencer.mode_steps",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Global Edit Mode to Tie": {
+   "action": "sequencer.mode_tie",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Global Edit Mode to Velocity/Value": {
+   "action": "sequencer.mode_velocity"
+  },
+  "Step Sequencer|Set Pattern Playback Mode to Forward": {
+   "action": "sequencer.pattern_mode_forward"
+  },
+  "Step Sequencer|Set Pattern Playback Mode to Pendulum": {
+   "action": "sequencer.pattern_mode_pendulum"
+  },
+  "Step Sequencer|Set Pattern Playback Mode to Ping Pong": {
+   "action": "sequencer.pattern_mode_ping_pong",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Pattern Playback Mode to Random": {
+   "action": "sequencer.pattern_mode_random"
+  },
+  "Step Sequencer|Set Pattern Playback Mode to Reverse": {
+   "action": "sequencer.pattern_mode_reverse"
+  },
+  "Step Sequencer|Set Pattern Playback Mode to Shuffle": {
+   "action": "sequencer.pattern_mode_shuffle"
+  },
+  "Step Sequencer|Set Pattern Playback Mode to Wander": {
+   "action": "sequencer.pattern_mode_wander"
+  },
+  "Step Sequencer|Set Row Playback Mode to Forward": {
+   "action": "sequencer.row_mode_forward",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Row Playback Mode to Pendulum": {
+   "action": "sequencer.row_mode_pendulum",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Row Playback Mode to Ping Pong": {
+   "action": "sequencer.row_mode_ping_pong",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Row Playback Mode to Random": {
+   "action": "sequencer.row_mode_random"
+  },
+  "Step Sequencer|Set Row Playback Mode to Reverse": {
+   "action": "sequencer.row_mode_reverse",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Row Playback Mode to Shuffle": {
+   "action": "sequencer.row_mode_shuffle",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Set Row Playback Mode to Wander": {
+   "action": "sequencer.row_mode_wander",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Show Subrows for All Rows": {
+   "action": "sequencer.show_subrows_all"
+  },
+  "Step Sequencer|Show Subrows for Row": {
+   "action": "sequencer.show_subrows_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Show/Hide Pattern Browser": {
+   "action": "sequencer.toggle_pattern_browser"
+  },
+  "Step Sequencer|Solo Row": {
+   "action": "sequencer.solo_row",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Store as Default Pattern Template": {
+   "action": "sequencer.store_default_template",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Toggle Selected Step": {
+   "action": "sequencer.toggle_step",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Transpose +1 Octave": {
+   "action": "sequencer.transpose_up_octave",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Transpose +1 Semitone": {
+   "action": "sequencer.transpose_up_semitone",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Transpose -1 Octave": {
+   "action": "sequencer.transpose_down_octave",
+   "context": "step_sequencer"
+  },
+  "Step Sequencer|Transpose -1 Semitone": {
+   "action": "sequencer.transpose_down_semitone",
+   "context": "step_sequencer"
   },
   "Tables. Various Editors|Select Highest Notes": {
    "action": "midi.select_highest"

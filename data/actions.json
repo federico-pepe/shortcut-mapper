@@ -4005,6 +4005,1211 @@
       "id": "edit.transpose_chords_down",
       "label": "Transpose Chords –1 Semitone",
       "category": "edit"
+    },
+    {
+      "id": "audiofile.change_gain",
+      "label": "Change Gain",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.create_backup",
+      "label": "Create Backup",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.create_region",
+      "label": "Create New Region",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.fewer_transients",
+      "label": "Decrease Number of Transients",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.fade_in",
+      "label": "Fade In",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.fade_out",
+      "label": "Fade Out",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.go_to_next_transient",
+      "label": "Go to Next Transient",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.go_to_previous_transient",
+      "label": "Go to Previous Transient",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.go_to_region_anchor",
+      "label": "Go to Region Anchor",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.go_to_region_end",
+      "label": "Go to Region End",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.go_to_region_start",
+      "label": "Go to Region Start",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.more_transients",
+      "label": "Increase Number of Transients",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.invert",
+      "label": "Invert",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.lock_position",
+      "label": "Lock Position in Track when Moving Anchor",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.normalize",
+      "label": "Normalize",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.play_stop_all",
+      "label": "Play/Stop All",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.play_stop_region",
+      "label": "Play/Stop Region",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.play_stop_from_anchor",
+      "label": "Play/Stop Region from Anchor",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.play_stop_to_anchor",
+      "label": "Play/Stop Region to Anchor",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.region_to_selection",
+      "label": "Region -> Selection",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.remove_dc_offset",
+      "label": "Remove DC Offset",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.reverse",
+      "label": "Reverse",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.revert_to_backup",
+      "label": "Revert to Backup",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.save_selection_as",
+      "label": "Save Selection As",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.search_peak",
+      "label": "Search Peak",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.search_silence",
+      "label": "Search Silence",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.select_all_following",
+      "label": "Select All Following Samples",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.select_all_previous",
+      "label": "Select All Previous Samples",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_to_region",
+      "label": "Selection -> Region",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_to_next_transient",
+      "label": "Selection Start and End to Next Transient",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_to_next_transient_and_play",
+      "label": "Selection Start and End to Next Transient and Play",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_to_previous_transient",
+      "label": "Selection Start and End to Previous Transient",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_to_previous_transient_and_play",
+      "label": "Selection Start and End to Previous Transient and Play",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_end_to_next_transient",
+      "label": "Set Selection End to Next Transient",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_end_to_previous_transient",
+      "label": "Set Selection End to Previous Transient",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_start_to_next_transient",
+      "label": "Set Selection Start to Next Transient",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.selection_start_to_previous_transient",
+      "label": "Set Selection Start to Previous Transient",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.silence",
+      "label": "Silence",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.time_pitch_machine",
+      "label": "Time and Pitch Machine",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.toggle_transient_editing",
+      "label": "Toggle Transient Editing Mode",
+      "category": "audiofile"
+    },
+    {
+      "id": "audiofile.trim",
+      "label": "Trim",
+      "category": "audiofile"
+    },
+    {
+      "id": "event.show_articulation",
+      "label": "Articulation",
+      "category": "event"
+    },
+    {
+      "id": "event.copy_value_to_following",
+      "label": "Copy Value to All Following Events",
+      "category": "event"
+    },
+    {
+      "id": "event.duplicate",
+      "label": "Duplicate Event and Numerical Edit",
+      "category": "event"
+    },
+    {
+      "id": "event.toggle_length_absolute",
+      "label": "Length as Absolute Position",
+      "category": "event"
+    },
+    {
+      "id": "event.toggle_relative_position",
+      "label": "Relative Position",
+      "category": "event"
+    },
+    {
+      "id": "event.select_next",
+      "label": "Select Next Event",
+      "category": "event"
+    },
+    {
+      "id": "event.select_previous",
+      "label": "Select Previous Event",
+      "category": "event"
+    },
+    {
+      "id": "environment.cable_serially",
+      "label": "Cable serially",
+      "category": "environment"
+    },
+    {
+      "id": "environment.clear_cables",
+      "label": "Clear Cables only",
+      "category": "environment"
+    },
+    {
+      "id": "environment.define_bank_messages",
+      "label": "Define Custom Bank Messages",
+      "category": "environment"
+    },
+    {
+      "id": "environment.delete_layer",
+      "label": "Delete Layer",
+      "category": "environment"
+    },
+    {
+      "id": "environment.height_increase",
+      "label": "Object Height +1 Pixel",
+      "category": "environment"
+    },
+    {
+      "id": "environment.height_decrease",
+      "label": "Object Height -1 Pixel",
+      "category": "environment"
+    },
+    {
+      "id": "environment.width_increase",
+      "label": "Object Width +1 Pixel",
+      "category": "environment"
+    },
+    {
+      "id": "environment.width_decrease",
+      "label": "Object Width -1 Pixel",
+      "category": "environment"
+    },
+    {
+      "id": "environment.move_object_down",
+      "label": "Object move down",
+      "category": "environment"
+    },
+    {
+      "id": "environment.move_object_left",
+      "label": "Object move left",
+      "category": "environment"
+    },
+    {
+      "id": "environment.move_object_right",
+      "label": "Object move right",
+      "category": "environment"
+    },
+    {
+      "id": "environment.move_object_up",
+      "label": "Object move up",
+      "category": "environment"
+    },
+    {
+      "id": "environment.toggle_protect",
+      "label": "Protect Cabling/Positions",
+      "category": "environment"
+    },
+    {
+      "id": "environment.select_cable_destination",
+      "label": "Select Cable Destination",
+      "category": "environment"
+    },
+    {
+      "id": "environment.select_cable_origin",
+      "label": "Select Cable Origin",
+      "category": "environment"
+    },
+    {
+      "id": "environment.select_object_above",
+      "label": "Select Next Object Above",
+      "category": "environment"
+    },
+    {
+      "id": "environment.select_object_below",
+      "label": "Select Next Object Below",
+      "category": "environment"
+    },
+    {
+      "id": "environment.select_object_left",
+      "label": "Select Next Object Left",
+      "category": "environment"
+    },
+    {
+      "id": "environment.select_object_right",
+      "label": "Select Next Object Right",
+      "category": "environment"
+    },
+    {
+      "id": "environment.select_unused",
+      "label": "Select Unused Instruments",
+      "category": "environment"
+    },
+    {
+      "id": "environment.send_fader_values",
+      "label": "Send Selected Fader Values",
+      "category": "environment"
+    },
+    {
+      "id": "environment.toggle_cables",
+      "label": "Show/Hide Cables",
+      "category": "environment"
+    },
+    {
+      "id": "midi.define_brush_pattern",
+      "label": "Define Brush Pattern and Set Brush Tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.reset_brush_pattern",
+      "label": "Reset Brush Pattern",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_time_handles",
+      "label": "Toggle Time Handles",
+      "category": "midi"
+    },
+    {
+      "id": "audiofiles.add_file",
+      "label": "Add Audio File",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.add_region",
+      "label": "Add Region",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.backup_files",
+      "label": "Backup Files",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.copy_convert_files",
+      "label": "Copy/Convert Files",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.create_group",
+      "label": "Create Group",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.delete_files",
+      "label": "Delete Files",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.export_region_info",
+      "label": "Export Region Information",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.hide_all_regions",
+      "label": "Hide All Regions",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.import_region_info",
+      "label": "Import Region Information",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.optimize_files",
+      "label": "Optimize Files",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.rename",
+      "label": "Rename",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.select_next",
+      "label": "Select Next Audio File",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.select_previous",
+      "label": "Select Previous Audio File",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.select_unused",
+      "label": "Select Unused",
+      "category": "audiofiles"
+    },
+    {
+      "id": "audiofiles.show_all_regions",
+      "label": "Show All Regions",
+      "category": "audiofiles"
+    },
+    {
+      "id": "score.assign_channels_from_split",
+      "label": "Assign MIDI Channels Based on Score Split",
+      "category": "score"
+    },
+    {
+      "id": "score.beam",
+      "label": "Beam Selected Notes",
+      "category": "score"
+    },
+    {
+      "id": "score.clear_finger",
+      "label": "Clear main finger",
+      "category": "score"
+    },
+    {
+      "id": "score.default_beams",
+      "label": "Default Beams",
+      "category": "score"
+    },
+    {
+      "id": "score.defeat_interpretation",
+      "label": "Defeat Interpretation",
+      "category": "score"
+    },
+    {
+      "id": "score.defeat_syncopation",
+      "label": "Defeat Syncopation",
+      "category": "score"
+    },
+    {
+      "id": "score.enharmonic_sharp",
+      "label": "Enharmonic Shift: #",
+      "category": "score"
+    },
+    {
+      "id": "score.enharmonic_flat",
+      "label": "Enharmonic Shift: b",
+      "category": "score"
+    },
+    {
+      "id": "score.explode_folders",
+      "label": "Explode Folders",
+      "category": "score"
+    },
+    {
+      "id": "score.explode_polyphony",
+      "label": "Explode Polyphony",
+      "category": "score"
+    },
+    {
+      "id": "score.force_interpretation",
+      "label": "Force Interpretation",
+      "category": "score"
+    },
+    {
+      "id": "score.force_syncopation",
+      "label": "Force Syncopation",
+      "category": "score"
+    },
+    {
+      "id": "score.go_to_page",
+      "label": "Go to Page",
+      "category": "score"
+    },
+    {
+      "id": "score.toggle_instrument_names",
+      "label": "Hide/Show Instrument Names",
+      "category": "score"
+    },
+    {
+      "id": "score.toggle_page_rulers",
+      "label": "Hide/Show Page Rulers",
+      "category": "score"
+    },
+    {
+      "id": "score.insert_crescendo",
+      "label": "Insert: Crescendo",
+      "category": "score"
+    },
+    {
+      "id": "score.insert_decrescendo",
+      "label": "Insert: Decrescendo",
+      "category": "score"
+    },
+    {
+      "id": "score.next_staff",
+      "label": "Next Staff",
+      "category": "score"
+    },
+    {
+      "id": "score.nudge_down",
+      "label": "Nudge Position Down",
+      "category": "score"
+    },
+    {
+      "id": "score.nudge_left",
+      "label": "Nudge Position Left",
+      "category": "score"
+    },
+    {
+      "id": "score.nudge_right",
+      "label": "Nudge Position Right",
+      "category": "score"
+    },
+    {
+      "id": "score.nudge_up",
+      "label": "Nudge Position Up",
+      "category": "score"
+    },
+    {
+      "id": "score.page_view",
+      "label": "Page View",
+      "category": "score"
+    },
+    {
+      "id": "score.paste_multiple",
+      "label": "Paste Multiple",
+      "category": "score"
+    },
+    {
+      "id": "score.previous_staff",
+      "label": "Previous Staff",
+      "category": "score"
+    },
+    {
+      "id": "score.reset_note_attributes",
+      "label": "Reset Note Attributes",
+      "category": "score"
+    },
+    {
+      "id": "score.set_finger_one",
+      "label": "Set main finger 1",
+      "category": "score"
+    },
+    {
+      "id": "score.set_finger_two",
+      "label": "Set main finger 2",
+      "category": "score"
+    },
+    {
+      "id": "score.set_finger_three",
+      "label": "Set main finger 3",
+      "category": "score"
+    },
+    {
+      "id": "score.set_finger_four",
+      "label": "Set main finger 4",
+      "category": "score"
+    },
+    {
+      "id": "score.set_finger_five",
+      "label": "Set main finger 5",
+      "category": "score"
+    },
+    {
+      "id": "score.settings_chords_grids",
+      "label": "Settings: Chords and Grids",
+      "category": "score"
+    },
+    {
+      "id": "score.settings_clefs_signatures",
+      "label": "Settings: Clefs and Signatures",
+      "category": "score"
+    },
+    {
+      "id": "score.settings_extended_layout",
+      "label": "Settings: Extended Layout",
+      "category": "score"
+    },
+    {
+      "id": "score.settings_global_format",
+      "label": "Settings: Global Format",
+      "category": "score"
+    },
+    {
+      "id": "score.settings_tablature",
+      "label": "Settings: Guitar Tablature",
+      "category": "score"
+    },
+    {
+      "id": "score.settings_midi_meaning",
+      "label": "Settings: MIDI Meaning",
+      "category": "score"
+    },
+    {
+      "id": "score.settings_numbers_names",
+      "label": "Settings: Numbers and Names",
+      "category": "score"
+    },
+    {
+      "id": "score.settings_colors",
+      "label": "Settings: Score Colors",
+      "category": "score"
+    },
+    {
+      "id": "score.stem_end_down",
+      "label": "Stem End: Move Down",
+      "category": "score"
+    },
+    {
+      "id": "score.stem_end_up",
+      "label": "Stem End: Move Up",
+      "category": "score"
+    },
+    {
+      "id": "score.stems_down",
+      "label": "Stems: Down",
+      "category": "score"
+    },
+    {
+      "id": "score.stems_up",
+      "label": "Stems: Up",
+      "category": "score"
+    },
+    {
+      "id": "score.ties_down",
+      "label": "Ties: Down",
+      "category": "score"
+    },
+    {
+      "id": "score.ties_up",
+      "label": "Ties: Up",
+      "category": "score"
+    },
+    {
+      "id": "score.unbeam",
+      "label": "Unbeam Selected Notes",
+      "category": "score"
+    },
+    {
+      "id": "tempo.center_on_playhead",
+      "label": "Center around Playhead",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.double",
+      "label": "Double Tempo",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.extend_first",
+      "label": "Extend First Tempo in Selection to Beginning",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.extend_last",
+      "label": "Extend Last Tempo in Selection to End",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.half",
+      "label": "Half Tempo",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.scroll_left",
+      "label": "Scroll Left",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.scroll_right",
+      "label": "Scroll Right",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.select_playhead_to_end",
+      "label": "Select from Playhead to End",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.select_start_to_playhead",
+      "label": "Select from Start to Playhead",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.set_average",
+      "label": "Set Average Tempo for Selection",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.set_downbeat",
+      "label": "Set Downbeat to Playhead Position",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.tap_downbeat",
+      "label": "Tap Tempo (Downbeat)",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.tap",
+      "label": "Tap Tempo - Smart Tempo Editor",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.zoom_all",
+      "label": "Zoom All",
+      "category": "tempo"
+    },
+    {
+      "id": "lane.copy",
+      "label": "Copy Lane",
+      "category": "lane"
+    },
+    {
+      "id": "lane.create",
+      "label": "Create Lane",
+      "category": "lane"
+    },
+    {
+      "id": "lane.delete",
+      "label": "Delete Lane",
+      "category": "lane"
+    },
+    {
+      "id": "lane.paste",
+      "label": "Paste Lane",
+      "category": "lane"
+    },
+    {
+      "id": "lane.select_next",
+      "label": "Select Next Lane",
+      "category": "lane"
+    },
+    {
+      "id": "lane.select_previous",
+      "label": "Select Previous Lane",
+      "category": "lane"
+    },
+    {
+      "id": "lane.toggle_auto_define",
+      "label": "Toggle Auto Define",
+      "category": "lane"
+    },
+    {
+      "id": "sequencer.clear_mode_values_all",
+      "label": "Clear Current Edit Mode Values for All Rows",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.clear_mode_values_row",
+      "label": "Clear Current Edit Mode Values for Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.clear_pattern",
+      "label": "Clear Pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.clear_row",
+      "label": "Clear Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.clear_step",
+      "label": "Clear Step",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.copy_row",
+      "label": "Copy Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.loop_end_down",
+      "label": "Decrement Loop End for Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.loop_start_down",
+      "label": "Decrement Loop Start for Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_rate_down",
+      "label": "Decrement Pattern Step Rate",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_rate_down",
+      "label": "Decrement Row Step Rate",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.delete_row",
+      "label": "Delete Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.delete_unused_rows",
+      "label": "Delete Unused Rows",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.duplicate_row",
+      "label": "Duplicate Row with Next Assignment",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.extend_selection_right",
+      "label": "Extend Selection Down",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.extend_selection_left",
+      "label": "Extend Selection Left",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.extend_selection_up",
+      "label": "Extend Selection Up",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.hide_subrows_all",
+      "label": "Hide Subrows for All Rows",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.hide_subrows_row",
+      "label": "Hide Subrows for Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.loop_end_up",
+      "label": "Increment Loop End for Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.loop_start_up",
+      "label": "Increment Loop Start for Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_rate_up",
+      "label": "Increment Pattern Step Rate",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_rate_up",
+      "label": "Increment Row Step Rate",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.learn_add",
+      "label": "Learn (Add)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.live_record",
+      "label": "Live Record",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mono_mode",
+      "label": "Mono Mode",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_row",
+      "label": "Mute Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.paste_row",
+      "label": "Paste Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.paste_row_settings",
+      "label": "Paste Row Settings",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.paste_steps",
+      "label": "Paste Steps",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.paste_to_new_row",
+      "label": "Paste to New Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.randomize_all_rows",
+      "label": "Randomize Current Edit Mode Values for All Rows",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.randomize_selected_rows",
+      "label": "Randomize Current Edit Mode Values for Selected Rows",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.randomize_selected_steps",
+      "label": "Randomize Current Edit Mode Values for Selected Steps",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.rename_row",
+      "label": "Rename Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.repeat_step",
+      "label": "Repeat Step",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.revert_default_template",
+      "label": "Revert to Default Pattern Template",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.rotate_pattern_left",
+      "label": "Rotate Pattern Left",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.rotate_pattern_right",
+      "label": "Rotate Pattern Right",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.rotate_row_left",
+      "label": "Rotate Row Left",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.rotate_row_right",
+      "label": "Rotate Row Right",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.rotate_values_left",
+      "label": "Rotate Values for Current Edit Mode Left",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.rotate_values_right",
+      "label": "Rotate Values for Current Edit Mode Right",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.save_pattern",
+      "label": "Save Pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.save_template",
+      "label": "Save Template",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.next_pattern_page",
+      "label": "Select Next Pattern Page",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_step_next",
+      "label": "Select Next Step",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_step_previous",
+      "label": "Select Previous Step",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_step_above",
+      "label": "Select Step Above",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_step_below",
+      "label": "Select Step Below",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_chance",
+      "label": "Set Global Edit Mode to Chance",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_gate",
+      "label": "Set Global Edit Mode to Gate",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_loop",
+      "label": "Set Global Edit Mode to Loop Start/End",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_note",
+      "label": "Set Global Edit Mode to Note",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_note_repeat",
+      "label": "Set Global Edit Mode to Note Repeat",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_octave",
+      "label": "Set Global Edit Mode to Octave",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_skip",
+      "label": "Set Global Edit Mode to Skip",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_start_offset",
+      "label": "Set Global Edit Mode to Start Offset",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_step_rate",
+      "label": "Set Global Edit Mode to Step Rate",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_steps",
+      "label": "Set Global Edit Mode to Steps On/Off",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_tie",
+      "label": "Set Global Edit Mode to Tie",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mode_velocity",
+      "label": "Set Global Edit Mode to Velocity/Value",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_mode_forward",
+      "label": "Set Pattern Playback Mode to Forward",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_mode_pendulum",
+      "label": "Set Pattern Playback Mode to Pendulum",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_mode_ping_pong",
+      "label": "Set Pattern Playback Mode to Ping Pong",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_mode_random",
+      "label": "Set Pattern Playback Mode to Random",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_mode_reverse",
+      "label": "Set Pattern Playback Mode to Reverse",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_mode_shuffle",
+      "label": "Set Pattern Playback Mode to Shuffle",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.pattern_mode_wander",
+      "label": "Set Pattern Playback Mode to Wander",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_mode_forward",
+      "label": "Set Row Playback Mode to Forward",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_mode_pendulum",
+      "label": "Set Row Playback Mode to Pendulum",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_mode_ping_pong",
+      "label": "Set Row Playback Mode to Ping Pong",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_mode_random",
+      "label": "Set Row Playback Mode to Random",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_mode_reverse",
+      "label": "Set Row Playback Mode to Reverse",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_mode_shuffle",
+      "label": "Set Row Playback Mode to Shuffle",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.row_mode_wander",
+      "label": "Set Row Playback Mode to Wander",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.show_subrows_all",
+      "label": "Show Subrows for All Rows",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.show_subrows_row",
+      "label": "Show Subrows for Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.toggle_pattern_browser",
+      "label": "Show/Hide Pattern Browser",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_row",
+      "label": "Solo Row",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.store_default_template",
+      "label": "Store as Default Pattern Template",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.toggle_step",
+      "label": "Toggle Selected Step",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.transpose_up_octave",
+      "label": "Transpose +1 Octave",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.transpose_up_semitone",
+      "label": "Transpose +1 Semitone",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.transpose_down_octave",
+      "label": "Transpose -1 Octave",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.transpose_down_semitone",
+      "label": "Transpose -1 Semitone",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.extend_selection_down",
+      "label": "Extend Selection Down",
+      "category": "sequencer"
     }
   ]
 }
