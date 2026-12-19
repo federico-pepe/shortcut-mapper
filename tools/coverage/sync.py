@@ -65,6 +65,7 @@ def main():
     src_r = {str(r["id"]): r for r in load("data/sources/reaper-7-86-main.json")["rows"]}
     src_l = {r["key"]: r for r in load("data/sources/live-12-mac.json")["rows"]}
     claimed = {}
+    claimed_all = {}  # daw -> {action: deciding row} for Live and Logic
     # Rebuild from the decisions alone, so a changed or removed decision never leaves an old key behind.
     live["actions"], reaper["actions"], table["actions"] = {}, {}, {}
 
@@ -103,7 +104,7 @@ def main():
     def apply_rows(daw, decisions_file, rows, preset, others):
         """One DAW's decided rows -> `preset`. `others` are (preset, 'no equivalent in X') pairs that get an
         `unsupported` entry for any action this DAW introduces."""
-        claimed_here = {}
+        claimed_here = claimed_all.setdefault(daw, {})
         all_rows = load(decisions_file)["decisions"]
         ordered = [(k, v) for k, v in all_rows.items() if not v.get("alias")] + [(k, v) for k, v in all_rows.items() if v.get("alias")]
         for key, d in ordered:
@@ -152,6 +153,13 @@ def main():
                      "Generated from data/coverage/logic.json. Neither the keys nor app_ids are checked in the real app: Logic is not installed here.")
     src_g = {r["key"]: r for r in load("data/sources/logic-pro-mac.json")["rows"]}
     apply_rows("Logic", "data/coverage/logic.json", src_g, logic, [(live, "no equivalent in Live"), (reaper, "no equivalent in Reaper")])
+
+    # An action nobody decides (for example after its rows were excluded) leaves the vocabulary, so no dead IDs stay.
+    used = set(claimed.get("reaper", {})) | set().union(*claimed_all.values()) | set(load("data/coverage/reaper_extra_commands.json")["commands"])
+    vocab["actions"] = [a for a in vocab["actions"] if a["id"] in used]
+    known = {a["id"] for a in vocab["actions"]}
+    for daw_preset in (live, reaper, logic):
+        daw_preset["actions"] = {k: v for k, v in daw_preset["actions"].items() if k in known}
 
     for action, cmd in load("data/coverage/reaper_extra_commands.json")["commands"].items():
         if action not in known:

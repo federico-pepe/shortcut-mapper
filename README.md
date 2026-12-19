@@ -116,9 +116,9 @@ Read the full guide: [Customizing your shortcuts](docs/customizing.md).
 
 ## How much is covered
 
-The tool knows **1091 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, and every key command in Apple's Logic Pro key-command tables. Where DAWs do the same thing, they share one action name. Where a DAW has no such function, it marks the action `unsupported`: you see a notice once and the key does nothing.
+The tool knows **1062 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, and every key command in Apple's Logic Pro key-command tables. Where DAWs do the same thing, they share one action name. Where a DAW has no such function, it marks the action `unsupported`: you see a notice once and the key does nothing.
 
-Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live and about 240 in Logic). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
+Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live and about 220 in Logic). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
 
 ## Supported DAWs
 

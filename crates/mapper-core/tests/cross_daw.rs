@@ -162,3 +162,24 @@ fn review_fixes_pin_the_right_reaper_commands_and_keys() {
     assert!(matches!(live.actions.get(&ActionId::new("clip.toggle_mute")), Some(Binding::Keys { context: None, .. })));
     assert!(matches!(live.actions.get(&ActionId::new("track.mute")), Some(Binding::Keys { context: Some(_), .. })));
 }
+
+#[test]
+fn review_fixes_logic_keys_hold_the_right_actions() {
+    let logic = &all_presets()[2];
+    let key = |a: &str| match logic.actions.get(&ActionId::new(a)) {
+        Some(Binding::Keys { chord, context }) => Some((chord.to_string(), context.clone())),
+        _ => None,
+    };
+    // Shift+Up/Down extend the track selection (shared with Reaper); the MIDI note pickers are window-scoped.
+    assert_eq!(key("track.extend_to_next"), Some(("shift+down".into(), None)));
+    assert_eq!(key("track.extend_to_previous"), Some(("shift+up".into(), None)));
+    assert!(matches!(key("midi.select_lowest"), Some((_, Some(_)))));
+    assert!(matches!(key("midi.select_highest"), Some((_, Some(_)))));
+    // Same function as Live and Reaper: Bounce = Render/Export, waveform zoom = peaks zoom, track zoom = track height.
+    assert_eq!(key("file.render"), Some(("cmd+b".into(), None)));
+    assert!(key("view.peaks_zoom_in").is_some() && key("view.peaks_zoom_out").is_some());
+    assert!(key("view.track_height_increase").is_some() && key("view.track_height_decrease").is_some());
+    // The Tool Menu letters only work while the Tool menu is open: they must not hold plain global keys.
+    let vocab = ActionVocab::bundled();
+    assert!(vocab.all().all(|d| !d.id.0.starts_with("tool.")), "tool.* actions should be gone");
+}

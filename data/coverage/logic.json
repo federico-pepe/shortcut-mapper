@@ -712,23 +712,28 @@
   },
   "Library|Clear Applied Tags *": {
    "action": "library.clear_tags",
+   "label": "Clear Applied Tags",
    "context": "library"
   },
   "Library|New Track with Selected Item *": {
    "action": "library.new_track_with_item",
+   "label": "New Track with Selected Item",
    "context": "library"
   },
   "Library|Replace Patch *": {
    "action": "library.replace_patch",
+   "label": "Replace Patch",
    "context": "library"
   },
   "Library|Splay/Stop Preview *": {
    "action": "library.toggle_preview",
+   "label": "Play/Stop Preview",
    "doubt": "Apple's table spells the function \"Splay/Stop Preview\"",
    "context": "library"
   },
   "Library|View Info *": {
    "action": "library.view_info",
+   "label": "View Info",
    "context": "library"
   },
   "Live Loops Grid|Copy Playing Cells Here": {
@@ -994,12 +999,10 @@
    "action": "track.duplicate_alternative"
   },
   "Main Window Tracks|Extend Track Selection Down": {
-   "action": "track.extend_to_next",
-   "context": "main_window_tracks"
+   "action": "track.extend_to_next"
   },
   "Main Window Tracks|Extend Track Selection Up": {
-   "action": "track.extend_to_previous",
-   "context": "main_window_tracks"
+   "action": "track.extend_to_previous"
   },
   "Main Window Tracks|Flatten Stack": {
    "action": "track.flatten_stack"
@@ -1018,10 +1021,10 @@
    "alias": true
   },
   "Main Window Tracks|Individual Track Zoom In": {
-   "action": "view.track_zoom_in"
+   "action": "view.track_height_increase"
   },
   "Main Window Tracks|Individual Track Zoom Out": {
-   "action": "view.track_zoom_out"
+   "action": "view.track_height_decrease"
   },
   "Main Window Tracks|Individual Track Zoom Reset for All Tracks": {
    "action": "view.track_zoom_reset_all"
@@ -1205,13 +1208,13 @@
    "action": "take.unpack_to_new_tracks"
   },
   "Main Window Tracks|Waveform Vertical Zoom In": {
-   "action": "view.waveform_zoom_in"
+   "action": "view.peaks_zoom_in"
   },
   "Main Window Tracks|Waveform Vertical Zoom Out": {
-   "action": "view.waveform_zoom_out"
+   "action": "view.peaks_zoom_out"
   },
   "Main Windows Tracks and Various Editors|Bounce": {
-   "action": "file.bounce_project"
+   "action": "file.render"
   },
   "Main Windows Tracks and Various Editors|Close Track Stack": {
    "action": "track.close_stack"
@@ -2324,10 +2327,12 @@
    "context": "step_sequencer"
   },
   "Tables. Various Editors|Select Highest Notes": {
-   "action": "midi.select_highest"
+   "action": "midi.select_highest",
+   "context": "tables_various_editors"
   },
   "Tables. Various Editors|Select Lowest Notes": {
-   "action": "midi.select_lowest"
+   "action": "midi.select_lowest",
+   "context": "tables_various_editors"
   },
   "Tables. Various Editors|Select Same Articulation": {
    "action": "edit.select_same_articulation"
@@ -2345,99 +2350,76 @@
    "action": "midi.trim_note_end_remove_overlaps"
   },
   "Tool Menu default|Automation Curve Tool": {
-   "action": "tool.automation_curve",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Automation Select Tool": {
-   "action": "tool.automation_select",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Brush Tool": {
-   "action": "tool.brush",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Camera Tool": {
-   "action": "tool.camera",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Crosshair Tool": {
-   "action": "tool.crosshair",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Eraser Tool": {
-   "action": "tool.eraser",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Fade Tool": {
-   "action": "tool.fade",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Finger Tool": {
-   "action": "tool.finger",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Flex Tool": {
-   "action": "tool.flex",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Gain Tool": {
-   "action": "tool.gain",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Join Tool": {
-   "action": "tool.join",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Layout Tool": {
-   "action": "tool.layout",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|MIDI Thru Tool": {
-   "action": "tool.midi_thru",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Marquee Tool": {
-   "action": "tool.marquee",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Mute Tool": {
-   "action": "tool.mute",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Pencil Tool": {
-   "action": "tool.pencil",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Quantize Tool": {
-   "action": "tool.quantize",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Resize Tool": {
-   "action": "tool.resize",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Scissors Tool": {
-   "action": "tool.scissors"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Solo Tool": {
-   "action": "tool.solo",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Text Tool": {
-   "action": "tool.text",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Velocity Tool": {
-   "action": "tool.velocity",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Voice Separation Tool": {
-   "action": "tool.voice_separation",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Tool Menu default|Zoom Tool": {
-   "action": "tool.zoom",
-   "context": "tool_menu_default"
+   "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Various Windows|Catch Playhead Position": {
    "action": "view.toggle_catch_playhead"

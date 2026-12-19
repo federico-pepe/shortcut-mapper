@@ -1252,10 +1252,6 @@
       "keys": "cmd+alt+b",
       "note": "File: Save live output to disk (bounce)... (40017)"
     },
-    "file.bounce_project": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
     "file.close_project": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -3212,102 +3208,6 @@
       "keys": "shift+right",
       "note": "Time selection: Move cursor right, creating time selection (40103)"
     },
-    "tool.automation_curve": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.automation_select": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.brush": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.camera": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.crosshair": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.eraser": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.fade": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.finger": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.flex": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.gain": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.join": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.layout": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.marquee": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.midi_thru": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.mute": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.pencil": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.quantize": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.resize": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.scissors": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.solo": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.text": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.velocity": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.voice_separation": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "tool.zoom": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
     "toolbar.toggle_docker": {
       "keys": "f",
       "note": "Toolbar: Show/hide toolbar docker (41084)"
@@ -4036,27 +3936,11 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "view.track_zoom_in": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.track_zoom_out": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
     "view.track_zoom_reset": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
     "view.track_zoom_reset_all": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.waveform_zoom_in": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
-    "view.waveform_zoom_out": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },

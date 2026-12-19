@@ -1327,10 +1327,6 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "file.bounce_project": {
-      "keys": "cmd+b",
-      "note": "Main Windows Tracks and Various Editors|Bounce"
-    },
     "file.close_project": {
       "keys": "alt+cmd+w",
       "note": "Global Commands|Close Project"
@@ -1388,8 +1384,8 @@
       "note": "Global Commands|Quit"
     },
     "file.render": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+      "keys": "cmd+b",
+      "note": "Main Windows Tracks and Various Editors|Bounce"
     },
     "file.save": {
       "keys": "cmd+s",
@@ -1882,11 +1878,13 @@
     },
     "midi.select_highest": {
       "keys": "shift+up",
-      "note": "Tables. Various Editors|Select Highest Notes"
+      "note": "Tables. Various Editors|Select Highest Notes",
+      "context": "tables_various_editors"
     },
     "midi.select_lowest": {
       "keys": "shift+down",
-      "note": "Tables. Various Editors|Select Lowest Notes"
+      "note": "Tables. Various Editors|Select Lowest Notes",
+      "context": "tables_various_editors"
     },
     "midi.select_next_note": {
       "unsupported": true,
@@ -3425,125 +3423,6 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "tool.automation_curve": {
-      "keys": "w",
-      "note": "Tool Menu default|Automation Curve Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.automation_select": {
-      "keys": "u",
-      "note": "Tool Menu default|Automation Select Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.brush": {
-      "keys": "b",
-      "note": "Tool Menu default|Brush Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.camera": {
-      "keys": "c",
-      "note": "Tool Menu default|Camera Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.crosshair": {
-      "keys": "h",
-      "note": "Tool Menu default|Crosshair Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.eraser": {
-      "keys": "e",
-      "note": "Tool Menu default|Eraser Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.fade": {
-      "keys": "a",
-      "note": "Tool Menu default|Fade Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.finger": {
-      "keys": "f",
-      "note": "Tool Menu default|Finger Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.flex": {
-      "keys": "x",
-      "note": "Tool Menu default|Flex Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.gain": {
-      "keys": "g",
-      "note": "Tool Menu default|Gain Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.join": {
-      "keys": "j",
-      "note": "Tool Menu default|Join Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.layout": {
-      "keys": "l",
-      "note": "Tool Menu default|Layout Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.marquee": {
-      "keys": "r",
-      "note": "Tool Menu default|Marquee Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.midi_thru": {
-      "keys": "shift+m",
-      "note": "Tool Menu default|MIDI Thru Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.mute": {
-      "keys": "m",
-      "note": "Tool Menu default|Mute Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.pencil": {
-      "keys": "p",
-      "note": "Tool Menu default|Pencil Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.quantize": {
-      "keys": "q",
-      "note": "Tool Menu default|Quantize Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.resize": {
-      "keys": "z",
-      "note": "Tool Menu default|Resize Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.scissors": {
-      "keys": "i",
-      "note": "Tool Menu default|Scissors Tool"
-    },
-    "tool.solo": {
-      "keys": "s",
-      "note": "Tool Menu default|Solo Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.text": {
-      "keys": "shift+t",
-      "note": "Tool Menu default|Text Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.velocity": {
-      "keys": "v",
-      "note": "Tool Menu default|Velocity Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.voice_separation": {
-      "keys": "minus",
-      "note": "Tool Menu default|Voice Separation Tool",
-      "context": "tool_menu_default"
-    },
-    "tool.zoom": {
-      "keys": "y",
-      "note": "Tool Menu default|Zoom Tool",
-      "context": "tool_menu_default"
-    },
     "toolbar.toggle_docker": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -3618,13 +3497,11 @@
     },
     "track.extend_to_next": {
       "keys": "shift+down",
-      "note": "Main Window Tracks|Extend Track Selection Down",
-      "context": "main_window_tracks"
+      "note": "Main Window Tracks|Extend Track Selection Down"
     },
     "track.extend_to_previous": {
       "keys": "shift+up",
-      "note": "Main Window Tracks|Extend Track Selection Up",
-      "context": "main_window_tracks"
+      "note": "Main Window Tracks|Extend Track Selection Up"
     },
     "track.flatten_stack": {
       "keys": "shift+cmd+u",
@@ -4020,12 +3897,12 @@
       "note": "Various Windows|Page Up"
     },
     "view.peaks_zoom_in": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+      "keys": "cmd+equal",
+      "note": "Main Window Tracks|Waveform Vertical Zoom In"
     },
     "view.peaks_zoom_out": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+      "keys": "cmd+minus",
+      "note": "Main Window Tracks|Waveform Vertical Zoom Out"
     },
     "view.recall_zoom_one": {
       "keys": "ctrl+alt+cmd+1",
@@ -4268,20 +4145,12 @@
       "note": "Various Windows|Toggle Zoom to Fit Selection or All Contents"
     },
     "view.track_height_decrease": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
-    },
-    "view.track_height_increase": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
-    },
-    "view.track_zoom_in": {
-      "keys": "alt+cmd+down",
-      "note": "Main Window Tracks|Individual Track Zoom In"
-    },
-    "view.track_zoom_out": {
       "keys": "alt+cmd+up",
       "note": "Main Window Tracks|Individual Track Zoom Out"
+    },
+    "view.track_height_increase": {
+      "keys": "alt+cmd+down",
+      "note": "Main Window Tracks|Individual Track Zoom In"
     },
     "view.track_zoom_reset": {
       "keys": "alt+cmd+backspace",
@@ -4291,14 +4160,6 @@
     "view.track_zoom_reset_all": {
       "keys": "alt+shift+cmd+backspace",
       "note": "Main Window Tracks|Individual Track Zoom Reset for All Tracks"
-    },
-    "view.waveform_zoom_in": {
-      "keys": "cmd+equal",
-      "note": "Main Window Tracks|Waveform Vertical Zoom In"
-    },
-    "view.waveform_zoom_out": {
-      "keys": "cmd+minus",
-      "note": "Main Window Tracks|Waveform Vertical Zoom Out"
     },
     "view.zoom_back": {
       "unsupported": true,

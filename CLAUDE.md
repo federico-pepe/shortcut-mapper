@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 130 passed, 1 ignored
+cargo test --workspace          # all tests; expect 131 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -92,5 +92,5 @@ To rebuild a source table, see `tools/README.md`.
 - No autorelease pool in the event callback.
 - A crash in the callback, or quitting the tray at the wrong time, can leave a sent key stuck down.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open.
-- Logic Pro is not checked in the real app: its keys come from Apple's guide. About 240 Logic keys are scoped to a window and inactive.
+- Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.

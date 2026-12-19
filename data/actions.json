@@ -3212,16 +3212,6 @@
       "category": "track"
     },
     {
-      "id": "view.track_zoom_in",
-      "label": "Individual Track Zoom In",
-      "category": "view"
-    },
-    {
-      "id": "view.track_zoom_out",
-      "label": "Individual Track Zoom Out",
-      "category": "view"
-    },
-    {
       "id": "view.track_zoom_reset_all",
       "label": "Individual Track Zoom Reset for All Tracks",
       "category": "view"
@@ -3490,21 +3480,6 @@
       "id": "take.unpack_to_new_tracks",
       "label": "Unpack Take Folder to New Tracks",
       "category": "take"
-    },
-    {
-      "id": "view.waveform_zoom_in",
-      "label": "Waveform Vertical Zoom In",
-      "category": "view"
-    },
-    {
-      "id": "view.waveform_zoom_out",
-      "label": "Waveform Vertical Zoom Out",
-      "category": "view"
-    },
-    {
-      "id": "file.bounce_project",
-      "label": "Bounce",
-      "category": "file"
     },
     {
       "id": "track.close_stack",
@@ -5335,126 +5310,6 @@
       "id": "window.cycle_smart_controls_subviews",
       "label": "Cycle Through Subviews",
       "category": "window"
-    },
-    {
-      "id": "tool.automation_curve",
-      "label": "Automation Curve Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.automation_select",
-      "label": "Automation Select Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.brush",
-      "label": "Brush Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.camera",
-      "label": "Camera Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.crosshair",
-      "label": "Crosshair Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.eraser",
-      "label": "Eraser Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.fade",
-      "label": "Fade Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.finger",
-      "label": "Finger Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.flex",
-      "label": "Flex Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.gain",
-      "label": "Gain Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.join",
-      "label": "Join Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.layout",
-      "label": "Layout Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.midi_thru",
-      "label": "MIDI Thru Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.marquee",
-      "label": "Marquee Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.mute",
-      "label": "Mute Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.pencil",
-      "label": "Pencil Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.quantize",
-      "label": "Quantize Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.resize",
-      "label": "Resize Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.scissors",
-      "label": "Scissors Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.solo",
-      "label": "Solo Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.text",
-      "label": "Text Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.velocity",
-      "label": "Velocity Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.voice_separation",
-      "label": "Voice Separation Tool",
-      "category": "tool"
-    },
-    {
-      "id": "tool.zoom",
-      "label": "Zoom Tool",
-      "category": "tool"
     }
   ]
 }

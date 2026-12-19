@@ -1264,10 +1264,6 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
-    "file.bounce_project": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
     "file.close_project": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -3263,102 +3259,6 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
-    "tool.automation_curve": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.automation_select": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.brush": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.camera": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.crosshair": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.eraser": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.fade": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.finger": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.flex": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.gain": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.join": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.layout": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.marquee": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.midi_thru": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.mute": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.pencil": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.quantize": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.resize": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.scissors": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.solo": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.text": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.velocity": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.voice_separation": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "tool.zoom": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
     "toolbar.toggle_docker": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -4101,27 +4001,11 @@
       "keys": "alt+plus",
       "note": "43.16 Arrangement View|Adjust Height of Selected Tracks/Clips"
     },
-    "view.track_zoom_in": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "view.track_zoom_out": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
     "view.track_zoom_reset": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "view.track_zoom_reset_all": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "view.waveform_zoom_in": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in the Live 12 manual"
-    },
-    "view.waveform_zoom_out": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
