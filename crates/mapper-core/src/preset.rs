@@ -18,6 +18,9 @@ pub enum Binding {
     Unsupported { note: Option<String> },
 }
 
+/// The `base` of a user map that starts with no keys at all: every key comes from its overrides.
+pub const NONE_BASE: &str = "none";
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Preset {
     pub daw: String,
@@ -92,6 +95,17 @@ impl Preset {
             app_ids: raw.app_ids,
             actions,
         })
+    }
+
+    /// The empty base for `base: "none"`: no keys, no actions.
+    pub fn none() -> Preset {
+        Preset {
+            daw: NONE_BASE.to_string(),
+            version: String::new(),
+            platform: String::new(),
+            app_ids: Vec::new(),
+            actions: BTreeMap::new(),
+        }
     }
 
     /// The chord (and context) that performs `id` natively, if it is a key binding.

@@ -24,6 +24,23 @@ pub fn physical_keycode(key: Key) -> Option<u16> {
     })
 }
 
+/// The macOS keycode of the key at the US-keyboard position a browser `KeyboardEvent.code` names
+/// (`"KeyZ"` is the key a US keyboard types Z with), for the printable main-block keys.
+pub fn ansi_keycode_for_code(code: &str) -> Option<u16> {
+    Some(match code {
+        "KeyA" => 0x00, "KeyS" => 0x01, "KeyD" => 0x02, "KeyF" => 0x03, "KeyH" => 0x04, "KeyG" => 0x05,
+        "KeyZ" => 0x06, "KeyX" => 0x07, "KeyC" => 0x08, "KeyV" => 0x09, "KeyB" => 0x0B, "KeyQ" => 0x0C,
+        "KeyW" => 0x0D, "KeyE" => 0x0E, "KeyR" => 0x0F, "KeyY" => 0x10, "KeyT" => 0x11,
+        "Digit1" => 0x12, "Digit2" => 0x13, "Digit3" => 0x14, "Digit4" => 0x15, "Digit6" => 0x16,
+        "Digit5" => 0x17, "Equal" => 0x18, "Digit9" => 0x19, "Digit7" => 0x1A, "Minus" => 0x1B,
+        "Digit8" => 0x1C, "Digit0" => 0x1D, "BracketRight" => 0x1E, "KeyO" => 0x1F, "KeyU" => 0x20,
+        "BracketLeft" => 0x21, "KeyI" => 0x22, "KeyP" => 0x23, "KeyL" => 0x25, "KeyJ" => 0x26,
+        "Quote" => 0x27, "KeyK" => 0x28, "Semicolon" => 0x29, "Backslash" => 0x2A, "Comma" => 0x2B,
+        "Slash" => 0x2C, "KeyN" => 0x2D, "KeyM" => 0x2E, "Period" => 0x2F, "Backquote" => 0x32,
+        _ => return None,
+    })
+}
+
 pub fn physical_key(code: u16) -> Option<Key> {
     Key::ALL.iter().copied().find(|k| physical_keycode(*k) == Some(code))
 }
@@ -44,6 +61,41 @@ pub fn flags_from_mods(mods: Mods) -> u64 {
     if mods.contains(Mods::ALT) { f |= FLAG_ALT; }
     if mods.contains(Mods::SHIFT) { f |= FLAG_SHIFT; }
     f
+}
+
+#[cfg(test)]
+mod ansi_tests {
+    use super::*;
+    use crate::layout::fixtures::{layout_from, US};
+
+    #[test]
+    fn the_ansi_table_agrees_with_the_us_layout() {
+        // On a US layout, the key at the position a code names types exactly the character of that key.
+        let us = layout_from(US);
+        let mut checked = 0;
+        for code in [
+            "KeyA", "KeyB", "KeyC", "KeyD", "KeyE", "KeyF", "KeyG", "KeyH", "KeyI", "KeyJ", "KeyK", "KeyL", "KeyM",
+            "KeyN", "KeyO", "KeyP", "KeyQ", "KeyR", "KeyS", "KeyT", "KeyU", "KeyV", "KeyW", "KeyX", "KeyY", "KeyZ",
+            "Digit0", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9",
+            "Minus", "Equal", "BracketLeft", "BracketRight", "Semicolon", "Quote", "Backquote", "Backslash",
+            "Comma", "Period", "Slash",
+        ] {
+            let kc = ansi_keycode_for_code(code).unwrap_or_else(|| panic!("no keycode for {code}"));
+            assert_eq!(us.key_for_keycode(kc), Key::from_code(code), "{code}");
+            checked += 1;
+        }
+        assert_eq!(checked, 47);
+        assert_eq!(ansi_keycode_for_code("IntlBackslash"), None);
+    }
+
+    #[test]
+    fn on_a_qwertz_layout_the_position_gives_the_other_letter() {
+        // German: the key at the US Z position types Y.
+        let table: Vec<(u16, char, char)> =
+            US.iter().map(|&(c, p, s)| match c { 0x06 => (c, 'y', 'Y'), 0x10 => (c, 'z', 'Z'), _ => (c, p, s) }).collect();
+        let l = layout_from(&table);
+        assert_eq!(l.key_for_keycode(ansi_keycode_for_code("KeyZ").unwrap()), Some(Key::KeyY));
+    }
 }
 
 #[cfg(test)]

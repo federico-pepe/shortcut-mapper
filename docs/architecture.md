@@ -66,6 +66,24 @@ The layout is read again whenever it changes. macOS needs this done on the main 
 
 Non-printing keys (space, enter, tab, backspace, delete, escape, home, arrows, F-keys) are physical and do not depend on the layout.
 
+## The app
+
+The menu bar app (`mapper-tray`) shows a window with a web view (`wry`). The page in `crates/mapper-tray/ui/` holds **no rules**: it shows what Rust sends and sends back what the tester did. Every request goes to `AppCore` in `mapper-cli` (`app.rs`), which is plain Rust and fully tested:
+
+- `edit.rs`: changes to the user map. Each change is checked by building a profile for every DAW, so the editor accepts exactly what the engine accepts. Saves are atomic.
+- `catalogue.rs`: the rows the editor shows (all actions, the common ones first, search).
+- `webkey.rs`: a browser key event becomes a chord.
+- `setup.rs`: the setup steps, the first user map, the text of the diagnostics.
+- `activity.rs`: the recent notices, also written to a log file.
+
+An edit sends new profiles to the engine over a channel. The engine swaps them in before its next event, so there is no lock on the key path and a key that is held down still gets its release.
+
+An action that Reaper has a command for but no default key (the metronome, for example) is filled from the tester's own `reaper-kb.ini`: `mapper-core::reaper_keymap` decodes the file (the inverse of the exporter's encoder) and `build_profiles` lays the keys over the *target* preset only, never the user's own keys, so they cannot cause a conflict. `AppCore` checks the file every few seconds and reloads when it changes.
+
+The editor's **Keys** drop-down is `Edit::LoadPreset`: it sets `base` and clears the overrides, after copying the old map to `usermap.backup.json`. "Hide actions this DAW doesn't have" is a filter in the `catalogue` command, and the Activity log stamps each line with local time and can be cleared.
+
+The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (universal, ad-hoc signed) and released by the GitHub Actions workflow `release.yml` when a tag such as `v0.1.0-beta` is pushed.
+
 ## The macOS layer
 
 | File | Job |

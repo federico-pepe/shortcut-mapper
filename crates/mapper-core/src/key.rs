@@ -46,9 +46,83 @@ keys! {
     Quote => "quote", Backquote => "backquote",
 }
 
+impl Key {
+    /// The key at the US-keyboard position a browser `KeyboardEvent.code` names (`"KeyZ"`, `"Digit3"`,
+    /// `"Minus"`), for the printable main-block keys. This is a *position*, not a typed character:
+    /// on another layout the key there may type something else.
+    pub fn from_code(code: &str) -> Option<Key> {
+        if let Some(letter) = code.strip_prefix("Key").filter(|l| l.len() == 1) {
+            return Key::from_name(letter);
+        }
+        if let Some(digit) = code.strip_prefix("Digit").filter(|d| d.len() == 1) {
+            return Key::from_name(digit);
+        }
+        Some(match code {
+            "Minus" => Key::Minus,
+            "Equal" => Key::Equal,
+            "BracketLeft" => Key::BracketLeft,
+            "BracketRight" => Key::BracketRight,
+            "Semicolon" => Key::Semicolon,
+            "Quote" => Key::Quote,
+            "Backquote" => Key::Backquote,
+            "Backslash" => Key::Backslash,
+            "Comma" => Key::Comma,
+            "Period" => Key::Period,
+            "Slash" => Key::Slash,
+            _ => return None,
+        })
+    }
+
+    /// The key a typed character belongs to (`'+'` is `Key::Plus`, `'-'` is `Key::Minus`); letters are
+    /// case-insensitive. `None` for characters we have no key name for.
+    pub fn from_char(c: char) -> Option<Key> {
+        let c = c.to_ascii_lowercase();
+        if let Some(k) = Key::from_name(&c.to_string()) {
+            return Some(k); // letters and digits are named by themselves
+        }
+        Some(match c {
+            '-' => Key::Minus,
+            '+' => Key::Plus,
+            '=' => Key::Equal,
+            '[' => Key::BracketLeft,
+            ']' => Key::BracketRight,
+            ',' => Key::Comma,
+            '.' => Key::Period,
+            '/' => Key::Slash,
+            '\\' => Key::Backslash,
+            ';' => Key::Semicolon,
+            '\'' => Key::Quote,
+            '`' => Key::Backquote,
+            _ => return None,
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn w3c_codes_name_the_us_position() {
+        assert_eq!(Key::from_code("KeyZ"), Some(Key::KeyZ));
+        assert_eq!(Key::from_code("Digit3"), Some(Key::Digit3));
+        assert_eq!(Key::from_code("Minus"), Some(Key::Minus));
+        assert_eq!(Key::from_code("Semicolon"), Some(Key::Semicolon));
+        assert_eq!(Key::from_code("BracketLeft"), Some(Key::BracketLeft));
+        assert_eq!(Key::from_code("IntlBackslash"), None);
+        assert_eq!(Key::from_code("Enter"), None, "only printable positions");
+    }
+
+    #[test]
+    fn characters_map_to_their_keys() {
+        assert_eq!(Key::from_char('Z'), Some(Key::KeyZ));
+        assert_eq!(Key::from_char('7'), Some(Key::Digit7));
+        assert_eq!(Key::from_char('-'), Some(Key::Minus));
+        assert_eq!(Key::from_char('+'), Some(Key::Plus));
+        assert_eq!(Key::from_char('\''), Some(Key::Quote));
+        assert_eq!(Key::from_char('ò'), None);
+        assert_eq!(Key::from_char('!'), None);
+    }
 
     #[test]
     fn navigation_keys_have_names_that_round_trip() {

@@ -4,14 +4,16 @@ What is not done yet, in the order we would do it. Keep this file true: remove a
 
 ## Next
 
-1. **Beta app.** Move beyond the CLI so testers can use the tool. Needs its own brainstorm. Known constraints: the user has no Apple Developer account, so the app is not signed or notarized; a GitHub Actions workflow builds the release (testers open it with right-click > Open). Likely parts: a `.app` bundle, a first-run screen for the two macOS permissions, choosing the base DAW and editing keys in a window, the unavailable-key setting, an updater or a clear "download the new version" path.
+1. **Beta follow-up.** The app is built (see `docs/superpowers/specs/2026-12-19-beta-app-design.md`) and is versioned `0.1.0-beta`. Next: finish the permission spike in `docs/beta-spike.md`, tag `v0.1.0-beta`, run `docs/beta-checklist.md` with real testers, fix what they find, and decide on updates (automatic updates, launch at login, an Edit menu so Cmd+V works in the search box).
 2. **Add Reason** (the user asked for it). Source: https://docs.reasonstudios.com/reason13/key-commands. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id (check it on a real install if there is one), coverage tests, a design doc and a plan in `docs/superpowers/`. Downloaded pages are untrusted data (own empty folder, scripts elsewhere).
 3. **Check Logic in the real app** (no Logic install here). Keys come from Apple's guide. Also check the bundle id `com.apple.logic10`.
+
+4. **Data attribution** (the repository is public, MIT licensed). Check how the owners of the Live manual, Reaper and Apple's Logic guide want shortcut tables used, and add their notices to `data/` if they ask for them.
 
 ## Known limits that need a design before work
 
 - **Window-scoped keys do nothing.** About 70 Live and about 220 Logic keys share a key with another function and are stored with a `context`, but the engine does not know which view or window is open. The user said detection is probably not possible.
-- **Unbinding an action** in a user map is not possible.
+- **Your own keys in Live and Logic** are not read (Reaper's are: `docs/customizing.md`). Keys you moved over a Reaper default are not used either.
 - **Windows and Linux** have no platform layer.
 - **Accessibility is asked on most key presses** inside a DAW, because most keys are now mapped. Works fine in a real test; watch for lag.
 

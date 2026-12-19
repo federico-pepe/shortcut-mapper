@@ -3,10 +3,12 @@
 use crate::traits::{ActiveApp, EmitError, Emitter, Focus, HookDecision, MenuInvoker};
 use mapper_core::preset::{Fallback, Preset};
 use mapper_core::resolver::{Env, KeyInput, Outcome, Resolver};
+use mapper_core::usermap::Profile;
 use mapper_core::actions::ActionId;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Arc;
+use std::sync::mpsc::{channel, Receiver, Sender};
+use std::sync::{Arc, Mutex};
 
 pub struct Engine<P> {
     resolver: Resolver,
@@ -16,6 +18,11 @@ pub struct Engine<P> {
     notice: Box<dyn FnMut(&str) + Send>,
     noticed: HashSet<(String, ActionId)>,
     noticed_keys: HashSet<(String, String)>,
+    reload_tx: Sender<HashMap<String, Profile>>,
+    reload_rx: Receiver<HashMap<String, Profile>>,
+    /// The DAW most recently seen in front, for bug reports. Written only when it changes.
+    last_daw: Arc<Mutex<Option<String>>>,
+    seen_daw: Option<String>,
 }
 
 /// Frontmost-app id -> DAW id, built from each preset's `app_ids`.
@@ -33,6 +40,7 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
         app_to_daw: HashMap<String, String>,
         paused: Arc<AtomicBool>,
     ) -> Engine<P> {
+        let (reload_tx, reload_rx) = channel();
         Engine {
             resolver,
             platform,
@@ -41,7 +49,27 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
             notice: Box::new(|m| eprintln!("{m}")),
             noticed: HashSet::new(),
             noticed_keys: HashSet::new(),
+            reload_tx,
+            reload_rx,
+            last_daw: Arc::new(Mutex::new(None)),
+            seen_daw: None,
         }
+    }
+
+    /// The DAW most recently seen in front (none until one was).
+    pub fn last_daw_handle(&self) -> Arc<Mutex<Option<String>>> {
+        self.last_daw.clone()
+    }
+
+    /// Use a receiver made earlier, so edits can be sent before the engine starts.
+    pub fn set_reload_receiver(&mut self, rx: Receiver<HashMap<String, Profile>>) {
+        self.reload_rx = rx;
+    }
+
+    /// Send new profiles here when the user edits their map; the engine applies the newest one
+    /// before its next event. Nothing is locked on the key path.
+    pub fn reload_sender(&self) -> Sender<HashMap<String, Profile>> {
+        self.reload_tx.clone()
     }
 
     /// Where user-facing notices go (default: stderr).
@@ -54,12 +82,20 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
     }
 
     pub fn handle(&mut self, input: KeyInput) -> HookDecision {
+        // Apply the newest pending edit of the user's map (older ones are skipped).
+        if let Some(profiles) = self.reload_rx.try_iter().last() {
+            self.resolver.replace_profiles(profiles);
+        }
         // Our own emitted events come back through the hook; never re-map them.
         if input.synthetic {
             return HookDecision::Pass;
         }
         let app = self.platform.frontmost();
         let daw = app.as_ref().and_then(|a| self.app_to_daw.get(&a.0)).cloned();
+        if daw.is_some() && daw != self.seen_daw {
+            self.seen_daw = daw.clone();
+            *self.last_daw.lock().expect("last daw lock") = daw.clone();
+        }
         // Focus detection is a slow cross-process call made inside the system-wide tap, so
         // only ask when it can matter: a key-down for a key the user actually mapped.
         let text_focus = match (&daw, &input.chord) {
@@ -171,6 +207,64 @@ mod tests {
         assert_eq!(calls.len(), 1);
         assert_eq!(calls[0].0 .0, "com.cockos.reaper");
         assert_eq!(calls[0].1, vec!["View", "Media Explorer"]);
+    }
+
+    fn profiles(user_map: &str) -> HashMap<String, Profile> {
+        let v = ActionVocab::bundled();
+        let live = Preset::load(LIVE, &v).unwrap();
+        let reaper = Preset::load(REAPER, &v).unwrap();
+        let um = UserMap::load(user_map, &v).unwrap();
+        HashMap::from([("reaper".to_string(), Profile::build(&um, &live, reaper, &v).unwrap())])
+    }
+
+    #[test]
+    fn engine_applies_a_reload_between_events() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Suppress);
+        assert_eq!(e.handle(key("cmd+e", false)), HookDecision::Suppress);
+        let new = profiles(r#"{"name":"m","base":"ableton-live","overrides":{"clip.split":"cmd+d"}}"#);
+        e.reload_sender().send(new).unwrap();
+        assert_eq!(e.handle(key("cmd+d", true)), HookDecision::Suppress, "the new key works at once");
+        assert_eq!(e.handle(key("cmd+d", false)), HookDecision::Suppress);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass, "the old key is free again");
+    }
+
+    #[test]
+    fn an_external_reload_receiver_can_be_used_and_holds_edits_made_before_the_engine_started() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        let (tx, rx) = std::sync::mpsc::channel();
+        // The app edits the map before the engine exists; the edit waits in the channel.
+        tx.send(profiles(r#"{"name":"m","base":"ableton-live","overrides":{"clip.split":"cmd+d"}}"#)).unwrap();
+        e.set_reload_receiver(rx);
+        assert_eq!(e.handle(key("cmd+d", true)), HookDecision::Suppress);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass);
+    }
+
+    #[test]
+    fn the_last_daw_handle_follows_the_front_daw() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        let handle = e.last_daw_handle();
+        assert_eq!(*handle.lock().unwrap(), None);
+        e.handle(key("cmd+shift+q", true));
+        assert_eq!(handle.lock().unwrap().as_deref(), Some("reaper"));
+    }
+
+    #[test]
+    fn the_newest_of_several_reloads_wins() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        let tx = e.reload_sender();
+        tx.send(profiles(r#"{"name":"m","base":"ableton-live","overrides":{"clip.split":"cmd+d"}}"#)).unwrap();
+        tx.send(profiles(r#"{"name":"m","base":"ableton-live","overrides":{"clip.split":"cmd+j"}}"#)).unwrap();
+        assert_eq!(e.handle(key("cmd+j", true)), HookDecision::Suppress);
+        assert_eq!(e.handle(key("cmd+d", true)), HookDecision::Pass);
+    }
+
+    #[test]
+    fn keys_pass_while_the_apps_own_window_is_in_front() {
+        // The app is not a DAW, so even a mapped key must reach its own window untouched.
+        let (mut e, _) = engine("io.github.federico-pepe.daw-shortcut-mapper", LIVE, REAPER);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass);
+        assert!(e.platform().emitted().is_empty());
     }
 
     #[test]

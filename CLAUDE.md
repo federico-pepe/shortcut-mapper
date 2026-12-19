@@ -11,10 +11,11 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 143 passed, 1 ignored
+cargo test --workspace          # all tests; expect 243 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
+tools/app/bundle.sh <folder>    # build the .app (universal, ad-hoc signed) and a zip
 ```
 
 The one ignored test (`menu::tests::finder_menu_path_is_found_without_pressing`) needs Accessibility permission. Run it with `-- --ignored finder`.
@@ -28,8 +29,8 @@ Rust is installed through rustup. Use `. "$HOME/.cargo/env"` in a fresh shell.
 | `mapper-core` | Keys, chords, action list, presets, user map, layering, resolver, exporters. | Yes |
 | `mapper-platform` | Traits (`InputHook`, `Emitter`, `ActiveApp`, `Focus`, `MenuInvoker`), the `Engine` that joins them to the resolver, and a `FakePlatform` for tests. | Yes |
 | `mapper-macos` | The macOS versions of those traits (event tap, layout, Accessibility). | No |
-| `mapper-cli` | The `mapper-cli` program and config loading. | Mostly |
-| `mapper-tray` | Menu bar app. | No |
+| `mapper-cli` | The `mapper-cli` program, config loading, and the app's logic: edit API, action catalogue, setup, key conversion, activity log, `AppCore` (`app.rs`). | Mostly |
+| `mapper-tray` | The menu bar app "DAW Shortcuts Mapper": menu, web view window (`ui/`), engine thread. | No |
 
 Data lives in `data/` (actions, presets, sources, coverage decisions, export tables) and `schemas/`. Examples are in `examples/`. Presets are compiled in with `include_str!`.
 
@@ -59,9 +60,17 @@ Rules for matching are in `docs/coverage.md`. The short version: same function m
 
 To rebuild a source table, see `tools/README.md`.
 
+## The app
+
+- **The page holds no rules.** All logic lives in `mapper-cli` (`AppCore` and its modules) and `mapper-core`, with tests. The page in `crates/mapper-tray/ui/` only renders replies and sends requests.
+- A user-map edit must go through `mapper_cli::edit` (it validates with `Profile::build` and saves atomically), then `AppCore` sends the new profiles to the engine. Do not write `usermap.json` any other way while the app runs.
+- The app is called "DAW Shortcuts Mapper" (with the s). The bundle id `io.github.federico-pepe.daw-shortcut-mapper` and the executable name `daw-shortcut-mapper` keep the old spelling on purpose and must not change: macOS ties the permissions to the id.
+- The repo is MIT licensed (`LICENSE`, holder `federico-pepe`).
+- Release: bump the version in `crates/mapper-tray/Cargo.toml` (now `0.1.0-beta`), tag `vX.Y.Z[-beta]` (the tag must equal `v` plus that version: the workflow checks) and push the tag (only when the user asks). The `release.yml` workflow tests, builds and publishes a pre-release. Walk `docs/beta-checklist.md` before a release.
+
 ## Git and GitHub
 
-- Remote: `https://github.com/federico-pepe/shortcut-mapper` (**private**).
+- Remote: `https://github.com/federico-pepe/shortcut-mapper` (**public** since 2026-12-19: never commit secrets, personal data or work-account details).
 - Use only the personal account `federico-pepe`. Run `gh auth status` before any push. Never use the work account.
 - The git identity is set in this repo only. Do not change the global config.
 - Push only when the user asks.
@@ -89,10 +98,11 @@ To rebuild a source table, see `tools/README.md`.
 The plan for what comes next, including the beta app and Reason, is in `docs/roadmap.md`.
 
 - Repeats can leak if the environment changes while a key is held.
-- You cannot unbind an action in a user map.
-- The tray ignores the pause file and logs to stderr.
+- The tray ignores the pause file (`mapper-cli pause`); use the menu's Paused item.
+- The app is not signed or notarized (no Apple Developer account). macOS may ask testers to grant the two permissions again after an update; see `docs/beta-spike.md`.
 - No autorelease pool in the event callback.
 - A crash in the callback, or quitting the tray at the wrong time, can leave a sent key stuck down.
+- Only keys you bound in Reaper to functions with no default key are read from `reaper-kb.ini` (`docs/customizing.md`); keys you moved over a default are not.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.

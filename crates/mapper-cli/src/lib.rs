@@ -1,11 +1,22 @@
-//! Loading, validation and wiring shared by the CLI commands.
+//! Loading, validation and wiring shared by the CLI commands and the tray app.
+
+pub mod activity;
+pub mod app;
+pub mod catalogue;
+pub mod edit;
+pub mod setup;
+pub mod webkey;
 
 use anyhow::{anyhow, bail, Context, Result};
 use mapper_core::actions::ActionVocab;
-use mapper_core::preset::Preset;
+use mapper_core::preset::{Preset, NONE_BASE};
 use mapper_core::resolver::Resolver;
 use mapper_core::usermap::{Profile, UserMap};
-use std::collections::HashMap;
+use mapper_core::actions::ActionId;
+use mapper_core::chord::Chord;
+use mapper_core::export::reaper::ReaperCommands;
+use mapper_core::reaper_keymap::{local_keys, overlay_gaps, parse_keymap};
+use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
 pub const PLATFORM: &str = if cfg!(target_os = "macos") {
@@ -64,31 +75,99 @@ pub fn load_presets(dir: Option<&Path>, vocab: &ActionVocab) -> Result<Vec<Prese
     Ok(presets)
 }
 
+/// The preset a user map starts from; `none` is the empty base.
+fn find_base(name: &str, presets: &[Preset]) -> Result<Preset> {
+    if name == NONE_BASE {
+        return Ok(Preset::none());
+    }
+    presets.iter().find(|p| p.daw == name).cloned().ok_or_else(|| {
+        let mut names: Vec<&str> = presets.iter().map(|p| p.daw.as_str()).collect();
+        names.sort();
+        anyhow!("user map base `{}` is not a known preset; available: none, {}", name, names.join(", "))
+    })
+}
+
 pub struct Loaded {
     pub name: String,
     pub resolver: Resolver,
     pub app_to_daw: HashMap<String, String>,
 }
 
+/// Keys the tester bound in a DAW themselves, per DAW id: they fill gaps in that DAW's output.
+pub type LocalKeys = HashMap<String, BTreeMap<ActionId, Chord>>;
+
+/// Where Reaper keeps the tester's keymap. `SHORTCUT_MAPPER_REAPER_KB` overrides it; with
+/// `SHORTCUT_MAPPER_HOME` set (tests) there is none, so a test never reads a real Reaper setup.
+pub fn reaper_keymap_path() -> Option<PathBuf> {
+    if let Some(p) = std::env::var_os("SHORTCUT_MAPPER_REAPER_KB") {
+        return Some(PathBuf::from(p));
+    }
+    if std::env::var_os("SHORTCUT_MAPPER_HOME").is_some() {
+        return None;
+    }
+    let home = PathBuf::from(std::env::var_os("HOME")?);
+    if cfg!(target_os = "macos") {
+        Some(home.join("Library/Application Support/REAPER/reaper-kb.ini"))
+    } else {
+        Some(home.join(".config/REAPER/reaper-kb.ini"))
+    }
+}
+
+/// Read the tester's own keys. A missing, unreadable, oversized or garbled file gives no keys; its text
+/// is never kept or reported.
+pub fn read_local_keys(reaper_kb: Option<&Path>) -> LocalKeys {
+    const MAX_BYTES: u64 = 4_000_000;
+    let mut out = LocalKeys::new();
+    let Some(path) = reaper_kb else { return out };
+    if std::fs::metadata(path).map(|m| m.len() > MAX_BYTES).unwrap_or(true) {
+        return out;
+    }
+    let Ok(bytes) = std::fs::read(path) else { return out };
+    let keys = local_keys(&ReaperCommands::bundled(), &parse_keymap(&String::from_utf8_lossy(&bytes)));
+    if !keys.is_empty() {
+        out.insert("reaper".to_string(), keys);
+    }
+    out
+}
+
+/// The user map's name and one profile per DAW preset (the mapping for each DAW being in front).
+pub fn build_profiles(
+    usermap_json: &str,
+    presets: &[Preset],
+    vocab: &ActionVocab,
+    local: &LocalKeys,
+) -> Result<(String, HashMap<String, Profile>)> {
+    let um = UserMap::load(usermap_json, vocab).context("invalid user map")?;
+    let base = find_base(&um.base, presets)?;
+    let mut profiles = HashMap::new();
+    for preset in presets {
+        // The tester's own keys only fill the output side (the DAW in front), never the user's own keys,
+        // so they can not create a conflict.
+        let target = match local.get(&preset.daw) {
+            Some(keys) => overlay_gaps(preset, keys).0,
+            None => preset.clone(),
+        };
+        let profile = Profile::build(&um, &base, target, vocab)
+            .with_context(|| format!("building the mapping for {}", preset.daw))?;
+        profiles.insert(preset.daw.clone(), profile);
+    }
+    Ok((um.name, profiles))
+}
+
 pub fn load_all(usermap_path: &Path, presets_dir: Option<&Path>) -> Result<Loaded> {
+    load_all_with(usermap_path, presets_dir, &read_local_keys(reaper_keymap_path().as_deref()))
+}
+
+/// `load_all` with the tester's own keys given (tests pass none, so they never read a real Reaper setup).
+pub fn load_all_with(usermap_path: &Path, presets_dir: Option<&Path>, local: &LocalKeys) -> Result<Loaded> {
     let vocab = ActionVocab::bundled();
     let json = std::fs::read_to_string(usermap_path)
         .with_context(|| format!("cannot read user map {}", usermap_path.display()))?;
-    let um = UserMap::load(&json, &vocab).with_context(|| format!("invalid user map {}", usermap_path.display()))?;
     let presets = load_presets(presets_dir, &vocab)?;
-    let base = presets.iter().find(|p| p.daw == um.base).ok_or_else(|| {
-        let mut names: Vec<&str> = presets.iter().map(|p| p.daw.as_str()).collect();
-        names.sort();
-        anyhow!("user map base `{}` is not a known preset; available: {}", um.base, names.join(", "))
-    })?;
-    let mut profiles = HashMap::new();
-    for target in &presets {
-        let profile = Profile::build(&um, base, target.clone(), &vocab)
-            .with_context(|| format!("building the mapping for {}", target.daw))?;
-        profiles.insert(target.daw.clone(), profile);
-    }
+    let (name, profiles) =
+        build_profiles(&json, &presets, &vocab, local).with_context(|| format!("user map {}", usermap_path.display()))?;
     Ok(Loaded {
-        name: um.name,
+        name,
         resolver: Resolver::new(profiles),
         app_to_daw: mapper_platform::engine::app_to_daw(&presets),
     })
@@ -119,10 +198,73 @@ mod tests {
     use mapper_core::chord::Chord;
     use mapper_core::resolver::{Env, KeyInput, Outcome};
 
+    fn local(pairs: &[(&str, &str)]) -> LocalKeys {
+        let mut m = std::collections::BTreeMap::new();
+        for (id, key) in pairs {
+            m.insert(mapper_core::actions::ActionId::new(id), Chord::parse(key).unwrap());
+        }
+        HashMap::from([("reaper".to_string(), m)])
+    }
+
+    fn press(profiles: &HashMap<String, Profile>, daw: &str, key: &str) -> Outcome {
+        let mut r = Resolver::new(profiles.clone());
+        let input = KeyInput { chord: Some(Chord::parse(key).unwrap()), is_down: true, is_repeat: false, synthetic: false };
+        r.resolve(&input, &Env { daw: Some(daw.into()), ..Env::default() })
+    }
+
+    const LIVE: &str = r#"{"name":"m","base":"ableton-live"}"#;
+
+    #[test]
+    fn a_local_key_fills_a_gap_in_the_output() {
+        let presets = load_presets(None, &ActionVocab::bundled()).unwrap();
+        let vocab = ActionVocab::bundled();
+        let metro = mapper_core::actions::ActionId::new("transport.metronome_toggle");
+        let l = local(&[("transport.metronome_toggle", "o")]);
+        // Live's own O: without the tester's key it is swallowed; with it, Reaper's O is left to Reaper.
+        let (_, without) = build_profiles(LIVE, &presets, &vocab, &LocalKeys::new()).unwrap();
+        assert_eq!(press(&without, "reaper", "o"), Outcome::Unavailable(metro));
+        let (_, with) = build_profiles(LIVE, &presets, &vocab, &l).unwrap();
+        assert_eq!(press(&with, "reaper", "o"), Outcome::PassThrough, "the key already is Reaper's key");
+        // From another user key the tool sends the tester's key.
+        let moved = r#"{"name":"m","base":"ableton-live","overrides":{"transport.metronome_toggle":"ctrl+shift+m"}}"#;
+        let (_, with) = build_profiles(moved, &presets, &vocab, &l).unwrap();
+        assert_eq!(press(&with, "reaper", "ctrl+shift+m"), Outcome::Emit(Chord::parse("o").unwrap()));
+        assert_eq!(press(&with, "ableton-live", "ctrl+shift+m"), Outcome::Emit(Chord::parse("o").unwrap()), "Live is unchanged");
+    }
+
+    #[test]
+    fn a_local_key_never_creates_a_conflict_and_never_replaces_a_default() {
+        let presets = load_presets(None, &ActionVocab::bundled()).unwrap();
+        // The local key equals another action's Reaper key: only the output side, so nothing can clash.
+        let l = local(&[("transport.metronome_toggle", "cmd+z"), ("edit.undo", "ctrl+z")]);
+        let map = r#"{"name":"m","base":"ableton-live","overrides":{"edit.undo":"ctrl+shift+u"}}"#;
+        let (_, p) = build_profiles(map, &presets, &ActionVocab::bundled(), &l).unwrap();
+        assert_eq!(press(&p, "reaper", "ctrl+shift+u"), Outcome::Emit(Chord::parse("cmd+z").unwrap()), "undo keeps Reaper's default");
+    }
+
+    #[test]
+    fn load_all_accepts_base_none() {
+        let dir = std::env::temp_dir().join(format!("dsm-none-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("usermap.json");
+        std::fs::write(&path, r#"{"name":"m","base":"none","overrides":{"clip.split":"ctrl+k"}}"#).unwrap();
+        let mut loaded = load_all_with(&path, None, &LocalKeys::new()).unwrap();
+        let input = KeyInput {
+            chord: Some(Chord::parse("ctrl+k").unwrap()),
+            is_down: true,
+            is_repeat: false,
+            synthetic: false,
+        };
+        let env = Env { daw: Some("reaper".into()), ..Env::default() };
+        assert_eq!(loaded.resolver.resolve(&input, &env), Outcome::Emit(Chord::parse("s").unwrap()));
+        assert!(export_reaper_for(&path, None).is_ok());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
     #[test]
     fn example_usermap_maps_split_to_reapers_native_key() {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/usermap.json");
-        let mut loaded = load_all(&path, None).unwrap();
+        let mut loaded = load_all_with(&path, None, &LocalKeys::new()).unwrap();
         let input = KeyInput {
             chord: Some(Chord::parse("ctrl+shift+e").unwrap()),
             is_down: true,
@@ -148,9 +290,9 @@ pub fn export_reaper_for(
     let find = |name: &str| {
         presets.iter().find(|p| p.daw == name).ok_or_else(|| anyhow!("no preset named `{name}`"))
     };
-    let base = find(&um.base)?;
+    let base = if um.base == NONE_BASE { Preset::none() } else { find(&um.base)?.clone() };
     let target = find("reaper")?;
-    let profile = Profile::build(&um, base, target.clone(), &vocab).context("building the mapping for reaper")?;
+    let profile = Profile::build(&um, &base, target.clone(), &vocab).context("building the mapping for reaper")?;
     Ok(mapper_core::export::reaper::export_reaper(
         &profile,
         &mapper_core::export::reaper::ReaperCommands::bundled(),

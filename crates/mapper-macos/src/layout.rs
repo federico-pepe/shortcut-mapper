@@ -10,25 +10,7 @@ use std::sync::{Arc, RwLock};
 
 /// The key a character belongs to (`'+'` -> `Key::Plus`); letters are case-insensitive.
 pub fn key_for_char(c: char) -> Option<Key> {
-    let c = c.to_ascii_lowercase();
-    if let Some(k) = Key::from_name(&c.to_string()) {
-        return Some(k); // letters and digits are named by themselves
-    }
-    Some(match c {
-        '-' => Key::Minus,
-        '+' => Key::Plus,
-        '=' => Key::Equal,
-        '[' => Key::BracketLeft,
-        ']' => Key::BracketRight,
-        ',' => Key::Comma,
-        '.' => Key::Period,
-        '/' => Key::Slash,
-        '\\' => Key::Backslash,
-        ';' => Key::Semicolon,
-        '\'' => Key::Quote,
-        '`' => Key::Backquote,
-        _ => return None,
-    })
+    Key::from_char(c)
 }
 
 /// `char_for(keycode, shift)`: the character that physical key types with (or without) Shift.
@@ -71,6 +53,19 @@ impl Layout {
             }
         }
         layout
+    }
+
+    /// A short description for bug reports: what a few telling keys type (Q, W, Y, Z, A, M and the key right of L).
+    pub fn describe(&self) -> String {
+        let probes = [("Q", 0x0C), ("W", 0x0D), ("Y", 0x10), ("Z", 0x06), ("A", 0x00), ("M", 0x2E), (";", 0x29)];
+        let parts: Vec<String> = probes
+            .iter()
+            .map(|(us, code)| match self.by_code.get(code) {
+                Some(key) => format!("{us}={}", key.name()),
+                None => format!("{us}=?"),
+            })
+            .collect();
+        parts.join(" ")
     }
 
     /// The key a physical keycode types with no modifiers (non-printing keys are layout-free).
@@ -175,6 +170,13 @@ mod tests {
         assert_eq!(l.keycode_for(Key::Minus), Some((0x1B, false)));
         assert_eq!(l.keycode_for(Key::Equal), Some((0x18, false)));
         assert_eq!(l.key_for_keycode(0x06), Some(Key::KeyZ));
+    }
+
+    #[test]
+    fn describe_shows_what_the_telling_keys_type() {
+        assert_eq!(layout_from(US).describe(), "Q=q W=w Y=y Z=z A=a M=m ;=semicolon");
+        let it = layout_from(&italian_pro()).describe();
+        assert!(it.contains("Z=z") && it.contains(";=?"), "{it}");
     }
 
     #[test]
