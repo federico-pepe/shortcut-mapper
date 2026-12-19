@@ -170,7 +170,10 @@ impl AppCore {
                     .ok_or_else(|| fail("no DAW presets".into()))?;
                 let rows = catalogue::rows(&json, &self.presets, &self.vocab, &daw).map_err(fail)?;
                 let query = req["query"].as_str().unwrap_or("");
-                let found = catalogue::search(&rows, query);
+                let mut found = catalogue::search(&rows, query);
+                if req["hide_unavailable"].as_bool().unwrap_or(false) {
+                    found.retain(|r| r.native != catalogue::Native::Unavailable);
+                }
                 Ok(json!({"daw": daw, "rows": found}))
             }
             "edit" => {
@@ -374,6 +377,31 @@ mod tests {
         let r = call(&mut f, json!({"cmd":"edit","edit":{"type":"set_key","action":"clip.split","chord":"cmd+z","replace":true}}));
         assert_eq!(r["ok"], true, "{r}");
         assert!(f.rx.try_recv().is_ok());
+    }
+
+    #[test]
+    fn hide_unavailable_drops_rows_the_shown_daw_lacks() {
+        let mut f = fixture("hide", (true, true));
+        setup(&mut f);
+        let all = call(&mut f, json!({"cmd":"catalogue","daw":"reaper"}));
+        let shown = call(&mut f, json!({"cmd":"catalogue","daw":"reaper","hide_unavailable":true}));
+        let (all, shown) = (all["rows"].as_array().unwrap(), shown["rows"].as_array().unwrap());
+        assert!(shown.len() < all.len(), "{} vs {}", shown.len(), all.len());
+        assert!(shown.iter().all(|r| r["native"]["kind"] != "unavailable"));
+        assert!(all.iter().any(|r| r["id"] == "clip.consolidate" && r["native"]["kind"] == "unavailable"));
+        assert!(!shown.iter().any(|r| r["id"] == "clip.consolidate"));
+        let off = call(&mut f, json!({"cmd":"catalogue","daw":"reaper","hide_unavailable":false}));
+        assert_eq!(off["rows"].as_array().unwrap().len(), all.len(), "off means everything");
+    }
+
+    #[test]
+    fn hide_unavailable_combines_with_a_query() {
+        let mut f = fixture("hide-q", (true, true));
+        setup(&mut f);
+        let with = call(&mut f, json!({"cmd":"catalogue","daw":"reaper","query":"consolidate"}));
+        assert!(!with["rows"].as_array().unwrap().is_empty());
+        let hidden = call(&mut f, json!({"cmd":"catalogue","daw":"reaper","query":"consolidate","hide_unavailable":true}));
+        assert!(hidden["rows"].as_array().unwrap().is_empty());
     }
 
     #[test]
