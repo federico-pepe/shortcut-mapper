@@ -1527,6 +1527,26 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "library.clear_tags": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "library.new_track_with_item": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "library.replace_patch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "library.toggle_preview": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "library.view_info": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "loop.go_to_end": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -2137,6 +2157,82 @@
       "keys": "cmd+left",
       "note": "43.23 Similar Sample Swapping|Swap to Previous Similar Sample",
       "context": "similar_swap"
+    },
+    "sampler.automap": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.crop_loop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.crop_sample": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.duplicate_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.horizontal_autozoom": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.load_audio_file": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.load_multiple_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.new_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.new_mapping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.new_zone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.open_in_audio_file_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.preview_zone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.shift_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.shift_left_with_root": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.shift_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.shift_right_with_root": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.toggle_snap": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.toggle_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "sampler.vertical_autozoom": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "score.assign_channels_from_split": {
       "unsupported": true,
@@ -3167,6 +3263,102 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "tool.automation_curve": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.automation_select": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.brush": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.camera": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.crosshair": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.eraser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.fade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.finger": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.flex": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.gain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.join": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.layout": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.marquee": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.midi_thru": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.mute": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.pencil": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.quantize": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.resize": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.scissors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.solo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.text": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.velocity": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.voice_separation": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "tool.zoom": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "toolbar.toggle_docker": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -4011,6 +4203,10 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.cycle_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.cycle_smart_controls_subviews": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },

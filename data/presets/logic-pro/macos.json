@@ -1594,6 +1594,31 @@
       "note": "Step Editor|Toggle Auto Define",
       "context": "step_editor"
     },
+    "library.clear_tags": {
+      "keys": "cmd+backspace",
+      "note": "Library|Clear Applied Tags *",
+      "context": "library"
+    },
+    "library.new_track_with_item": {
+      "keys": "enter",
+      "note": "Library|New Track with Selected Item *",
+      "context": "library"
+    },
+    "library.replace_patch": {
+      "keys": "cmd+enter",
+      "note": "Library|Replace Patch *",
+      "context": "library"
+    },
+    "library.toggle_preview": {
+      "keys": "alt+space",
+      "note": "Library|Splay/Stop Preview *; Apple's table spells the function \"Splay/Stop Preview\"",
+      "context": "library"
+    },
+    "library.view_info": {
+      "keys": "cmd+i",
+      "note": "Library|View Info *",
+      "context": "library"
+    },
     "loop.go_to_end": {
       "keys": "ctrl+shift+period",
       "note": "Global Commands|Go to Right Locator"
@@ -2206,6 +2231,96 @@
     "sample.swap_previous": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "sampler.automap": {
+      "keys": "ctrl+shift+e",
+      "note": "Sampler|Automap using Current Root Note"
+    },
+    "sampler.crop_loop": {
+      "keys": "alt+shift+cmd+x",
+      "note": "Sampler|Crop Loop"
+    },
+    "sampler.crop_sample": {
+      "keys": "alt+cmd+x",
+      "note": "Sampler|Crop Sample",
+      "context": "sampler"
+    },
+    "sampler.duplicate_group": {
+      "keys": "cmd+d",
+      "note": "Sampler|Duplicate Group",
+      "context": "sampler"
+    },
+    "sampler.horizontal_autozoom": {
+      "keys": "ctrl+alt+z",
+      "note": "Sampler|Horizontal Autozoom",
+      "context": "sampler"
+    },
+    "sampler.load_audio_file": {
+      "keys": "ctrl+f",
+      "note": "Sampler|Load or Replace Audio File",
+      "context": "sampler"
+    },
+    "sampler.load_multiple_files": {
+      "keys": "ctrl+o",
+      "note": "Sampler|Load Multiple Audio Files",
+      "context": "sampler"
+    },
+    "sampler.new_group": {
+      "keys": "ctrl+g",
+      "note": "Sampler|New Group",
+      "context": "sampler"
+    },
+    "sampler.new_mapping": {
+      "keys": "alt+cmd+n",
+      "note": "Sampler|New Mapping",
+      "context": "sampler"
+    },
+    "sampler.new_zone": {
+      "keys": "ctrl+z",
+      "note": "Sampler|New Zone",
+      "context": "sampler"
+    },
+    "sampler.open_in_audio_file_editor": {
+      "keys": "ctrl+w",
+      "note": "Sampler|Open in Audio File Editor"
+    },
+    "sampler.preview_zone": {
+      "keys": "alt+space",
+      "note": "Sampler|Preview Selected Zone",
+      "context": "sampler"
+    },
+    "sampler.shift_left": {
+      "keys": "alt+left",
+      "note": "Sampler|Shift Selected Zones/Groups Left",
+      "context": "sampler"
+    },
+    "sampler.shift_left_with_root": {
+      "keys": "alt+shift+left",
+      "note": "Sampler|Shift Selected Zones/Groups Left (Zones incl. Root Key)",
+      "context": "sampler"
+    },
+    "sampler.shift_right": {
+      "keys": "alt+right",
+      "note": "Sampler|Shift Selected Zones/Groups Right",
+      "context": "sampler"
+    },
+    "sampler.shift_right_with_root": {
+      "keys": "alt+shift+right",
+      "note": "Sampler|Shift Selected Zones/Groups Right (Zones incl. Root Key)",
+      "context": "sampler"
+    },
+    "sampler.toggle_snap": {
+      "keys": "cmd+g",
+      "note": "Sampler|Toggle Snap Mode",
+      "context": "sampler"
+    },
+    "sampler.toggle_view": {
+      "keys": "alt+v",
+      "note": "Sampler|Toggle Keyboard/Group/Zone View"
+    },
+    "sampler.vertical_autozoom": {
+      "keys": "ctrl+alt+shift+z",
+      "note": "Sampler|Vertical Autozoom"
     },
     "score.assign_channels_from_split": {
       "keys": "ctrl+shift+c",
@@ -3310,6 +3425,125 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "tool.automation_curve": {
+      "keys": "w",
+      "note": "Tool Menu default|Automation Curve Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.automation_select": {
+      "keys": "u",
+      "note": "Tool Menu default|Automation Select Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.brush": {
+      "keys": "b",
+      "note": "Tool Menu default|Brush Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.camera": {
+      "keys": "c",
+      "note": "Tool Menu default|Camera Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.crosshair": {
+      "keys": "h",
+      "note": "Tool Menu default|Crosshair Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.eraser": {
+      "keys": "e",
+      "note": "Tool Menu default|Eraser Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.fade": {
+      "keys": "a",
+      "note": "Tool Menu default|Fade Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.finger": {
+      "keys": "f",
+      "note": "Tool Menu default|Finger Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.flex": {
+      "keys": "x",
+      "note": "Tool Menu default|Flex Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.gain": {
+      "keys": "g",
+      "note": "Tool Menu default|Gain Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.join": {
+      "keys": "j",
+      "note": "Tool Menu default|Join Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.layout": {
+      "keys": "l",
+      "note": "Tool Menu default|Layout Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.marquee": {
+      "keys": "r",
+      "note": "Tool Menu default|Marquee Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.midi_thru": {
+      "keys": "shift+m",
+      "note": "Tool Menu default|MIDI Thru Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.mute": {
+      "keys": "m",
+      "note": "Tool Menu default|Mute Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.pencil": {
+      "keys": "p",
+      "note": "Tool Menu default|Pencil Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.quantize": {
+      "keys": "q",
+      "note": "Tool Menu default|Quantize Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.resize": {
+      "keys": "z",
+      "note": "Tool Menu default|Resize Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.scissors": {
+      "keys": "i",
+      "note": "Tool Menu default|Scissors Tool"
+    },
+    "tool.solo": {
+      "keys": "s",
+      "note": "Tool Menu default|Solo Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.text": {
+      "keys": "shift+t",
+      "note": "Tool Menu default|Text Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.velocity": {
+      "keys": "v",
+      "note": "Tool Menu default|Velocity Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.voice_separation": {
+      "keys": "minus",
+      "note": "Tool Menu default|Voice Separation Tool",
+      "context": "tool_menu_default"
+    },
+    "tool.zoom": {
+      "keys": "y",
+      "note": "Tool Menu default|Zoom Tool",
+      "context": "tool_menu_default"
+    },
     "toolbar.toggle_docker": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -4141,6 +4375,11 @@
     "window.cycle_previous": {
       "keys": "shift+cmd+backquote",
       "note": "Global Commands|Cycle Through Windows (counterclockwise)"
+    },
+    "window.cycle_smart_controls_subviews": {
+      "keys": "ctrl+shift+o",
+      "note": "Smart Controls|Cycle Through Subviews",
+      "context": "smart_controls"
     },
     "window.cycle_views": {
       "keys": "tab",

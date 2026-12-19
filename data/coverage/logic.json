@@ -710,6 +710,27 @@
   "Global Control Surfaces Commands|Open Controller Assignments": {
    "action": "window.open_controller_assignments"
   },
+  "Library|Clear Applied Tags *": {
+   "action": "library.clear_tags",
+   "context": "library"
+  },
+  "Library|New Track with Selected Item *": {
+   "action": "library.new_track_with_item",
+   "context": "library"
+  },
+  "Library|Replace Patch *": {
+   "action": "library.replace_patch",
+   "context": "library"
+  },
+  "Library|Splay/Stop Preview *": {
+   "action": "library.toggle_preview",
+   "doubt": "Apple's table spells the function \"Splay/Stop Preview\"",
+   "context": "library"
+  },
+  "Library|View Info *": {
+   "action": "library.view_info",
+   "context": "library"
+  },
   "Live Loops Grid|Copy Playing Cells Here": {
    "action": "session.copy_playing_cells",
    "context": "live_loops_grid"
@@ -1542,6 +1563,77 @@
    "action": "audiofiles.show_all_regions",
    "context": "project_audio"
   },
+  "Sampler|Automap using Current Root Note": {
+   "action": "sampler.automap"
+  },
+  "Sampler|Crop Loop": {
+   "action": "sampler.crop_loop"
+  },
+  "Sampler|Crop Sample": {
+   "action": "sampler.crop_sample",
+   "context": "sampler"
+  },
+  "Sampler|Duplicate Group": {
+   "action": "sampler.duplicate_group",
+   "context": "sampler"
+  },
+  "Sampler|Horizontal Autozoom": {
+   "action": "sampler.horizontal_autozoom",
+   "context": "sampler"
+  },
+  "Sampler|Load Multiple Audio Files": {
+   "action": "sampler.load_multiple_files",
+   "context": "sampler"
+  },
+  "Sampler|Load or Replace Audio File": {
+   "action": "sampler.load_audio_file",
+   "context": "sampler"
+  },
+  "Sampler|New Group": {
+   "action": "sampler.new_group",
+   "context": "sampler"
+  },
+  "Sampler|New Mapping": {
+   "action": "sampler.new_mapping",
+   "context": "sampler"
+  },
+  "Sampler|New Zone": {
+   "action": "sampler.new_zone",
+   "context": "sampler"
+  },
+  "Sampler|Open in Audio File Editor": {
+   "action": "sampler.open_in_audio_file_editor"
+  },
+  "Sampler|Preview Selected Zone": {
+   "action": "sampler.preview_zone",
+   "context": "sampler"
+  },
+  "Sampler|Shift Selected Zones/Groups Left": {
+   "action": "sampler.shift_left",
+   "context": "sampler"
+  },
+  "Sampler|Shift Selected Zones/Groups Left (Zones incl. Root Key)": {
+   "action": "sampler.shift_left_with_root",
+   "context": "sampler"
+  },
+  "Sampler|Shift Selected Zones/Groups Right": {
+   "action": "sampler.shift_right",
+   "context": "sampler"
+  },
+  "Sampler|Shift Selected Zones/Groups Right (Zones incl. Root Key)": {
+   "action": "sampler.shift_right_with_root",
+   "context": "sampler"
+  },
+  "Sampler|Toggle Keyboard/Group/Zone View": {
+   "action": "sampler.toggle_view"
+  },
+  "Sampler|Toggle Snap Mode": {
+   "action": "sampler.toggle_snap",
+   "context": "sampler"
+  },
+  "Sampler|Vertical Autozoom": {
+   "action": "sampler.vertical_autozoom"
+  },
   "Score Editor|Assign MIDI Channels Based on Score Split": {
    "action": "score.assign_channels_from_split"
   },
@@ -1700,6 +1792,10 @@
   "Score Editor|Unbeam Selected Notes": {
    "action": "score.unbeam"
   },
+  "Smart Controls|Cycle Through Subviews": {
+   "action": "window.cycle_smart_controls_subviews",
+   "context": "smart_controls"
+  },
   "Smart Tempo Editor|Center around Playhead": {
    "action": "tempo.center_on_playhead",
    "context": "smart_tempo_editor"
@@ -1787,6 +1883,132 @@
   "Step Editor|Toggle Auto Define": {
    "action": "lane.toggle_auto_define",
    "context": "step_editor"
+  },
+  "Step Input Keyboard|1/1 Note": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|1/128 Note": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|1/16 Note": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|1/2 Note": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|1/32 Note": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|1/4 Note": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|1/64 Note": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|1/8 Note": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Chord Mode": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Delete - Step Input": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Dotted note values On/Off": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Next note will be flat": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Next note will be sharp": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “A#”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “A”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “B”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “C#”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “C”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “D#”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “D”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “E”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “F#”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “F”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “G#”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Note “G”": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Octave + 1": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Octave + 2": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Octave - 1": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Octave - 2": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Quantize note starts On/Off": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Rest": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Step Backward": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Step Forward": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Triplets On/Off": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Velocity 112 (ff)": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Velocity 127 (fff)": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Velocity 16 (ppp)": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Velocity 32 (pp)": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Velocity 48 (p)": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Velocity 64 (mp)": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Velocity 80 (mf)": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
+  },
+  "Step Input Keyboard|Velocity 96 (f)": {
+   "excluded": "Step Input Keyboard: it is a typing keyboard (plain letters and digits that act only while that keyboard is open); mapping it would hijack typing in other DAWs"
   },
   "Step Sequencer|Clear Current Edit Mode Values for All Rows": {
    "action": "sequencer.clear_mode_values_all",
@@ -2121,6 +2343,101 @@
   },
   "Tables. Various Editors|Trim Note End to Remove Overlaps to Following Notes (8 Ticks Gap)": {
    "action": "midi.trim_note_end_remove_overlaps"
+  },
+  "Tool Menu default|Automation Curve Tool": {
+   "action": "tool.automation_curve",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Automation Select Tool": {
+   "action": "tool.automation_select",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Brush Tool": {
+   "action": "tool.brush",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Camera Tool": {
+   "action": "tool.camera",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Crosshair Tool": {
+   "action": "tool.crosshair",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Eraser Tool": {
+   "action": "tool.eraser",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Fade Tool": {
+   "action": "tool.fade",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Finger Tool": {
+   "action": "tool.finger",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Flex Tool": {
+   "action": "tool.flex",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Gain Tool": {
+   "action": "tool.gain",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Join Tool": {
+   "action": "tool.join",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Layout Tool": {
+   "action": "tool.layout",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|MIDI Thru Tool": {
+   "action": "tool.midi_thru",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Marquee Tool": {
+   "action": "tool.marquee",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Mute Tool": {
+   "action": "tool.mute",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Pencil Tool": {
+   "action": "tool.pencil",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Quantize Tool": {
+   "action": "tool.quantize",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Resize Tool": {
+   "action": "tool.resize",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Scissors Tool": {
+   "action": "tool.scissors"
+  },
+  "Tool Menu default|Solo Tool": {
+   "action": "tool.solo",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Text Tool": {
+   "action": "tool.text",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Velocity Tool": {
+   "action": "tool.velocity",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Voice Separation Tool": {
+   "action": "tool.voice_separation",
+   "context": "tool_menu_default"
+  },
+  "Tool Menu default|Zoom Tool": {
+   "action": "tool.zoom",
+   "context": "tool_menu_default"
   },
   "Various Windows|Catch Playhead Position": {
    "action": "view.toggle_catch_playhead"

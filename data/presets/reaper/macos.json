@@ -1512,6 +1512,26 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "library.clear_tags": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "library.new_track_with_item": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "library.replace_patch": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "library.toggle_preview": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "library.view_info": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "loop.go_to_end": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -2109,6 +2129,82 @@
       "note": "no equivalent in Reaper"
     },
     "sample.swap_previous": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.automap": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.crop_loop": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.crop_sample": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.duplicate_group": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.horizontal_autozoom": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.load_audio_file": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.load_multiple_files": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.new_group": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.new_mapping": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.new_zone": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.open_in_audio_file_editor": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.preview_zone": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.shift_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.shift_left_with_root": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.shift_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.shift_right_with_root": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.toggle_snap": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.toggle_view": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sampler.vertical_autozoom": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -3116,6 +3212,102 @@
       "keys": "shift+right",
       "note": "Time selection: Move cursor right, creating time selection (40103)"
     },
+    "tool.automation_curve": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.automation_select": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.brush": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.camera": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.crosshair": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.eraser": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.fade": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.finger": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.flex": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.gain": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.join": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.layout": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.marquee": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.midi_thru": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.mute": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.pencil": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.quantize": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.resize": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.scissors": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.solo": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.text": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.velocity": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.voice_separation": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tool.zoom": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "toolbar.toggle_docker": {
       "keys": "f",
       "note": "Toolbar: Show/hide toolbar docker (41084)"
@@ -3941,6 +4133,10 @@
       "note": "no equivalent in Reaper"
     },
     "window.cycle_previous": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "window.cycle_smart_controls_subviews": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },

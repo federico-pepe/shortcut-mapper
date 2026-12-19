@@ -5210,6 +5210,251 @@
       "id": "sequencer.extend_selection_down",
       "label": "Extend Selection Down",
       "category": "sequencer"
+    },
+    {
+      "id": "library.clear_tags",
+      "label": "Clear Applied Tags *",
+      "category": "library"
+    },
+    {
+      "id": "library.new_track_with_item",
+      "label": "New Track with Selected Item *",
+      "category": "library"
+    },
+    {
+      "id": "library.replace_patch",
+      "label": "Replace Patch *",
+      "category": "library"
+    },
+    {
+      "id": "library.toggle_preview",
+      "label": "Splay/Stop Preview *",
+      "category": "library"
+    },
+    {
+      "id": "library.view_info",
+      "label": "View Info *",
+      "category": "library"
+    },
+    {
+      "id": "sampler.automap",
+      "label": "Automap using Current Root Note",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.crop_loop",
+      "label": "Crop Loop",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.crop_sample",
+      "label": "Crop Sample",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.duplicate_group",
+      "label": "Duplicate Group",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.horizontal_autozoom",
+      "label": "Horizontal Autozoom",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.load_multiple_files",
+      "label": "Load Multiple Audio Files",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.load_audio_file",
+      "label": "Load or Replace Audio File",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.new_group",
+      "label": "New Group",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.new_mapping",
+      "label": "New Mapping",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.new_zone",
+      "label": "New Zone",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.open_in_audio_file_editor",
+      "label": "Open in Audio File Editor",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.preview_zone",
+      "label": "Preview Selected Zone",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.shift_left",
+      "label": "Shift Selected Zones/Groups Left",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.shift_left_with_root",
+      "label": "Shift Selected Zones/Groups Left (Zones incl. Root Key)",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.shift_right",
+      "label": "Shift Selected Zones/Groups Right",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.shift_right_with_root",
+      "label": "Shift Selected Zones/Groups Right (Zones incl. Root Key)",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.toggle_view",
+      "label": "Toggle Keyboard/Group/Zone View",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.toggle_snap",
+      "label": "Toggle Snap Mode",
+      "category": "sampler"
+    },
+    {
+      "id": "sampler.vertical_autozoom",
+      "label": "Vertical Autozoom",
+      "category": "sampler"
+    },
+    {
+      "id": "window.cycle_smart_controls_subviews",
+      "label": "Cycle Through Subviews",
+      "category": "window"
+    },
+    {
+      "id": "tool.automation_curve",
+      "label": "Automation Curve Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.automation_select",
+      "label": "Automation Select Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.brush",
+      "label": "Brush Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.camera",
+      "label": "Camera Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.crosshair",
+      "label": "Crosshair Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.eraser",
+      "label": "Eraser Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.fade",
+      "label": "Fade Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.finger",
+      "label": "Finger Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.flex",
+      "label": "Flex Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.gain",
+      "label": "Gain Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.join",
+      "label": "Join Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.layout",
+      "label": "Layout Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.midi_thru",
+      "label": "MIDI Thru Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.marquee",
+      "label": "Marquee Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.mute",
+      "label": "Mute Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.pencil",
+      "label": "Pencil Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.quantize",
+      "label": "Quantize Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.resize",
+      "label": "Resize Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.scissors",
+      "label": "Scissors Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.solo",
+      "label": "Solo Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.text",
+      "label": "Text Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.velocity",
+      "label": "Velocity Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.voice_separation",
+      "label": "Voice Separation Tool",
+      "category": "tool"
+    },
+    {
+      "id": "tool.zoom",
+      "label": "Zoom Tool",
+      "category": "tool"
     }
   ]
 }
