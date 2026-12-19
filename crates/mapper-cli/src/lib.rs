@@ -2,7 +2,7 @@
 
 use anyhow::{anyhow, bail, Context, Result};
 use mapper_core::actions::ActionVocab;
-use mapper_core::preset::Preset;
+use mapper_core::preset::{Preset, NONE_BASE};
 use mapper_core::resolver::Resolver;
 use mapper_core::usermap::{Profile, UserMap};
 use std::collections::HashMap;
@@ -64,6 +64,18 @@ pub fn load_presets(dir: Option<&Path>, vocab: &ActionVocab) -> Result<Vec<Prese
     Ok(presets)
 }
 
+/// The preset a user map starts from; `none` is the empty base.
+fn find_base(name: &str, presets: &[Preset]) -> Result<Preset> {
+    if name == NONE_BASE {
+        return Ok(Preset::none());
+    }
+    presets.iter().find(|p| p.daw == name).cloned().ok_or_else(|| {
+        let mut names: Vec<&str> = presets.iter().map(|p| p.daw.as_str()).collect();
+        names.sort();
+        anyhow!("user map base `{}` is not a known preset; available: none, {}", name, names.join(", "))
+    })
+}
+
 pub struct Loaded {
     pub name: String,
     pub resolver: Resolver,
@@ -76,14 +88,10 @@ pub fn load_all(usermap_path: &Path, presets_dir: Option<&Path>) -> Result<Loade
         .with_context(|| format!("cannot read user map {}", usermap_path.display()))?;
     let um = UserMap::load(&json, &vocab).with_context(|| format!("invalid user map {}", usermap_path.display()))?;
     let presets = load_presets(presets_dir, &vocab)?;
-    let base = presets.iter().find(|p| p.daw == um.base).ok_or_else(|| {
-        let mut names: Vec<&str> = presets.iter().map(|p| p.daw.as_str()).collect();
-        names.sort();
-        anyhow!("user map base `{}` is not a known preset; available: {}", um.base, names.join(", "))
-    })?;
+    let base = find_base(&um.base, &presets)?;
     let mut profiles = HashMap::new();
     for target in &presets {
-        let profile = Profile::build(&um, base, target.clone(), &vocab)
+        let profile = Profile::build(&um, &base, target.clone(), &vocab)
             .with_context(|| format!("building the mapping for {}", target.daw))?;
         profiles.insert(target.daw.clone(), profile);
     }
@@ -120,6 +128,25 @@ mod tests {
     use mapper_core::resolver::{Env, KeyInput, Outcome};
 
     #[test]
+    fn load_all_accepts_base_none() {
+        let dir = std::env::temp_dir().join(format!("dsm-none-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("usermap.json");
+        std::fs::write(&path, r#"{"name":"m","base":"none","overrides":{"clip.split":"ctrl+k"}}"#).unwrap();
+        let mut loaded = load_all(&path, None).unwrap();
+        let input = KeyInput {
+            chord: Some(Chord::parse("ctrl+k").unwrap()),
+            is_down: true,
+            is_repeat: false,
+            synthetic: false,
+        };
+        let env = Env { daw: Some("reaper".into()), ..Env::default() };
+        assert_eq!(loaded.resolver.resolve(&input, &env), Outcome::Emit(Chord::parse("s").unwrap()));
+        assert!(export_reaper_for(&path, None).is_ok());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
     fn example_usermap_maps_split_to_reapers_native_key() {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/usermap.json");
         let mut loaded = load_all(&path, None).unwrap();
@@ -148,9 +175,9 @@ pub fn export_reaper_for(
     let find = |name: &str| {
         presets.iter().find(|p| p.daw == name).ok_or_else(|| anyhow!("no preset named `{name}`"))
     };
-    let base = find(&um.base)?;
+    let base = if um.base == NONE_BASE { Preset::none() } else { find(&um.base)?.clone() };
     let target = find("reaper")?;
-    let profile = Profile::build(&um, base, target.clone(), &vocab).context("building the mapping for reaper")?;
+    let profile = Profile::build(&um, &base, target.clone(), &vocab).context("building the mapping for reaper")?;
     Ok(mapper_core::export::reaper::export_reaper(
         &profile,
         &mapper_core::export::reaper::ReaperCommands::bundled(),

@@ -13,7 +13,7 @@
     "swallow_keys": { "type": "array", "items": { "type": "string", "minLength": 1 } },
     "overrides": {
       "type": "object",
-      "additionalProperties": { "type": "string", "minLength": 1 }
+      "additionalProperties": { "type": ["string", "null"], "minLength": 1 }
     }
   }
 }

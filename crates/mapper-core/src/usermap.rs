@@ -3,7 +3,7 @@
 use crate::actions::{ActionId, ActionVocab};
 use crate::chord::{Chord, ChordError};
 use crate::preset::Preset;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 const USERMAP_SCHEMA: &str = include_str!("../../../schemas/usermap.schema.json");
 
@@ -23,6 +23,8 @@ pub struct UserMap {
     /// Preset id (its `daw` field) whose default keys the user starts from.
     pub base: String,
     pub overrides: BTreeMap<ActionId, Chord>,
+    /// Actions whose key was removed: an override value of `null`.
+    pub unbound: BTreeSet<ActionId>,
     pub on_unavailable: OnUnavailable,
     /// Chords that always reach the front DAW when their action is unavailable there.
     pub pass_keys: HashSet<Chord>,
@@ -53,7 +55,7 @@ impl UserMap {
             name: String,
             base: String,
             #[serde(default)]
-            overrides: BTreeMap<String, String>,
+            overrides: BTreeMap<String, Option<String>>,
             on_unavailable: Option<String>,
             #[serde(default)]
             pass_keys: Vec<String>,
@@ -65,11 +67,16 @@ impl UserMap {
             .map_err(|v| UserMapError::Schema { path: v.path, message: v.message })?;
         let raw: Raw = serde_json::from_value(value)?;
         let mut overrides = BTreeMap::new();
+        let mut unbound = BTreeSet::new();
         for (name, keys) in raw.overrides {
             let id = ActionId(name);
             if !vocab.contains(&id) {
                 return Err(UserMapError::UnknownAction(id));
             }
+            let Some(keys) = keys else {
+                unbound.insert(id);
+                continue;
+            };
             let chord = Chord::parse(&keys)
                 .map_err(|source| UserMapError::BadChord { action: id.clone(), source })?;
             overrides.insert(id, chord);
@@ -89,7 +96,7 @@ impl UserMap {
             Some("pass") => OnUnavailable::Pass,
             _ => OnUnavailable::Swallow,
         };
-        Ok(UserMap { name: raw.name, base: raw.base, overrides, on_unavailable, pass_keys, swallow_keys })
+        Ok(UserMap { name: raw.name, base: raw.base, overrides, unbound, on_unavailable, pass_keys, swallow_keys })
     }
 }
 
@@ -130,6 +137,9 @@ impl Profile {
             if let Some(entry) = base.chord_for(id) {
                 effective.insert(id.clone(), entry);
             }
+        }
+        for id in &user.unbound {
+            effective.remove(id);
         }
         for (id, chord) in &user.overrides {
             let context = base.chord_for(id).and_then(|(_, ctx)| ctx);
@@ -232,6 +242,52 @@ mod tests {
         assert_eq!(p.on_unavailable, OnUnavailable::Pass);
         assert!(p.pass_keys.contains(&Chord::parse("cmd+m").unwrap()));
         assert!(p.swallow_keys.contains(&Chord::parse("tab").unwrap()));
+    }
+
+    #[test]
+    fn null_override_unbinds_the_base_key() {
+        let um = UserMap::load(
+            r#"{"name":"m","base":"ableton-live","overrides":{"clip.split":null}}"#,
+            &vocab(),
+        )
+        .unwrap();
+        assert!(um.unbound.contains(&ActionId::new("clip.split")));
+        let p = Profile::build(&um, &live(), reaper(), &vocab()).unwrap();
+        assert!(!p.user_keys.contains_key(&key("cmd+e")), "the unbound key is free");
+        assert_eq!(p.user_keys[&key("cmd+z")], ActionId::new("edit.undo"));
+        // The freed key can be given to another action without a conflict.
+        let um = UserMap::load(
+            r#"{"name":"m","base":"ableton-live","overrides":{"clip.split":null,"edit.undo":"cmd+e"}}"#,
+            &vocab(),
+        )
+        .unwrap();
+        assert!(Profile::build(&um, &live(), reaper(), &vocab()).is_ok());
+    }
+
+    #[test]
+    fn base_none_has_only_override_keys() {
+        let um = UserMap::load(
+            r#"{"name":"m","base":"none","overrides":{"clip.split":"ctrl+k"}}"#,
+            &vocab(),
+        )
+        .unwrap();
+        let p = Profile::build(&um, &Preset::none(), reaper(), &vocab()).unwrap();
+        assert_eq!(p.user_keys.len(), 1);
+        assert_eq!(p.user_keys[&key("ctrl+k")], ActionId::new("clip.split"));
+    }
+
+    #[test]
+    fn none_base_builds_for_every_bundled_target() {
+        let um = UserMap::load(r#"{"name":"m","base":"none"}"#, &vocab()).unwrap();
+        for json in [
+            include_str!("../../../data/presets/ableton-live/macos.json"),
+            include_str!("../../../data/presets/reaper/macos.json"),
+            include_str!("../../../data/presets/logic-pro/macos.json"),
+        ] {
+            let target = Preset::load(json, &vocab()).unwrap();
+            let p = Profile::build(&um, &Preset::none(), target, &vocab()).unwrap();
+            assert!(p.user_keys.is_empty());
+        }
     }
 
     #[test]
