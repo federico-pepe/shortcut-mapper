@@ -2,7 +2,7 @@
 
 use crate::activity::ActivityLog;
 use crate::catalogue;
-use crate::edit::{edit_file, save_atomic, Edit, EditError};
+use crate::edit::{apply_edit, edit_file, save_atomic, Edit, EditError};
 use crate::setup::{diagnostics, initial_usermap, setup_needed, DiagInfo, KeyStart};
 use crate::webkey::{chord_from_web, WebKey};
 use crate::{build_profiles, load_presets};
@@ -133,9 +133,13 @@ impl AppCore {
             "state" => {
                 let (acc, im) = (self.permissions)();
                 let has_usermap = self.usermap_path().is_file();
+                let mut customized = false;
                 let (base, on_unavailable) = match self.read_usermap().ok().and_then(|j| UserMap::load(&j, &self.vocab).ok()) {
                     Some(um) => (
-                        Some(um.base),
+                        {
+                            customized = !um.overrides.is_empty() || !um.unbound.is_empty();
+                            Some(um.base)
+                        },
                         match um.on_unavailable {
                             mapper_core::usermap::OnUnavailable::Pass => "pass",
                             mapper_core::usermap::OnUnavailable::Swallow => "swallow",
@@ -148,6 +152,7 @@ impl AppCore {
                     "permissions": {"accessibility": acc, "input_monitoring": im},
                     "has_usermap": has_usermap,
                     "base": base,
+                    "customized": customized,
                     "on_unavailable": on_unavailable,
                     "main_daw": self.main_daw(),
                     "daws": self.daw_ids(),
@@ -240,6 +245,23 @@ impl AppCore {
                 Ok(json!({"text": diagnostics(&info)}))
             }
             "activity" => Ok(json!({"entries": self.activity.recent()})),
+            "load_preset" => {
+                let base = req["base"].as_str().ok_or_else(|| fail("missing `base`".into()))?;
+                let old = self.read_usermap().map_err(fail)?;
+                let new = apply_edit(&old, &Edit::LoadPreset { base: base.to_string() }, &self.presets, &self.vocab)
+                    .map_err(|e| fail(e.to_string()))?;
+                let customized = UserMap::load(&old, &self.vocab)
+                    .map(|um| !um.overrides.is_empty() || !um.unbound.is_empty())
+                    .unwrap_or(true);
+                if customized {
+                    // The tester's own keys stay recoverable by hand: one backup, written before the replace.
+                    save_atomic(&self.config_dir.join("usermap.backup.json"), &old)
+                        .map_err(|e| fail(format!("cannot save the backup: {e}")))?;
+                }
+                save_atomic(&self.usermap_path(), &new).map_err(|e| fail(format!("cannot save: {e}")))?;
+                self.reload_engine(&new).map_err(fail)?;
+                Ok(json!({}))
+            }
             "activity_clear" => {
                 self.activity.clear();
                 Ok(json!({}))
@@ -406,6 +428,62 @@ mod tests {
         let cleared = call(&mut f, json!({"cmd":"activity_clear"}));
         assert_eq!(cleared["ok"], true);
         assert!(call(&mut f, json!({"cmd":"activity"}))["entries"].as_array().unwrap().is_empty());
+    }
+
+    fn edit_split(f: &mut Fixture) {
+        let r = call(f, json!({"cmd":"edit","edit":{"type":"set_key","action":"clip.split","chord":"ctrl+alt+shift+k"}}));
+        assert_eq!(r["ok"], true);
+    }
+
+    #[test]
+    fn state_says_when_the_map_is_customized() {
+        let mut f = fixture("customized", (true, true));
+        setup(&mut f);
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["customized"], false);
+        edit_split(&mut f);
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["customized"], true);
+        call(&mut f, json!({"cmd":"edit","edit":{"type":"reset","action":"clip.split"}}));
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["customized"], false);
+        call(&mut f, json!({"cmd":"edit","edit":{"type":"remove","action":"clip.split"}}));
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["customized"], true, "a removed key is a change too");
+    }
+
+    #[test]
+    fn load_preset_backs_up_a_customized_map_and_reloads_the_engine() {
+        let mut f = fixture("load", (true, true));
+        setup(&mut f);
+        edit_split(&mut f);
+        let before = std::fs::read_to_string(f.dir.join("usermap.json")).unwrap();
+        while f.rx.try_recv().is_ok() {}
+        let r = call(&mut f, json!({"cmd":"load_preset","base":"reaper"}));
+        assert_eq!(r["ok"], true);
+        assert_eq!(std::fs::read_to_string(f.dir.join("usermap.backup.json")).unwrap(), before);
+        let now = std::fs::read_to_string(f.dir.join("usermap.json")).unwrap();
+        assert_eq!(UserMap::load(&now, &ActionVocab::bundled()).unwrap().base, "reaper");
+        let s = call(&mut f, json!({"cmd":"state"}));
+        assert_eq!(s["customized"], false);
+        assert_eq!(s["base"], "reaper");
+        assert!(f.rx.try_recv().is_ok(), "the engine got the new profiles");
+    }
+
+    #[test]
+    fn load_preset_with_nothing_to_lose_writes_no_backup() {
+        let mut f = fixture("load-clean", (true, true));
+        setup(&mut f);
+        assert_eq!(call(&mut f, json!({"cmd":"load_preset","base":"none"}))["ok"], true);
+        assert!(!f.dir.join("usermap.backup.json").exists());
+    }
+
+    #[test]
+    fn a_failed_load_changes_nothing() {
+        let mut f = fixture("load-bad", (true, true));
+        setup(&mut f);
+        edit_split(&mut f);
+        let before = std::fs::read_to_string(f.dir.join("usermap.json")).unwrap();
+        let r = call(&mut f, json!({"cmd":"load_preset","base":"not-a-daw"}));
+        assert_eq!(r["ok"], false);
+        assert_eq!(std::fs::read_to_string(f.dir.join("usermap.json")).unwrap(), before);
+        assert!(!f.dir.join("usermap.backup.json").exists());
     }
 
     #[test]

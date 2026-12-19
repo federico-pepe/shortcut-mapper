@@ -22,6 +22,8 @@ pub enum Edit {
     SetOnUnavailable { value: String },
     /// A preset id, or `"none"`.
     SetBase { base: String },
+    /// Start again from a preset's own keys: set `base` and drop every override. Settings stay.
+    LoadPreset { base: String },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -121,6 +123,10 @@ pub fn apply_edit(
         }
         Edit::SetBase { base } => {
             map.insert("base".into(), Value::String(base.clone()));
+        }
+        Edit::LoadPreset { base } => {
+            map.insert("base".into(), Value::String(base.clone()));
+            map.remove("overrides");
         }
     }
     match validate(&render(&value), presets, vocab) {
@@ -270,6 +276,25 @@ mod tests {
             apply(LIVE_MAP, Edit::SetOnUnavailable { value: "ignore".into() }),
             Err(EditError::Invalid(_))
         ));
+    }
+
+    #[test]
+    fn load_preset_sets_the_base_and_clears_overrides_but_keeps_settings() {
+        let custom = r#"{"name":"x","base":"ableton-live","overrides":{"clip.split":"ctrl+alt+shift+k","edit.undo":null},
+            "on_unavailable":"pass","pass_keys":["cmd+j"]}"#;
+        let out = apply(custom, Edit::LoadPreset { base: "reaper".into() }).unwrap();
+        let um = UserMap::load(&out, &vocab()).unwrap();
+        assert_eq!(um.base, "reaper");
+        assert!(um.overrides.is_empty() && um.unbound.is_empty(), "the original keys are back");
+        assert_eq!(um.on_unavailable, mapper_core::usermap::OnUnavailable::Pass, "settings stay");
+        assert_eq!(um.pass_keys.len(), 1);
+        let empty = apply(custom, Edit::LoadPreset { base: "none".into() }).unwrap();
+        assert_eq!(UserMap::load(&empty, &vocab()).unwrap().base, "none");
+    }
+
+    #[test]
+    fn load_preset_rejects_an_unknown_base() {
+        assert!(matches!(apply(LIVE_MAP, Edit::LoadPreset { base: "not-a-daw".into() }), Err(EditError::Invalid(_))));
     }
 
     #[test]
