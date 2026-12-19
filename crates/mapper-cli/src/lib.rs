@@ -1,6 +1,7 @@
 //! Loading, validation and wiring shared by the CLI commands and the tray app.
 
 pub mod activity;
+pub mod app;
 pub mod catalogue;
 pub mod edit;
 pub mod setup;
@@ -88,21 +89,32 @@ pub struct Loaded {
     pub app_to_daw: HashMap<String, String>,
 }
 
+/// The user map's name and one profile per DAW preset (the mapping for each DAW being in front).
+pub fn build_profiles(
+    usermap_json: &str,
+    presets: &[Preset],
+    vocab: &ActionVocab,
+) -> Result<(String, HashMap<String, Profile>)> {
+    let um = UserMap::load(usermap_json, vocab).context("invalid user map")?;
+    let base = find_base(&um.base, presets)?;
+    let mut profiles = HashMap::new();
+    for target in presets {
+        let profile = Profile::build(&um, &base, target.clone(), vocab)
+            .with_context(|| format!("building the mapping for {}", target.daw))?;
+        profiles.insert(target.daw.clone(), profile);
+    }
+    Ok((um.name, profiles))
+}
+
 pub fn load_all(usermap_path: &Path, presets_dir: Option<&Path>) -> Result<Loaded> {
     let vocab = ActionVocab::bundled();
     let json = std::fs::read_to_string(usermap_path)
         .with_context(|| format!("cannot read user map {}", usermap_path.display()))?;
-    let um = UserMap::load(&json, &vocab).with_context(|| format!("invalid user map {}", usermap_path.display()))?;
     let presets = load_presets(presets_dir, &vocab)?;
-    let base = find_base(&um.base, &presets)?;
-    let mut profiles = HashMap::new();
-    for target in &presets {
-        let profile = Profile::build(&um, &base, target.clone(), &vocab)
-            .with_context(|| format!("building the mapping for {}", target.daw))?;
-        profiles.insert(target.daw.clone(), profile);
-    }
+    let (name, profiles) =
+        build_profiles(&json, &presets, &vocab).with_context(|| format!("user map {}", usermap_path.display()))?;
     Ok(Loaded {
-        name: um.name,
+        name,
         resolver: Resolver::new(profiles),
         app_to_daw: mapper_platform::engine::app_to_daw(&presets),
     })
