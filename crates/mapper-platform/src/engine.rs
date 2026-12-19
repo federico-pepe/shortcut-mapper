@@ -51,6 +51,11 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
         }
     }
 
+    /// Use a receiver made earlier, so edits can be sent before the engine starts.
+    pub fn set_reload_receiver(&mut self, rx: Receiver<HashMap<String, Profile>>) {
+        self.reload_rx = rx;
+    }
+
     /// Send new profiles here when the user edits their map; the engine applies the newest one
     /// before its next event. Nothing is locked on the key path.
     pub fn reload_sender(&self) -> Sender<HashMap<String, Profile>> {
@@ -208,6 +213,17 @@ mod tests {
         assert_eq!(e.handle(key("cmd+d", true)), HookDecision::Suppress, "the new key works at once");
         assert_eq!(e.handle(key("cmd+d", false)), HookDecision::Suppress);
         assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass, "the old key is free again");
+    }
+
+    #[test]
+    fn an_external_reload_receiver_can_be_used_and_holds_edits_made_before_the_engine_started() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        let (tx, rx) = std::sync::mpsc::channel();
+        // The app edits the map before the engine exists; the edit waits in the channel.
+        tx.send(profiles(r#"{"name":"m","base":"ableton-live","overrides":{"clip.split":"cmd+d"}}"#)).unwrap();
+        e.set_reload_receiver(rx);
+        assert_eq!(e.handle(key("cmd+d", true)), HookDecision::Suppress);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Pass);
     }
 
     #[test]

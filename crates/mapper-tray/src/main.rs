@@ -24,6 +24,23 @@ impl TrayState {
     }
 }
 
+/// How long the menu bar item shows the last notice.
+pub const NOTICE_SECONDS: u64 = 10;
+const TITLE_CHARS: usize = 48;
+
+/// The text next to the menu bar icon: the last notice for ten seconds, shortened to fit, then nothing.
+pub fn menu_title(last: Option<(std::time::Instant, &str)>, now: std::time::Instant) -> Option<String> {
+    let (at, text) = last?;
+    if now.saturating_duration_since(at) >= std::time::Duration::from_secs(NOTICE_SECONDS) {
+        return None;
+    }
+    if text.chars().count() <= TITLE_CHARS {
+        return Some(text.to_string());
+    }
+    let short: String = text.chars().take(TITLE_CHARS - 1).collect();
+    Some(format!("{short}…"))
+}
+
 /// The window's page: the HTML with the stylesheet and script inlined.
 pub fn page_html() -> String {
     include_str!("../ui/index.html")
@@ -34,6 +51,26 @@ pub fn page_html() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn notice_shows_for_ten_seconds_then_clears() {
+        use std::time::{Duration, Instant};
+        let t0 = Instant::now();
+        assert_eq!(menu_title(None, t0), None);
+        assert_eq!(menu_title(Some((t0, "no binding")), t0 + Duration::from_secs(1)), Some("no binding".into()));
+        assert!(menu_title(Some((t0, "no binding")), t0 + Duration::from_secs(9)).is_some());
+        assert_eq!(menu_title(Some((t0, "no binding")), t0 + Duration::from_secs(10)), None);
+        assert_eq!(menu_title(Some((t0, "no binding")), t0 + Duration::from_secs(60)), None);
+    }
+
+    #[test]
+    fn a_long_notice_is_shortened_to_fit_the_menu_bar() {
+        let t0 = std::time::Instant::now();
+        let long = "x".repeat(200);
+        let title = menu_title(Some((t0, &long)), t0).unwrap();
+        assert!(title.chars().count() <= 48, "got {} chars", title.chars().count());
+        assert!(title.ends_with('…'));
+    }
 
     #[test]
     fn page_html_inlines_the_style_and_script() {
@@ -70,14 +107,17 @@ mod mac {
     use super::TrayState;
     use mapper_cli::activity::ActivityLog;
     use mapper_cli::app::AppCore;
+    use mapper_cli::setup::setup_needed;
     use mapper_cli::{config_dir, load_all};
     use mapper_macos::hook::MacHook;
     use mapper_macos::permissions::check_permissions;
     use mapper_macos::platform::MacPlatform;
+    use super::{menu_title, NOTICE_SECONDS};
     use mapper_platform::engine::Engine;
     use mapper_platform::traits::InputHook;
     use std::sync::atomic::AtomicBool;
     use std::sync::{Arc, Mutex};
+    use std::time::Instant;
     use tao::dpi::LogicalSize;
     use tao::event::{Event, WindowEvent};
     use tao::event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy};
@@ -91,10 +131,15 @@ mod mac {
         Fatal(String),
         /// A script to run in the page (the reply to one of its requests).
         Eval(String),
+        /// The engine said something the tester should know (shown in the menu bar for a while).
+        Notice(String),
+        /// Start the engine if the map exists and the permissions are granted (it may have just become true).
+        MaybeStartEngine,
+        OpenEditor,
     }
 
     /// Requests only the tray can answer (they need the OS); everything else goes to `AppCore`.
-    fn tray_command(core: &Mutex<AppCore>, request: &str) -> String {
+    fn tray_command(core: &Mutex<AppCore>, proxy: &EventLoopProxy<UserEvent>, request: &str) -> String {
         let v: serde_json::Value = serde_json::from_str(request).unwrap_or(serde_json::Value::Null);
         match v["cmd"].as_str() {
             Some("open_settings") => {
@@ -107,8 +152,11 @@ mod mac {
                 let _ = std::process::Command::new("open").arg(url).spawn();
                 r#"{"ok":true}"#.to_string()
             }
+            Some("restart") => restart(),
             _ => {
                 let reply = core.lock().expect("app core lock").handle(request);
+                // A setup or a permission change may have made the engine startable.
+                let _ = proxy.send_event(UserEvent::MaybeStartEngine);
                 // The page asks for a link to be opened; only the two known links ever come back.
                 if v["cmd"] == "open_url" {
                     if let Some(url) = serde_json::from_str::<serde_json::Value>(&reply).ok().and_then(|r| r["url"].as_str().map(String::from)) {
@@ -148,7 +196,7 @@ mod mac {
             .with_ipc_handler(move |req| {
                 let body = req.body();
                 let id = serde_json::from_str::<serde_json::Value>(body).ok().and_then(|v| v["id"].as_u64()).unwrap_or(0);
-                let reply = tray_command(&core, body);
+                let reply = tray_command(&core, &proxy, body);
                 let _ = proxy.send_event(UserEvent::Eval(format!("window.__reply({id}, {reply})")));
             })
             .build(&window)
@@ -181,46 +229,56 @@ mod mac {
         Icon::from_rgba(rgba, N, N).expect("valid icon")
     }
 
-    pub fn run() {
-        let usermap = config_dir().join("usermap.json");
-        let loaded = match load_all(&usermap, None) {
-            Ok(l) => l,
-            Err(e) => {
-                eprintln!("error: {e:#}\nCreate {} (see examples/usermap.json).", usermap.display());
-                std::process::exit(1);
+    /// Show one of the page's tray-only buttons' results: copy text to the clipboard.
+    fn copy_to_clipboard(text: &str) {
+        use std::io::Write;
+        if let Ok(mut child) = std::process::Command::new("pbcopy").stdin(std::process::Stdio::piped()).spawn() {
+            if let Some(stdin) = child.stdin.as_mut() {
+                let _ = stdin.write_all(text.as_bytes());
             }
-        };
+            let _ = child.wait();
+        }
+    }
 
+    /// Open the app again (a new process) and quit this one; used after permissions change.
+    fn restart() -> ! {
+        let exe = std::env::current_exe().unwrap_or_default();
+        let path = exe.to_string_lossy().to_string();
+        match path.find(".app/Contents/MacOS/") {
+            Some(i) => {
+                let _ = std::process::Command::new("open").args(["-n", &path[..i + 4]]).spawn();
+            }
+            None => {
+                let _ = std::process::Command::new(&exe).spawn();
+            }
+        }
+        std::process::exit(0);
+    }
+
+    fn engine_prerequisites_met() -> bool {
+        let p = check_permissions();
+        config_dir().join("usermap.json").is_file() && p.accessibility && p.input_monitoring
+    }
+
+    pub fn run() {
         let event_loop = EventLoopBuilder::<UserEvent>::with_user_event().build();
         let proxy = event_loop.create_proxy();
-        MenuEvent::set_event_handler(Some(Arc::new(move |e: MenuEvent| {
-            let _ = proxy.send_event(UserEvent::Menu(e));
-        })));
+        {
+            let proxy = proxy.clone();
+            MenuEvent::set_event_handler(Some(Arc::new(move |e: MenuEvent| {
+                let _ = proxy.send_event(UserEvent::Menu(e));
+            })));
+        }
 
         // The layout snapshot (and its change observer) must be set up on the main thread.
         let layout = mapper_macos::layout_provider::install_layout_tracking();
         let paused = Arc::new(AtomicBool::new(false));
         let activity = ActivityLog::new(Some(config_dir().join("activity.log")), 50);
         let (reload_tx, reload_rx) = std::sync::mpsc::channel();
-        {
-            // The remapper runs on its own thread with its own CFRunLoop.
-            let paused = paused.clone();
-            let layout = layout.clone();
-            let proxy = event_loop.create_proxy();
-            let notices = activity.handler();
-            std::thread::spawn(move || {
-                let mut engine = Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
-                engine.set_notice_handler(notices);
-                let _ = reload_tx.send(engine.reload_sender());
-                if let Err(e) = MacHook::new(layout).run(&mut |input| engine.handle(input)) {
-                    let _ = proxy.send_event(UserEvent::Fatal(e.to_string()));
-                }
-            });
-        }
-        let engine_reload = reload_rx.recv().expect("the engine thread starts");
+        let mut reload_rx = Some(reload_rx);
         let core = Arc::new(Mutex::new(AppCore::new(
             config_dir(),
-            engine_reload,
+            reload_tx,
             activity.clone(),
             Box::new(|| {
                 let s = check_permissions();
@@ -229,31 +287,93 @@ mod mac {
             env!("CARGO_PKG_VERSION").to_string(),
         )));
         core.lock().expect("app core lock").macos_version = macos_version();
-        let proxy = event_loop.create_proxy();
         let mut ui: Option<Ui> = None;
+        let mut engine_running = false;
 
+        let version_item = MenuItem::new(format!("Version {}", env!("CARGO_PKG_VERSION")), false, None);
         let enabled_item = CheckMenuItem::new("Enabled", true, true, None);
         let paused_item = CheckMenuItem::new("Paused", true, false, None);
         let edit_item = MenuItem::new("Edit shortcuts…", true, None);
         let open_item = MenuItem::new("Open config folder", true, None);
+        let copy_item = MenuItem::new("Copy diagnostic info", true, None);
+        let feedback_item = MenuItem::new("Send feedback", true, None);
+        let update_item = MenuItem::new("Check for updates", true, None);
         let quit_item = MenuItem::new("Quit", true, None);
         let menu = Menu::new();
-        menu.append_items(&[&enabled_item, &paused_item, &PredefinedMenuItem::separator(), &edit_item, &open_item, &quit_item])
-            .expect("menu builds");
-        let _tray = TrayIconBuilder::new()
+        menu.append_items(&[
+            &enabled_item,
+            &paused_item,
+            &PredefinedMenuItem::separator(),
+            &edit_item,
+            &open_item,
+            &PredefinedMenuItem::separator(),
+            &copy_item,
+            &feedback_item,
+            &update_item,
+            &version_item,
+            &PredefinedMenuItem::separator(),
+            &quit_item,
+        ])
+        .expect("menu builds");
+        let tray = TrayIconBuilder::new()
             .with_menu(Box::new(menu))
             .with_icon_templated(icon())
-            .with_tooltip("Shortcut Mapper")
+            .with_tooltip("DAW Shortcut Mapper")
             .build()
             .expect("tray icon builds (must run on the main thread)");
 
         let mut state = TrayState::new();
+        let mut last_notice: Option<(Instant, String)> = None;
+        let mut shown_title: Option<String> = None;
+        // At launch: start the engine if everything is in place, and open the setup page if not.
+        let _ = proxy.send_event(UserEvent::MaybeStartEngine);
+        {
+            let p = check_permissions();
+            if setup_needed(config_dir().join("usermap.json").is_file(), p.accessibility, p.input_monitoring).is_some() {
+                let _ = proxy.send_event(UserEvent::OpenEditor);
+            }
+        }
+
         event_loop.run(move |event, target, control_flow| {
             *control_flow = ControlFlow::Wait;
             match event {
                 Event::UserEvent(UserEvent::Fatal(msg)) => {
-                    eprintln!("error: {msg}");
-                    *control_flow = ControlFlow::Exit;
+                    // The event tap stopped (usually a missing permission). Keep the app alive and say so.
+                    engine_running = false;
+                    activity.push(&format!("The key listener stopped: {msg}"));
+                    last_notice = Some((Instant::now(), "Key listener stopped: see Activity".to_string()));
+                    open_window(&mut ui, target, &core, &proxy);
+                }
+                Event::UserEvent(UserEvent::Notice(msg)) => {
+                    last_notice = Some((Instant::now(), msg));
+                }
+                Event::UserEvent(UserEvent::OpenEditor) => open_window(&mut ui, target, &core, &proxy),
+                Event::UserEvent(UserEvent::MaybeStartEngine) => {
+                    if !engine_running && engine_prerequisites_met() {
+                        let usermap = config_dir().join("usermap.json");
+                        match load_all(&usermap, None) {
+                            Ok(loaded) => {
+                                if let Some(rx) = reload_rx.take() {
+                                    engine_running = true;
+                                    let (layout, paused, proxy2) = (layout.clone(), paused.clone(), proxy.clone());
+                                    let (log, notice_proxy) = (activity.clone(), proxy.clone());
+                                    std::thread::spawn(move || {
+                                        let mut engine =
+                                            Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
+                                        engine.set_reload_receiver(rx);
+                                        engine.set_notice_handler(Box::new(move |m| {
+                                            log.push(m);
+                                            let _ = notice_proxy.send_event(UserEvent::Notice(m.to_string()));
+                                        }));
+                                        if let Err(e) = MacHook::new(layout).run(&mut |input| engine.handle(input)) {
+                                            let _ = proxy2.send_event(UserEvent::Fatal(e.to_string()));
+                                        }
+                                    });
+                                }
+                            }
+                            Err(e) => activity.push(&format!("Could not load your shortcuts: {e:#}")),
+                        }
+                    }
                 }
                 Event::UserEvent(UserEvent::Eval(script)) => {
                     if let Some(ui) = &ui {
@@ -273,6 +393,16 @@ mod mac {
                         *control_flow = ControlFlow::Exit;
                     } else if e.id == open_item.id() {
                         let _ = std::process::Command::new("open").arg(config_dir()).spawn();
+                    } else if e.id == copy_item.id() {
+                        let reply = core.lock().expect("app core lock").handle(r#"{"cmd":"diagnostics"}"#);
+                        if let Some(text) = serde_json::from_str::<serde_json::Value>(&reply).ok().and_then(|r| r["text"].as_str().map(String::from)) {
+                            copy_to_clipboard(&text);
+                            activity.push("Diagnostic information copied to the clipboard.");
+                        }
+                    } else if e.id == feedback_item.id() {
+                        tray_command(&core, &proxy, r#"{"cmd":"open_url","which":"feedback"}"#);
+                    } else if e.id == update_item.id() {
+                        tray_command(&core, &proxy, r#"{"cmd":"open_url","which":"releases"}"#);
                     } else if e.id == enabled_item.id() {
                         state.enabled = enabled_item.is_checked();
                         state.apply(&paused);
@@ -282,6 +412,19 @@ mod mac {
                     }
                 }
                 _ => {}
+            }
+            // The menu bar item shows the last notice for ten seconds.
+            let now = Instant::now();
+            let title = menu_title(last_notice.as_ref().map(|(t, m)| (*t, m.as_str())), now);
+            if title != shown_title {
+                tray.set_title(title.as_deref());
+                shown_title = title;
+            }
+            if let Some((t, _)) = &last_notice {
+                let end = *t + std::time::Duration::from_secs(NOTICE_SECONDS);
+                if now < end && *control_flow != ControlFlow::Exit {
+                    *control_flow = ControlFlow::WaitUntil(end);
+                }
             }
         });
     }

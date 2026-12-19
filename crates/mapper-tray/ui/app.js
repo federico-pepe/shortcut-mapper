@@ -62,7 +62,9 @@ function renderSetup(step) {
       el("p", { class: "muted" }, "macOS needs two permissions. Turn on DAW Shortcut Mapper in both lists. If a switch is already on but it still says not allowed after an update, remove the entry with the − button and add the app again. You may need to reopen the app after allowing."),
       row("Accessibility", p.accessibility, "accessibility"),
       row("Input Monitoring", p.input_monitoring, "input_monitoring"),
-      el("div", { class: "actions" }, el("button", { class: "primary", disabled: !ready, onclick: refresh }, "Continue"))));
+      el("div", { class: "actions" },
+        el("button", { onclick: () => call({ cmd: "restart" }) }, "Restart the app"),
+        el("button", { class: "primary", disabled: !ready, onclick: refresh }, "Continue"))));
   }
   if (step === "daw") {
     return show(el("div", { class: "page" },
