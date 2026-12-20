@@ -126,10 +126,31 @@ impl AppCore {
         self.config_dir.join("settings.json")
     }
 
+    /// `settings.json` as an object (empty when missing or unreadable).
+    fn read_settings(&self) -> serde_json::Map<String, Value> {
+        std::fs::read_to_string(self.settings_path())
+            .ok()
+            .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+            .and_then(|v| v.as_object().cloned())
+            .unwrap_or_default()
+    }
+
+    /// Change one setting and keep the others.
+    fn write_setting(&self, key: &str, value: Value) -> Result<(), String> {
+        let mut settings = self.read_settings();
+        settings.insert(key.to_string(), value);
+        std::fs::create_dir_all(&self.config_dir).map_err(|e| format!("cannot create the config folder: {e}"))?;
+        save_atomic(&self.settings_path(), &format!("{}\n", Value::Object(settings)))
+            .map_err(|e| format!("cannot save: {e}"))
+    }
+
     fn main_daw(&self) -> Option<String> {
-        let text = std::fs::read_to_string(self.settings_path()).ok()?;
-        let v: Value = serde_json::from_str(&text).ok()?;
-        v["main_daw"].as_str().map(String::from)
+        self.read_settings().get("main_daw")?.as_str().map(String::from)
+    }
+
+    /// Show technical details (action ids) in the editor.
+    fn advanced(&self) -> bool {
+        self.read_settings().get("advanced").and_then(Value::as_bool).unwrap_or(false)
     }
 
     fn read_usermap(&self) -> Result<String, String> {
@@ -194,6 +215,7 @@ impl AppCore {
                     "customized": customized,
                     "on_unavailable": on_unavailable,
                     "main_daw": self.main_daw(),
+                    "advanced": self.advanced(),
                     "daws": self.daw_ids(),
                     "engine_error": self.engine_error,
                     "version": self.version,
@@ -265,8 +287,7 @@ impl AppCore {
                 // Save first: the engine must never run a map that is not on disk.
                 std::fs::create_dir_all(&self.config_dir).map_err(|e| fail(format!("cannot create the config folder: {e}")))?;
                 save_atomic(&self.usermap_path(), &json).map_err(|e| fail(format!("cannot save: {e}")))?;
-                let settings = format!("{}\n", json!({"main_daw": main_daw}));
-                save_atomic(&self.settings_path(), &settings).map_err(|e| fail(format!("cannot save: {e}")))?;
+                self.write_setting("main_daw", json!(main_daw)).map_err(fail)?;
                 self.reload_engine(&json).map_err(fail)?;
                 Ok(json!({}))
             }
@@ -304,6 +325,13 @@ impl AppCore {
                 self.reload_engine(&new).map_err(fail)?;
                 Ok(json!({}))
             }
+            "set_setting" => match (req["key"].as_str(), req["value"].as_bool()) {
+                (Some("advanced"), Some(on)) => {
+                    self.write_setting("advanced", json!(on)).map_err(fail)?;
+                    Ok(json!({}))
+                }
+                _ => Err(fail("unknown setting or wrong value".into())),
+            },
             "activity_clear" => {
                 self.activity.clear();
                 Ok(json!({}))
@@ -466,6 +494,36 @@ mod tests {
         f.core.set_local_keys_path(Some(p));
         assert!(!f.core.refresh_local_keys());
         assert_eq!(call(&mut f, json!({"cmd":"catalogue","daw":"reaper"}))["ok"], true);
+    }
+
+    #[test]
+    fn advanced_mode_defaults_off_and_persists_next_to_the_main_daw() {
+        let mut f = fixture("advanced", (true, true));
+        setup(&mut f);
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["advanced"], false);
+        let r = call(&mut f, json!({"cmd":"set_setting","key":"advanced","value":true}));
+        assert_eq!(r["ok"], true, "{r}");
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["advanced"], true);
+        let file = std::fs::read_to_string(f.dir.join("settings.json")).unwrap();
+        assert!(file.contains("advanced") && file.contains("ableton-live"), "{file}");
+        // A new setup keeps the tester's other settings.
+        let again = call(&mut f, json!({"cmd":"setup_apply","main_daw":"reaper","start":{"type":"empty"},"force":true}));
+        assert_eq!(again["ok"], true);
+        let s = call(&mut f, json!({"cmd":"state"}));
+        assert_eq!(s["advanced"], true);
+        assert_eq!(s["main_daw"], "reaper");
+        let off = call(&mut f, json!({"cmd":"set_setting","key":"advanced","value":false}));
+        assert_eq!(off["ok"], true);
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["advanced"], false);
+    }
+
+    #[test]
+    fn only_known_settings_with_the_right_type_are_accepted() {
+        let mut f = fixture("setting-bad", (true, true));
+        setup(&mut f);
+        assert_eq!(call(&mut f, json!({"cmd":"set_setting","key":"main_daw","value":"reaper"}))["ok"], false);
+        assert_eq!(call(&mut f, json!({"cmd":"set_setting","key":"advanced","value":"yes"}))["ok"], false);
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["main_daw"], "ableton-live");
     }
 
     #[test]
