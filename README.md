@@ -187,4 +187,4 @@ The app has to see your key presses, so here is exactly what it does with them.
 
 ## License
 
-The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation.
+The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation. Names and trademarks belong to their owners, and this project is not affiliated with them. Where each table comes from is in [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md), and the notice is in [`NOTICE`](NOTICE).

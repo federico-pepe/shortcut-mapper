@@ -1,0 +1,28 @@
+# Where the shortcut data comes from
+
+This page lists the source of every shortcut table in `data/`, so a reader can check a value against the original. The code and our own files are MIT licensed (see `../LICENSE` and `../NOTICE`). The names and keys of the programs described here belong to their owners.
+
+| Program | Source | Taken | Where it lives in this repository |
+| --- | --- | --- | --- |
+| Ableton Live 12 | Ableton, Live 12 manual, "Live Keyboard Shortcuts" (https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/), Mac column | 2026-12-18 | `sources/live-12-mac.json` (292 rows) |
+| Reaper 7.86 | The action list of an installed copy (Reaper 7.86, macOS), read with `tools/reaper/dump_actions.lua`. Not copied from a document. | 2026-12-18 | `sources/reaper-7-86-main.json` (4,389 rows) |
+| Logic Pro | Apple, Logic Pro User Guide, key command tables (https://support.apple.com/en-gb/guide/logicpro) | 2026-12-18 | `sources/logic-pro-mac.json` (847 rows) |
+
+## What we made ourselves
+
+- `coverage/`: our decisions that match a row in a source to an action ID.
+- `actions.json` and `common_actions.json`: our program-neutral list of actions and their IDs.
+- `presets/`: the shortcut set for each program, generated from the sources and the decisions.
+- `export/`: the tables the exporters use.
+
+## What we did not check
+
+Logic Pro is not installed on the machine where this was built, so its keys come only from Apple's guide. Live's keys come from the manual and were checked in the real app only for the actions we tried. Keys can change between versions of a program.
+
+## Trademarks
+
+Ableton, Live, Reaper, Cockos, Logic Pro and Apple are trademarks of their owners. This project is not affiliated with or endorsed by them. See `../NOTICE`.
+
+## Requests
+
+If you own one of these programs or its documentation and want a notice changed or data removed, open an issue in this repository.

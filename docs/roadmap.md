@@ -93,7 +93,7 @@ Only if people ask. X11 first (global key grab and a way to send keys), packaged
 
 ## Other open items
 
-- **Data attribution** (the repository is public, MIT licensed). Check how the owners of the Live manual, Reaper and Apple's Logic guide want shortcut tables used, and add their notices to `data/` if they ask for them. Do this before the beta reaches people outside Ableton.
+- **Data attribution** (done 2026-12-20: `NOTICE`, `data/ATTRIBUTION.md`, README license section). Open: whether to keep the raw source tables as they are (Live 292 rows, Logic 847, Reaper 4,389 action names) or trim them to what the presets need, or ask the owners. The owners' terms say nothing clear about reusing shortcut tables.
 - **Who is this for, and what is success?** Not decided yet. A personal tool shared with colleagues needs less than a public app. The answer can move Windows up or down. Ask again after the first month of feedback.
 - **Ideas not yet placed:** a short demo video for the README; a way to override an action's key for one DAW only ("in Reaper, use my other key"); a localized app interface; accessibility of the editor (keyboard use, VoiceOver); crash reports kept on the Mac and shared on request.
 
