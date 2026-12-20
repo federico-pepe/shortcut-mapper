@@ -1,13 +1,20 @@
 name: Release
-# Push a tag such as v0.1.0-beta (it must match the version in crates/mapper-tray/Cargo.toml) to build the app and publish it as a GitHub pre-release.
+# Push a tag such as v0.1.0-beta (it must match the version in crates/mapper-tray/Cargo.toml) to build the app
+# and publish it as a GitHub pre-release.
+# Run it by hand (Actions > Release > Run workflow) to build and sign the app WITHOUT publishing: the zip is
+# attached to the run as an artifact, for testing the signing certificate and the download on another Mac.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   release:
     runs-on: macos-latest
+    env:
+      SIGNING_CERT_P12: ${{ secrets.SIGNING_CERT_P12 }}
+      SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - name: Rust toolchain
@@ -15,6 +22,7 @@ jobs:
           rustup toolchain install stable --profile minimal
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - name: Tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
           VERSION="$(cargo metadata --no-deps --format-version 1 |
             python3 -I -c 'import json,sys; print(next(p["version"] for p in json.load(sys.stdin)["packages"] if p["name"]=="mapper-tray"))')"
@@ -22,9 +30,6 @@ jobs:
       - name: Test
         run: cargo test --workspace
       - name: Import the signing certificate
-        env:
-          SIGNING_CERT_P12: ${{ secrets.SIGNING_CERT_P12 }}
-          SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
         run: |
           if [ -z "$SIGNING_CERT_P12" ]; then
             echo "No signing certificate secret: the app will be ad-hoc signed."
@@ -42,10 +47,30 @@ jobs:
           rm -f "$RUNNER_TEMP/cert.p12"
       - name: Build the app
         run: tools/app/bundle.sh "$RUNNER_TEMP/out"
+      - name: The app must be signed with the certificate
+        # An ad-hoc app loses the testers' permissions on every update, so with the secrets present
+        # a build that fell back to ad-hoc is a failure, not a release.
+        run: |
+          DR="$(codesign -dr - "$RUNNER_TEMP/out/DAW Shortcuts Mapper.app" 2>&1)"
+          echo "$DR"
+          if [ -n "$SIGNING_CERT_P12" ] && ! echo "$DR" | grep -q "certificate leaf"; then
+            echo "::error::The signing secrets are set but the app is ad-hoc signed (identity is a cdhash). Not releasing."
+            exit 1
+          fi
+      - name: Keep the zip (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAW-Shortcuts-Mapper-test-build
+          path: ${{ runner.temp }}/out/DAW-Shortcuts-Mapper-*.zip
+          retention-days: 3
       - name: Publish
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          NOTES="--generate-notes"
+          [ -f "docs/releases/$GITHUB_REF_NAME.md" ] && NOTES="--notes-file docs/releases/$GITHUB_REF_NAME.md"
           gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/out/DAW-Shortcuts-Mapper-*.zip \
-            --prerelease --generate-notes \
+            --prerelease $NOTES \
             --title "DAW Shortcuts Mapper $GITHUB_REF_NAME"
