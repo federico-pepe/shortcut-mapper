@@ -52,6 +52,10 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] With Live's keys, pressing Live's key for that function in Reaper now does it. Before, the key did nothing and a note appeared.
 - [ ] A key you moved from one of Reaper's own defaults is NOT used (the editor keeps Reaper's default).
 
+## Feedback
+
+- [ ] **Send feedback** opens GitHub's issue chooser with the two forms (something does not work, an idea). The bug form asks for the diagnostic info.
+
 ## Permissions
 
 - [ ] Turn one permission off in System Settings while the app runs. The app tells you and does not crash.

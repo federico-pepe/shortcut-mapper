@@ -16,8 +16,10 @@ The app has no Apple Developer ID, so it is not notarized (Gatekeeper warns once
    - `gh secret set SIGNING_CERT_PASSWORD --repo federico-pepe/shortcut-mapper`
 4. Delete the `.p12` file. Keep one backup (with its password) somewhere safe. **Never commit it.** If the certificate is lost, a new one has a new identity and every tester re-grants once.
 
-`release.yml` imports the certificate into a temporary keychain from those secrets, only on a pushed `v*` tag. `ci.yml` (pull requests) never sees them. Without the secrets the release is ad-hoc signed.
+`release.yml` imports the certificate into a temporary keychain from those secrets, only on a pushed `v*` tag. `ci.yml` (pull requests) never sees them. Without the secrets the release is ad-hoc signed. With the secrets present, the release **fails** if the app still came out ad-hoc signed (a check after the build looks for `certificate leaf` in the designated requirement).
+
+To test the signing in CI without releasing: Actions > Release > Run workflow (a manual run builds, signs and attaches the zip to the run as an artifact for three days, and never publishes). Download that zip to try the real signed download on another Mac or user account.
 
 ## Check that it works
 
-Build with `tools/app/bundle.sh <folder>`, grant both permissions, rebuild into the same folder (change nothing, or bump the version), open the new app: keys should still work without granting again. Status: the certificate signs correctly (designated requirement checked); that the grants survive a rebuild is still to be confirmed by the owner. Record the result in `docs/beta-spike.md`.
+Build with `tools/app/bundle.sh <folder>`, grant both permissions, rebuild into the same folder (change nothing, or bump the version), open the new app: keys should still work without granting again. Status: confirmed by the owner on 2026-12-20 on local builds (grants survive a rebuild signed with the certificate). Still to check: a build made by GitHub Actions (use the manual run above).

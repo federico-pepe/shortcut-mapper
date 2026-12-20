@@ -1,0 +1,17 @@
+name: An idea or a missing shortcut
+description: A function that is missing from the list, a wrong key, or something that would make the app better.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For a missing or wrong shortcut, name the DAW, the function and the key it should use.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic info (optional)
+      description: "Copy diagnostic info" in the menu bar item.
+      render: text

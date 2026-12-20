@@ -175,6 +175,16 @@ One test is marked *ignored*. It needs a real Accessibility permission. Run it b
 - You cannot remove a Reaper default key with a keymap file. Delete it in Reaper's action list.
 - The Logic Pro bundle ID is not checked against a real install.
 
+## Privacy
+
+The app has to see your key presses, so here is exactly what it does with them.
+
+- It looks at each key press once, to find the action for it. It does not record, store or send what you type, and it leaves keys alone in text fields and in apps that are not a supported DAW.
+- It uses no network. The only thing it opens online is a GitHub page in your browser when you choose **Send feedback** or **Check for updates**.
+- Files it keeps, all in `~/Library/Application Support/shortcut-mapper/`: your shortcuts (`usermap.json`, plus `usermap.backup.json` after loading a preset), a few settings (`settings.json`), and `activity.log` with recent notices such as "`clip.consolidate` has no binding in reaper" (action names and DAW names, never typed text).
+- If you use Reaper, the app reads your own Reaper keymap (`reaper-kb.ini`) on your Mac, to find keys you bound yourself. Nothing from it is logged or sent.
+- **Copy diagnostic info** puts text on your clipboard only when you ask. It has the app and macOS versions, the two permissions, your main DAW, a short sample of your keyboard layout and the DAW in front. It does not list your shortcuts. You paste it into a bug report yourself.
+
 ## License
 
 The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation.

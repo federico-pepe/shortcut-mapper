@@ -16,7 +16,7 @@ use std::path::PathBuf;
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
 
-pub const FEEDBACK_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/issues/new";
+pub const FEEDBACK_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/issues/new/choose";
 pub const RELEASES_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/releases";
 
 fn file_stamp(path: &std::path::Path) -> Option<(std::time::SystemTime, u64)> {

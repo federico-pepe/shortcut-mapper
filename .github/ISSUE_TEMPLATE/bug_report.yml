@@ -1,0 +1,30 @@
+name: Something does not work
+description: A key does nothing, the wrong thing happens, or the app misbehaves.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! In the app's menu bar item choose **Copy diagnostic info** and paste it below. It has the version, your macOS version, the permissions and your keyboard layout. It does **not** list your shortcuts.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic info
+      description: Paste what "Copy diagnostic info" gave you.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: daw
+    attributes:
+      label: Which DAW was in front?
+      options: [Ableton Live, Reaper, Logic Pro, Other / none]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what did you expect, what happened?
+      description: Name the key you pressed and the action (for example "Cmd+E, split clip"). The Activity tab in the editor may show a note about it.
+    validations:
+      required: true
