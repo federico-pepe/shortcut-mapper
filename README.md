@@ -18,7 +18,7 @@ Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into
 4. Use **Edit shortcuts…** in the menu bar to change any key. It lists every action, with the common ones first, and there is a search box. The **Keys** drop-down starts again from another DAW's keys (Reaper's, for example), and "Hide actions this DAW doesn't have" tidies the list. If you bound your own key in Reaper to a function that has no default key, the app uses it.
 5. Something wrong? Use **Send feedback** in the menu and paste what **Copy diagnostic info** gives you.
 
-After you install a new version, macOS asks for the two permissions again (the app is not signed with an Apple certificate, so macOS treats each build as a new app). The setup window explains how. The full list of things to try is in [docs/beta-checklist.md](docs/beta-checklist.md).
+The app is not signed with an Apple certificate. Builds signed with the project's own certificate keep their permissions across updates; the first time you move to such a build, and after any build signed differently, macOS asks for the two permissions again. See [docs/signing.md](docs/signing.md). The setup window explains how. The full list of things to try is in [docs/beta-checklist.md](docs/beta-checklist.md).
 
 The rest of this page is for people who build or change the tool.
 
