@@ -25,6 +25,21 @@ impl TrayState {
 }
 
 /// How long the menu bar item shows the last notice.
+/// The menu bar icon: a 44x44 (22 points at 2x) black-on-transparent PNG, which macOS tints as a template.
+const MENUBAR_PNG: &[u8] = include_bytes!("../../../assets/icons/menu-bar-template.png");
+
+/// The bundled menu bar icon as 8-bit RGBA pixels with its width and height.
+pub fn menubar_rgba() -> Option<(Vec<u8>, u32, u32)> {
+    let mut reader = png::Decoder::new(std::io::Cursor::new(MENUBAR_PNG)).read_info().ok()?;
+    let mut buf = vec![0; reader.output_buffer_size()?];
+    let info = reader.next_frame(&mut buf).ok()?;
+    if info.color_type != png::ColorType::Rgba || info.bit_depth != png::BitDepth::Eight {
+        return None;
+    }
+    buf.truncate(info.buffer_size());
+    Some((buf, info.width, info.height))
+}
+
 pub const NOTICE_SECONDS: u64 = 10;
 const TITLE_CHARS: usize = 48;
 
@@ -70,6 +85,16 @@ mod tests {
         let title = menu_title(Some((t0, &long)), t0).unwrap();
         assert!(title.chars().count() <= 48, "got {} chars", title.chars().count());
         assert!(title.ends_with('…'));
+    }
+
+    #[test]
+    fn the_menu_bar_icon_is_a_black_template_image() {
+        let (rgba, w, h) = menubar_rgba().expect("the bundled icon decodes");
+        assert_eq!((w, h), (44, 44), "22 points at 2x");
+        assert_eq!(rgba.len(), (w * h * 4) as usize);
+        let visible: Vec<&[u8]> = rgba.chunks(4).filter(|p| p[3] > 0).collect();
+        assert!(visible.len() > 50, "the glyph is not empty");
+        assert!(visible.iter().all(|p| p[..3] == [0, 0, 0]), "template images are black; macOS tints them");
     }
 
     #[test]
@@ -231,8 +256,14 @@ mod mac {
             .unwrap_or_default()
     }
 
-    /// A 22x22 template icon (black disc); macOS tints it for light/dark menu bars.
+    /// The menu bar icon (a template image: macOS tints it for light and dark menu bars).
     fn icon() -> Icon {
+        if let Some((rgba, w, h)) = super::menubar_rgba() {
+            if let Ok(icon) = Icon::from_rgba(rgba, w, h) {
+                return icon;
+            }
+        }
+        // Fallback if the bundled image cannot be read: a plain black disc.
         const N: u32 = 22;
         let mut rgba = Vec::with_capacity((N * N * 4) as usize);
         for y in 0..N {

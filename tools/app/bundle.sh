@@ -26,6 +26,15 @@ lipo -create \
   "target/aarch64-apple-darwin/release/daw-shortcut-mapper" \
   "target/x86_64-apple-darwin/release/daw-shortcut-mapper" \
   -output "$APP/Contents/MacOS/daw-shortcut-mapper"
+# The app icon: a 1024x1024 PNG, scaled into every size macOS asks for, then packed into an .icns.
+ICONSET="$(mktemp -d)/AppIcon.iconset"
+mkdir -p "$ICONSET"
+for size in 16 32 128 256 512; do
+  sips -z $size $size assets/icons/app-icon-1024.png --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
+  sips -z $((size * 2)) $((size * 2)) assets/icons/app-icon-1024.png --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
+rm -rf "$(dirname "$ICONSET")"
 sed "s/@VERSION@/$PLIST_VERSION/g" tools/app/Info.plist.in > "$APP/Contents/Info.plist"
 IDENTITY="${SIGN_IDENTITY:-DAW Shortcuts Mapper Beta}"
 if security find-identity -p codesigning 2>/dev/null | grep -qF "\"$IDENTITY\""; then
