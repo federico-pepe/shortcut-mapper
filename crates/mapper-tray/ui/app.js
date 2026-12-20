@@ -23,6 +23,26 @@ function el(tag, attrs, ...kids) {
   for (const kid of kids.flat()) e.append(kid instanceof Node ? kid : document.createTextNode(kid ?? ""));
   return e;
 }
+// Small line icons (16x16, drawn in the text colour) so they follow light and dark mode. Built with
+// createElementNS: no HTML strings.
+const ICONS = {
+  shortcuts: [["rect", { x: 1.5, y: 3.5, width: 13, height: 9, rx: 2 }], ["path", { d: "M4.5 6.5h.01M7.5 6.5h.01M10.5 6.5h.01M5 9.5h6" }]],
+  activity: [["polyline", { points: "1.5 8 4.5 8 6.5 3.5 9.5 12.5 11.5 8 14.5 8" }]],
+  settings: [["path", { d: "M2 4.5h12M2 8h12M2 11.5h12" }], ["circle", { cx: 5, cy: 4.5, r: 1.6, fill: "var(--bg)" }],
+    ["circle", { cx: 10.5, cy: 8, r: 1.6, fill: "var(--bg)" }], ["circle", { cx: 6.5, cy: 11.5, r: 1.6, fill: "var(--bg)" }]],
+};
+function icon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  for (const [k, v] of Object.entries({ viewBox: "0 0 16 16", width: 16, height: 16, fill: "none", stroke: "currentColor",
+    "stroke-width": 1.5, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", class: "icon" })) svg.setAttribute(k, v);
+  for (const [tag, attrs] of ICONS[name]) {
+    const part = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) part.setAttribute(k, v);
+    svg.append(part);
+  }
+  return svg;
+}
 function show(...nodes) { app.replaceChildren(...nodes); }
 
 let state = null;
@@ -124,7 +144,7 @@ function nativeText(n) {
 async function renderEditor() {
   daw = daw || state.main_daw || state.daws[0];
   const tabs = el("div", { class: "tabs btns" }, ["shortcuts", "activity", "settings"].map((t) =>
-    el("button", { class: view === t ? "on" : "", onclick: () => { view = t; renderEditor(); } }, t[0].toUpperCase() + t.slice(1))));
+    el("button", { class: view === t ? "on" : "", onclick: () => { view = t; renderEditor(); } }, icon(t), t[0].toUpperCase() + t.slice(1))));
   const bar = el("div", { class: "bar" }, tabs);
   const notice = el("div", { id: "notice", class: "notice" });
   bar.append(notice);
@@ -139,7 +159,7 @@ async function renderEditor() {
     const hide = el("label", { class: "check" },
       el("input", { type: "checkbox", checked: hideUnavailable, onchange: (e) => { hideUnavailable = e.target.checked; renderList(); } }),
       " Hide actions this DAW doesn't have");
-    bar.append(search, el("span", { class: "muted" }, "Keys:"), keysSel, sel, hide);
+    bar.append(search, el("span", { class: "muted" }, "Load Preset:"), keysSel, sel, hide);
   }
   const body = el("div", { id: "body" });
   show(bar, body);
@@ -165,7 +185,7 @@ async function renderList() {
       : el("span", { class: "chip" + (row.key ? "" : " empty") }, row.key || "no key");
     const note = row.context ? el("div", { class: "warn" }, `only in "${row.context}" — not active yet`) : "";
     out.push(el("div", { class: "row" },
-      el("div", {}, el("div", { class: "name" }, row.label), el("div", { class: "id" }, row.id), el("div", { class: "native" }, nativeText(row.native)), note),
+      el("div", {}, el("div", { class: "name" }, row.label), state.advanced ? el("div", { class: "id" }, row.id) : "", el("div", { class: "native" }, nativeText(row.native)), note),
       chip,
       el("div", { class: "btns" },
         el("button", { onclick: () => startRecording(row.id) }, "Change"),
@@ -286,6 +306,12 @@ function renderSettings(body) {
   body.replaceChildren(el("div", { class: "panel" },
     el("h2", {}, "When the DAW in front has no such function"), sel,
     el("p", { class: "muted" }, "Tab, Enter, Esc, the arrows, Page Up/Down, Home and End always reach the DAW."),
+    el("h2", {}, "Advanced mode"),
+    el("label", { class: "check" },
+      el("input", { type: "checkbox", checked: state.advanced === true, onchange: async (e) => {
+        await call({ cmd: "set_setting", key: "advanced", value: e.target.checked });
+        state = await call({ cmd: "state" });
+      } }), " Show technical details (action ids such as transport.play_stop)"),
     el("h2", {}, "Help"),
     el("div", { class: "btns" }, copyBtn, el("button", { onclick: open("feedback") }, "Send feedback"), el("button", { onclick: open("releases") }, "Check for updates")),
     el("p", { class: "muted" }, `Version ${state.version}`)));

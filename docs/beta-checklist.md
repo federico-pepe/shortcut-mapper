@@ -28,8 +28,10 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] Press a key in your DAW: the new key works there without restarting the app.
 - [ ] Pressing a key that another action uses shows which action, and **Use it here and remove it from…** works.
 - [ ] **Reset** brings back the DAW's key. **Remove** leaves the action with no key.
-- [ ] **Keys** drop-down: pick Reaper. The keys you press are now Reaper's own. Change one key: the label becomes "My preset (based on Reaper)".
-- [ ] With changes made, pick a DAW in **Keys**: the page asks first, then reloads that DAW's original keys. `usermap.backup.json` in the config folder holds your old keys.
+- [ ] The tabs have icons, and the window follows macOS light and dark mode (switch it in System Settings > Appearance while the window is open).
+- [ ] Action ids such as `transport.play_stop` are hidden. **Settings > Advanced mode** shows them again, and the choice stays after restarting the app.
+- [ ] **Load Preset** drop-down: pick Reaper. The keys you press are now Reaper's own. Change one key: the label becomes "My preset (based on Reaper)".
+- [ ] With changes made, pick a DAW in **Load Preset**: the page asks first, then reloads that DAW's original keys. `usermap.backup.json` in the config folder holds your old keys.
 - [ ] "Hide actions this DAW doesn't have" removes the rows that say "not available" (also when searching).
 - [ ] The drop-down "Show Reaper / Live / Logic Pro" changes the text under each action (the key that DAW receives, or "not available").
 - [ ] Pressing Cmd+W, Cmd+Q or Cmd+C while recording a key: write down what happened (the window may not receive these).

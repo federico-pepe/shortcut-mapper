@@ -10,6 +10,7 @@ path = "src/main.rs"
 
 [dependencies]
 mapper-cli = { path = "../mapper-cli" }
+png = "0.18.1"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 mapper-core = { path = "../mapper-core" }

@@ -157,7 +157,9 @@ The menu bar app has a window, **Edit shortcuts…**, that writes this file for 
 
 What the buttons write: **Change** adds an entry to `overrides`; **Reset** deletes the entry; **Remove** writes `null`. The first setup writes `base` (your DAW, another DAW, or `none`). The editor never changes the built-in presets.
 
-The **Keys** drop-down at the top picks whose keys you press: Ableton Live, Reaper, Logic Pro or Empty. It writes `base` and removes every override. Once you change a key, the drop-down reads "My preset (based on …)"; picking a DAW again brings back its original keys. Because that discards your overrides, the editor asks first and copies your old file to `usermap.backup.json` in the config folder (one backup, overwritten each time). To get your keys back, copy it over `usermap.json` while the app is closed. Your `on_unavailable`, `pass_keys` and `swallow_keys` settings are kept.
+The **Load Preset** drop-down at the top picks whose keys you press: Ableton Live, Reaper, Logic Pro or Empty. It writes `base` and removes every override. Once you change a key, the drop-down reads "My preset (based on …)"; picking a DAW again brings back its original keys. Because that discards your overrides, the editor asks first and copies your old file to `usermap.backup.json` in the config folder (one backup, overwritten each time). To get your keys back, copy it over `usermap.json` while the app is closed. Your `on_unavailable`, `pass_keys` and `swallow_keys` settings are kept.
+
+**Settings > Advanced mode** shows the technical action ids (such as `transport.play_stop`) under each action; they are hidden by default. The choice is saved in `settings.json`.
 
 **Show …** only changes which DAW's keys are listed under each action. "Hide actions this DAW doesn't have" removes the actions that DAW lacks from the list.
 

@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 243 passed, 1 ignored
+cargo test --workspace          # all tests; expect 246 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -65,6 +65,7 @@ To rebuild a source table, see `tools/README.md`.
 - **The page holds no rules.** All logic lives in `mapper-cli` (`AppCore` and its modules) and `mapper-core`, with tests. The page in `crates/mapper-tray/ui/` only renders replies and sends requests.
 - A user-map edit must go through `mapper_cli::edit` (it validates with `Profile::build` and saves atomically), then `AppCore` sends the new profiles to the engine. Do not write `usermap.json` any other way while the app runs.
 - The app is called "DAW Shortcuts Mapper" (with the s). The bundle id `io.github.federico-pepe.daw-shortcut-mapper` and the executable name `daw-shortcut-mapper` keep the old spelling on purpose and must not change: macOS ties the permissions to the id.
+- Icons live in `assets/icons/` (`app-icon-1024.png` becomes `AppIcon.icns` in `tools/app/bundle.sh`; `menu-bar-template.png`, 44x44 black on transparent, is compiled into the tray). The designer's Pixelmator sources (`*.pxd`) are git-ignored on purpose: never commit them.
 - The repo is MIT licensed (`LICENSE`, holder `federico-pepe`).
 - Release: bump the version in `crates/mapper-tray/Cargo.toml` (now `0.1.0-beta`), tag `vX.Y.Z[-beta]` (the tag must equal `v` plus that version: the workflow checks) and push the tag (only when the user asks). The `release.yml` workflow tests, builds and publishes a pre-release. Walk `docs/beta-checklist.md` before a release.
 

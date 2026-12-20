@@ -1633,6 +1633,7 @@ dependencies = [
  "mapper-core",
  "mapper-macos",
  "mapper-platform",
+ "png",
  "serde_json",
  "tao",
  "tray-icon",
