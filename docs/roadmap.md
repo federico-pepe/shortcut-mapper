@@ -32,16 +32,14 @@ Ongoing. Tag `v0.1.0-beta` is published (`docs/releases/v0.1.0-beta.md`). Invite
 Stability. These are the known gaps (`CLAUDE.md`, "Known gaps") and the deferred review findings (see "Small cleanups" below):
 - A key we sent down can stay stuck. Done in code (`docs/superpowers/specs/2026-12-21-release-held-keys-design.md`): the engine releases held keys when the tap is disabled, the listener stops, the handler panics, or the tray quits. Still to do: check it on a real Mac (hold a mapped key, then quit the tray), and release keys on Ctrl-C in `mapper-cli run`.
 - Key repeats can leak when the environment changes mid-hold (a repeat with no recorded decision).
-- No autorelease pool in the event callback.
 
 Wider testing, so the next phases rest on facts:
 - Keyboard layouts: US, UK, German, French, Italian (Italian is known to have limits: `[`, `]` and backquote).
 - DAW versions: Live 12 and any Live 11 users, Reaper 7 and 6.
 - Apple Silicon and Intel, and the macOS versions testers run.
 - Check Logic in the real app when someone with Logic joins the beta (no install here). Keys come from Apple's guide. Also check the bundle id `com.apple.logic10`.
-- An automated check that the built app starts (no permissions needed up to the setup page), so a broken bundle is caught in CI.
 
-Done when: no known way leaves a key stuck, and two or more testers on each of the main layouts have used the app for a week without a key problem.
+Code and CI items are done (stuck keys, pause file, reload order, autorelease pool, start check: `tools/app/smoke.sh`). What is left is testing with people. Done when: no known way leaves a key stuck (still to check on a real Mac, and Ctrl-C in `mapper-cli run`), and two or more testers on each of the main layouts have used the app for a week without a key problem.
 
 ### Phase 2: share and import keymaps; updates
 

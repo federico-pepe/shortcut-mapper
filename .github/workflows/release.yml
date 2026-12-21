@@ -58,6 +58,8 @@ jobs:
           rm -f "$RUNNER_TEMP/cert.p12"
       - name: Build the app
         run: tools/app/bundle.sh "$RUNNER_TEMP/out"
+      - name: The built app starts
+        run: tools/app/smoke.sh "$RUNNER_TEMP/out/DAW Shortcuts Mapper.app/Contents/MacOS/daw-shortcut-mapper"
       - name: The app must be signed with the certificate
         # An ad-hoc app loses the testers' permissions on every update, so with the secrets present
         # a build that fell back to ad-hoc is a failure, not a release.

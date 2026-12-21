@@ -23,3 +23,7 @@ jobs:
             cargo-ci-${{ runner.os }}-${{ runner.arch }}-
       - name: Test
         run: cargo test --workspace
+      - name: The app starts
+        run: |
+          cargo build -p mapper-tray
+          tools/app/smoke.sh target/debug/daw-shortcut-mapper
