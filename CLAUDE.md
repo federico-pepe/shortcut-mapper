@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 252 passed, 1 ignored
+cargo test --workspace          # all tests; expect 253 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -99,7 +99,6 @@ To rebuild a source table, see `tools/README.md`.
 The plan for what comes next, including the beta app and Reason, is in `docs/roadmap.md`.
 
 - Repeats can leak if the environment changes while a key is held.
-- The tray ignores the pause file (`mapper-cli pause`); use the menu's Paused item.
 - The app is not signed or notarized (no Apple Developer account). an ad-hoc build makes testers grant the two permissions again after every update (confirmed); builds signed with the self-signed certificate keep them (`docs/signing.md`, `tools/app/bundle.sh`); never commit the certificate or its `.p12`; see `docs/beta-spike.md`.
 - No autorelease pool in the event callback.
 - Held keys are released when the tap is disabled, the listener stops, a panic happens in the handler, or the tray quits (`Engine::release_held`, tested with the fake platform only, not yet on a real Mac). `mapper-cli run` stopped with Ctrl-C does not release them, and a hard kill (SIGKILL, power loss) cannot.

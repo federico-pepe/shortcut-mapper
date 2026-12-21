@@ -24,6 +24,17 @@ impl TrayState {
     }
 }
 
+/// The pause file (`mapper-cli pause`) acts as a command to the tray. This returns the new value of
+/// the menu's Paused item when the file appeared or went away since the last look, else none. The
+/// menu stays the single place that holds the state, and it can still be changed by hand.
+pub fn pause_file_change(last_seen: &mut bool, exists_now: bool) -> Option<bool> {
+    if *last_seen == exists_now {
+        return None;
+    }
+    *last_seen = exists_now;
+    Some(exists_now)
+}
+
 /// How long the menu bar item shows the last notice.
 /// The menu bar icon: a 44x44 (22 points at 2x) black-on-transparent PNG, which macOS tints as a template.
 const MENUBAR_PNG: &[u8] = include_bytes!("../../../assets/icons/menu-bar-template.png");
@@ -106,6 +117,16 @@ mod tests {
     }
 
     #[test]
+    fn pause_file_change_reports_only_edges() {
+        let mut seen = false;
+        assert_eq!(pause_file_change(&mut seen, false), None);
+        assert_eq!(pause_file_change(&mut seen, true), Some(true), "`mapper-cli pause`");
+        assert_eq!(pause_file_change(&mut seen, true), None, "no repeat while the file stays");
+        assert_eq!(pause_file_change(&mut seen, false), Some(false), "`mapper-cli resume`");
+        assert_eq!(pause_file_change(&mut seen, false), None);
+    }
+
+    #[test]
     fn toggle_state_maps_to_engine_flags() {
         let flag = AtomicBool::new(false);
         let mut s = TrayState::new();
@@ -133,7 +154,7 @@ mod mac {
     use mapper_cli::activity::ActivityLog;
     use mapper_cli::app::AppCore;
     use mapper_cli::setup::setup_needed;
-    use mapper_cli::{config_dir, load_all};
+    use mapper_cli::{config_dir, load_all, pause_file};
     use mapper_macos::hook::MacHook;
     use mapper_macos::layout::SharedLayout;
     use mapper_macos::permissions::check_permissions;
@@ -159,6 +180,8 @@ mod mac {
         Eval(String),
         /// The engine said something the tester should know (shown in the menu bar for a while).
         Notice(String),
+        /// The pause file appeared (true) or went away (false).
+        PauseFile(bool),
         /// Start the engine if the map exists and the permissions are granted (it may have just become true).
         MaybeStartEngine,
         OpenEditor,
@@ -406,6 +429,20 @@ mod mac {
             }
         }
 
+        {
+            // `mapper-cli pause` and `resume` work through a file; look at it four times a second.
+            let proxy = proxy.clone();
+            std::thread::spawn(move || {
+                let mut seen = false;
+                loop {
+                    if let Some(on) = super::pause_file_change(&mut seen, pause_file().exists()) {
+                        let _ = proxy.send_event(UserEvent::PauseFile(on));
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(250));
+                }
+            });
+        }
+
         event_loop.run(move |event, target, control_flow| {
             *control_flow = ControlFlow::Wait;
             match event {
@@ -431,6 +468,12 @@ mod mac {
                 Event::UserEvent(UserEvent::Notice(msg)) => {
                     activity.push(&msg);
                     last_notice = Some((Instant::now(), msg));
+                }
+                Event::UserEvent(UserEvent::PauseFile(on)) => {
+                    paused_item.set_checked(on);
+                    state.paused = on;
+                    state.apply(&paused);
+                    activity.push(if on { "Paused by `mapper-cli pause`." } else { "Resumed by `mapper-cli resume`." });
                 }
                 Event::UserEvent(UserEvent::OpenEditor) => open_window(&mut ui, target, &core, &layout, &proxy),
                 Event::UserEvent(UserEvent::MaybeStartEngine) => {
