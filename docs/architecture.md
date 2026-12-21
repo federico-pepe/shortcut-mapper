@@ -39,6 +39,7 @@ Most of the code is plain Rust that knows nothing about the operating system. It
    | `RunFallback` | Hide your key and click a menu item. |
 
 7. The tap carries out the result. The key-up event is matched to the key-down, so a sent key is always released with the same key.
+8. If the tap stops, or macOS turns it off, key-ups can be lost. In that case the Engine sends a key-up for every key it still holds down (`Engine::release_held`). It does the same when the handler panics and when you quit the app. No sent key stays stuck.
 
 If the front DAW's shortcut is the same as the key you pressed, the key passes straight through.
 
@@ -75,12 +76,17 @@ The menu bar app (`mapper-tray`) shows a window with a web view (`wry`). The pag
 - `webkey.rs`: a browser key event becomes a chord.
 - `setup.rs`: the setup steps, the first user map, the text of the diagnostics.
 - `activity.rs`: the recent notices, also written to a log file.
+- `presets.rs`: your saved presets, one file each in the `keymaps` folder.
+- `launch.rs`: the "Launch at login" file for macOS (a LaunchAgent).
+- `update.rs`: the check for a newer release on GitHub. It is the only network use of the app.
+
+`AppCore` saves a change in this order: it builds the profiles first, then saves the file, then sends the profiles. If a step fails, the file and the engine keep what they had.
 
 An edit sends new profiles to the engine over a channel. The engine swaps them in before its next event, so there is no lock on the key path and a key that is held down still gets its release.
 
 An action that Reaper has a command for but no default key (the metronome, for example) is filled from the tester's own `reaper-kb.ini`: `mapper-core::reaper_keymap` decodes the file (the inverse of the exporter's encoder) and `build_profiles` lays the keys over the *target* preset only, never the user's own keys, so they cannot cause a conflict. `AppCore` checks the file every few seconds and reloads when it changes.
 
-The editor's **Load Preset** drop-down is `Edit::LoadPreset`: it sets `base` and clears the overrides, after copying the old map to `usermap.backup.json`. "Hide actions this DAW doesn't have" is a filter in the `catalogue` command, and the Activity log stamps each line with local time and can be cleared.
+The editor's **Load Preset** drop-down has two kinds of entries. A DAW's own keys use `Edit::LoadPreset`: it sets `base` and clears the overrides, after it copies unsaved changes to `usermap.backup.json`. A saved preset is a named copy of the user map in `keymaps/<name>.json`. `usermap.json` stays the active map, and the setting `active_preset` in `settings.json` says which saved preset it belongs to. While one is active, every change is also written to its file. The tray menu has a **Preset** item that lists the same presets. "Hide actions this DAW doesn't have" is a filter in the `catalogue` command, and the Activity log stamps each line with local time and can be cleared.
 
 The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (universal, ad-hoc signed) and released by the GitHub Actions workflow `release.yml` (a manual run builds and signs without publishing) when a tag such as `v0.1.0-beta` is pushed.
 
@@ -88,7 +94,7 @@ The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (unive
 
 | File | Job |
 | --- | --- |
-| `hook.rs` | The event tap. Turns it back on after a time-out. Stops with a clear error if the permission is lost. |
+| `hook.rs` | The event tap. Turns it back on after a time-out and tells the Engine to release held keys. Stops with a clear error if the permission is lost. Gives each key event its own autorelease pool. |
 | `emitter.rs` | Builds and posts key events, tagged with our marker. |
 | `layout.rs`, `layout_provider.rs` | The layout table and the live snapshot (`UCKeyTranslate`). |
 | `keymap.rs` | Key codes for the 31 physical keys, and modifier conversion. |
