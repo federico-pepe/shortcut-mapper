@@ -33,7 +33,6 @@ Stability. These are the known gaps (`CLAUDE.md`, "Known gaps") and the deferred
 - A key we sent down can stay stuck. Done in code (`docs/superpowers/specs/2026-12-21-release-held-keys-design.md`): the engine releases held keys when the tap is disabled, the listener stops, the handler panics, or the tray quits. Still to do: check it on a real Mac (hold a mapped key, then quit the tray), and release keys on Ctrl-C in `mapper-cli run`.
 - Key repeats can leak when the environment changes mid-hold (a repeat with no recorded decision).
 - No autorelease pool in the event callback.
-- The tray ignores the pause file (`mapper-cli pause`).
 - After a failed reload, the editor and the engine can disagree. Reading `reaper-kb.ini` has a size check and a read that are separate steps.
 
 Wider testing, so the next phases rest on facts:
