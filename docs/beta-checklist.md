@@ -36,6 +36,17 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] Pressing Cmd+W, Cmd+Q or Cmd+C while recording a key: write down what happened (the window may not receive these).
 - [ ] Pasting with Cmd+V in the search box: write down whether it works.
 
+## Saved presets
+
+- [ ] Change a key. In **Load Preset** choose "Save current keys as…", type a name and save. The list shows the name under "My presets" and the menu bar item **Preset** shows it with a check mark.
+- [ ] Change another key. Choose **Load Preset** > Reaper, then choose your preset again. Both changes are back.
+- [ ] With a saved preset active, **Rename** changes its name in the list and in the menu. **Delete** removes it, and your keys stay as they are.
+- [ ] In the **Preset** menu, choose another preset. The keys change at once in the DAW, and an open editor window shows them.
+- [ ] Make a change with no preset active, then pick a saved preset: the editor asks first, and `usermap.backup.json` holds your old keys.
+- [ ] Copy a preset file from `keymaps` to another Mac (or another name). On that Mac, put it in `keymaps`. Within a few seconds it shows in the list, and choosing it works.
+- [ ] Put a file with a conflict in `keymaps` (two actions with the same key). It cannot be used: the editor says which two actions, and your keys do not change.
+- [ ] Put a file that is not JSON in `keymaps`. The list shows it with a problem and the other presets still work.
+
 ## Menu and notices
 
 - [ ] Press a key whose action the DAW in front does not have: the key does nothing and a short note appears next to the menu bar icon for about ten seconds. The same note is in the editor under **Activity**, with the date and time. **Clear all** empties the list and the log file.

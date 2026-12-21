@@ -157,7 +157,7 @@ The menu bar app has a window, **Edit shortcuts…**, that writes this file for 
 
 What the buttons write: **Change** adds an entry to `overrides`; **Reset** deletes the entry; **Remove** writes `null`. The first setup writes `base` (your DAW, another DAW, or `none`). The editor never changes the built-in presets.
 
-The **Load Preset** drop-down at the top picks whose keys you press: Ableton Live, Reaper, Logic Pro or Empty. It writes `base` and removes every override. Once you change a key, the drop-down reads "My preset (based on …)"; picking a DAW again brings back its original keys. Because that discards your overrides, the editor asks first and copies your old file to `usermap.backup.json` in the config folder (one backup, overwritten each time). To get your keys back, copy it over `usermap.json` while the app is closed. Your `on_unavailable`, `pass_keys` and `swallow_keys` settings are kept.
+The **Load Preset** drop-down at the top picks whose keys you press. It lists your saved presets first (see "Saved presets and sharing" below), then the DAW keys: Ableton Live, Reaper, Logic Pro or Empty. It writes `base` and removes every override. Once you change a key, the drop-down reads "My preset (based on …)"; picking a DAW again brings back its original keys. Because that discards your overrides, the editor asks first and copies your old file to `usermap.backup.json` in the config folder (one backup, overwritten each time). To get your keys back, copy it over `usermap.json` while the app is closed. Your `on_unavailable`, `pass_keys` and `swallow_keys` settings are kept.
 
 **Settings > Advanced mode** shows the technical action ids (such as `transport.play_stop`) under each action; they are hidden by default. The choice is saved in `settings.json`.
 
@@ -192,3 +192,15 @@ Three optional settings in your user map change this:
 - `swallow_keys`: keys that are always swallowed with the notice when the DAW in front lacks the action, even plain navigation keys.
 
 The order is: `swallow_keys`, then `pass_keys`, then `on_unavailable`, then the navigation rule. A key in both lists is an error. These settings never change a key whose action the DAW does have.
+
+## Saved presets and sharing
+
+Your changes can be kept under a name, so you can try a different set of keys and go back. In **Edit shortcuts…**, open **Load Preset** and choose "Save current keys as…". Type a name (letters, digits, spaces, `-` and `_`, up to 60 characters) and save. The preset now shows in the list, and in the **Preset** item of the menu bar menu, where you can switch with one click.
+
+While a saved preset is active, every change you make is also written to its file, so the preset always holds your latest keys. **Rename** and **Delete** appear next to the drop-down while one is active. Deleting a preset does not change your keys. Loading a DAW's own keys, or finishing the setup again, leaves no preset active, so it never changes a saved one.
+
+A saved preset is one file in the `keymaps` folder of the config folder: `~/Library/Application Support/shortcut-mapper/keymaps/<name>.json`. The format is the same as `usermap.json`, and the file names its base DAW, so it works for a colleague with any starting DAW.
+
+To share a preset, send the file. To use a file you got, put it in the `keymaps` folder (**Open config folder** in the menu). It appears in the list within a few seconds, or when you open the editor again. If a file cannot be used, the list shows it with the reason, and the app keeps your current keys. A common reason is that two actions in the file share one key.
+
+If you switch to a preset while you have changes that no preset holds, the editor asks first and copies your keys to `usermap.backup.json`.
