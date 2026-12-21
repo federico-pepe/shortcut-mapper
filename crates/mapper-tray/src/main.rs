@@ -202,6 +202,8 @@ mod mac {
         PauseFile(bool),
         /// Something may have changed the saved presets: look, and rebuild the Preset submenu if so.
         PresetsCheck,
+        /// GitHub has a newer release than this app (the tag, for the menu).
+        UpdateFound(String),
         /// Start the engine if the map exists and the permissions are granted (it may have just become true).
         MaybeStartEngine,
         OpenEditor,
@@ -415,9 +417,12 @@ mod mac {
         let edit_item = MenuItem::new("Edit shortcuts…", true, None);
         let preset_menu = Submenu::new("Preset", true);
         let open_item = MenuItem::new("Open config folder", true, None);
+        let login_on = mapper_cli::launch::default_agents_dir().is_some_and(|d| mapper_cli::launch::is_enabled(&d));
+        let login_item = CheckMenuItem::new("Launch at login", true, login_on, None);
         let copy_item = MenuItem::new("Copy diagnostic info", true, None);
         let feedback_item = MenuItem::new("Send feedback", true, None);
         let update_item = MenuItem::new("Check for updates", true, None);
+        let check_updates_item = CheckMenuItem::new("Look for updates at launch", true, core.lock().expect("app core lock").check_updates(), None);
         let quit_item = MenuItem::new("Quit", true, None);
         let menu = Menu::new();
         menu.append_items(&[
@@ -427,10 +432,12 @@ mod mac {
             &edit_item,
             &preset_menu,
             &open_item,
+            &login_item,
             &PredefinedMenuItem::separator(),
             &copy_item,
             &feedback_item,
             &update_item,
+            &check_updates_item,
             &version_item,
             &PredefinedMenuItem::separator(),
             &quit_item,
@@ -443,7 +450,39 @@ mod mac {
             .build()
             .expect("tray icon builds (must run on the main thread)");
 
+        // The menu bar while the editor window is in front. Without an Edit menu, Cmd+V, Cmd+C and Cmd+A
+        // do nothing in the search box and the name fields. (The tray menu above is separate.)
+        {
+            let app_menu = Menu::new();
+            let app_sub = Submenu::new("DAW Shortcuts Mapper", true);
+            let edit_sub = Submenu::new("Edit", true);
+            let _ = app_sub.append(&PredefinedMenuItem::close_window(None));
+            let _ = edit_sub.append_items(&[
+                &PredefinedMenuItem::undo(None),
+                &PredefinedMenuItem::redo(None),
+                &PredefinedMenuItem::separator(),
+                &PredefinedMenuItem::cut(None),
+                &PredefinedMenuItem::copy(None),
+                &PredefinedMenuItem::paste(None),
+                &PredefinedMenuItem::select_all(None),
+            ]);
+            let _ = app_menu.append_items(&[&app_sub, &edit_sub]);
+            app_menu.init_for_nsapp();
+            std::mem::forget(app_menu); // it lives as long as the app
+        }
+
         let mut state = TrayState::new();
+        if core.lock().expect("app core lock").check_updates() {
+            // One request to GitHub a few seconds after launch, off the main thread. Silent when it fails.
+            let proxy = proxy.clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_secs(5));
+                let found = mapper_cli::update::newer_release(env!("CARGO_PKG_VERSION"), mapper_cli::update::fetch_latest());
+                if let Some(release) = found {
+                    let _ = proxy.send_event(UserEvent::UpdateFound(release.tag));
+                }
+            });
+        }
         // The Preset submenu: one check item per saved preset, rebuilt when the list or the active one changes.
         let mut preset_items: Vec<(CheckMenuItem, String)> = Vec::new();
         let mut last_presets: (Vec<String>, Option<String>) = core.lock().expect("app core lock").preset_names();
@@ -516,6 +555,11 @@ mod mac {
                     state.paused = on;
                     state.apply(&paused);
                     activity.push(if on { "Paused by `mapper-cli pause`." } else { "Resumed by `mapper-cli resume`." });
+                }
+                Event::UserEvent(UserEvent::UpdateFound(tag)) => {
+                    update_item.set_text(format!("Update available: {tag}"));
+                    activity.push(&format!("A newer release is available: {tag}. Choose \"Update available\" in the menu to open the download page."));
+                    last_notice = Some((Instant::now(), format!("Update available: {tag}")));
                 }
                 Event::UserEvent(UserEvent::PresetsCheck) => {
                     let now = core.lock().expect("app core lock").preset_names();
@@ -626,6 +670,26 @@ mod mac {
                         // The check marks follow the real state, and an open window shows the new keys.
                         let _ = proxy.send_event(UserEvent::PresetsCheck);
                         let _ = proxy.send_event(UserEvent::Eval("window.__refresh && window.__refresh()".to_string()));
+                    } else if e.id == check_updates_item.id() {
+                        let request = serde_json::json!({"cmd": "set_setting", "key": "check_updates", "value": check_updates_item.is_checked()});
+                        core.lock().expect("app core lock").handle(&request.to_string());
+                    } else if e.id == login_item.id() {
+                        let want = login_item.is_checked();
+                        let done = match mapper_cli::launch::default_agents_dir() {
+                            Some(dir) if want => std::env::current_exe()
+                                .map_err(|e| e.to_string())
+                                .and_then(|exe| mapper_cli::launch::enable(&dir, &exe)),
+                            Some(dir) => mapper_cli::launch::disable(&dir),
+                            None => Err("the home folder is not known".to_string()),
+                        };
+                        match done {
+                            Ok(()) => activity.push(if want { "The app will start at login." } else { "The app will not start at login." }),
+                            Err(e) => {
+                                login_item.set_checked(!want);
+                                activity.push(&format!("Could not change Launch at login: {e}."));
+                                last_notice = Some((Instant::now(), "Could not change Launch at login: see Activity".to_string()));
+                            }
+                        }
                     } else if e.id == open_item.id() {
                         let _ = std::process::Command::new("open").arg(config_dir()).spawn();
                     } else if e.id == copy_item.id() {
