@@ -81,42 +81,46 @@ impl InputHook for MacHook {
         let port: Cell<Option<CFMachPortRef>> = Cell::new(None);
         let failure: RefCell<Option<String>> = RefCell::new(None);
 
+        // Each event gets its own autorelease pool: the run loop's pool is only emptied when the loop returns,
+        // so Objective-C objects made while handling events (focus and layout calls) would pile up all day.
         let callback = |_proxy, etype: CGEventType, event: &core_graphics::event::CGEvent| {
-            match etype {
-                CGEventType::TapDisabledByTimeout | CGEventType::TapDisabledByUserInput => {
-                    // macOS disables a tap that is too slow or interrupted; turn it back on.
-                    eprintln!("event tap was disabled by the system ({etype:?}); re-enabling");
-                    // Key events were lost while the tap was off: tell the engine to release held keys.
-                    (handler.borrow_mut())(HookEvent::Reset);
-                    if let Some(p) = port.get() {
-                        unsafe { CGEventTapEnable(p, true) };
-                        // Re-enabling can't help if permission was revoked: stop instead of
-                        // silently leaving the user without remapping.
-                        let enabled = unsafe { CGEventTapIsEnabled(p) };
-                        if let Some(msg) = tap_failure(check_permissions(), enabled) {
-                            *failure.borrow_mut() = Some(msg);
-                            CFRunLoop::get_current().stop();
+            objc2::rc::autoreleasepool(|_pool| {
+                match etype {
+                    CGEventType::TapDisabledByTimeout | CGEventType::TapDisabledByUserInput => {
+                        // macOS disables a tap that is too slow or interrupted; turn it back on.
+                        eprintln!("event tap was disabled by the system ({etype:?}); re-enabling");
+                        // Key events were lost while the tap was off: tell the engine to release held keys.
+                        (handler.borrow_mut())(HookEvent::Reset);
+                        if let Some(p) = port.get() {
+                            unsafe { CGEventTapEnable(p, true) };
+                            // Re-enabling can't help if permission was revoked: stop instead of
+                            // silently leaving the user without remapping.
+                            let enabled = unsafe { CGEventTapIsEnabled(p) };
+                            if let Some(msg) = tap_failure(check_permissions(), enabled) {
+                                *failure.borrow_mut() = Some(msg);
+                                CFRunLoop::get_current().stop();
+                            }
                         }
+                        return CallbackResult::Keep;
                     }
-                    return CallbackResult::Keep;
+                    CGEventType::KeyDown | CGEventType::KeyUp => {}
+                    _ => return CallbackResult::Keep,
                 }
-                CGEventType::KeyDown | CGEventType::KeyUp => {}
-                _ => return CallbackResult::Keep,
-            }
-            let code = event.get_integer_value_field(EventField::KEYBOARD_EVENT_KEYCODE) as u16;
-            let Some(key) = self.layout.snapshot().key_for_keycode(code) else {
-                return CallbackResult::Keep;
-            };
-            let input = KeyInput {
-                chord: Some(Chord { key, mods: mods_from_flags(event.get_flags().bits()) }),
-                is_down: matches!(etype, CGEventType::KeyDown),
-                is_repeat: event.get_integer_value_field(EventField::KEYBOARD_EVENT_AUTOREPEAT) != 0,
-                synthetic: event.get_integer_value_field(EventField::EVENT_SOURCE_USER_DATA) == EVENT_TAG,
-            };
-            match (handler.borrow_mut())(HookEvent::Key(input)) {
-                HookDecision::Pass => CallbackResult::Keep,
-                HookDecision::Suppress => CallbackResult::Drop,
-            }
+                let code = event.get_integer_value_field(EventField::KEYBOARD_EVENT_KEYCODE) as u16;
+                let Some(key) = self.layout.snapshot().key_for_keycode(code) else {
+                    return CallbackResult::Keep;
+                };
+                let input = KeyInput {
+                    chord: Some(Chord { key, mods: mods_from_flags(event.get_flags().bits()) }),
+                    is_down: matches!(etype, CGEventType::KeyDown),
+                    is_repeat: event.get_integer_value_field(EventField::KEYBOARD_EVENT_AUTOREPEAT) != 0,
+                    synthetic: event.get_integer_value_field(EventField::EVENT_SOURCE_USER_DATA) == EVENT_TAG,
+                };
+                match (handler.borrow_mut())(HookEvent::Key(input)) {
+                    HookDecision::Pass => CallbackResult::Keep,
+                    HookDecision::Suppress => CallbackResult::Drop,
+                }
+            })
         };
 
         // SAFETY: the tap is dropped before this function returns, so the callback

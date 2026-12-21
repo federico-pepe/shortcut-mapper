@@ -16,6 +16,7 @@ cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
 tools/app/bundle.sh <folder>    # build the .app (universal, ad-hoc signed) and a zip
+tools/app/smoke.sh <binary>     # start the app with an empty config and check it stays up (CI and release run it)
 ```
 
 The one ignored test (`menu::tests::finder_menu_path_is_found_without_pressing`) needs Accessibility permission. Run it with `-- --ignored finder`.
@@ -100,7 +101,6 @@ The plan for what comes next, including the beta app and Reason, is in `docs/roa
 
 - Repeats can leak if the environment changes while a key is held.
 - The app is not signed or notarized (no Apple Developer account). an ad-hoc build makes testers grant the two permissions again after every update (confirmed); builds signed with the self-signed certificate keep them (`docs/signing.md`, `tools/app/bundle.sh`); never commit the certificate or its `.p12`; see `docs/beta-spike.md`.
-- No autorelease pool in the event callback.
 - Held keys are released when the tap is disabled, the listener stops, a panic happens in the handler, or the tray quits (`Engine::release_held`, tested with the fake platform only, not yet on a real Mac). `mapper-cli run` stopped with Ctrl-C does not release them, and a hard kill (SIGKILL, power loss) cannot.
 - Only keys you bound in Reaper to functions with no default key are read from `reaper-kb.ini` (`docs/customizing.md`); keys you moved over a default are not.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open.
