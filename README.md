@@ -6,7 +6,7 @@ Every DAW has its own shortcuts. If you know Ableton Live well, switching to Log
 
 Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
 
-> **Status: beta (0.1.0-beta).** It works on macOS with Ableton Live, Logic Pro and Reaper. Windows and Linux are planned but not built yet.
+> **Status: beta (0.1.1-beta).** It works on macOS with Ableton Live, Logic Pro and Reaper. Windows and Linux are planned but not built yet.
 
 ## For testers: the app
 
