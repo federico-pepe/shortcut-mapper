@@ -10,7 +10,7 @@ The first beta (`v0.1.0-beta`) is out. This is the order of work after it, and w
 | --- | --- | --- |
 | 0 | Beta feedback and fixes (runs all the time) | Real use shows what matters. Everything below can move when testers tell us something new. |
 | 1 | Stability, and wider testing | The app sees every key press. A stuck key or a crash costs more trust than a missing feature. |
-| 2 | Share and import keymaps; a better way to get updates | Makes the beta easier to run with colleagues. Both are small. |
+| 2 | Share keymaps (saved presets, done in code); a better way to get updates | Makes the beta easier to run with colleagues. Both are small. |
 | 3 | More DAW presets on macOS, starting with Reason | Best value for the effort: each DAW makes every user's keys work in one more place, and the method is proven. |
 | 4 | Experiment: view-aware keys | Could switch on about 290 keys that do nothing today. Uncertain, so it is a time-boxed experiment. |
 | 5 | Windows: a spike first, then the port | The largest decision. It comes after more DAWs, so we know the presets before we multiply them by two platforms. |
@@ -43,7 +43,7 @@ Code and CI items are done (stuck keys, pause file, reload order, autorelease po
 
 ### Phase 2: share and import keymaps; updates
 
-Share and import. A tester exports their keymap to a file and a colleague imports it. Design questions: the file format (reuse `usermap.json`), validation (`Profile::build` must accept it; the edit path in `mapper_cli::edit` stays the only writer), what to do when the colleague's base DAW differs, and what an import does to their current keys (back up first, like loading a preset).
+Share and import: done as saved presets (`docs/superpowers/specs/2026-12-21-saved-presets-design.md`). A tester saves keys under a name, switches from **Load Preset** or the **Preset** menu, and shares a preset by copying its file into the other Mac's `keymaps` folder. Still to check with testers: whether copying files is easy enough, or whether an export or import button is wanted.
 
 Updates. Today **Check for updates** opens the Releases page. Options for the design: (a) keep it manual; (b) the app asks GitHub for the latest version, only if the tester agrees (this would be the first network use, so the README privacy section changes); (c) an update framework such as Sparkle (needs our own signing keys and a hosted feed, not an Apple account). Since builds signed with our certificate keep their permissions, an update does not cost a re-grant. Also decide: launch at login, and an Edit menu so Cmd+V works in the search box.
 

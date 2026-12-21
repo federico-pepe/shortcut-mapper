@@ -35,6 +35,15 @@ pub fn pause_file_change(last_seen: &mut bool, exists_now: bool) -> Option<bool>
     Some(exists_now)
 }
 
+/// `Some(now)` when a polled value differs from the last one seen (and remembers it), else none.
+pub fn changed_value<T: PartialEq + Clone>(last: &mut T, now: T) -> Option<T> {
+    if *last == now {
+        return None;
+    }
+    *last = now.clone();
+    Some(now)
+}
+
 /// How long the menu bar item shows the last notice.
 /// The menu bar icon: a 44x44 (22 points at 2x) black-on-transparent PNG, which macOS tints as a template.
 const MENUBAR_PNG: &[u8] = include_bytes!("../../../assets/icons/menu-bar-template.png");
@@ -117,6 +126,15 @@ mod tests {
     }
 
     #[test]
+    fn changed_value_reports_only_changes() {
+        let mut last = (vec!["A".to_string()], None::<String>);
+        assert_eq!(changed_value(&mut last, (vec!["A".to_string()], None)), None);
+        let now = (vec!["A".to_string(), "B".to_string()], Some("B".to_string()));
+        assert_eq!(changed_value(&mut last, now.clone()), Some(now.clone()));
+        assert_eq!(changed_value(&mut last, now), None, "the new value is remembered");
+    }
+
+    #[test]
     fn pause_file_change_reports_only_edges() {
         let mut seen = false;
         assert_eq!(pause_file_change(&mut seen, false), None);
@@ -170,7 +188,7 @@ mod mac {
     use tao::event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy};
     use tao::window::{Window, WindowBuilder};
     use wry::{WebView, WebViewBuilder};
-    use tray_icon::menu::{CheckMenuItem, Menu, MenuEvent, MenuItem, PredefinedMenuItem};
+    use tray_icon::menu::{CheckMenuItem, Menu, MenuEvent, MenuItem, PredefinedMenuItem, Submenu};
     use tray_icon::{Icon, TrayIconBuilder};
 
     enum UserEvent {
@@ -182,6 +200,8 @@ mod mac {
         Notice(String),
         /// The pause file appeared (true) or went away (false).
         PauseFile(bool),
+        /// Something may have changed the saved presets: look, and rebuild the Preset submenu if so.
+        PresetsCheck,
         /// Start the engine if the map exists and the permissions are granted (it may have just become true).
         MaybeStartEngine,
         OpenEditor,
@@ -262,6 +282,7 @@ mod mac {
                 let id = serde_json::from_str::<serde_json::Value>(body).ok().and_then(|v| v["id"].as_u64()).unwrap_or(0);
                 let reply = tray_command(&core, &layout, &proxy, body);
                 let _ = proxy.send_event(UserEvent::Eval(format!("window.__reply({id}, {reply})")));
+                let _ = proxy.send_event(UserEvent::PresetsCheck);
             })
             .build(&window)
             .expect("web view builds");
@@ -372,12 +393,15 @@ mod mac {
         }
         {
             // Notice a changed Reaper keymap within a few seconds (one `stat` when nothing changed).
+            // The same beat asks the main thread to look at the saved presets (a file may have been copied in).
             let core = core.clone();
+            let proxy = proxy.clone();
             std::thread::spawn(move || loop {
                 std::thread::sleep(std::time::Duration::from_secs(5));
                 if let Ok(mut c) = core.lock() {
                     c.refresh_local_keys();
                 }
+                let _ = proxy.send_event(UserEvent::PresetsCheck);
             });
         }
         let mut ui: Option<Ui> = None;
@@ -389,6 +413,7 @@ mod mac {
         let enabled_item = CheckMenuItem::new("Enabled", true, true, None);
         let paused_item = CheckMenuItem::new("Paused", true, false, None);
         let edit_item = MenuItem::new("Edit shortcuts…", true, None);
+        let preset_menu = Submenu::new("Preset", true);
         let open_item = MenuItem::new("Open config folder", true, None);
         let copy_item = MenuItem::new("Copy diagnostic info", true, None);
         let feedback_item = MenuItem::new("Send feedback", true, None);
@@ -400,6 +425,7 @@ mod mac {
             &paused_item,
             &PredefinedMenuItem::separator(),
             &edit_item,
+            &preset_menu,
             &open_item,
             &PredefinedMenuItem::separator(),
             &copy_item,
@@ -418,6 +444,22 @@ mod mac {
             .expect("tray icon builds (must run on the main thread)");
 
         let mut state = TrayState::new();
+        // The Preset submenu: one check item per saved preset, rebuilt when the list or the active one changes.
+        let mut preset_items: Vec<(CheckMenuItem, String)> = Vec::new();
+        let mut last_presets: (Vec<String>, Option<String>) = core.lock().expect("app core lock").preset_names();
+        let rebuild_presets = |menu: &Submenu, items: &mut Vec<(CheckMenuItem, String)>, now: &(Vec<String>, Option<String>)| {
+            while menu.remove_at(0).is_some() {}
+            items.clear();
+            if now.0.is_empty() {
+                let _ = menu.append(&MenuItem::new("No saved presets", false, None));
+            }
+            for name in &now.0 {
+                let item = CheckMenuItem::new(name, true, now.1.as_deref() == Some(name.as_str()), None);
+                let _ = menu.append(&item);
+                items.push((item, name.clone()));
+            }
+        };
+        rebuild_presets(&preset_menu, &mut preset_items, &last_presets);
         let mut last_notice: Option<(Instant, String)> = None;
         let mut shown_title: Option<String> = None;
         // At launch: start the engine if everything is in place, and open the setup page if not.
@@ -474,6 +516,12 @@ mod mac {
                     state.paused = on;
                     state.apply(&paused);
                     activity.push(if on { "Paused by `mapper-cli pause`." } else { "Resumed by `mapper-cli resume`." });
+                }
+                Event::UserEvent(UserEvent::PresetsCheck) => {
+                    let now = core.lock().expect("app core lock").preset_names();
+                    if let Some(now) = super::changed_value(&mut last_presets, now) {
+                        rebuild_presets(&preset_menu, &mut preset_items, &now);
+                    }
                 }
                 Event::UserEvent(UserEvent::OpenEditor) => open_window(&mut ui, target, &core, &layout, &proxy),
                 Event::UserEvent(UserEvent::MaybeStartEngine) => {
@@ -560,6 +608,24 @@ mod mac {
                             }
                         }
                         *control_flow = ControlFlow::Exit;
+                    } else if let Some((_, name)) = preset_items.iter().find(|(item, _)| e.id == *item.id()) {
+                        let request = serde_json::json!({"cmd": "switch_preset", "name": name}).to_string();
+                        let reply: serde_json::Value =
+                            serde_json::from_str(&core.lock().expect("app core lock").handle(&request)).unwrap_or_default();
+                        if reply["ok"] != true {
+                            let why = if reply["needs_discard"] == true {
+                                "your current keys are not saved as a preset: open the editor and save them first".to_string()
+                            } else {
+                                reply["error"].as_str().unwrap_or("unknown error").to_string()
+                            };
+                            activity.push(&format!("Could not switch to the preset \"{name}\": {why}."));
+                            last_notice = Some((Instant::now(), "Could not switch preset: see Activity".to_string()));
+                        } else {
+                            activity.push(&format!("Switched to the preset \"{name}\"."));
+                        }
+                        // The check marks follow the real state, and an open window shows the new keys.
+                        let _ = proxy.send_event(UserEvent::PresetsCheck);
+                        let _ = proxy.send_event(UserEvent::Eval("window.__refresh && window.__refresh()".to_string()));
                     } else if e.id == open_item.id() {
                         let _ = std::process::Command::new("open").arg(config_dir()).spawn();
                     } else if e.id == copy_item.id() {
