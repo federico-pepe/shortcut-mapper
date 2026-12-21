@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 246 passed, 1 ignored
+cargo test --workspace          # all tests; expect 252 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -102,7 +102,7 @@ The plan for what comes next, including the beta app and Reason, is in `docs/roa
 - The tray ignores the pause file (`mapper-cli pause`); use the menu's Paused item.
 - The app is not signed or notarized (no Apple Developer account). an ad-hoc build makes testers grant the two permissions again after every update (confirmed); builds signed with the self-signed certificate keep them (`docs/signing.md`, `tools/app/bundle.sh`); never commit the certificate or its `.p12`; see `docs/beta-spike.md`.
 - No autorelease pool in the event callback.
-- A crash in the callback, or quitting the tray at the wrong time, can leave a sent key stuck down.
+- Held keys are released when the tap is disabled, the listener stops, a panic happens in the handler, or the tray quits (`Engine::release_held`, tested with the fake platform only, not yet on a real Mac). `mapper-cli run` stopped with Ctrl-C does not release them, and a hard kill (SIGKILL, power loss) cannot.
 - Only keys you bound in Reaper to functions with no default key are read from `reaper-kb.ini` (`docs/customizing.md`); keys you moved over a default are not.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.

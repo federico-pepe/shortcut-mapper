@@ -140,7 +140,7 @@ mod mac {
     use mapper_macos::platform::MacPlatform;
     use super::{menu_title, NOTICE_SECONDS};
     use mapper_platform::engine::Engine;
-    use mapper_platform::traits::InputHook;
+    use mapper_platform::traits::{HookDecision, InputHook};
     use std::sync::atomic::AtomicBool;
     use std::sync::{Arc, Mutex};
     use std::time::Instant;
@@ -359,6 +359,8 @@ mod mac {
         }
         let mut ui: Option<Ui> = None;
         let mut engine_running = false;
+        // To stop the key listener and wait for it to release held keys before the app quits.
+        let mut engine_thread: Option<(mapper_macos::hook::StopHandle, std::thread::JoinHandle<()>)> = None;
 
         let version_item = MenuItem::new(format!("Version {}", env!("CARGO_PKG_VERSION")), false, None);
         let enabled_item = CheckMenuItem::new("Enabled", true, true, None);
@@ -410,6 +412,7 @@ mod mac {
                 Event::UserEvent(UserEvent::Fatal(msg)) => {
                     // The event tap stopped (usually a missing permission). Keep the app alive and say so.
                     engine_running = false;
+                    engine_thread = None;
                     activity.push(&format!("The key listener stopped: {msg}"));
                     last_notice = Some((Instant::now(), "Key listener stopped: see Activity".to_string()));
                     // The old engine took its channel with it: make a new one so a later start works,
@@ -441,7 +444,9 @@ mod mac {
                                     core.lock().expect("app core lock").set_engine_error(None);
                                     let (layout, paused, proxy2) = (layout.clone(), paused.clone(), proxy.clone());
                                     let (notice_proxy, core2) = (proxy.clone(), core.clone());
-                                    std::thread::spawn(move || {
+                                    let hook = MacHook::new(layout.clone());
+                                    let stop = hook.stop_handle();
+                                    let handle = std::thread::spawn(move || {
                                         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                                             let mut engine =
                                                 Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
@@ -451,7 +456,20 @@ mod mac {
                                             engine.set_notice_handler(Box::new(move |m| {
                                                 let _ = notice_proxy.send_event(UserEvent::Notice(m.to_string()));
                                             }));
-                                            MacHook::new(layout).run(&mut |input| engine.handle(input))
+                                            let mut hook = hook;
+                                            let result = hook.run(&mut |event| {
+                                                // A panic must not unwind into the system callback (that aborts the
+                                                // app with a key held down). Release the keys, let the key through.
+                                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.handle_event(event)))
+                                                    .unwrap_or_else(|_| {
+                                                        eprintln!("the key handler panicked; releasing held keys");
+                                                        let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.release_held()));
+                                                        HookDecision::Pass
+                                                    })
+                                            });
+                                            // The hook stopped for any reason: no key-up can reach us now.
+                                            engine.release_held();
+                                            result
                                         }));
                                         let reason = match result {
                                             Ok(Ok(())) => "the key listener ended unexpectedly".to_string(),
@@ -460,6 +478,7 @@ mod mac {
                                         };
                                         let _ = proxy2.send_event(UserEvent::Fatal(reason));
                                     });
+                                    engine_thread = Some((stop, handle));
                                 }
                             }
                             Err(e) => {
@@ -489,6 +508,14 @@ mod mac {
                     if e.id == edit_item.id() {
                         open_window(&mut ui, target, &core, &layout, &proxy);
                     } else if e.id == quit_item.id() {
+                        // Let the listener release any key it holds down before the process ends.
+                        if let Some((stop, handle)) = engine_thread.take() {
+                            stop.stop();
+                            let deadline = Instant::now() + std::time::Duration::from_secs(2);
+                            while !handle.is_finished() && Instant::now() < deadline {
+                                std::thread::sleep(std::time::Duration::from_millis(10));
+                            }
+                        }
                         *control_flow = ControlFlow::Exit;
                     } else if e.id == open_item.id() {
                         let _ = std::process::Command::new("open").arg(config_dir()).spawn();

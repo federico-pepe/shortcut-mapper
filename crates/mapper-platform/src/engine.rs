@@ -1,6 +1,6 @@
 //! Glue between a platform and the pure resolver.
 
-use crate::traits::{ActiveApp, EmitError, Emitter, Focus, HookDecision, MenuInvoker};
+use crate::traits::{ActiveApp, EmitError, Emitter, Focus, HookDecision, HookEvent, MenuInvoker};
 use mapper_core::preset::{Fallback, Preset};
 use mapper_core::resolver::{Env, KeyInput, Outcome, Resolver};
 use mapper_core::usermap::Profile;
@@ -79,6 +79,28 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
 
     pub fn platform(&self) -> &P {
         &self.platform
+    }
+
+    /// What the hook reports: a key, or a reset after it lost events.
+    pub fn handle_event(&mut self, event: HookEvent) -> HookDecision {
+        match event {
+            HookEvent::Key(input) => self.handle(input),
+            HookEvent::Reset => {
+                self.release_held();
+                HookDecision::Pass
+            }
+        }
+    }
+
+    /// Send a key-up for every native key we sent down and never released, and forget them.
+    /// Call it when the hook stops, loses events, or the engine panics: the real key-ups will
+    /// not reach us, so the DAW would see the key held down. Returns how many keys it released.
+    pub fn release_held(&mut self) -> usize {
+        let held = self.resolver.take_held();
+        for chord in &held {
+            let _ = self.platform.emit(*chord, false, false);
+        }
+        held.len()
     }
 
     pub fn handle(&mut self, input: KeyInput) -> HookDecision {
@@ -331,6 +353,40 @@ mod tests {
         let got = notices.lock().unwrap().clone();
         assert_eq!(got.len(), 1, "{got:?}");
         assert!(got[0].contains('s') && got[0].contains("keyboard layout"), "{got:?}");
+    }
+
+    #[test]
+    fn release_held_sends_a_key_up_for_a_key_still_down() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        e.handle(key("cmd+e", true));
+        assert_eq!(e.release_held(), 1);
+        assert_eq!(e.platform().emitted(), vec![(chord("s"), true), (chord("s"), false)]);
+        assert_eq!(e.release_held(), 0, "released once");
+        assert_eq!(e.platform().emitted().len(), 2);
+    }
+
+    #[test]
+    fn release_held_does_nothing_after_a_normal_key_up() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        e.handle(key("cmd+e", true));
+        e.handle(key("cmd+e", false));
+        assert_eq!(e.release_held(), 0);
+        assert_eq!(e.platform().emitted().len(), 2);
+    }
+
+    #[test]
+    fn a_hook_reset_releases_held_keys() {
+        // macOS turned the tap off while the key was down: its key-up will never come.
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        e.handle_event(HookEvent::Key(key("cmd+e", true)));
+        assert_eq!(e.handle_event(HookEvent::Reset), HookDecision::Pass);
+        assert_eq!(e.platform().emitted().last(), Some(&(chord("s"), false)));
+    }
+
+    #[test]
+    fn a_key_event_through_handle_event_behaves_like_handle() {
+        let (mut e, _) = engine("com.cockos.reaper", LIVE, REAPER);
+        assert_eq!(e.handle_event(HookEvent::Key(key("cmd+e", true))), HookDecision::Suppress);
     }
 
     #[test]
