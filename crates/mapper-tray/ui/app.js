@@ -55,7 +55,8 @@ let message = null;       // a short status line
 let conflict = null;      // { action, chord, other, label }
 let setupError = null;    // shown on the last setup page
 let hideUnavailable = false; // hide actions the shown DAW does not have
-let askLoad = null;       // a DAW id the tester picked while having changes: waiting for a yes
+let askLoad = null;       // { type: "daw" | "preset", id } the tester picked while having changes: waiting for a yes
+let presetPanel = null;   // "save" | "rename" | "delete": the small form for the saved-preset actions
 let askReplace = false;   // the 'Replace your saved shortcuts?' question on the last setup page
 
 async function refresh() {
@@ -159,7 +160,10 @@ async function renderEditor() {
     const hide = el("label", { class: "check" },
       el("input", { type: "checkbox", checked: hideUnavailable, onchange: (e) => { hideUnavailable = e.target.checked; renderList(); } }),
       " Hide actions this DAW doesn't have");
-    bar.append(search, el("span", { class: "muted" }, "Load Preset:"), keysSel, sel, hide);
+    const presetButtons = state.active_preset ? [
+      el("button", { onclick: () => { presetPanel = "rename"; renderEditor(); } }, "Rename"),
+      el("button", { onclick: () => { presetPanel = "delete"; renderEditor(); } }, "Delete")] : [];
+    bar.append(search, el("span", { class: "muted" }, "Load Preset:"), keysSel, ...presetButtons, sel, hide);
   }
   const body = el("div", { id: "body" });
   show(bar, body);
@@ -210,12 +214,32 @@ function renderNotice() {
   }
   if (message) parts.push(el("p", { class: "panel bad" }, message));
   if (askLoad) {
-    const name = askLoad === "none" ? "an empty set" : `${dawName(askLoad)}'s own keys`;
+    const what = askLoad.type === "preset" ? `your preset "${askLoad.id}"`
+      : askLoad.id === "none" ? "an empty set" : `${dawName(askLoad.id)}'s own keys`;
+    const go = () => (askLoad.type === "preset" ? switchPreset(askLoad.id, true) : loadPreset(askLoad.id));
     parts.push(el("div", { class: "dialog panel" },
-      el("div", {}, `Replace your changes with ${name}? Your current shortcuts are saved to usermap.backup.json in the config folder.`),
+      el("div", {}, `Replace your changes with ${what}? Your current shortcuts are saved to usermap.backup.json in the config folder.`),
       el("div", { class: "btns", style: "margin-top:8px" },
-        el("button", { class: "primary", onclick: () => loadPreset(askLoad) }, "Replace my changes"),
+        el("button", { class: "primary", onclick: go }, "Replace my changes"),
         el("button", { onclick: () => { askLoad = null; renderEditor(); } }, "Cancel"))));
+  }
+  if (presetPanel === "save" || presetPanel === "rename") {
+    const input = el("input", { type: "text", maxlength: "60", value: presetPanel === "rename" ? state.active_preset : "", placeholder: "Preset name", id: "preset-name" });
+    const go = () => (presetPanel === "save" ? savePreset(input.value) : renamePreset(input.value));
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    parts.push(el("div", { class: "dialog panel" },
+      el("div", {}, presetPanel === "save" ? "Save your current keys as a preset. Name:" : `Rename "${state.active_preset}" to:`),
+      el("div", { class: "btns", style: "margin-top:8px" }, input,
+        el("button", { class: "primary", onclick: go }, presetPanel === "save" ? "Save" : "Rename"),
+        el("button", { onclick: () => { presetPanel = null; renderEditor(); } }, "Cancel"))));
+    setTimeout(() => input.focus(), 0);
+  }
+  if (presetPanel === "delete") {
+    parts.push(el("div", { class: "dialog panel" },
+      el("div", {}, `Delete the preset "${state.active_preset}"? Your keys stay as they are now, but they are no longer saved under this name.`),
+      el("div", { class: "btns", style: "margin-top:8px" },
+        el("button", { class: "primary", onclick: deletePreset }, "Delete"),
+        el("button", { onclick: () => { presetPanel = null; renderEditor(); } }, "Cancel"))));
   }
   if (conflict) {
     parts.push(el("div", { class: "dialog panel" },
@@ -227,12 +251,21 @@ function renderNotice() {
   n.replaceChildren(...parts);
 }
 
-// The "Keys" picker: a DAW, "Empty", or "My preset (based on …)" once the tester changed something.
+// The "Load Preset" picker: your saved presets, then the DAW keys and "Empty", then "Save current keys as…".
+// "My preset (based on …)" shows while there are changes that no saved preset holds.
+const PRESET = "preset:";
 function fillKeys(sel) {
+  const active = state.active_preset;
+  const based = `My preset (based on ${state.base === "none" ? "an empty set" : dawName(state.base)})`;
+  const saved = state.presets.map((p) => el("option", { value: PRESET + p.name, selected: p.name === active, disabled: !!p.problem },
+    p.problem ? `${p.name} (problem: ${p.problem})` : p.name));
   sel.replaceChildren(
-    state.customized ? el("option", { value: "", selected: true, disabled: true }, `My preset (based on ${state.base === "none" ? "an empty set" : dawName(state.base)})`) : "",
-    ...state.daws.map((d) => el("option", { value: d, selected: !state.customized && d === state.base }, dawName(d))),
-    el("option", { value: "none", selected: !state.customized && state.base === "none" }, "Empty"));
+    state.customized ? el("option", { value: "", selected: true, disabled: true }, based) : "",
+    saved.length ? el("optgroup", { label: "My presets" }, ...saved) : "",
+    el("optgroup", { label: "DAW keys" },
+      ...state.daws.map((d) => el("option", { value: d, selected: !active && !state.customized && d === state.base }, dawName(d))),
+      el("option", { value: "none", selected: !active && !state.customized && state.base === "none" }, "Empty")),
+    el("option", { value: "__save__" }, "Save current keys as…"));
 }
 async function refreshKeys() {
   state = await call({ cmd: "state" });
@@ -240,13 +273,39 @@ async function refreshKeys() {
   if (sel) fillKeys(sel);
 }
 
-function chooseKeys(base) {
+function chooseKeys(value) {
   conflict = null; message = null; recording = null;
-  if (state.customized) { askLoad = base; return renderEditor(); }   // asks first: the changes would be replaced
-  loadPreset(base);
+  if (value === "__save__") { presetPanel = "save"; return renderEditor(); }
+  if (value.startsWith(PRESET)) return switchPreset(value.slice(PRESET.length), false);
+  if (state.customized) { askLoad = { type: "daw", id: value }; return renderEditor(); }   // asks first: the changes would be replaced
+  loadPreset(value);
+}
+// The core decides whether unsaved changes would be lost: it answers `needs_discard` and the page asks.
+async function switchPreset(name, discard) {
+  askLoad = null; presetPanel = null; message = null;
+  const r = await call({ cmd: "switch_preset", name, discard });
+  if (!r.ok && r.needs_discard) askLoad = { type: "preset", id: name };
+  else if (!r.ok) message = r.error;
+  await refresh();
+}
+async function savePreset(name) {
+  const r = await call({ cmd: "save_preset", name });
+  if (r.ok) presetPanel = null; else message = r.error;
+  await refresh();
+}
+async function renamePreset(to) {
+  const r = await call({ cmd: "rename_preset", name: state.active_preset, to });
+  if (r.ok) presetPanel = null; else message = r.error;
+  await refresh();
+}
+async function deletePreset() {
+  const r = await call({ cmd: "delete_preset", name: state.active_preset });
+  presetPanel = null;
+  if (!r.ok) message = r.error;
+  await refresh();
 }
 async function loadPreset(base) {
-  askLoad = null; message = null;
+  askLoad = null; presetPanel = null; message = null;
   const r = await call({ cmd: "load_preset", base });
   if (!r.ok) message = r.error;
   await refresh();
