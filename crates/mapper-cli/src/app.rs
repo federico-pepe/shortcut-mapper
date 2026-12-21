@@ -2,7 +2,7 @@
 
 use crate::activity::ActivityLog;
 use crate::catalogue;
-use crate::edit::{apply_edit, edit_file, save_atomic, Edit, EditError};
+use crate::edit::{apply_edit, save_atomic, Edit, EditError};
 use crate::setup::{diagnostics, initial_usermap, setup_needed, DiagInfo, KeyStart};
 use crate::webkey::{chord_from_web, WebKey};
 use crate::{build_profiles, load_presets, read_local_keys, LocalKeys};
@@ -165,6 +165,17 @@ impl AppCore {
         Ok(())
     }
 
+    /// Save a new user map and hand its profiles to the engine, in an order that cannot leave the two
+    /// disagreeing: build the profiles first (a failure changes nothing), then save, then send.
+    fn commit_usermap(&self, json: &str) -> Result<(), String> {
+        let (_, profiles) = build_profiles(json, &self.presets, &self.vocab, &self.local).map_err(|e| format!("{e:#}"))?;
+        std::fs::create_dir_all(&self.config_dir).map_err(|e| format!("cannot create the config folder: {e}"))?;
+        save_atomic(&self.usermap_path(), json).map_err(|e| format!("cannot save: {e}"))?;
+        // The engine may not be running yet (first setup); that is fine.
+        let _ = self.reload.send(profiles);
+        Ok(())
+    }
+
     fn daw_ids(&self) -> Vec<String> {
         let mut ids: Vec<String> = self.presets.iter().map(|p| p.daw.clone()).collect();
         ids.sort();
@@ -239,10 +250,10 @@ impl AppCore {
             }
             "edit" => {
                 let edit: Edit = serde_json::from_value(req["edit"].clone()).map_err(|e| fail(format!("bad edit: {e}")))?;
-                match edit_file(&self.usermap_path(), &edit, &self.presets, &self.vocab) {
-                    Ok(()) => {
-                        let json = self.read_usermap().map_err(fail)?;
-                        self.reload_engine(&json).map_err(fail)?;
+                let old = self.read_usermap().map_err(fail)?;
+                match apply_edit(&old, &edit, &self.presets, &self.vocab) {
+                    Ok(new) => {
+                        self.commit_usermap(&new).map_err(fail)?;
                         Ok(json!({}))
                     }
                     Err(EditError::Conflict { chord, other }) => {
@@ -284,11 +295,9 @@ impl AppCore {
                     return Err(fail("a user map already exists; it was not replaced".into()));
                 }
                 let json = initial_usermap(main_daw, &start);
-                // Save first: the engine must never run a map that is not on disk.
-                std::fs::create_dir_all(&self.config_dir).map_err(|e| fail(format!("cannot create the config folder: {e}")))?;
-                save_atomic(&self.usermap_path(), &json).map_err(|e| fail(format!("cannot save: {e}")))?;
+                // The engine must never run a map that is not on disk, and the file must never hold a map the engine cannot build.
+                self.commit_usermap(&json).map_err(fail)?;
                 self.write_setting("main_daw", json!(main_daw)).map_err(fail)?;
-                self.reload_engine(&json).map_err(fail)?;
                 Ok(json!({}))
             }
             "diagnostics" => {
@@ -321,8 +330,7 @@ impl AppCore {
                     save_atomic(&self.config_dir.join("usermap.backup.json"), &old)
                         .map_err(|e| fail(format!("cannot save the backup: {e}")))?;
                 }
-                save_atomic(&self.usermap_path(), &new).map_err(|e| fail(format!("cannot save: {e}")))?;
-                self.reload_engine(&new).map_err(fail)?;
+                self.commit_usermap(&new).map_err(fail)?;
                 Ok(json!({}))
             }
             "set_setting" => match (req["key"].as_str(), req["value"].as_bool()) {
@@ -705,6 +713,25 @@ mod tests {
         assert_eq!(reply["ok"], false);
         assert!(rx.try_recv().is_err(), "the engine must not run a map that is not on disk");
         std::fs::remove_file(&blocker).ok();
+    }
+
+    #[test]
+    fn a_failed_save_leaves_the_file_and_the_engine_as_they_were() {
+        use std::os::unix::fs::PermissionsExt;
+        let mut f = fixture("save-fails", (true, true));
+        setup(&mut f);
+        f.rx.try_recv().unwrap();
+        let before = std::fs::read_to_string(f.dir.join("usermap.json")).unwrap();
+        // A folder nobody can write to: the temp file for the atomic save cannot be created.
+        std::fs::set_permissions(&f.dir, std::fs::Permissions::from_mode(0o555)).unwrap();
+        let r = call(&mut f, json!({"cmd":"edit","edit":{"type":"set_key","action":"clip.split","chord":"ctrl+alt+shift+k"}}));
+        std::fs::set_permissions(&f.dir, std::fs::Permissions::from_mode(0o755)).unwrap();
+        if std::fs::write(f.dir.join("probe"), "x").is_ok() && r["ok"] == true {
+            return; // running as a user that ignores folder permissions (root): nothing to check
+        }
+        assert_eq!(r["ok"], false);
+        assert_eq!(std::fs::read_to_string(f.dir.join("usermap.json")).unwrap(), before);
+        assert!(f.rx.try_recv().is_err(), "the engine keeps the map it has");
     }
 
     #[test]

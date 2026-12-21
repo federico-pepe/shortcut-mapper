@@ -119,10 +119,14 @@ pub fn read_local_keys(reaper_kb: Option<&Path>) -> LocalKeys {
     const MAX_BYTES: u64 = 4_000_000;
     let mut out = LocalKeys::new();
     let Some(path) = reaper_kb else { return out };
-    if std::fs::metadata(path).map(|m| m.len() > MAX_BYTES).unwrap_or(true) {
+    // One read, capped: a size check followed by a separate read could be fooled by a file that grows in between.
+    let Ok(file) = std::fs::File::open(path) else { return out };
+    let mut bytes = Vec::new();
+    if std::io::Read::read_to_end(&mut std::io::Read::take(file, MAX_BYTES + 1), &mut bytes).is_err()
+        || bytes.len() as u64 > MAX_BYTES
+    {
         return out;
     }
-    let Ok(bytes) = std::fs::read(path) else { return out };
     let keys = local_keys(&ReaperCommands::bundled(), &parse_keymap(&String::from_utf8_lossy(&bytes)));
     if !keys.is_empty() {
         out.insert("reaper".to_string(), keys);
@@ -197,6 +201,20 @@ mod tests {
     use super::*;
     use mapper_core::chord::Chord;
     use mapper_core::resolver::{Env, KeyInput, Outcome};
+
+    #[test]
+    fn an_oversized_keymap_gives_no_keys_and_a_normal_one_does() {
+        let dir = std::env::temp_dir().join(format!("dsm-kb-size-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let line = "KEY 0 79 40364 0\n";
+        let small = dir.join("small.ini");
+        std::fs::write(&small, line).unwrap();
+        let big = dir.join("big.ini");
+        std::fs::write(&big, format!("{line}{}", "#".repeat(4_000_001))).unwrap();
+        assert!(!read_local_keys(Some(&small)).is_empty(), "a normal file is read");
+        assert!(read_local_keys(Some(&big)).is_empty(), "a file over the cap is ignored");
+        std::fs::remove_dir_all(&dir).ok();
+    }
 
     fn local(pairs: &[(&str, &str)]) -> LocalKeys {
         let mut m = std::collections::BTreeMap::new();
