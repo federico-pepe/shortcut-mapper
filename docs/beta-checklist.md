@@ -7,7 +7,6 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 ## Install
 
 - [ ] Download the `.zip`, open it, move **DAW Shortcuts Mapper** to Applications.
-- [ ] If an older copy named "DAW Shortcut Mapper" (no s) is installed, delete it first and remove its Accessibility and Input Monitoring entries.
 - [ ] Right-click the app and choose **Open**, then **Open** again. (macOS warns because the app is not signed by Apple. If there is no Open button, run `xattr -dr com.apple.quarantine "/Applications/DAW Shortcuts Mapper.app"` in Terminal.)
 - [ ] A small icon appears in the menu bar and the setup window opens.
 

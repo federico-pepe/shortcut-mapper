@@ -13,7 +13,7 @@ Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into
 **DAW Shortcuts Mapper** is a menu bar app. You do not need Rust or a terminal.
 
 1. Download the latest `.zip` from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases), open it and move the app to Applications.
-2. If you have an older copy called "DAW Shortcut Mapper" (without the s), delete it first and remove its entries in System Settings > Privacy & Security > Accessibility and Input Monitoring: both copies share one identity and would each listen to your keys. Then right-click the new app and choose **Open**. (It is not signed by Apple, so macOS asks once. If there is no Open button, run `xattr -dr com.apple.quarantine "/Applications/DAW Shortcuts Mapper.app"` in Terminal.)
+2. Right-click the app and choose **Open**. (It is not signed by Apple, so macOS asks once. If there is no Open button, run `xattr -dr com.apple.quarantine "/Applications/DAW Shortcuts Mapper.app"` in Terminal.)
 3. Follow the setup: allow **Accessibility** and **Input Monitoring**, pick your main DAW, pick the keys you want.
 4. Use **Edit shortcuts…** in the menu bar to change any key. It lists every action, with the common ones first, and there is a search box. The **Load Preset** drop-down starts again from another DAW's keys (Reaper's, for example), and "Hide actions this DAW doesn't have" tidies the list. If you bound your own key in Reaper to a function that has no default key, the app uses it.
 5. Something wrong? Use **Send feedback** in the menu and paste what **Copy diagnostic info** gives you.
