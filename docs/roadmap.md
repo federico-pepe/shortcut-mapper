@@ -10,7 +10,7 @@ The first beta (`v0.1.0-beta`) is out. This is the order of work after it, and w
 | --- | --- | --- |
 | 0 | Beta feedback and fixes (runs all the time) | Real use shows what matters. Everything below can move when testers tell us something new. |
 | 1 | Stability, and wider testing | The app sees every key press. A stuck key or a crash costs more trust than a missing feature. |
-| 2 | Share keymaps (saved presets, done in code); a better way to get updates | Makes the beta easier to run with colleagues. Both are small. |
+| 2 | Share keymaps (saved presets); launch at login; Edit menu; update check at launch | Makes the beta easier to run with colleagues. Both are small. |
 | 3 | More DAW presets on macOS, starting with Reason | Best value for the effort: each DAW makes every user's keys work in one more place, and the method is proven. |
 | 4 | Experiment: view-aware keys | Could switch on about 290 keys that do nothing today. Uncertain, so it is a time-boxed experiment. |
 | 5 | Windows: a spike first, then the port | The largest decision. It comes after more DAWs, so we know the presets before we multiply them by two platforms. |
@@ -45,7 +45,9 @@ Code and CI items are done (stuck keys, pause file, reload order, autorelease po
 
 Share and import: done as saved presets (`docs/superpowers/specs/2026-12-21-saved-presets-design.md`). A tester saves keys under a name, switches from **Load Preset** or the **Preset** menu, and shares a preset by copying its file into the other Mac's `keymaps` folder. Still to check with testers: whether copying files is easy enough, or whether an export or import button is wanted.
 
-Updates. Today **Check for updates** opens the Releases page. Options for the design: (a) keep it manual; (b) the app asks GitHub for the latest version, only if the tester agrees (this would be the first network use, so the README privacy section changes); (c) an update framework such as Sparkle (needs our own signing keys and a hosted feed, not an Apple account). Since builds signed with our certificate keep their permissions, an update does not cost a re-grant. Also decide: launch at login, and an Edit menu so Cmd+V works in the search box.
+Updates (decided 2026-12-21, by the owner): at launch the app asks GitHub's releases list for the newest version, five seconds after start, with `curl`; if a newer release exists, the menu item reads "Update available: <tag>" and opens the Releases page. It does not download or install anything. It is on by default and has a menu switch (**Look for updates at launch**). This is the app's only network use; the README privacy section says so. An update framework (Sparkle) stays out: it needs our own signing keys and a hosted feed. Since builds signed with our certificate keep their permissions, an update does not cost a re-grant.
+
+Launch at login and the Edit menu (Cmd+V in the search box) are done: a `Launch at login` item in the tray menu (a LaunchAgent file, `mapper-cli/src/launch.rs`) and a standard Edit menu while the window is in front.
 
 ### Phase 3: more DAW presets (macOS)
 

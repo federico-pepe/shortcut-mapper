@@ -150,6 +150,11 @@ impl AppCore {
     }
 
     /// Show technical details (action ids) in the editor.
+    /// Whether the app may ask GitHub for the newest release at launch (on until the tester turns it off).
+    pub fn check_updates(&self) -> bool {
+        self.read_settings().get("check_updates").and_then(Value::as_bool).unwrap_or(true)
+    }
+
     fn advanced(&self) -> bool {
         self.read_settings().get("advanced").and_then(Value::as_bool).unwrap_or(false)
     }
@@ -273,6 +278,7 @@ impl AppCore {
                     "on_unavailable": on_unavailable,
                     "main_daw": self.main_daw(),
                     "advanced": self.advanced(),
+                    "check_updates": self.check_updates(),
                     "daws": self.daw_ids(),
                     "engine_error": self.engine_error,
                     "version": self.version,
@@ -424,8 +430,8 @@ impl AppCore {
                 Ok(json!({}))
             }
             "set_setting" => match (req["key"].as_str(), req["value"].as_bool()) {
-                (Some("advanced"), Some(on)) => {
-                    self.write_setting("advanced", json!(on)).map_err(fail)?;
+                (Some(key @ ("advanced" | "check_updates")), Some(on)) => {
+                    self.write_setting(key, json!(on)).map_err(fail)?;
                     Ok(json!({}))
                 }
                 _ => Err(fail("unknown setting or wrong value".into())),
@@ -613,6 +619,17 @@ mod tests {
         let off = call(&mut f, json!({"cmd":"set_setting","key":"advanced","value":false}));
         assert_eq!(off["ok"], true);
         assert_eq!(call(&mut f, json!({"cmd":"state"}))["advanced"], false);
+    }
+
+    #[test]
+    fn the_update_check_is_on_until_the_tester_turns_it_off() {
+        let mut f = fixture("check-updates", (true, true));
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["check_updates"], true);
+        assert!(f.core.check_updates());
+        assert_eq!(call(&mut f, json!({"cmd":"set_setting","key":"check_updates","value":false}))["ok"], true);
+        assert!(!f.core.check_updates());
+        assert_eq!(call(&mut f, json!({"cmd":"state"}))["check_updates"], false);
+        assert_eq!(call(&mut f, json!({"cmd":"set_setting","key":"check_updates","value":"no"}))["ok"], false);
     }
 
     #[test]

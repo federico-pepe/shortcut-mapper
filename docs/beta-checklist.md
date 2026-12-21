@@ -34,7 +34,7 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] "Hide actions this DAW doesn't have" removes the rows that say "not available" (also when searching).
 - [ ] The drop-down "Show Reaper / Live / Logic Pro" changes the text under each action (the key that DAW receives, or "not available").
 - [ ] Pressing Cmd+W, Cmd+Q or Cmd+C while recording a key: write down what happened (the window may not receive these).
-- [ ] Pasting with Cmd+V in the search box: write down whether it works.
+- [ ] Copy text, then paste it with Cmd+V in the search box. Cmd+A, Cmd+C and Cmd+X work there too. The menu bar shows an **Edit** menu while the window is in front.
 
 ## Saved presets
 
@@ -54,6 +54,8 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] **Settings** > "Let the DAW in front handle the key" makes those keys reach the DAW.
 - [ ] **Copy diagnostic info** puts text on the clipboard. It has the version, macOS version and permissions, and no list of your keys.
 - [ ] **Send feedback** and **Check for updates** open the right GitHub pages.
+- [ ] About five seconds after launch the app looks for a newer release. With the newest version installed, nothing changes in the menu. (To see the message, install an older build: the menu item then reads "Update available: v…" and opens the Releases page.) Turn off **Look for updates at launch**, restart: no check is made.
+- [ ] Choose **Launch at login**: it gets a check mark. Log out and in: the app starts by itself. Choose it again: the check mark goes, and the app does not start at the next login. (The app writes `~/Library/LaunchAgents/io.github.federico-pepe.daw-shortcut-mapper.plist`.)
 - [ ] **Paused** stops the remapping, and **Enabled** turns it back on.
 - [ ] In Terminal, run `mapper-cli pause`. Within a second the **Paused** item gets a check mark and the remapping stops. `mapper-cli resume` undoes it. Both lines appear under **Activity**. (You need the command line tool: `cargo run -p mapper-cli -- pause` works from a checkout.)
 

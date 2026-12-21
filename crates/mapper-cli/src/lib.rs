@@ -4,8 +4,10 @@ pub mod activity;
 pub mod app;
 pub mod catalogue;
 pub mod edit;
+pub mod launch;
 pub mod presets;
 pub mod setup;
+pub mod update;
 pub mod webkey;
 
 use anyhow::{anyhow, bail, Context, Result};
