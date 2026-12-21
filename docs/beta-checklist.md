@@ -45,6 +45,17 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] **Copy diagnostic info** puts text on the clipboard. It has the version, macOS version and permissions, and no list of your keys.
 - [ ] **Send feedback** and **Check for updates** open the right GitHub pages.
 - [ ] **Paused** stops the remapping, and **Enabled** turns it back on.
+- [ ] In Terminal, run `mapper-cli pause`. Within a second the **Paused** item gets a check mark and the remapping stops. `mapper-cli resume` undoes it. Both lines appear under **Activity**. (You need the command line tool: `cargo run -p mapper-cli -- pause` works from a checkout.)
+
+## Stuck keys
+
+The app sends keys to your DAW. If a key stays down, the DAW acts as if you hold it. Try each case and write down what you saw. For each one, the pass is that nothing keeps repeating or stays held after the step.
+
+- [ ] Hold a remapped key that the DAW repeats (for example a nudge or a zoom key). While you hold it, quit the app from the menu bar. Release the key. The DAW stops at once.
+- [ ] Hold a remapped key. While you hold it, press Cmd+Tab to another app. Release the key. Nothing keeps going in either app.
+- [ ] Hold a remapped key. While you hold it, choose **Paused** in the menu. Release the key. Nothing keeps going.
+- [ ] Use the app for a long time without a pause (a full session). Write down if keys become slow, if the app uses more and more memory (Activity Monitor), or if the app turns itself off. If the tool says the key listener stopped, copy the line from **Activity**.
+- [ ] Put the Mac to sleep with the app running, then wake it. Keys still work, and no key is stuck.
 
 ## Your own Reaper keys
 
@@ -66,6 +77,24 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 
 - [ ] Change one key. It follows you from one DAW to the other.
 - [ ] A key that only one DAW has is ignored in the other, with a note.
+
+## Wider testing (Phase 1 of the roadmap)
+
+The roadmap asks for facts from more setups before the next phases. Each tester fills one row of this table in the issue (or in a message to the owner) after using the app for a week. A phase 1 pass means two or more testers on each of the main layouts used it for a week without a key problem.
+
+| Question | Write down |
+| --- | --- |
+| Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". |
+| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version). |
+| Mac | Apple Silicon or Intel, and the macOS version. |
+| Your main DAW and your start | Which DAW has your keys, and which DAW you work in most. |
+| Days used | How many days, and about how many hours a day. |
+| Key problems | Any key that did the wrong thing, did nothing, or stayed down. Include the **Copy diagnostic info** text. |
+
+For Logic Pro, Logic's keys come from Apple's guide and are not checked in the real app. If you have Logic, also do these lines:
+
+- [ ] Open Logic and press a few of your remapped keys. They do what the label says.
+- [ ] Run **Copy diagnostic info** while Logic is in front. It must show the front DAW as `logic-pro`. If it does not, the bundle id `com.apple.logic10` is wrong: write down the id you see (`osascript -e 'id of app "Logic Pro"'` in Terminal).
 
 ## What to put in an issue
 

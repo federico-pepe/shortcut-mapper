@@ -39,7 +39,7 @@ Wider testing, so the next phases rest on facts:
 - Apple Silicon and Intel, and the macOS versions testers run.
 - Check Logic in the real app when someone with Logic joins the beta (no install here). Keys come from Apple's guide. Also check the bundle id `com.apple.logic10`.
 
-Code and CI items are done (stuck keys, pause file, reload order, autorelease pool, start check: `tools/app/smoke.sh`). What is left is testing with people. Done when: no known way leaves a key stuck (still to check on a real Mac, and Ctrl-C in `mapper-cli run`), and two or more testers on each of the main layouts have used the app for a week without a key problem.
+Code and CI items are done (stuck keys, pause file, reload order, autorelease pool, start check: `tools/app/smoke.sh`). What is left is testing with people: the lines are in `docs/beta-checklist.md` ("Stuck keys" and "Wider testing"). Done when: no known way leaves a key stuck (still to check on a real Mac, and Ctrl-C in `mapper-cli run`), and two or more testers on each of the main layouts have used the app for a week without a key problem.
 
 ### Phase 2: share and import keymaps; updates
 
