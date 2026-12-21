@@ -4,6 +4,7 @@ pub mod activity;
 pub mod app;
 pub mod catalogue;
 pub mod edit;
+pub mod presets;
 pub mod setup;
 pub mod webkey;
 
