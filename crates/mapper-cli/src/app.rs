@@ -3,6 +3,7 @@
 use crate::activity::ActivityLog;
 use crate::catalogue;
 use crate::edit::{apply_edit, save_atomic, Edit, EditError};
+use crate::presets;
 use crate::setup::{diagnostics, initial_usermap, setup_needed, DiagInfo, KeyStart};
 use crate::webkey::{chord_from_web, WebKey};
 use crate::{build_profiles, load_presets, read_local_keys, LocalKeys};
@@ -168,11 +169,51 @@ impl AppCore {
     /// Save a new user map and hand its profiles to the engine, in an order that cannot leave the two
     /// disagreeing: build the profiles first (a failure changes nothing), then save, then send.
     fn commit_usermap(&self, json: &str) -> Result<(), String> {
+        self.commit_with(json, self.active_preset().as_deref())
+    }
+
+    /// The saved preset the active map belongs to, if its file is still there.
+    fn active_preset(&self) -> Option<String> {
+        let name = self.read_settings().get("active_preset")?.as_str()?.to_string();
+        presets::read(&self.config_dir, &name).ok().map(|_| name)
+    }
+
+    /// Names of the saved presets (usable or not) and the active one, for the tray's submenu.
+    pub fn preset_names(&self) -> (Vec<String>, Option<String>) {
+        let names = presets::list(&self.config_dir, &self.vocab).into_iter().filter(|p| p.problem.is_none()).map(|p| p.name).collect();
+        (names, self.active_preset())
+    }
+
+    /// `commit_usermap`, saying which saved preset (if any) the map belongs to: that preset's file gets the
+    /// same text, so a saved preset always holds its latest keys. Nothing is written if the map does not build.
+    fn commit_with(&self, json: &str, preset: Option<&str>) -> Result<(), String> {
         let (_, profiles) = build_profiles(json, &self.presets, &self.vocab, &self.local).map_err(|e| format!("{e:#}"))?;
         std::fs::create_dir_all(&self.config_dir).map_err(|e| format!("cannot create the config folder: {e}"))?;
+        let saved;
+        let json = match preset {
+            Some(name) => {
+                saved = presets::save(&self.config_dir, name, json)?;
+                saved.as_str()
+            }
+            None => json,
+        };
         save_atomic(&self.usermap_path(), json).map_err(|e| format!("cannot save: {e}"))?;
         // The engine may not be running yet (first setup); that is fine.
         let _ = self.reload.send(profiles);
+        Ok(())
+    }
+
+    /// True when the map has keys the tester changed (overrides or removed keys).
+    fn has_unsaved_changes(&self, usermap_json: &str) -> bool {
+        UserMap::load(usermap_json, &self.vocab).map(|um| !um.overrides.is_empty() || !um.unbound.is_empty()).unwrap_or(true)
+    }
+
+    /// Keep the tester's own keys recoverable by hand before they are replaced: one backup, only when the
+    /// keys are not already held by a saved preset.
+    fn backup_unsaved(&self, old_json: &str) -> Result<(), String> {
+        if self.active_preset().is_none() && self.has_unsaved_changes(old_json) {
+            save_atomic(&self.config_dir.join("usermap.backup.json"), old_json).map_err(|e| format!("cannot save the backup: {e}"))?;
+        }
         Ok(())
     }
 
@@ -218,7 +259,12 @@ impl AppCore {
                     ),
                     None => (None, "swallow"),
                 };
+                let active_preset = self.active_preset();
+                // A saved preset keeps every change, so nothing is "unsaved" while one is active.
+                let customized = customized && active_preset.is_none();
                 Ok(json!({
+                    "presets": presets::list(&self.config_dir, &self.vocab),
+                    "active_preset": active_preset,
                     "setup_step": setup_needed(has_usermap, acc, im),
                     "permissions": {"accessibility": acc, "input_monitoring": im},
                     "has_usermap": has_usermap,
@@ -296,7 +342,8 @@ impl AppCore {
                 }
                 let json = initial_usermap(main_daw, &start);
                 // The engine must never run a map that is not on disk, and the file must never hold a map the engine cannot build.
-                self.commit_usermap(&json).map_err(fail)?;
+                self.commit_with(&json, None).map_err(fail)?;
+                self.write_setting("active_preset", Value::Null).map_err(fail)?;
                 self.write_setting("main_daw", json!(main_daw)).map_err(fail)?;
                 Ok(json!({}))
             }
@@ -322,15 +369,58 @@ impl AppCore {
                 let old = self.read_usermap().map_err(fail)?;
                 let new = apply_edit(&old, &Edit::LoadPreset { base: base.to_string() }, &self.presets, &self.vocab)
                     .map_err(|e| fail(e.to_string()))?;
-                let customized = UserMap::load(&old, &self.vocab)
-                    .map(|um| !um.overrides.is_empty() || !um.unbound.is_empty())
-                    .unwrap_or(true);
-                if customized {
-                    // The tester's own keys stay recoverable by hand: one backup, written before the replace.
-                    save_atomic(&self.config_dir.join("usermap.backup.json"), &old)
-                        .map_err(|e| fail(format!("cannot save the backup: {e}")))?;
+                // Keys held by a saved preset are already kept; only unsaved changes need a backup.
+                self.backup_unsaved(&old).map_err(fail)?;
+                self.commit_with(&new, None).map_err(fail)?;
+                self.write_setting("active_preset", Value::Null).map_err(fail)?;
+                Ok(json!({}))
+            }
+            "save_preset" => {
+                let name = req["name"].as_str().ok_or_else(|| fail("missing `name`".into()))?;
+                let name = presets::valid_name(name).map_err(fail)?;
+                if presets::list(&self.config_dir, &self.vocab).iter().any(|p| p.name.to_lowercase() == name.to_lowercase()) {
+                    return Err(fail(format!("a preset called \"{name}\" already exists")));
                 }
-                self.commit_usermap(&new).map_err(fail)?;
+                let current = self.read_usermap().map_err(fail)?;
+                self.commit_with(&current, Some(&name)).map_err(fail)?;
+                self.write_setting("active_preset", json!(name)).map_err(fail)?;
+                Ok(json!({}))
+            }
+            "switch_preset" => {
+                let name = req["name"].as_str().ok_or_else(|| fail("missing `name`".into()))?;
+                let text = presets::read(&self.config_dir, name).map_err(fail)?;
+                let name = presets::valid_name(name).map_err(fail)?;
+                let old = self.read_usermap().map_err(fail)?;
+                if self.active_preset().is_none() && self.has_unsaved_changes(&old) && req["discard"] != Value::Bool(true) {
+                    return Err(json!({"ok": false, "needs_discard": true,
+                        "error": "your current keys are not saved as a preset; they would be replaced"}));
+                }
+                // Build first: a preset that does not build changes nothing, not even the backup.
+                build_profiles(&text, &self.presets, &self.vocab, &self.local)
+                    .map_err(|e| fail(format!("the preset \"{name}\" cannot be used: {e:#}")))?;
+                self.backup_unsaved(&old).map_err(fail)?;
+                self.commit_with(&text, Some(&name)).map_err(fail)?;
+                self.write_setting("active_preset", json!(name)).map_err(fail)?;
+                Ok(json!({}))
+            }
+            "rename_preset" => {
+                let (from, to) = (req["name"].as_str(), req["to"].as_str());
+                let (Some(from), Some(to)) = (from, to) else { return Err(fail("missing `name` or `to`".into())) };
+                let was_active = self.active_preset().as_deref() == Some(from.trim());
+                let new = presets::rename(&self.config_dir, from, to).map_err(fail)?;
+                if was_active {
+                    // The active preset's file moved: follow it.
+                    self.write_setting("active_preset", json!(new)).map_err(fail)?;
+                }
+                Ok(json!({}))
+            }
+            "delete_preset" => {
+                let name = req["name"].as_str().ok_or_else(|| fail("missing `name`".into()))?;
+                let was_active = self.active_preset().as_deref() == Some(name);
+                presets::delete(&self.config_dir, name).map_err(fail)?;
+                if was_active {
+                    self.write_setting("active_preset", Value::Null).map_err(fail)?;
+                }
                 Ok(json!({}))
             }
             "set_setting" => match (req["key"].as_str(), req["value"].as_bool()) {
@@ -732,6 +822,134 @@ mod tests {
         assert_eq!(r["ok"], false);
         assert_eq!(std::fs::read_to_string(f.dir.join("usermap.json")).unwrap(), before);
         assert!(f.rx.try_recv().is_err(), "the engine keeps the map it has");
+    }
+
+    fn conflicting_preset_file(f: &Fixture, name: &str) {
+        std::fs::create_dir_all(f.dir.join("keymaps")).unwrap();
+        // Live's cmd+z is undo: giving it to split too is a conflict.
+        std::fs::write(
+            f.dir.join("keymaps").join(format!("{name}.json")),
+            r#"{"name":"x","base":"ableton-live","overrides":{"clip.split":"cmd+z"}}"#,
+        )
+        .unwrap();
+    }
+    fn read_file(f: &Fixture, rel: &str) -> String {
+        std::fs::read_to_string(f.dir.join(rel)).unwrap()
+    }
+    fn setting(f: &mut Fixture) -> Value {
+        call(f, json!({"cmd":"state"}))["active_preset"].clone()
+    }
+
+    #[test]
+    fn saving_a_preset_lists_it_and_makes_it_active() {
+        let mut f = fixture("preset-save", (true, true));
+        setup(&mut f);
+        edit_split(&mut f);
+        assert_eq!(call(&mut f, json!({"cmd":"save_preset","name":"Mine"}))["ok"], true);
+        let s = call(&mut f, json!({"cmd":"state"}));
+        assert_eq!(s["active_preset"], "Mine");
+        assert_eq!(s["presets"][0]["name"], "Mine");
+        assert_eq!(s["customized"], false, "a saved preset keeps its changes");
+        assert_eq!(read_file(&f, "usermap.json"), read_file(&f, "keymaps/Mine.json"));
+        assert_eq!(call(&mut f, json!({"cmd":"save_preset","name":"mine"}))["ok"], false, "the name is taken");
+        assert_eq!(call(&mut f, json!({"cmd":"save_preset","name":"a/b"}))["ok"], false);
+    }
+
+    #[test]
+    fn an_edit_with_an_active_preset_updates_its_file_and_one_without_makes_no_file() {
+        let mut f = fixture("preset-edit", (true, true));
+        setup(&mut f);
+        edit_split(&mut f);
+        assert!(!f.dir.join("keymaps").exists(), "no preset, no file");
+        call(&mut f, json!({"cmd":"save_preset","name":"Mine"}));
+        for key in ["ctrl+alt+shift+j", "ctrl+alt+shift+h"] {
+            let r = call(&mut f, json!({"cmd":"edit","edit":{"type":"set_key","action":"clip.split","chord":key}}));
+            assert_eq!(r["ok"], true);
+            assert_eq!(read_file(&f, "usermap.json"), read_file(&f, "keymaps/Mine.json"));
+        }
+        assert!(read_file(&f, "keymaps/Mine.json").contains("ctrl+alt+shift+h"));
+    }
+
+    #[test]
+    fn switching_loads_the_preset_sends_profiles_and_sets_it_active() {
+        let mut f = fixture("preset-switch", (true, true));
+        setup(&mut f);
+        edit_split(&mut f);
+        call(&mut f, json!({"cmd":"save_preset","name":"A"}));
+        call(&mut f, json!({"cmd":"load_preset","base":"reaper"}));
+        assert_eq!(setting(&mut f), Value::Null, "DAW keys leave no preset active");
+        while f.rx.try_recv().is_ok() {}
+        let r = call(&mut f, json!({"cmd":"switch_preset","name":"A"}));
+        assert_eq!(r["ok"], true, "{r}");
+        assert!(f.rx.try_recv().is_ok(), "the engine hears about it");
+        assert_eq!(setting(&mut f), "A");
+        assert!(read_file(&f, "usermap.json").contains("ctrl+alt+shift+k"));
+        assert!(!f.dir.join("usermap.backup.json").exists(), "nothing unsaved was lost");
+    }
+
+    #[test]
+    fn a_preset_that_does_not_build_changes_nothing() {
+        let mut f = fixture("preset-conflict", (true, true));
+        setup(&mut f);
+        conflicting_preset_file(&f, "Clash");
+        while f.rx.try_recv().is_ok() {}
+        let before = read_file(&f, "usermap.json");
+        let r = call(&mut f, json!({"cmd":"switch_preset","name":"Clash"}));
+        assert_eq!(r["ok"], false);
+        let msg = r["error"].as_str().unwrap();
+        assert!(msg.contains("clip.split") && msg.contains("edit.undo"), "both actions are named: {msg}");
+        assert_eq!(read_file(&f, "usermap.json"), before);
+        assert!(f.rx.try_recv().is_err());
+        assert_eq!(setting(&mut f), Value::Null);
+        let s = call(&mut f, json!({"cmd":"state"}));
+        assert!(s["presets"][0]["problem"].is_null(), "it parses; only the build fails");
+    }
+
+    #[test]
+    fn switching_away_from_unsaved_changes_asks_then_backs_up() {
+        let mut f = fixture("preset-discard", (true, true));
+        setup(&mut f);
+        call(&mut f, json!({"cmd":"save_preset","name":"A"}));
+        call(&mut f, json!({"cmd":"load_preset","base":"reaper"}));
+        edit_split(&mut f);
+        let r = call(&mut f, json!({"cmd":"switch_preset","name":"A"}));
+        assert_eq!((r["ok"].clone(), r["needs_discard"].clone()), (json!(false), json!(true)));
+        assert!(!f.dir.join("usermap.backup.json").exists());
+        let r = call(&mut f, json!({"cmd":"switch_preset","name":"A","discard":true}));
+        assert_eq!(r["ok"], true, "{r}");
+        assert!(read_file(&f, "usermap.backup.json").contains("ctrl+alt+shift+k"));
+    }
+
+    #[test]
+    fn rename_follows_the_active_preset_and_delete_clears_it() {
+        let mut f = fixture("preset-rename", (true, true));
+        setup(&mut f);
+        edit_split(&mut f);
+        call(&mut f, json!({"cmd":"save_preset","name":"One"}));
+        let keys = read_file(&f, "usermap.json");
+        assert_eq!(call(&mut f, json!({"cmd":"rename_preset","name":"One","to":"Two"}))["ok"], true);
+        assert_eq!(setting(&mut f), "Two");
+        assert_eq!(call(&mut f, json!({"cmd":"delete_preset","name":"Two"}))["ok"], true);
+        assert_eq!(setting(&mut f), Value::Null);
+        assert_eq!(read_file(&f, "usermap.json"), keys, "the active map is untouched");
+        assert_eq!(call(&mut f, json!({"cmd":"delete_preset","name":"Two"}))["ok"], false);
+    }
+
+    #[test]
+    fn a_copied_in_file_shows_up_and_a_garbage_file_is_a_problem_not_a_crash() {
+        let mut f = fixture("preset-copied", (true, true));
+        setup(&mut f);
+        std::fs::create_dir_all(f.dir.join("keymaps")).unwrap();
+        std::fs::write(f.dir.join("keymaps/Friend.json"), r#"{"name":"f","base":"reaper"}"#).unwrap();
+        std::fs::write(f.dir.join("keymaps/Junk.json"), "not json").unwrap();
+        let s = call(&mut f, json!({"cmd":"state"}));
+        let list = s["presets"].as_array().unwrap();
+        assert_eq!(list.len(), 2);
+        assert!(list.iter().any(|p| p["name"] == "Friend" && p["problem"].is_null()));
+        assert!(list.iter().any(|p| p["name"] == "Junk" && !p["problem"].is_null()));
+        assert_eq!(call(&mut f, json!({"cmd":"switch_preset","name":"Junk"}))["ok"], false);
+        assert_eq!(call(&mut f, json!({"cmd":"switch_preset","name":"Friend","discard":true}))["ok"], true);
+        assert_eq!(f.core.preset_names(), (vec!["Friend".to_string()], Some("Friend".to_string())));
     }
 
     #[test]
