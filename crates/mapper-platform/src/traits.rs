@@ -45,6 +45,14 @@ pub enum HookDecision {
     Suppress,
 }
 
+/// What a hook tells its handler.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum HookEvent {
+    Key(KeyInput),
+    /// The hook may have missed events (macOS turned the tap off): forget what is held down.
+    Reset,
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum HookError {
     #[error("missing permission: {0}")]
@@ -55,5 +63,5 @@ pub enum HookError {
 
 pub trait InputHook {
     /// Blocks, calling `handler` for every key event until the hook stops.
-    fn run(&mut self, handler: &mut dyn FnMut(KeyInput) -> HookDecision) -> Result<(), HookError>;
+    fn run(&mut self, handler: &mut dyn FnMut(HookEvent) -> HookDecision) -> Result<(), HookError>;
 }

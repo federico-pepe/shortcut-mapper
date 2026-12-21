@@ -66,6 +66,13 @@ impl Resolver {
         self.profiles = profiles;
     }
 
+    /// Take the native chords whose key-down we sent and whose key-up has not come yet. The
+    /// caller must send their key-ups (the hook stopped, so the real key-ups will never reach us).
+    /// All decisions are forgotten, so the next press starts fresh.
+    pub fn take_held(&mut self) -> Vec<Chord> {
+        self.suppressed.drain().filter_map(|(_, native)| native).collect()
+    }
+
     pub fn new(profiles: HashMap<String, Profile>) -> Resolver {
         Resolver { profiles, suppressed: HashMap::new() }
     }
@@ -421,6 +428,24 @@ mod tests {
         assert!(r.is_mapped("reaper", &chord("cmd+d"), None));
         assert!(!r.is_mapped("reaper", &chord("cmd+shift+q"), None));
         assert!(!r.is_mapped("logic-pro", &chord("cmd+d"), None));
+    }
+
+    #[test]
+    fn take_held_returns_native_keys_still_down_and_forgets_them() {
+        let mut r = resolver();
+        assert_eq!(r.resolve(&down("cmd+d"), &env()), Outcome::Emit(chord("s")));
+        assert_eq!(r.take_held(), vec![chord("s")]);
+        assert!(r.take_held().is_empty(), "taken once");
+        assert_eq!(r.resolve(&up("cmd+d"), &env()), Outcome::PassThrough, "the old decision is gone");
+    }
+
+    #[test]
+    fn take_held_skips_keys_swallowed_without_a_native_key() {
+        let mut r = resolver();
+        // A menu fallback and an unavailable action swallow the key but hold no native key.
+        r.resolve(&down("cmd+alt+b"), &env());
+        r.resolve(&down("cmd+j"), &env());
+        assert!(r.take_held().is_empty());
     }
 
     #[test]

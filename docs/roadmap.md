@@ -30,7 +30,7 @@ Ongoing. Tag `v0.1.0-beta` is published (`docs/releases/v0.1.0-beta.md`). Invite
 ### Phase 1: stability and wider testing
 
 Stability. These are the known gaps (`CLAUDE.md`, "Known gaps") and the deferred review findings (see "Small cleanups" below):
-- A key we sent down can stay stuck if the app crashes or quits at the wrong moment. Add a safety net: release any native key we hold when the app quits, panics, or the event tap is switched off.
+- A key we sent down can stay stuck. Done in code (`docs/superpowers/specs/2026-12-21-release-held-keys-design.md`): the engine releases held keys when the tap is disabled, the listener stops, the handler panics, or the tray quits. Still to do: check it on a real Mac (hold a mapped key, then quit the tray), and release keys on Ctrl-C in `mapper-cli run`.
 - Key repeats can leak when the environment changes mid-hold (a repeat with no recorded decision).
 - No autorelease pool in the event callback.
 - The tray ignores the pause file (`mapper-cli pause`).

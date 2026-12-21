@@ -13,13 +13,36 @@ use core_graphics::event::{
 };
 use mapper_core::chord::Chord;
 use mapper_core::resolver::KeyInput;
-use mapper_platform::traits::{HookDecision, HookError, InputHook};
+use mapper_platform::traits::{HookDecision, HookError, HookEvent, InputHook};
+use std::sync::{Arc, Mutex};
 use std::cell::{Cell, RefCell};
 
 #[link(name = "CoreGraphics", kind = "framework")]
 extern "C" {
     fn CGEventTapEnable(tap: CFMachPortRef, enable: bool);
     fn CGEventTapIsEnabled(tap: CFMachPortRef) -> bool;
+}
+
+#[link(name = "CoreFoundation", kind = "framework")]
+extern "C" {
+    fn CFRunLoopStop(rl: *const std::ffi::c_void);
+}
+
+/// Stops a running hook from another thread, so the thread can release held keys before the app quits.
+#[derive(Clone, Default)]
+pub struct StopHandle {
+    /// The hook thread's run loop while `run` is going (a raw `CFRunLoopRef`), else none.
+    run_loop: Arc<Mutex<Option<usize>>>,
+}
+
+impl StopHandle {
+    /// Ask the hook to return. Does nothing if it is not running.
+    pub fn stop(&self) {
+        if let Some(rl) = *self.run_loop.lock().expect("stop handle lock") {
+            // SAFETY: `run` clears the pointer under this lock before it returns, so the run loop is alive.
+            unsafe { CFRunLoopStop(rl as *const std::ffi::c_void) };
+        }
+    }
 }
 
 /// Why the tap can no longer be trusted after macOS disabled it, if it can't.
@@ -35,16 +58,22 @@ pub fn tap_failure(perms: PermissionStatus, tap_enabled: bool) -> Option<String>
 
 pub struct MacHook {
     layout: SharedLayout,
+    stop: StopHandle,
 }
 
 impl MacHook {
     pub fn new(layout: SharedLayout) -> MacHook {
-        MacHook { layout }
+        MacHook { layout, stop: StopHandle::default() }
+    }
+
+    /// A handle that can stop `run` from another thread.
+    pub fn stop_handle(&self) -> StopHandle {
+        self.stop.clone()
     }
 }
 
 impl InputHook for MacHook {
-    fn run(&mut self, handler: &mut dyn FnMut(KeyInput) -> HookDecision) -> Result<(), HookError> {
+    fn run(&mut self, handler: &mut dyn FnMut(HookEvent) -> HookDecision) -> Result<(), HookError> {
         if let Some(msg) = missing_message(check_permissions()) {
             return Err(HookError::MissingPermission(msg));
         }
@@ -57,6 +86,8 @@ impl InputHook for MacHook {
                 CGEventType::TapDisabledByTimeout | CGEventType::TapDisabledByUserInput => {
                     // macOS disables a tap that is too slow or interrupted; turn it back on.
                     eprintln!("event tap was disabled by the system ({etype:?}); re-enabling");
+                    // Key events were lost while the tap was off: tell the engine to release held keys.
+                    (handler.borrow_mut())(HookEvent::Reset);
                     if let Some(p) = port.get() {
                         unsafe { CGEventTapEnable(p, true) };
                         // Re-enabling can't help if permission was revoked: stop instead of
@@ -82,7 +113,7 @@ impl InputHook for MacHook {
                 is_repeat: event.get_integer_value_field(EventField::KEYBOARD_EVENT_AUTOREPEAT) != 0,
                 synthetic: event.get_integer_value_field(EventField::EVENT_SOURCE_USER_DATA) == EVENT_TAG,
             };
-            match (handler.borrow_mut())(input) {
+            match (handler.borrow_mut())(HookEvent::Key(input)) {
                 HookDecision::Pass => CallbackResult::Keep,
                 HookDecision::Suppress => CallbackResult::Drop,
             }
@@ -110,7 +141,15 @@ impl InputHook for MacHook {
             .map_err(|_| HookError::Other("could not create run loop source".into()))?;
         CFRunLoop::get_current().add_source(&source, unsafe { kCFRunLoopCommonModes });
         tap.enable();
+        let current = CFRunLoop::get_current();
+        {
+            use core_foundation::base::TCFType as _;
+            *self.stop.run_loop.lock().expect("stop handle lock") = Some(current.as_concrete_TypeRef() as usize);
+        }
         CFRunLoop::run_current();
+        *self.stop.run_loop.lock().expect("stop handle lock") = None;
+        // The tap ends here, so key-ups can no longer reach the engine.
+        (handler.borrow_mut())(HookEvent::Reset);
         let outcome = failure.borrow_mut().take();
         drop(tap); // the callback borrows `failure`; end the tap before leaving scope
         match outcome {
