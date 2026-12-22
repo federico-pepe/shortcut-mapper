@@ -1,0 +1,4259 @@
+{
+  "daw": "pro-tools",
+  "version": "2025.6",
+  "platform": "macos",
+  "app_ids": [
+    "com.avid.ProToolsFirst"
+  ],
+  "note": "Source: Avid, Pro Tools Shortcuts Guide 2025.6 (resources.avid.com), Mac column. Generated from data/coverage/pro-tools.json. Keys come from the guide. app_ids lists the id of Pro Tools First, which is checked on a real install here (version 21.6.0.101). The id of the full Pro Tools is not checked.",
+  "actions": {
+    "arrangement.cut_sections": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "arrangement.set_end_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "arrangement.set_start_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audio.add_to_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audio.apply_processing_again": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audio.drum_replacement": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audio.preview": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audio.preview_processing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audio.remove_silence": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audio.toggle_engine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.change_gain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.create_backup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.create_region": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.fade_in": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.fade_out": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.fewer_transients": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.go_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.go_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.go_to_region_anchor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.go_to_region_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.go_to_region_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.invert": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.lock_position": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.more_transients": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.normalize": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.play_stop_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.play_stop_from_anchor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.play_stop_region": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.play_stop_to_anchor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.region_to_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.remove_dc_offset": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.reverse": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.revert_to_backup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.save_selection_as": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.search_peak": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.search_silence": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.select_all_following": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.select_all_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_end_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_end_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_start_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_start_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_to_next_transient_and_play": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_to_previous_transient_and_play": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.selection_to_region": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.silence": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.time_pitch_machine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.toggle_transient_editing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofile.trim": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.add_file": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.add_region": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.backup_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.copy_convert_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.create_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.delete_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.export_region_info": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.hide_all_regions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.import_region_info": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.optimize_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.rename": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.select_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.select_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.select_unused": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "audiofiles.show_all_regions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.all_latch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.all_off": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.all_read": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.all_touch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.create_one_point_at_every_border": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.create_one_point_at_region_borders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.create_two_points_at_every_border": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.create_two_points_at_region_borders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.cycle_parameters": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.delete_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.delete_envelope": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.delete_orphaned": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.delete_redundant_points": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.delete_visible": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.display_off": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.move_all_region_to_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.move_all_track_to_region": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.move_visible_region_to_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.move_visible_track_to_region": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.show_event_list": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.toggle_fade_controls": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.toggle_latch_touch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.toggle_mode": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.toggle_off_read": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.toggle_quick_access": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.toggle_show": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.close_folder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.history_back": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.history_forward": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.jump_to_results": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.load_selected_device": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.move_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.move_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.open_folder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.preview_file": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.reset_colors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.search": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "browser.show_similar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "channel.copy_setting": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "channel.next_patch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "channel.next_setting": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "channel.paste_setting": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "channel.previous_patch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "channel.previous_setting": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "channel.toggle_format": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.add_stretch_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.add_to_loop_library": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.apply_default_crossfade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.apply_last_fade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.apply_parameters_permanently": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.apply_quantization_permanently": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.bounce_in_place": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.color_by_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.consolidate": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.convert_alias": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.convert_loops_to_regions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.convert_to_midi": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.convert_to_new_audio_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.convert_to_new_regions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.convert_to_sampler_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.copy_loop_of_area": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.create_fade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.crop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.crop_to_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.crossfade_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.crossfade_options": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.cut_selected_area": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.delete_fades": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.dequantize": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.duplicate": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.duplicate_selected_area": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.dynamic_split": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.glue_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.insert_time_and_paste": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.join_per_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.lock_smpte": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.move_cursor_to_left_edge": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.move_cursor_to_right_edge": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.move_region_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.move_region_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.move_to_focused_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.move_to_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.move_to_playhead_select_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.move_to_recorded_position": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.name_by_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.normalize_each": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.normalize_gain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.normalize_gain_again": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.normalize_to_loudest": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.open_in_external_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.open_inline_editors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.pitch_down_cent": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.pitch_down_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.pitch_up_cent": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.pitch_up_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.quantize": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.quantize_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.rate_down_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.rate_down_ten_cents": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.rate_up_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.rate_up_ten_cents": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.remove_overlaps": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.rename": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.repeat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.reverse": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.rotate_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.rotate_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.select_aliases": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.select_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.set_end_to_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.set_optimal_lengths": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.set_start_to_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.show_fx_chain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.show_source_properties": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.shuffle_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.shuffle_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.slip_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.slip_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.split": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.split_at_play_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.split_at_previous_zero_crossing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.split_at_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.split_ignore_grouping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.time_stretch_to_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.time_stretch_to_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.toggle_flex": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.toggle_loop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.toggle_mute": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.toggle_nudge_dialog": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.toggle_properties": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.trim_behind": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.trim_end_to_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.trim_end_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.trim_end_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.trim_start_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.trim_start_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.trim_to_fill_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.ungroup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.unlock_smpte": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "comping.show_take_lanes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.go_to_selection_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.go_to_selection_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.move_left_grid": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.move_left_pixel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.move_right_grid": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.move_right_pixel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.move_to_next_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.move_to_next_zero_crossing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.move_to_previous_transient": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "cursor.move_to_previous_zero_crossing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "device.compare_ab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "device.group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "device.reset_parameter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "device.toggle_drum_rack_pad": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "device.toggle_hot_swap": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "device.ungroup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "docker.next_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.copy": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.copy_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.cut": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.cut_in_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.deselect_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.extend_selection_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.extend_selection_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.invert_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.next_chord": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.next_tool": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.paste": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.paste_bounced_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.paste_replace": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.plugin_redo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.plugin_undo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.previous_chord": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.previous_tool": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.redo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.rename": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.rename_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_all_following": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_equal": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_first": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_following_same_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_inside_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_last": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_muted": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_next_on_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_overlapped": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_previous_on_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_same_articulation": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_same_channels": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_same_colored": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_same_subpositions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.select_similar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.show_tool_menu": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.show_undo_history": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.spot_erase": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.toggle_draw_mode": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.transpose_chords_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.transpose_chords_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.transpose_down_octave": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.transpose_down_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.transpose_up_octave": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.transpose_up_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.undo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "editor.scroll_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "editor.scroll_down_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "editor.scroll_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "editor.scroll_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "editor.scroll_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "editor.scroll_up_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.cable_serially": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.clear_cables": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.define_bank_messages": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.delete_layer": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.height_decrease": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.height_increase": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.move_object_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.move_object_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.move_object_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.move_object_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.select_cable_destination": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.select_cable_origin": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.select_object_above": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.select_object_below": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.select_object_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.select_object_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.select_unused": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.send_fader_values": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.toggle_cables": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.toggle_protect": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.width_decrease": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "environment.width_increase": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "event.copy_value_to_following": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "event.duplicate": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "event.select_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "event.select_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "event.show_articulation": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "event.toggle_length_absolute": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "event.toggle_relative_position": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.batch_converter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.bounce_live_output": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.close_project": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.close_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.export_all_tracks_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.export_midi": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.export_track_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.import_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.insert_media": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.new": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.new_empty": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.new_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.open": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.print": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.project_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.quit_app": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.render": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.save": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.save_as": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.save_new_version": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "file.show_in_finder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.arrangement_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.browser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.clip_panels": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.clip_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.control_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.device_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.groove_pool": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.learn_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.mixer": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.next_control": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.next_neighbor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.previous_control": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.previous_neighbor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.selected_clip_panel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.session_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "focus.track_title_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "grid.narrow": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "grid.show_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "grid.toggle_fixed": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "grid.toggle_lines": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "grid.toggle_snap": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "grid.toggle_triplet": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "grid.widen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.create": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_enabled": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "group.toggle_hide_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "help.about_app": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "help.mouse_modifiers": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "help.show_detailed_help": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "help.toggle_quick_help": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.copy": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.create": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.paste": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.select_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.select_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.toggle_auto_define": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "library.clear_tags": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "library.new_track_with_item": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "library.replace_patch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "library.toggle_preview": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "library.view_info": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.go_to_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.go_to_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.length_double": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.length_halve": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.lengthen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.move_backward_by_length": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.move_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.move_forward_by_length": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.move_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.nudge_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.nudge_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.select_material": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.set_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.set_from_selection_and_enable": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.set_rounded_from_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.set_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.shorten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "loop.toggle_preview": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.add_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_next_set_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_number": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_previous_set_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.go_to_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.insert": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.insert_and_edit": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.insert_for_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.insert_unrounded": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.rename": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.set_locators_and_enable_cycle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.set_locators_by_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.set_locators_by_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.apply_tool": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.chance_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.chance_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.define_brush_pattern": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.delete_duplicates": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.fit_notes_to_range": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.group_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.highlight_scale": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.invert_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.join_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.note_repeat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.panic": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.reset_brush_pattern": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.select_highest": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.select_lowest": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.select_next_note": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.select_next_note_same_key": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.select_previous_note": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.select_previous_note_same_key": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.sustain_inserted_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.toggle_note_filters": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.toggle_note_preview": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.toggle_position_format": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.toggle_step_record": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.toggle_time_handles": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.trim_note_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.trim_note_end_remove_overlaps": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.ungroup_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.velocity_deviation_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.velocity_deviation_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.velocity_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.velocity_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.apply_default_configuration": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.configure_components": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.create_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.cycle_modes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.cycle_sends_on_faders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.new_auxiliary": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_auxiliary": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_instrument": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_midi": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_muted": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_next_strip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_output": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_previous_strip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.select_same_colored": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.toggle_grouping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.toggle_long_faders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.toggle_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.toggle_track_icon": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.toggle_track_number": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mixer.toggle_vca": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mode.learn_controller": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mode.toggle_key_map": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "mode.toggle_midi_map": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_beat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_division": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_half_smpte_frame": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_one_ms": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_sample": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_smpte_frame": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_ten_ms": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "nudge.set_tick": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.cycle_ripple_mode": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.next_color_theme": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.previous_color_theme": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.show_all_takes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.show_lock_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.show_preferences": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.toggle_auto_crossfade": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.toggle_grouping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "options.toggle_locking": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "punch.set_in_at_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "punch.set_in_at_rounded_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "punch.set_out_at_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "punch.set_out_at_rounded_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "quantize.bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "quantize.eighth": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "quantize.off": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "quantize.quarter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "quantize.sixteenth": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.go_to_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "region.insert_from_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sample.return_to_reference": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sample.save_reference": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sample.swap_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sample.swap_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.automap": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.crop_loop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.crop_sample": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.duplicate_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.horizontal_autozoom": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.load_audio_file": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.load_multiple_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.new_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.new_mapping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.new_zone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.open_in_audio_file_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.preview_zone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.shift_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.shift_left_with_root": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.shift_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.shift_right_with_root": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.toggle_snap": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.toggle_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sampler.vertical_autozoom": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.assign_channels_from_split": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.beam": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.clear_finger": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.default_beams": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.defeat_interpretation": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.defeat_syncopation": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.enharmonic_flat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.enharmonic_sharp": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.explode_folders": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.explode_polyphony": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.force_interpretation": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.force_syncopation": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.go_to_page": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.insert_crescendo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.insert_decrescendo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.next_staff": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.nudge_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.nudge_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.nudge_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.nudge_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.page_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.paste_multiple": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.previous_staff": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.reset_note_attributes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.set_finger_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.set_finger_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.set_finger_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.set_finger_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.set_finger_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.settings_chords_grids": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.settings_clefs_signatures": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.settings_colors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.settings_extended_layout": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.settings_global_format": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.settings_midi_meaning": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.settings_numbers_names": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.settings_tablature": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.stem_end_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.stem_end_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.stems_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.stems_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.ties_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.ties_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.toggle_instrument_names": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.toggle_page_rulers": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "score.unbeam": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.load_track_view_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.load_track_view_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.load_track_view_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.load_window_set_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.load_window_set_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.load_window_set_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_eighteen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_eleven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_fifteen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_fourteen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_nineteen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_seventeen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_sixteen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_thirteen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_twelve": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.recall_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.save_track_view_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.save_track_view_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.save_track_view_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.save_window_set_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.save_window_set_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "screenset.save_window_set_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "selection.nudge_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "selection.nudge_length_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "selection.nudge_length_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "selection.nudge_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.clear_mode_values_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.clear_mode_values_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.clear_pattern": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.clear_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.clear_step": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.copy_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.delete_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.delete_unused_rows": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.duplicate_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.extend_selection_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.extend_selection_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.extend_selection_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.extend_selection_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.hide_subrows_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.hide_subrows_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.learn_add": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.live_record": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.loop_end_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.loop_end_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.loop_start_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.loop_start_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_chance": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_gate": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_loop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_note": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_note_repeat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_octave": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_skip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_start_offset": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_step_rate": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_steps": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_tie": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mode_velocity": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mono_mode": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.mute_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.next_pattern_page": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.paste_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.paste_row_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.paste_steps": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.paste_to_new_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_mode_forward": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_mode_pendulum": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_mode_ping_pong": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_mode_random": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_mode_reverse": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_mode_shuffle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_mode_wander": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_rate_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.pattern_rate_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.randomize_all_rows": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.randomize_selected_rows": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.randomize_selected_steps": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.rename_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.repeat_step": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.revert_default_template": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.rotate_pattern_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.rotate_pattern_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.rotate_row_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.rotate_row_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.rotate_values_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.rotate_values_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_mode_forward": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_mode_pendulum": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_mode_ping_pong": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_mode_random": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_mode_reverse": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_mode_shuffle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_mode_wander": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_rate_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.row_rate_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.save_pattern": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.save_template": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.select_step_above": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.select_step_below": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.select_step_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.select_step_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.show_subrows_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.show_subrows_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.solo_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.store_default_template": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.toggle_pattern_browser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.toggle_step": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.transpose_down_octave": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.transpose_down_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.transpose_up_octave": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "sequencer.transpose_up_semitone": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.copy_playing_cells": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.copy_to_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.create_follow_action_chain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.extend_selection_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.extend_selection_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.first_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.insert_captured_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.insert_midi_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.insert_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.insert_scenes_at_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.last_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.launch_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.launch_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.move_scenes_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.move_scenes_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.queue_cell": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.retrigger": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.scene_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.scene_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.scenes_page_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.scenes_page_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.select_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.select_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.select_next_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.select_playing_cells": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.select_previous_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.select_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.select_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.stop_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.stop_track_clips": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.toggle_follow_actions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.toggle_performance_recording": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.toggle_stop_button": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.unpack_take_to_existing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "session.unpack_take_to_new": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.activate_under_mouse": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.add_area_to_main_lane": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.add_lane": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.audition_lane": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.crop_to_active": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.delete_active": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.delete_comp": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.duplicate_lane": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.flatten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.flatten_and_merge": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.pack_folder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.rename": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.replace_main_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.replace_main_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.switch_to_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.switch_to_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.toggle_folder": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.toggle_quick_swipe": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.unpack_to_existing_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "take.unpack_to_new_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.center_on_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.create_key_signature_change": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.create_time_signature_change": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.double": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.extend_first": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.extend_last": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.free_recording": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.half": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.insert_change_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.scroll_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.scroll_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.select_playhead_to_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.select_start_to_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.set_average": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.set_downbeat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.tap": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.tap_downbeat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "tempo.zoom_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.clear_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.create_measure_from_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.cut_section": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.insert_section": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.insert_silence": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.insert_silence_between_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.nudge_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.nudge_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.repeat_section": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.select_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.select_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "toolbar.toggle_docker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.activate_next_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.activate_previous_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.arm": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.bounce_in_place": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.bounce_to_new_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.clear_recall_solo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.close_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.color_by_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.create_folder_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.create_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.create_summing_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.delete_inactive_alternatives": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.delete_unused": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.duplicate": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.duplicate_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.duplicate_with_content": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.extend_to_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.extend_to_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.flatten_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.fold_toggle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.freeze": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.go_to_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.go_to_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.hide_grouped": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.move_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.move_nonadjacent_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.move_nonadjacent_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.move_nonadjacent_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.move_nonadjacent_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.move_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.mute": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.name_by_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new_external_midi": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new_midi": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new_next_channel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new_return": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new_same_channel_strip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.new_session_player": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.nudge_volume_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.nudge_volume_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.open_stack": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.rename_alternative": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.search_and_select": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.set_grouping_parameters": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.show_grouped": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.solo": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.solo_selected_regions": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_activation_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_hide": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_inactive_alternatives": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_input_monitoring": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_on": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_pan_envelope": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_volume_envelope": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.unfold_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.ungroup": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.unhide_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.unmute_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transient.adjust_sensitivity": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transient.delete": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transient.insert": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.arm_arrangement_recording": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.continue_play": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.discard_recording": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.fast_forward_bit": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.fast_forward_hold": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.fast_rewind_hold": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.flashback_capture": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.forward_hold": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.go_to_end": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.go_to_position": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.loop_toggle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.metronome_toggle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.move_insert_marker_to_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.play_from_insert_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.play_from_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.play_pause": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.play_skip_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.play_stop": {
+      "keys": "space",
+      "note": "Playback|Start/stop playback"
+    },
+    "transport.record": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.record_into_cell": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.record_session": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.rewind": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.rewind_bit": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.rewind_hold": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.toggle_autopunch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.toggle_count_in": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.cancel_entry": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.confirm_entry": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.decrement": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.decrement_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.increment": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.increment_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.last_clicked_down_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.last_clicked_down_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.last_clicked_up_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.last_clicked_up_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.next_field": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "value.previous_field": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.back_to_arrangement": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.configure_global_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.configure_track_header": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.fit_content_height": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.fit_content_width": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.go_to_play_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.jump_to_time": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.navigation_back": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.navigation_forward": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.page_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.page_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.page_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.page_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.peaks_zoom_in": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.peaks_zoom_out": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.recall_zoom_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.recall_zoom_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.recall_zoom_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.save_zoom_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.save_zoom_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.save_zoom_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.scroll_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.scroll_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.scroll_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.scroll_to_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.scroll_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.show_both_live_loops_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.show_envelopes_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.show_mpe_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.show_sample_notes_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.store_snapshot": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.switch_editor_tab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.switch_live_loops_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_alignment_guides": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_arrangement_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_beat_mapping_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_browser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_catch_playhead": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_chord_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_clip_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_device_clip": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_device_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_filter_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_flex": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_floating_windows": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_follow": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_full_size_clip_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_fullscreen": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_global_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_grid_zoom": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_groove_pool": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_hide_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_in_out": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_learn_view": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_marker_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_marker_track_only": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_master_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_mixer": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_movie_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_output_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_overview": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_return_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_scroll_in_play": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_secondary_ruler": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_sends": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_session_arrangement": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_single_global_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_tag_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_tempo_envelope": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_tempo_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_track_height_minimum": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_track_zoom": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_transport": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_zoom_focused_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_zoom_to_fit": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.track_height_decrease": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.track_height_increase": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.track_zoom_reset": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.track_zoom_reset_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_back": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_in": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_in_vertical": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_out": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_out_project": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_out_vertical": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_to_clip_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_to_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "warp.delete_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "warp.insert_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "warp.move_marker_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "warp.move_marker_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "warp.select_marker_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "warp.select_marker_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.close_dialog": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.close_window": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.cycle_next": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.cycle_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.cycle_smart_controls_subviews": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.cycle_views": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.cycle_views_reverse": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.float_region_inspector": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.hide_others": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.minimize": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.minimize_all": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.minimize_window": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_audio_file_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_automation_settings": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_controller_assignments": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_environment": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_event_list": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_key_commands": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_main_window": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_mixer": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_movie": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_piano_roll": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_project_audio": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_score_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_step_sequencer": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_tempo_list": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.open_transform": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.search_add_plugin": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_big_clock": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_docker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_fx_browser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_grouping_matrix": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_marker_manager": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_navigator": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_performance_meter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_project_bay": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_routing_matrix": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_screensets": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_track_manager": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_virtual_keyboard": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_assistant": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_audio_file_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_colors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_event_float": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_groups": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_list_editors": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_local_inspector": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_note_pad": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_piano_roll": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_play_surface": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_plugin_windows": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_project_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_score_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_score_sets": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_second_window": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_selection_processing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_smart_controls": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_staff_style": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_step_input_keyboard": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_toolbar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_video": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.zoom_window": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    }
+  }
+}

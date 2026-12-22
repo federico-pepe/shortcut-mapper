@@ -1,10 +1,11 @@
 """Record decisions in data/coverage/<daw>.json.
 
-Usage: python3 -I tools/coverage/decide.py reaper|live|logic < lines.txt
+Usage: python3 -I tools/coverage/decide.py reaper|live|logic|<id from data/coverage/daws.json> < lines.txt
 Each line:   <source key> => <action id> [also=a,b] [use=N] [cmd=N] [ctx=view] [label=Text_with_underscores] [alias] [doubt=text...]
              (alias = same function as another row in a different view; its key is not the binding)
        or:   <source key> => x <reason>
-For Reaper the source key is the command id. For Live it is "<section>|<function>"; for Logic "<page>|<function>".
+For Reaper the source key is the command id. For Live it is "<section>|<function>"; for Logic "<page>|<function>";
+for Pro Tools "<section>|<function>" (a repeated one ends in " (2)").
 Put doubt=... LAST: it takes the rest of the line.
 Re-recording a key replaces its earlier decision.
 """
@@ -62,10 +63,16 @@ def resolve(daw, key, keys):
 
 
 def main(daw):
-    path = f"{ROOT}/data/coverage/{daw}.json"
+    registry = {d["id"]: d for d in json.load(open(f"{ROOT}/data/coverage/daws.json", encoding="utf8"))["daws"]}
+    if daw in registry:
+        path = f"{ROOT}/{registry[daw]['decisions']}"
+        source = f"{ROOT}/{registry[daw]['source']}"
+    else:
+        path = f"{ROOT}/data/coverage/{daw}.json"
+        src = {"live": "live-12-mac", "logic": "logic-pro-mac"}.get(daw)
+        source = f"{ROOT}/data/sources/{src}.json" if src else None
     doc = json.load(open(path, encoding="utf8"))
-    src = {"live": "live-12-mac", "logic": "logic-pro-mac"}.get(daw)
-    keys = [r["key"] for r in json.load(open(f"{ROOT}/data/sources/{src}.json"))["rows"]] if src else []
+    keys = [r["key"] for r in json.load(open(source, encoding="utf8"))["rows"]] if source else []
     n = 0
     for line in sys.stdin.read().splitlines():
         if not line.strip() or line.lstrip().startswith("#"):

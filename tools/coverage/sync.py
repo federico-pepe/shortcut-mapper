@@ -6,9 +6,12 @@ Idempotent. For every decided action it:
   * writes its binding in the preset of the DAW the decision came from (keys + note naming the source row),
   * adds an `unsupported` placeholder to the other complete preset if it has no entry yet,
   * adds the Reaper command id to data/export/reaper_actions.json.
+Live, Reaper and Logic are wired in below. Every other DAW comes from data/coverage/daws.json (source table,
+decisions file, preset path, metadata): add an entry there and it is built the same way as Logic.
 Keys come from the source row (the `use`-th parseable shortcut), so the presets cannot disagree with the sources.
 """
 import json
+import os
 import re
 import sys
 
@@ -154,11 +157,21 @@ def main():
     src_g = {r["key"]: r for r in load("data/sources/logic-pro-mac.json")["rows"]}
     apply_rows("Logic", "data/coverage/logic.json", src_g, logic, [(live, "no equivalent in Live"), (reaper, "no equivalent in Reaper")])
 
+    registry = []   # (entry from daws.json, its preset) for each DAW listed there
+    for daw in load("data/coverage/daws.json")["daws"]:
+        preset = {"daw": daw["id"], "version": daw["version"], "platform": daw["platform"],
+                  "app_ids": daw["app_ids"], "note": daw["note"], "actions": {}}
+        rows = {r["key"]: r for r in load(daw["source"])["rows"]}
+        earlier = [(live, "no equivalent in Live"), (reaper, "no equivalent in Reaper"), (logic, "no equivalent in Logic Pro")]
+        earlier += [(p, f"no equivalent in {d['name']}") for d, p in registry]
+        apply_rows(daw["name"], daw["decisions"], rows, preset, [(p, why) for p, why in earlier])
+        registry.append((daw, preset))
+
     # An action nobody decides (for example after its rows were excluded) leaves the vocabulary, so no dead IDs stay.
     used = set(claimed.get("reaper", {})) | set().union(*claimed_all.values()) | set(load("data/coverage/reaper_extra_commands.json")["commands"])
     vocab["actions"] = [a for a in vocab["actions"] if a["id"] in used]
     known = {a["id"] for a in vocab["actions"]}
-    for daw_preset in (live, reaper, logic):
+    for daw_preset in (live, reaper, logic, *[p for _, p in registry]):
         daw_preset["actions"] = {k: v for k, v in daw_preset["actions"].items() if k in known}
 
     for action, cmd in load("data/coverage/reaper_extra_commands.json")["commands"].items():
@@ -173,23 +186,28 @@ def main():
         logic["actions"].setdefault(action, {"unsupported": True, "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"})
         live["actions"].setdefault(action, {"unsupported": True, "note": "not decided yet"})
         reaper["actions"].setdefault(action, {"unsupported": True, "note": "no equivalent in Reaper"})
+        for daw, preset in registry:
+            preset["actions"].setdefault(action, {"unsupported": True, "note": daw["no_key_note"]})
 
     if "--final" in sys.argv:
         for entry in live["actions"].values():
             if entry.get("note") == "not decided yet":
                 entry["note"] = "no keyboard shortcut for this in the Live 12 manual"
 
-    for preset in (reaper, live, logic):
+    for preset in (reaper, live, logic, *[p for _, p in registry]):
         preset["actions"] = dict(sorted(preset["actions"].items()))  # stable file order
     save("data/actions.json", vocab)
     save("data/presets/reaper/macos.json", reaper)
     save("data/presets/ableton-live/macos.json", live)
     save("data/presets/logic-pro/macos.json", logic)
+    for daw, preset in registry:
+        os.makedirs(os.path.dirname(f"{ROOT}/{daw['preset']}"), exist_ok=True)
+        save(daw["preset"], preset)
     table["actions"] = dict(sorted(table["actions"].items()))
     save("data/export/reaper_actions.json", table)
     print(f"{len(vocab['actions'])} actions in the vocabulary")
     conflicts = 0
-    for name, preset in (("live", live), ("reaper", reaper), ("logic", logic)):
+    for name, preset in (("live", live), ("reaper", reaper), ("logic", logic), *[(d["id"], p) for d, p in registry]):
         by_chord = {}
         for action, e in preset["actions"].items():
             if "keys" in e:

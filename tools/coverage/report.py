@@ -36,6 +36,11 @@ def main():
     logic_scoped = [(a, e) for a, e in logic.items() if e.get("context")]
     logic_keys = sum(1 for e in logic.values() if "keys" in e)
 
+    registry = []   # (daw entry, source rows by key, decisions, preset actions) for each DAW in daws.json
+    for d in load("data/coverage/daws.json")["daws"]:
+        registry.append((d, {r["key"]: r for r in load(d["source"])["rows"]}, load(d["decisions"])["decisions"],
+                         load(d["preset"])["actions"]))
+
     out = []
     w = out.append
     w("# Coverage report\n")
@@ -61,6 +66,14 @@ def main():
     w(f"| Actions with a key in all three DAWs | {len(all3)} |")
     w(f"| Actions with a Logic key but no Live or Reaper key | {len(logic_only)} |")
     w(f"| Logic keys that are view-scoped (stored, not used yet) | {len(logic_scoped)} |")
+    for d, rows, dec, actions in registry:
+        n = d["name"]
+        w(f"| {n} rows read from {d['source'].split('/')[-1]} | {len(rows)} |")
+        w(f"| {n} rows mapped to an action | {sum(1 for x in dec.values() if 'action' in x)} |")
+        w(f"| {n} rows left out (decided) | {sum(1 for x in dec.values() if 'excluded' in x)} |")
+        w(f"| {n} rows not decided (mouse, numeric keypad or Commands Focus rows) | {sum(1 for r in rows.values() if r['kind'] not in d['decide_kinds'])} |")
+        w(f"| Actions with a {n} key | {sum(1 for e in actions.values() if 'keys' in e)} |")
+        w(f"| {n} keys that are view-scoped (stored, not used yet) | {sum(1 for e in actions.values() if e.get('context'))} |")
     w("")
     w("## How rows were matched\n")
     w("1. Same function, same effect: one shared action ID, even if the DAWs use different keys.")
@@ -84,10 +97,12 @@ def main():
     table("Live rows", "live", ld, lrows, lambda r: f"{r['section'].split(' ',1)[0]} {r['function']} ({r['mac_text']})")
     table("Reaper actions", "reaper", rd, rrows, lambda r: f"{r['name']} ({', '.join(r['shortcuts'])})")
     table("Logic Pro rows", "logic", gd, grows, lambda r: f"{r['page']}: {r['function']} ({r['mac_text']})")
+    for d, rows, dec, actions in registry:
+        table(f"{d['name']} rows", d["id"], dec, rows, lambda r: f"{r['section']}: {r['function']} ({r['mac_text']})")
 
     w("## Matches to check (doubts)\n")
     w("| Source row | Action | Note |\n| --- | --- | --- |")
-    for src, ds in (("live", ld), ("reaper", rd), ("logic", gd)):
+    for src, ds in (("live", ld), ("reaper", rd), ("logic", gd), *[(d["id"], dec) for d, _, dec, _ in registry]):
         for k, d in ds.items():
             if d.get("doubt"):
                 w(f"| {k} | `{d['action']}` | {d['doubt']} |")

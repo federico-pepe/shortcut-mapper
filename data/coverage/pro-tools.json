@@ -1,0 +1,7 @@
+{
+ "decisions": {
+  "Playback|Start/stop playback": {
+   "action": "transport.play_stop"
+  }
+ }
+}

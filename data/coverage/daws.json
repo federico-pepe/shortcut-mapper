@@ -1,0 +1,18 @@
+{
+ "note": "DAWs whose preset is generated from a source table and a decisions file, in addition to Live, Reaper and Logic (those three are wired into tools/coverage/sync.py). Add a DAW here and the tools and the coverage tests pick it up. `decide_kinds` are the source row kinds that need a decision.",
+ "daws": [
+  {
+   "id": "pro-tools",
+   "name": "Pro Tools",
+   "source": "data/sources/pro-tools-2025.6-mac.json",
+   "decisions": "data/coverage/pro-tools.json",
+   "preset": "data/presets/pro-tools/macos.json",
+   "version": "2025.6",
+   "platform": "macos",
+   "app_ids": ["com.avid.ProToolsFirst"],
+   "decide_kinds": ["keys", "other"],
+   "no_key_note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)",
+   "note": "Source: Avid, Pro Tools Shortcuts Guide 2025.6 (resources.avid.com), Mac column. Generated from data/coverage/pro-tools.json. Keys come from the guide. app_ids lists the id of Pro Tools First, which is checked on a real install here (version 21.6.0.101). The id of the full Pro Tools is not checked."
+  }
+ ]
+}
