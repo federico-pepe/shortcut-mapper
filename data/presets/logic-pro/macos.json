@@ -5570,10 +5570,6 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
-    "window.toggle_mix_and_edit": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
-    },
     "window.toggle_note_pad": {
       "keys": "ctrl+shift+p",
       "note": "Main Window Tracks|Show/Hide Note Pad"

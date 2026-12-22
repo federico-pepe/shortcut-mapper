@@ -1438,7 +1438,9 @@
    "action": "window.sketch_to_front"
   },
   "Window Menu|Toggle Mix and Edit windows": {
-   "action": "window.toggle_mix_and_edit"
+   "action": "view.toggle_mixer",
+   "label": "Show/hide the Mix window",
+   "doubt": "Pro Tools switches between the Mix and Edit windows with this key (checked in Pro Tools First: Window > Mix is Command+=). Live shows or hides the mixer in its layout. The effect is close but not identical."
   },
   "Zoom|Cancel Zoom Toggle and remain at the same zoom level": {
    "action": "view.cancel_zoom_toggle",

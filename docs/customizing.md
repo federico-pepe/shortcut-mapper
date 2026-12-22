@@ -88,7 +88,7 @@ Space, enter, tab, backspace, delete, escape, home, end, page up, page down, ins
 
 ## Actions
 
-There are **1353 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
+There are **1352 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
 
 `arrangement` (3), `audio` (7), `audiofile` (41), `audiofiles` (15), `automation` (26), `browser` (12), `channel` (7), `clip` (96), `comping` (1), `cursor` (10), `device` (6), `docker` (1), `edit` (49), `editor` (6), `environment` (22), `event` (7), `file` (21), `focus` (16), `grid` (7), `group` (11), `help` (4), `lane` (7), `library` (5), `loop` (18), `marker` (34), `midi` (32), `mixer` (21), `mode` (3), `nudge` (9), `options` (9), `punch` (4), `quantize` (5), `region` (11), `sample` (4), `sampler` (19), `score` (46), `screenset` (30), `selection` (4), `sequencer` (86), `session` (35), `take` (20), `tempo` (18), `time` (12), `toolbar` (1), `track` (63), `transient` (3), `transport` (26), `value` (12), `view` (88), `warp` (6), `window` (63).
 

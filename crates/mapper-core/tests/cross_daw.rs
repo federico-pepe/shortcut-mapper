@@ -241,3 +241,11 @@ fn pro_tools_window_scoped_keys_never_reach_the_daw_in_front() {
         );
     }
 }
+
+#[test]
+fn lives_mixer_key_sends_pro_tools_mix_window_key() {
+    let all = all_presets();
+    // Live Cmd+Option+M (show/hide mixer) -> Pro Tools Cmd+= (Window > Mix, read from the menu of Pro Tools First 21.6).
+    let mut r = resolver_for(&all[0], &all[3]);
+    assert_eq!(press_in(&mut r, "pro-tools", chord("cmd+alt+m")), Outcome::Emit(chord("cmd+equal")));
+}

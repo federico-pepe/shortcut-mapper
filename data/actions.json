@@ -6727,11 +6727,6 @@
       "category": "window"
     },
     {
-      "id": "window.toggle_mix_and_edit",
-      "label": "Toggle Mix and Edit windows",
-      "category": "window"
-    },
-    {
       "id": "view.zoom_to_selection_excluding_midi",
       "label": "Horizontal zoom and scroll timeline excluding MIDI events",
       "category": "view"

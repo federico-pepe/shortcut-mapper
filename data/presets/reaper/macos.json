@@ -5352,10 +5352,6 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
-    "window.toggle_mix_and_edit": {
-      "unsupported": true,
-      "note": "no equivalent in Reaper"
-    },
     "window.toggle_note_pad": {
       "unsupported": true,
       "note": "no equivalent in Reaper"

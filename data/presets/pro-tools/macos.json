@@ -5030,8 +5030,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "view.toggle_mixer": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+equal",
+      "note": "Window Menu|Toggle Mix and Edit windows; Pro Tools switches between the Mix and Edit windows with this key (checked in Pro Tools First: Window > Mix is Command+=). Live shows or hides the mixer in its layout. The effect is close but not identical."
     },
     "view.toggle_movie_track": {
       "unsupported": true,
@@ -5461,10 +5461,6 @@
     "window.toggle_midi_editor": {
       "keys": "ctrl+equal",
       "note": "Window Menu|Open/Close MIDI Editor"
-    },
-    "window.toggle_mix_and_edit": {
-      "keys": "cmd+equal",
-      "note": "Window Menu|Toggle Mix and Edit windows"
     },
     "window.toggle_note_pad": {
       "unsupported": true,
