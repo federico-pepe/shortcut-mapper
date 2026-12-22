@@ -61,6 +61,8 @@ Rules for matching are in `docs/coverage.md`. The short version: same function m
 
 To rebuild a source table, see `tools/README.md`.
 
+One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), with shared action ids: see `docs/superpowers/specs/2026-12-22-platform-presets-design.md`. The plan for adding DAWs is `docs/superpowers/plans/2026-12-22-more-daw-presets.md`.
+
 ## The app
 
 - **The page holds no rules.** All logic lives in `mapper-cli` (`AppCore` and its modules) and `mapper-core`, with tests. The page in `crates/mapper-tray/ui/` only renders replies and sends requests.

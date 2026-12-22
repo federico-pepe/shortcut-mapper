@@ -53,10 +53,10 @@ Launch at login and the Edit menu (Cmd+V in the search box) are done: a `Launch 
 
 Reason first (the owner asked for it). Source: https://docs.reasonstudios.com/reason13/key-commands. Then one or two DAWs that testers ask for. Candidates: Cubase or Nuendo, Pro Tools, Studio One, Bitwig, FL Studio, Digital Performer, Ardour. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
 
-Before adding many DAWs, decide how presets handle platforms, so the work is not redone for Windows:
-- Presets live in `data/presets/<daw>/<platform>.json` already; the `platform` field exists. Decide whether Windows keys are a second file per DAW or a mapping rule.
-- A user's keys are written with `cmd`. On Windows the matching modifier is `ctrl`. Decide how a keymap made on a Mac works on Windows (for example a neutral "primary" modifier), and what happens to Windows-only and Mac-only keys.
-- Keep one action id per function across DAWs and platforms.
+Platform decision (owner, 2026-12-22; `docs/superpowers/specs/2026-12-22-platform-presets-design.md`):
+- One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), with shared action ids. Linux may extend the Windows file.
+- A user map keeps a platform-free `base`. Overrides translate `cmd` to `ctrl` when a map moves to Windows or Linux, and conflicts are reported.
+- A key that exists on one platform only is "unavailable" on the other, which the engine already handles.
 
 ### Phase 4: experiment, view-aware keys
 
