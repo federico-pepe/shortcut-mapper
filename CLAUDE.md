@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 281 passed, 1 ignored
+cargo test --workspace          # all tests; expect 286 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)

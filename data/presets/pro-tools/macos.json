@@ -40,8 +40,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "audio.remove_silence": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+u",
+      "note": "Edit Menu|Strip Silence"
     },
     "audio.toggle_engine": {
       "unsupported": true,
@@ -287,6 +287,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "automation.copy_to_send": {
+      "keys": "cmd+alt+h",
+      "note": "Automation|Copy Automation to Send"
+    },
     "automation.create_one_point_at_every_border": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -331,6 +335,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "automation.glide_to_all_enabled_parameters": {
+      "keys": "alt+shift+slash",
+      "note": "Automation|Glide Automation to All Enabled parameters (Pro Tools Ultimate and Studio only)"
+    },
+    "automation.glide_to_current_parameter": {
+      "keys": "alt+slash",
+      "note": "Automation|Glide Automation to Current parameter (Pro Tools Ultimate and Studio only)"
+    },
     "automation.move_all_region_to_track": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -350,6 +362,14 @@
     "automation.show_event_list": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.special_paste": {
+      "keys": "cmd+ctrl+v",
+      "note": "Automation|Special Paste of automation data between different controls; same function in another view: Edit Menu|Paste Special to Current Automation Type (Command+Control+V)"
+    },
+    "automation.thin": {
+      "keys": "cmd+alt+t",
+      "note": "Automation|Thin Automation"
     },
     "automation.toggle_fade_controls": {
       "unsupported": true,
@@ -374,6 +394,22 @@
     "automation.toggle_show": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "automation.trim_to_all_enabled_parameters": {
+      "keys": "cmd+alt+shift+slash",
+      "note": "Automation|Trim Automation to All Enabled Parameters (Pro Tools Ultimate and Studio only)"
+    },
+    "automation.trim_to_current_parameter": {
+      "keys": "cmd+shift+slash",
+      "note": "Automation|Trim Automation to Current Parameter (Pro Tools Ultimate and Studio only)"
+    },
+    "automation.write_to_all_enabled_parameters": {
+      "keys": "cmd+alt+slash",
+      "note": "Automation|Write Automation to All Enabled parameters (Pro Tools Ultimate and Studio only)"
+    },
+    "automation.write_to_current_parameter": {
+      "keys": "cmd+slash",
+      "note": "Automation|Write Automation to Current parameter (Pro Tools Ultimate and Studio only)"
     },
     "browser.close_folder": {
       "unsupported": true,
@@ -451,6 +487,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.add_gain_breakpoint": {
+      "keys": "ctrl+shift+e",
+      "note": "Clip Gain|Add a Clip Gain breakpoint at the current Edit location"
+    },
     "clip.add_stretch_marker": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -460,8 +500,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "clip.apply_default_crossfade": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+ctrl+f",
+      "note": "Fades|Apply crossfade without opening Fades dialog"
     },
     "clip.apply_last_fade": {
       "unsupported": true,
@@ -479,13 +519,34 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.bring_to_front": {
+      "keys": "alt+shift+f",
+      "note": "Clip Menu|Bring to Front"
+    },
+    "clip.capture": {
+      "keys": "cmd+r",
+      "note": "Clip Menu|Capture Clip"
+    },
+    "clip.clear_effects": {
+      "keys": "cmd+ctrl+alt+b",
+      "note": "Clip Effects|Clear Clip Effects; same function in another view: Edit Menu|Clear Special Clear Clip Effects (Control+Option+Command+B)"
+    },
+    "clip.clear_find": {
+      "keys": "cmd+shift+d",
+      "note": "Clip List|Clear Find",
+      "context": "clip_list"
+    },
+    "clip.clear_gain": {
+      "keys": "ctrl+shift+b",
+      "note": "Clip Gain|Clear Clip Gain; same function in another view: Edit Menu|Clear Special Clear Clip Gain (Control+Shift+B)"
+    },
     "clip.color_by_track": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "clip.consolidate": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "alt+shift+3",
+      "note": "Edit Menu|Consolidate Clip"
     },
     "clip.convert_alias": {
       "unsupported": true,
@@ -511,13 +572,21 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.copy_effects": {
+      "keys": "cmd+ctrl+alt+c",
+      "note": "Clip Effects|Copy Clip Effects (Pro Tools Ultimate and Studio only); same function in another view: Edit Menu|Copy Special Copy Clip Effects (Pro Tools Ultimate Only) (Control+Option+Command+C)"
+    },
+    "clip.copy_gain": {
+      "keys": "ctrl+shift+c",
+      "note": "Clip Gain|Copy Clip Gain; same function in another view: Edit Menu|Copy Special Copy Clip Gain (Control+Shift+C)"
+    },
     "clip.copy_loop_of_area": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "clip.create_fade": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+f",
+      "note": "Fades|Create Fades (open Fades dialog)"
     },
     "clip.crop": {
       "unsupported": true,
@@ -535,13 +604,21 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.cut_effects": {
+      "keys": "cmd+ctrl+alt+x",
+      "note": "Clip Effects|Cut Clip Effects (Pro Tools Ultimate and Studio only); same function in another view: Edit Menu|Cut Special Cut Clip Effects (Pro Tools Ultimate Only) (Control+Option+Command+X)"
+    },
+    "clip.cut_gain": {
+      "keys": "ctrl+shift+x",
+      "note": "Clip Gain|Cut Clip Gain; same function in another view: Edit Menu|Cut Special Cut Clip Gain (Control+Shift+X)"
+    },
     "clip.cut_selected_area": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "clip.delete": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "backspace",
+      "note": "Editing, Nudging, and Trimming|Delete selection in playlist; same function in another view: Automation|Delete (Backspace)"
     },
     "clip.delete_fades": {
       "unsupported": true,
@@ -552,8 +629,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "clip.duplicate": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+d",
+      "note": "Edit Menu|Duplicate selection; same function in another view: Automation|Duplicate (Command+D)"
     },
     "clip.duplicate_selected_area": {
       "unsupported": true,
@@ -563,13 +640,38 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.edit_with_melodyne": {
+      "keys": "ctrl+shift+a",
+      "note": "Clip Menu|Edit selected audio clip with Melodyne"
+    },
+    "clip.fade_to_end": {
+      "keys": "ctrl+g",
+      "note": "Fades|Fade to End"
+    },
+    "clip.fade_to_start": {
+      "keys": "ctrl+d",
+      "note": "Fades|Fade to Start"
+    },
+    "clip.find": {
+      "keys": "cmd+shift+f",
+      "note": "Clip List|Find Clip",
+      "context": "clip_list"
+    },
     "clip.glue_in_time_selection": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "clip.group": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+alt+g",
+      "note": "Clip Menu|Group Clips"
+    },
+    "clip.heal_separation": {
+      "keys": "cmd+h",
+      "note": "Edit Menu|Heal Separation"
+    },
+    "clip.identify_sync_point": {
+      "keys": "cmd+comma",
+      "note": "Clip Menu|Identify Sync Point"
     },
     "clip.insert_time_and_paste": {
       "unsupported": true,
@@ -578,6 +680,41 @@
     "clip.join_per_track": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.list_batch_rename": {
+      "keys": "ctrl+shift+r",
+      "note": "Clip List|Batch Rename selected Clips",
+      "context": "clip_list"
+    },
+    "clip.list_clear": {
+      "keys": "cmd+shift+b",
+      "note": "Clip List|Clear selected Clips",
+      "context": "clip_list"
+    },
+    "clip.list_export_as_files": {
+      "keys": "cmd+shift+k",
+      "note": "Clip List|Export Clips as Files",
+      "context": "clip_list"
+    },
+    "clip.list_export_definition": {
+      "keys": "cmd+shift+y",
+      "note": "Clip List|Export Clip Definition",
+      "context": "clip_list"
+    },
+    "clip.list_select_all": {
+      "keys": "cmd+shift+a",
+      "note": "Clip List|Select All Clips in Clip List",
+      "context": "clip_list"
+    },
+    "clip.list_select_unused": {
+      "keys": "cmd+shift+u",
+      "note": "Clip List|Select Unused Clips",
+      "context": "clip_list"
+    },
+    "clip.list_time_stamp": {
+      "keys": "cmd+shift+m",
+      "note": "Clip List|Time Stamp selected Clips",
+      "context": "clip_list"
     },
     "clip.lock_smpte": {
       "unsupported": true,
@@ -635,6 +772,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.nudge_gain_back": {
+      "keys": "ctrl+shift+comma",
+      "note": "Clip Gain|Nudge the selected clip gain back; also ctrl+shift+minus, ctrl+shift+m"
+    },
+    "clip.nudge_gain_down": {
+      "keys": "ctrl+shift+down",
+      "note": "Clip Gain|Nudge the selected clip gain down"
+    },
+    "clip.nudge_gain_forward": {
+      "keys": "ctrl+shift+slash",
+      "note": "Clip Gain|Nudge the selected clip gain forward; also ctrl+shift+plus, ctrl+shift+period"
+    },
+    "clip.nudge_gain_up": {
+      "keys": "ctrl+shift+up",
+      "note": "Clip Gain|Nudge the selected clip gain up"
+    },
     "clip.open_in_external_editor": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -660,8 +813,12 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "clip.quantize": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+0",
+      "note": "Clip Menu|Quantize Clip to Nearest Grid"
+    },
+    "clip.quantize_midi": {
+      "keys": "cmd+alt+0",
+      "note": "Clip Menu|Quantize MIDI to Nearest Grid"
     },
     "clip.quantize_settings": {
       "unsupported": true,
@@ -683,17 +840,21 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.regroup": {
+      "keys": "cmd+alt+r",
+      "note": "Clip Menu|Regroup Clips"
+    },
     "clip.remove_overlaps": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "clip.rename": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+alt+shift+r",
+      "note": "Clip Menu|Rename; same function in another view: Clip List|Rename selected Clips (Command+Shift+R)"
     },
     "clip.repeat": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "alt+r",
+      "note": "Edit Menu|Repeat selection"
     },
     "clip.reverse": {
       "unsupported": true,
@@ -707,6 +868,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.save_effects_preset": {
+      "keys": "cmd+ctrl+alt+s",
+      "note": "Clip Effects|Save Preset (Pro Tools Ultimate and Studio only)"
+    },
     "clip.select_aliases": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -714,6 +879,10 @@
     "clip.select_group": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.send_to_back": {
+      "keys": "alt+shift+b",
+      "note": "Clip Menu|Send to Back"
     },
     "clip.set_end_to_playhead": {
       "unsupported": true,
@@ -751,9 +920,21 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.snap_to_next": {
+      "keys": "ctrl+alt+period",
+      "note": "Editing, Nudging, and Trimming|Snap Clip to Next; same function in another view: Edit Menu|Snap to Next (Option+Control+. (period))"
+    },
+    "clip.snap_to_previous": {
+      "keys": "ctrl+alt+comma",
+      "note": "Editing, Nudging, and Trimming|Snap Clip to Previous; same function in another view: Edit Menu|Snap to Previous (Option+Control+, (comma))"
+    },
+    "clip.space": {
+      "keys": "alt+shift+h",
+      "note": "Edit Menu|Space Clips"
+    },
     "clip.split": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+e",
+      "note": "Edit Menu|Separate Clip at Selection"
     },
     "clip.split_at_play_cursor": {
       "unsupported": true,
@@ -779,17 +960,26 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.toggle_auto_created": {
+      "keys": "cmd+alt+k",
+      "note": "Clip List|Show/Hide Auto-Created Clip",
+      "context": "clip_list"
+    },
     "clip.toggle_flex": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.toggle_lock": {
+      "keys": "cmd+l",
+      "note": "Clip Menu|Lock/Unlock Clips"
+    },
     "clip.toggle_loop": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+alt+l",
+      "note": "Clip Menu|Loop Clip"
     },
     "clip.toggle_mute": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+m",
+      "note": "Edit Menu|Mute/Unmute Clips"
     },
     "clip.toggle_nudge_dialog": {
       "unsupported": true,
@@ -799,9 +989,17 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.toggle_time_lock": {
+      "keys": "ctrl+alt+l",
+      "note": "Clip Menu|Time Lock/Unlock the selected Clip"
+    },
     "clip.trim_behind": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "clip.trim_end_to_insertion": {
+      "keys": "alt+shift+8",
+      "note": "Edit Menu|Trim Clip End to Insertion"
     },
     "clip.trim_end_to_next": {
       "unsupported": true,
@@ -815,6 +1013,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.trim_start_to_insertion": {
+      "keys": "alt+shift+7",
+      "note": "Edit Menu|Trim Clip Start to Insertion"
+    },
     "clip.trim_start_to_next_transient": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -823,13 +1025,29 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.trim_to_file_boundaries": {
+      "keys": "cmd+ctrl+t",
+      "note": "Edit Menu|Trim Clip to File Boundaries"
+    },
+    "clip.trim_to_file_end": {
+      "keys": "cmd+ctrl+y",
+      "note": "Edit Menu|Trim Clip to File End"
+    },
+    "clip.trim_to_file_start": {
+      "keys": "cmd+ctrl+r",
+      "note": "Edit Menu|Trim Clip to File Start"
+    },
     "clip.trim_to_fill_locators": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "clip.trim_to_selection": {
+      "keys": "cmd+t",
+      "note": "Edit Menu|Trim Clip to Selection"
+    },
     "clip.ungroup": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+alt+u",
+      "note": "Clip Menu|Ungroup Clips"
     },
     "clip.unlock_smpte": {
       "unsupported": true,
@@ -840,12 +1058,14 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "cursor.go_to_selection_end": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "up",
+      "note": "Edit Selection, Definition, and Navigation|Move the insertion to the end of the Edit selection",
+      "context": "edit_window_stopped"
     },
     "cursor.go_to_selection_start": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "down",
+      "note": "Edit Selection, Definition, and Navigation|Move the insertion to the beginning of the Edit selection",
+      "context": "edit_window_stopped"
     },
     "cursor.move_left_grid": {
       "unsupported": true,
@@ -863,21 +1083,113 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "cursor.move_to_next_clip_boundary": {
+      "keys": "tab",
+      "note": "Edit Selection, Definition, and Navigation|Locate cursor to next Clip-boundary/sync point",
+      "context": "edit_window_tab_to_transients_off"
+    },
     "cursor.move_to_next_transient": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "tab",
+      "note": "Edit Selection, Definition, and Navigation|Locate cursor to next transient",
+      "context": "edit_window_tab_to_transients_on"
     },
     "cursor.move_to_next_zero_crossing": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "cursor.move_to_previous_clip_boundary": {
+      "keys": "alt+tab",
+      "note": "Edit Selection, Definition, and Navigation|Locate cursor to previous Clip boundary/sync point",
+      "context": "edit_window_tab_to_transients_off"
+    },
     "cursor.move_to_previous_transient": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "alt+tab",
+      "note": "Edit Selection, Definition, and Navigation|Locate cursor to previous transient",
+      "context": "edit_window_tab_to_transients_on"
     },
     "cursor.move_to_previous_zero_crossing": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "dashboard.list_down": {
+      "keys": "down",
+      "note": "Dashboard Shortcuts|Navigate through focused Template, Session, or Project list",
+      "context": "dashboard"
+    },
+    "dashboard.list_first": {
+      "keys": "home",
+      "note": "Dashboard Shortcuts|Select the item at the top or bottom of the displayed list",
+      "context": "dashboard"
+    },
+    "dashboard.list_last": {
+      "keys": "end",
+      "note": "Dashboard Shortcuts|Select the item at the top or bottom of the displayed list",
+      "context": "dashboard"
+    },
+    "dashboard.list_page_down": {
+      "keys": "pagedown",
+      "note": "Dashboard Shortcuts|Scroll up or down through focused Template, Session, or Project list",
+      "context": "dashboard"
+    },
+    "dashboard.list_page_up": {
+      "keys": "pageup",
+      "note": "Dashboard Shortcuts|Scroll up or down through focused Template, Session, or Project list",
+      "context": "dashboard"
+    },
+    "dashboard.list_up": {
+      "keys": "up",
+      "note": "Dashboard Shortcuts|Navigate through focused Template, Session, or Project list",
+      "context": "dashboard"
+    },
+    "dashboard.open_from_disk": {
+      "keys": "cmd+o",
+      "note": "Dashboard Shortcuts|Open from Disk (sessions only)",
+      "context": "dashboard"
+    },
+    "dashboard.select_getting_started_tab": {
+      "keys": "cmd+4",
+      "note": "Dashboard Shortcuts|Select Getting Started tab",
+      "context": "dashboard"
+    },
+    "dashboard.sign_in_out": {
+      "keys": "cmd+s",
+      "note": "Dashboard Shortcuts|Sign in or Sign out",
+      "context": "dashboard"
+    },
+    "dashboard.toggle_bit_depth": {
+      "keys": "cmd+b",
+      "note": "Dashboard Shortcuts|Toggle through Bit Depth options (16-bit, 24-bit, or 32-bit floating)",
+      "context": "dashboard"
+    },
+    "dashboard.toggle_file_type": {
+      "keys": "cmd+f",
+      "note": "Dashboard Shortcuts|Toggle between Files types (WAV or AIFF)",
+      "context": "dashboard"
+    },
+    "dashboard.toggle_interleaved": {
+      "keys": "cmd+g",
+      "note": "Dashboard Shortcuts|Enable or disable the Interleaved option",
+      "context": "dashboard"
+    },
+    "dashboard.toggle_io_setup": {
+      "keys": "cmd+i",
+      "note": "Dashboard Shortcuts|Toggle through the available IO Setup options",
+      "context": "dashboard"
+    },
+    "dashboard.toggle_sample_rate": {
+      "keys": "cmd+r",
+      "note": "Dashboard Shortcuts|Toggle through Sample Rate options",
+      "context": "dashboard"
+    },
+    "dashboard.type_next": {
+      "keys": "cmd+right",
+      "note": "Dashboard Shortcuts|Type menu (Project or Session)",
+      "context": "dashboard"
+    },
+    "dashboard.type_previous": {
+      "keys": "cmd+left",
+      "note": "Dashboard Shortcuts|Type menu (Project or Session)",
+      "context": "dashboard"
     },
     "device.compare_ab": {
       "unsupported": true,
@@ -907,25 +1219,65 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "edit.clear": {
+      "keys": "cmd+b",
+      "note": "Edit Menu|Clear; same function in another view: Automation|Clear (Command+B)"
+    },
+    "edit.clear_with_automation_playlists": {
+      "keys": "cmd+ctrl+b",
+      "note": "Automation|Clear, including all automation playlists*"
+    },
     "edit.copy": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+c",
+      "note": "Edit Menu|Copy; same function in another view: Automation|Copy (Command+C)"
     },
     "edit.copy_in_time_selection": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "edit.copy_with_automation_playlists": {
+      "keys": "cmd+ctrl+c",
+      "note": "Automation|Copy, including all automation playlists*; also ctrl+c"
+    },
     "edit.cut": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+x",
+      "note": "Edit Menu|Cut; same function in another view: Automation|Cut (Command+X)"
+    },
+    "edit.cut_all_automation": {
+      "keys": "alt+shift+x",
+      "note": "Edit Menu|Cut Special Cut All Automation"
     },
     "edit.cut_in_time_selection": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "edit.cut_with_automation_playlists": {
+      "keys": "cmd+ctrl+x",
+      "note": "Automation|Cut, including all automation playlists*; also ctrl+x"
+    },
     "edit.deselect_all": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.double_selection": {
+      "keys": "cmd+ctrl+alt+shift+quote",
+      "note": "Edit Menu|Selection > Double Selection"
+    },
+    "edit.duplicate_and_extend": {
+      "keys": "cmd+ctrl+alt+shift+d",
+      "note": "Edit Menu|Selection > Duplicate and Extend; same function in another view: Automation|Duplicate and extend edit selection including all automation playlists* (Control+Option+Command+Shift+D)"
+    },
+    "edit.duplicate_with_automation_playlists": {
+      "keys": "cmd+ctrl+d",
+      "note": "Automation|Duplicate including all automation playlists*"
+    },
+    "edit.extend_edit_down": {
+      "keys": "ctrl+shift+semicolon",
+      "note": "Edit Menu|Selection > Extend Edit Down"
+    },
+    "edit.extend_edit_up": {
+      "keys": "ctrl+shift+p",
+      "note": "Edit Menu|Selection > Extend Edit Up"
     },
     "edit.extend_selection_next": {
       "unsupported": true,
@@ -935,25 +1287,134 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "edit.extend_selection_to_include_next_clip": {
+      "keys": "ctrl+shift+tab",
+      "note": "Edit Selection, Definition, and Navigation|Extend selection to include next Clip; also cmd+ctrl+shift+quote"
+    },
+    "edit.extend_selection_to_include_previous_clip": {
+      "keys": "ctrl+alt+shift+tab",
+      "note": "Edit Selection, Definition, and Navigation|Extend selection to include previous Clip; also cmd+ctrl+shift+l"
+    },
+    "edit.extend_selection_to_next_clip_boundary": {
+      "keys": "shift+tab",
+      "note": "Edit Selection, Definition, and Navigation|Extend selection to next Clip-boundary"
+    },
+    "edit.extend_selection_to_next_marker_zone": {
+      "keys": "cmd+alt+shift+semicolon",
+      "note": "Edit Menu|Selection > Extend Edit Selection to Next Marker Zone"
+    },
+    "edit.extend_selection_to_previous_clip_boundary": {
+      "keys": "alt+shift+tab",
+      "note": "Edit Selection, Definition, and Navigation|Extend selection to previous Clip-boundary"
+    },
+    "edit.extend_selection_to_previous_marker_zone": {
+      "keys": "cmd+alt+shift+p",
+      "note": "Edit Menu|Selection > Extend Edit Selection to Previous Marker Zone"
+    },
+    "edit.extend_selection_to_session_end": {
+      "keys": "alt+shift+enter",
+      "note": "Edit Selection, Definition, and Navigation|Extend selection to end of session"
+    },
+    "edit.extend_selection_to_session_start": {
+      "keys": "shift+enter",
+      "note": "Edit Selection, Definition, and Navigation|Extend selection to start of session"
+    },
+    "edit.extend_selection_to_song_start": {
+      "keys": "ctrl+shift+enter",
+      "note": "Edit Selection, Definition, and Navigation|Extend selection to Song Start"
+    },
+    "edit.halve_selection": {
+      "keys": "cmd+ctrl+alt+shift+l",
+      "note": "Edit Menu|Selection > Halve Selection"
+    },
     "edit.invert_selection": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.match_edit_selection_end_to_timeline": {
+      "keys": "cmd+ctrl+shift+0",
+      "note": "Edit Selection, Definition, and Navigation|Change the Edit selection to match the Timeline selection end"
+    },
+    "edit.match_edit_selection_start_to_timeline": {
+      "keys": "ctrl+alt+shift+0",
+      "note": "Edit Selection, Definition, and Navigation|Change the Edit selection to match the Timeline selection start"
+    },
+    "edit.match_timeline_selection_end_to_edit": {
+      "keys": "cmd+ctrl+shift+o",
+      "note": "Edit Selection, Definition, and Navigation|Change the Timeline selection to match the Edit selection end"
+    },
+    "edit.match_timeline_selection_start_to_edit": {
+      "keys": "ctrl+alt+shift+o",
+      "note": "Edit Selection, Definition, and Navigation|Change the Timeline selection to match the Edit selection start"
+    },
+    "edit.mode_grid": {
+      "keys": "f4",
+      "note": "Edit Modes and Edit Tools|Grid mode; also alt+4"
+    },
+    "edit.mode_shuffle": {
+      "keys": "f1",
+      "note": "Edit Modes and Edit Tools|Shuffle mode; also alt+1"
+    },
+    "edit.mode_slip": {
+      "keys": "f2",
+      "note": "Edit Modes and Edit Tools|Slip mode; also alt+2"
+    },
+    "edit.mode_spot": {
+      "keys": "f3",
+      "note": "Edit Modes and Edit Tools|Spot mode; also alt+3"
+    },
+    "edit.move_edit_down": {
+      "keys": "ctrl+semicolon",
+      "note": "Edit Menu|Selection > Move Edit Down"
+    },
+    "edit.move_edit_left": {
+      "keys": "cmd+ctrl+alt+l",
+      "note": "Edit Menu|Selection > Move Edit Left (by the selection amount)"
+    },
+    "edit.move_edit_right": {
+      "keys": "cmd+ctrl+alt+quote",
+      "note": "Edit Menu|Selection > Move Edit Right (by the selection amount)"
+    },
+    "edit.move_edit_up": {
+      "keys": "ctrl+p",
+      "note": "Edit Menu|Selection > Move Edit Up; same function in another view: Track Compositing|Move the Edit cursor up and down through Playlist lanes (Control+P and Control+Semicolon (;))"
+    },
+    "edit.move_selection_to_next_marker_zone": {
+      "keys": "cmd+alt+semicolon",
+      "note": "Edit Menu|Selection > Move Edit Selection to Next Marker Zone"
+    },
+    "edit.move_selection_to_previous_marker_zone": {
+      "keys": "cmd+alt+p",
+      "note": "Edit Menu|Selection > Move Edit Selection to Previous Marker Zone"
     },
     "edit.next_chord": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "edit.next_tool": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "escape",
+      "note": "Edit Modes and Edit Tools|Cycle through Edit tools",
+      "context": "edit_window"
     },
     "edit.paste": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+v",
+      "note": "Edit Menu|Paste; same function in another view: Clip Effects|Paste Clip Effects (Pro Tools Ultimate and Studio only) (Command+V); same function in another view: Clip Gain|Paste Clip Gain (Command+V)"
     },
     "edit.paste_bounced_audio": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.paste_merge_markers": {
+      "keys": "alt+v",
+      "note": "Edit Menu|Paster Special Merge Markers"
+    },
+    "edit.paste_merge_midi": {
+      "keys": "alt+m",
+      "note": "Edit Menu|Paste Special Merge MIDI"
+    },
+    "edit.paste_repeat_to_fill_selection": {
+      "keys": "cmd+alt+v",
+      "note": "Edit Menu|Paste Special Repeat to Fill Selection"
     },
     "edit.paste_replace": {
       "unsupported": true,
@@ -976,8 +1437,16 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "edit.redo": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+z",
+      "note": "Edit Menu|Redo"
+    },
+    "edit.remove_edit_from_bottom": {
+      "keys": "ctrl+alt+semicolon",
+      "note": "Edit Menu|Selection > Remove Edit from Bottom"
+    },
+    "edit.remove_edit_from_top": {
+      "keys": "ctrl+alt+p",
+      "note": "Edit Menu|Selection > Remove Edit from Top"
     },
     "edit.rename": {
       "unsupported": true,
@@ -987,9 +1456,13 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "edit.restore_last_selection": {
+      "keys": "cmd+alt+z",
+      "note": "Edit Menu|Restore Last Selection"
+    },
     "edit.select_all": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+a",
+      "note": "Edit Menu|Select All"
     },
     "edit.select_all_following": {
       "unsupported": true,
@@ -1024,8 +1497,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "edit.select_next_on_track": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+tab",
+      "note": "Edit Selection, Definition, and Navigation|Go to and select next Clip; also cmd+ctrl+quote"
     },
     "edit.select_overlapped": {
       "unsupported": true,
@@ -1036,8 +1509,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "edit.select_previous_on_track": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+alt+tab",
+      "note": "Edit Selection, Definition, and Navigation|Go to and select previous Clip; also cmd+ctrl+l"
     },
     "edit.select_same_articulation": {
       "unsupported": true,
@@ -1059,6 +1532,20 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "edit.set_selection_end_during_playback": {
+      "keys": "up",
+      "note": "Edit Selection, Definition, and Navigation|Set selection start/end during playback",
+      "context": "edit_window_during_playback"
+    },
+    "edit.set_selection_start_during_playback": {
+      "keys": "down",
+      "note": "Edit Selection, Definition, and Navigation|Set selection start/end during playback",
+      "context": "edit_window_during_playback"
+    },
+    "edit.shift_selection": {
+      "keys": "alt+h",
+      "note": "Edit Menu|Shift selection"
+    },
     "edit.show_tool_menu": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -1067,13 +1554,73 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "edit.shrink_selection_end_to_previous_edit": {
+      "keys": "cmd+alt+shift+quote",
+      "note": "Edit Selection, Definition, and Navigation|Shrink end of Edit selection and move insertion point to previous edit"
+    },
+    "edit.shrink_selection_start_to_next_edit": {
+      "keys": "cmd+alt+shift+l",
+      "note": "Edit Selection, Definition, and Navigation|Shrink start of Edit selection and move insertion point to next edit"
+    },
+    "edit.snap_to_grid_temporary": {
+      "keys": "shift+f4",
+      "note": "Edit Modes and Edit Tools|Enable Snap To Grid while in another Edit mode"
+    },
     "edit.spot_erase": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "edit.tce_edit_to_timeline_selection": {
+      "keys": "alt+shift+u",
+      "note": "Edit Menu|TCE Edit to Timeline selection (Pro Tools Ultimate only)"
+    },
     "edit.toggle_draw_mode": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "edit.toggle_link_timeline_and_edit_selection": {
+      "keys": "shift+slash",
+      "note": "Edit Selection, Definition, and Navigation|Link Timeline and Edit selection; same function in another view: Options Menu|Enable/Disable Link Timeline and Edit selection (Shift+Forward Slash (/))"
+    },
+    "edit.toggle_link_track_and_edit_selection": {
+      "keys": "shift+t",
+      "note": "Edit Selection, Definition, and Navigation|Link Track and Edit selection; same function in another view: Options Menu|Enable/Disable Link Track and Edit selection (Shift+T)"
+    },
+    "edit.toggle_tab_to_transients": {
+      "keys": "cmd+alt+tab",
+      "note": "Edit Selection, Definition, and Navigation|Enable or disable Tab to Transients command; same function in another view: Options Menu|Enable/Disable Tab to Transients (Command+Option+Tab)"
+    },
+    "edit.toggle_tool_mode_keyboard_lock": {
+      "keys": "ctrl+shift+t",
+      "note": "Options Menu|Edit Tool Mode Keyboard Lock"
+    },
+    "edit.tool_grabber": {
+      "keys": "f8",
+      "note": "Edit Modes and Edit Tools|Grabber tool; also cmd+4"
+    },
+    "edit.tool_pencil": {
+      "keys": "f10",
+      "note": "Edit Modes and Edit Tools|Pencil tool; also cmd+6"
+    },
+    "edit.tool_scrubber": {
+      "keys": "f9",
+      "note": "Edit Modes and Edit Tools|Scrubber tool; also cmd+5"
+    },
+    "edit.tool_selector": {
+      "keys": "f7",
+      "note": "Edit Modes and Edit Tools|Selector tool; also cmd+3"
+    },
+    "edit.tool_smart": {
+      "keys": "cmd+7",
+      "note": "Edit Modes and Edit Tools|Smart Tool"
+    },
+    "edit.tool_trimmer": {
+      "keys": "f6",
+      "note": "Edit Modes and Edit Tools|Trimmer tool; also cmd+2"
+    },
+    "edit.tool_zoomer": {
+      "keys": "f5",
+      "note": "Edit Modes and Edit Tools|Zoomer tool; also cmd+1"
     },
     "edit.transpose_chords_down": {
       "unsupported": true,
@@ -1084,24 +1631,28 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "edit.transpose_down_octave": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+down",
+      "note": "MIDI Note Editing|Transpose down one octave",
+      "context": "midi_notes_view"
     },
     "edit.transpose_down_semitone": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "down",
+      "note": "MIDI Note Editing|Transpose down one semitone",
+      "context": "midi_notes_view"
     },
     "edit.transpose_up_octave": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+up",
+      "note": "MIDI Note Editing|Transpose up one octave",
+      "context": "midi_notes_view"
     },
     "edit.transpose_up_semitone": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "up",
+      "note": "MIDI Note Editing|Transpose up one semitone",
+      "context": "midi_notes_view"
     },
     "edit.undo": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+z",
+      "note": "Edit Menu|Undo"
     },
     "editor.scroll_down": {
       "unsupported": true,
@@ -1215,6 +1766,11 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "event.change_duration": {
+      "keys": "alt+p",
+      "note": "Event Menu|Change Duration (in Event Operations window)",
+      "context": "event_operations_window"
+    },
     "event.copy_value_to_following": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -1223,6 +1779,15 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "event.identify_beat": {
+      "keys": "cmd+i",
+      "note": "Event Menu|Identify Beat"
+    },
+    "event.quantize": {
+      "keys": "alt+0",
+      "note": "Event Menu|Quantize (in Event Operations window)",
+      "context": "event_operations_window"
+    },
     "event.select_next": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -1230,6 +1795,11 @@
     "event.select_previous": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "event.select_split_notes": {
+      "keys": "alt+y",
+      "note": "Event Menu|Select/Split Notes (in Event Operations window)",
+      "context": "event_operations_window"
     },
     "event.show_articulation": {
       "unsupported": true,
@@ -1243,6 +1813,11 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "event.transpose": {
+      "keys": "alt+t",
+      "note": "Event Menu|Transpose (in Event Operations window)",
+      "context": "event_operations_window"
+    },
     "file.batch_converter": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -1251,9 +1826,13 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "file.bounce_mix": {
+      "keys": "cmd+alt+b",
+      "note": "File Menu|Bounce Mix"
+    },
     "file.close_project": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+w",
+      "note": "File Menu|Close session"
     },
     "file.close_tab": {
       "unsupported": true,
@@ -1272,16 +1851,24 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "file.import_audio": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+i",
+      "note": "File Menu|Import Audio"
+    },
+    "file.import_session_data": {
+      "keys": "alt+shift+i",
+      "note": "File Menu|Import Session Data"
+    },
+    "file.import_video": {
+      "keys": "cmd+alt+shift+i",
+      "note": "File Menu|Import Video"
     },
     "file.insert_media": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "file.new": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+n",
+      "note": "File Menu|New Session"
     },
     "file.new_empty": {
       "unsupported": true,
@@ -1292,12 +1879,24 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "file.open": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+o",
+      "note": "File Menu|Open Session"
+    },
+    "file.open_recent": {
+      "keys": "cmd+shift+o",
+      "note": "File Menu|Open Most Recent"
+    },
+    "file.open_revision_history": {
+      "keys": "cmd+ctrl+o",
+      "note": "File Menu|Open Revision History window (projects only)"
+    },
+    "file.open_sketch": {
+      "keys": "cmd+ctrl+alt+o",
+      "note": "File Menu|Open Sketch"
     },
     "file.print": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+p",
+      "note": "File Menu|Print Score from Pro Tools Session"
     },
     "file.project_settings": {
       "unsupported": true,
@@ -1312,12 +1911,12 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "file.save": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+s",
+      "note": "File Menu|Save Session"
     },
     "file.save_as": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+ctrl+s",
+      "note": "File Menu|Save As (sessions) or Save As New Version (projects)"
     },
     "file.save_new_version": {
       "unsupported": true,
@@ -1423,6 +2022,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "group.suspend_all": {
+      "keys": "cmd+shift+g",
+      "note": "Mix Groups List and Edit Groups List|Suspend All Groups"
+    },
     "group.toggle_enabled": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -1483,13 +2086,93 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "lane.copy_selection_to_new": {
+      "keys": "alt+shift+down",
+      "note": "Track Compositing|Copy the selection to a new playlist; same function in another view: Edit Menu|Copy Selection to New Playlist (Option+Shift+Down Arrow)",
+      "context": "playlist_lanes"
+    },
+    "lane.copy_selection_to_target": {
+      "keys": "alt+shift+up",
+      "note": "Track Compositing|Copy the selection to the Target playlist; also ctrl+alt+v; same function in another view: Edit Menu|Copy Selection to Target Playlist (Option+Shift+Up Arrow)",
+      "context": "playlist_lanes"
+    },
     "lane.create": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "lane.cycle_in_from_next": {
+      "keys": "cmd+shift+down",
+      "note": "Track Compositing|To cycle in material in the Edit selection from the next playlist",
+      "context": "playlist_lanes"
+    },
+    "lane.cycle_in_from_previous": {
+      "keys": "cmd+shift+up",
+      "note": "Track Compositing|To cycle in material in the Edit selection from the previous playlist",
+      "context": "playlist_lanes"
+    },
     "lane.delete": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.duplicate_playlist_each_selected_track": {
+      "keys": "cmd+ctrl+alt+shift+backslash",
+      "note": "Track Compositing|Duplicate the main playlist for each selected track in the session",
+      "context": "playlist_lanes"
+    },
+    "lane.duplicate_playlist_every_track": {
+      "keys": "cmd+ctrl+alt+backslash",
+      "note": "Track Compositing|Duplicate the main playlist for each track in the session",
+      "context": "playlist_lanes"
+    },
+    "lane.duplicate_playlist_first_selected_track": {
+      "keys": "cmd+ctrl+backslash",
+      "note": "Track Compositing|Duplicate the main playlist for the first selected track in the session",
+      "context": "playlist_lanes"
+    },
+    "lane.focus_first_playlist": {
+      "keys": "shift+home",
+      "note": "Track Compositing|Focus the first playlist (with Edit selection in the Main playlist)",
+      "context": "playlist_lanes"
+    },
+    "lane.focus_last_playlist": {
+      "keys": "shift+end",
+      "note": "Track Compositing|Focus the last playlist (with Edit selection in the Main playlist)",
+      "context": "playlist_lanes"
+    },
+    "lane.move_ahead_five_playlists": {
+      "keys": "shift+pagedown",
+      "note": "Track Compositing|Move ahead five playlists (with Edit selection in the Main playlist)",
+      "context": "playlist_lanes"
+    },
+    "lane.move_back_five_playlists": {
+      "keys": "shift+pageup",
+      "note": "Track Compositing|Move back five playlists (with Edit selection in the Main playlist)",
+      "context": "playlist_lanes"
+    },
+    "lane.move_selection_to_new": {
+      "keys": "alt+shift+n",
+      "note": "Track Compositing|Move the selection to a new playlist; same function in another view: Edit Menu|Move Selection to New Playlist (Option+Shift+N)",
+      "context": "playlist_lanes"
+    },
+    "lane.move_selection_to_target": {
+      "keys": "alt+shift+t",
+      "note": "Track Compositing|Move the selection to the Target playlist; same function in another view: Edit Menu|Move Selection to Target Playlist (Option+Shift+T)",
+      "context": "playlist_lanes"
+    },
+    "lane.new_playlist_each_selected_track": {
+      "keys": "ctrl+alt+shift+backslash",
+      "note": "Track Compositing|Create a new playlist for each selected track in the session",
+      "context": "playlist_lanes"
+    },
+    "lane.new_playlist_every_track": {
+      "keys": "ctrl+alt+backslash",
+      "note": "Track Compositing|Create a new playlist for each track in the session",
+      "context": "playlist_lanes"
+    },
+    "lane.new_playlist_first_selected_track": {
+      "keys": "ctrl+backslash",
+      "note": "Track Compositing|Create a new playlist for the first selected track in the session",
+      "context": "playlist_lanes"
     },
     "lane.paste": {
       "unsupported": true,
@@ -1503,9 +2186,39 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "lane.set_target_playlist": {
+      "keys": "cmd+shift+right",
+      "note": "Track Compositing|To designate the Target playlist for the playlist containing the Edit insertion; same function in another view: Track Menu|Designate as Target Playlist (Command+Shift+Right Arrow)",
+      "context": "playlist_lanes"
+    },
+    "lane.set_target_playlist_all_tracks": {
+      "keys": "cmd+alt+shift+right",
+      "note": "Track Compositing|To designate the Target playlist for the playlist containing the Edit insertion for all tracks",
+      "context": "playlist_lanes"
+    },
+    "lane.show_next_playlist": {
+      "keys": "shift+down",
+      "note": "Track Compositing|Show the previous or next playlist in the main playlist for tracks that contain the Edit cursor",
+      "context": "playlist_lanes"
+    },
+    "lane.show_previous_playlist": {
+      "keys": "shift+up",
+      "note": "Track Compositing|Show the previous or next playlist in the main playlist for tracks that contain the Edit cursor",
+      "context": "playlist_lanes"
+    },
+    "lane.show_target_as_main": {
+      "keys": "shift+right",
+      "note": "Track Compositing|To show the Target playlist as the Main Playlist; same function in another view: Track Menu|Show Target Playlist (Shift+Right Arrow)",
+      "context": "playlist_lanes"
+    },
     "lane.toggle_auto_define": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "lane.toggle_main_and_previous": {
+      "keys": "shift+left",
+      "note": "Track Compositing|To toggle between the current and most recent Main playlists; same function in another view: Track Menu|Toggle Recent Playlist (Shift+Left Arrow)",
+      "context": "playlist_lanes"
     },
     "library.clear_tags": {
       "unsupported": true,
@@ -1719,9 +2432,89 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "marker.list_delete": {
+      "keys": "backspace",
+      "note": "Memory Locations and Markers|Delete a memory location in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
+    "marker.list_down": {
+      "keys": "down",
+      "note": "Memory Locations and Markers|Move selection and recall marker in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
+    "marker.list_extend_selection_down": {
+      "keys": "shift+down",
+      "note": "Memory Locations and Markers|Extend selection in the Memory Locations window (2)",
+      "context": "memory_locations_window"
+    },
+    "marker.list_extend_selection_up": {
+      "keys": "shift+up",
+      "note": "Memory Locations and Markers|Extend selection in the Memory Locations window (2)",
+      "context": "memory_locations_window"
+    },
+    "marker.list_extend_to_bottom": {
+      "keys": "alt+shift+down",
+      "note": "Memory Locations and Markers|Extend Selection to Top/Bottom in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
+    "marker.list_extend_to_top": {
+      "keys": "alt+shift+up",
+      "note": "Memory Locations and Markers|Extend Selection to Top/Bottom in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
+    "marker.list_scroll_page_down": {
+      "keys": "pagedown",
+      "note": "Memory Locations and Markers|Scroll the Memory Locations window by current window height without updating the selection or active memory location",
+      "context": "memory_locations_window"
+    },
+    "marker.list_scroll_page_up": {
+      "keys": "pageup",
+      "note": "Memory Locations and Markers|Scroll the Memory Locations window by current window height without updating the selection or active memory location",
+      "context": "memory_locations_window"
+    },
+    "marker.list_scroll_to_bottom": {
+      "keys": "end",
+      "note": "Memory Locations and Markers|Scroll to top/bottom of the list without updating the selection or active memory location in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
+    "marker.list_scroll_to_top": {
+      "keys": "home",
+      "note": "Memory Locations and Markers|Scroll to top/bottom of the list without updating the selection or active memory location in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
+    "marker.list_select_all": {
+      "keys": "cmd+a",
+      "note": "Memory Locations and Markers|Select all memory locations in the Memory Locations window without updating the active memory location",
+      "context": "memory_locations_window"
+    },
+    "marker.list_select_first": {
+      "keys": "alt+up",
+      "note": "Memory Locations and Markers|Select first/last memory location in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
+    "marker.list_select_last": {
+      "keys": "alt+down",
+      "note": "Memory Locations and Markers|Select first/last memory location in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
+    "marker.list_up": {
+      "keys": "up",
+      "note": "Memory Locations and Markers|Move selection and recall marker in the Memory Locations window",
+      "context": "memory_locations_window"
+    },
     "marker.rename": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "marker.select_ruler_next": {
+      "keys": "cmd+alt+right",
+      "note": "Memory Locations and Markers|Change the Marker ruler selection",
+      "context": "marker_ruler"
+    },
+    "marker.select_ruler_previous": {
+      "keys": "cmd+alt+left",
+      "note": "Memory Locations and Markers|Change the Marker ruler selection",
+      "context": "marker_ruler"
     },
     "marker.set_locators_and_enable_cycle": {
       "unsupported": true,
@@ -1735,6 +2528,24 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "marker.toggle_follows_edit": {
+      "keys": "shift+y",
+      "note": "Memory Locations and Markers|Toggle Marker Follows Edit (MFE) on or off"
+    },
+    "marker.toggle_names_and_comments": {
+      "keys": "shift+n",
+      "note": "Memory Locations and Markers|Toggle between Marker Names and Comments for any tracks in the edit selection regardless of whether the Marker controls are shown or not"
+    },
+    "midi.add_next_note_to_selection": {
+      "keys": "shift+right",
+      "note": "MIDI Note Editing|Add next note to the current selection",
+      "context": "midi_notes_view"
+    },
+    "midi.add_previous_note_to_selection": {
+      "keys": "shift+left",
+      "note": "MIDI Note Editing|Add previous note to the current selection",
+      "context": "midi_notes_view"
+    },
     "midi.apply_tool": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -1746,6 +2557,36 @@
     "midi.chance_up": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.copy_transpose_down_in_key": {
+      "keys": "ctrl+alt+down",
+      "note": "MIDI Note Editing|Copy and transpose down in key",
+      "context": "midi_notes_view"
+    },
+    "midi.copy_transpose_down_octave": {
+      "keys": "alt+shift+down",
+      "note": "MIDI Note Editing|Copy and transpose down one octave",
+      "context": "midi_notes_view"
+    },
+    "midi.copy_transpose_down_semitone": {
+      "keys": "alt+down",
+      "note": "MIDI Note Editing|Copy and transpose down one semitone",
+      "context": "midi_notes_view"
+    },
+    "midi.copy_transpose_up_in_key": {
+      "keys": "ctrl+alt+up",
+      "note": "MIDI Note Editing|Copy and transpose up in key",
+      "context": "midi_notes_view"
+    },
+    "midi.copy_transpose_up_octave": {
+      "keys": "alt+shift+up",
+      "note": "MIDI Note Editing|Copy and transpose up one octave",
+      "context": "midi_notes_view"
+    },
+    "midi.copy_transpose_up_semitone": {
+      "keys": "alt+up",
+      "note": "MIDI Note Editing|Copy and transpose up one semitone",
+      "context": "midi_notes_view"
     },
     "midi.define_brush_pattern": {
       "unsupported": true,
@@ -1780,8 +2621,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "midi.panic": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+period",
+      "note": "Event Menu|All MIDI Notes Off"
     },
     "midi.reset_brush_pattern": {
       "unsupported": true,
@@ -1796,16 +2637,18 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "midi.select_next_note": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "right",
+      "note": "MIDI Note Editing|Select next note",
+      "context": "midi_notes_view"
     },
     "midi.select_next_note_same_key": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "midi.select_previous_note": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "left",
+      "note": "MIDI Note Editing|Select previous note",
+      "context": "midi_notes_view"
     },
     "midi.select_previous_note_same_key": {
       "unsupported": true,
@@ -1835,13 +2678,63 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "midi.transpose_down_in_key": {
+      "keys": "ctrl+down",
+      "note": "MIDI Note Editing|Transpose down in key",
+      "context": "midi_notes_view"
+    },
+    "midi.transpose_up_in_key": {
+      "keys": "ctrl+up",
+      "note": "MIDI Note Editing|Transpose up in key",
+      "context": "midi_notes_view"
+    },
     "midi.trim_note_end": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "midi.trim_note_end_left": {
+      "keys": "alt+left",
+      "note": "MIDI Note Editing|Trim note end to the left",
+      "context": "midi_notes_view"
+    },
+    "midi.trim_note_end_left_by_next_value": {
+      "keys": "alt+shift+left",
+      "note": "MIDI Note Editing|Trim note end to the left by the next value",
+      "context": "midi_notes_view"
+    },
     "midi.trim_note_end_remove_overlaps": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "midi.trim_note_end_right": {
+      "keys": "alt+right",
+      "note": "MIDI Note Editing|Trim note end to the right",
+      "context": "midi_notes_view"
+    },
+    "midi.trim_note_end_right_by_next_value": {
+      "keys": "alt+shift+right",
+      "note": "MIDI Note Editing|Trim note end to the right by the next value",
+      "context": "midi_notes_view"
+    },
+    "midi.trim_note_start_left": {
+      "keys": "ctrl+left",
+      "note": "MIDI Note Editing|Trim note start to the left",
+      "context": "midi_notes_view"
+    },
+    "midi.trim_note_start_left_by_next_value": {
+      "keys": "ctrl+shift+left",
+      "note": "MIDI Note Editing|Trim note start to the left by the next value",
+      "context": "midi_notes_view"
+    },
+    "midi.trim_note_start_right": {
+      "keys": "ctrl+right",
+      "note": "MIDI Note Editing|Trim note start to the right",
+      "context": "midi_notes_view"
+    },
+    "midi.trim_note_start_right_by_next_value": {
+      "keys": "ctrl+shift+right",
+      "note": "MIDI Note Editing|Trim note start to the right by the next value",
+      "context": "midi_notes_view"
     },
     "midi.ungroup_notes": {
       "unsupported": true,
@@ -1856,12 +2749,24 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "midi.velocity_down": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+down",
+      "note": "MIDI Note Editing|Decrease velocity by five",
+      "context": "midi_notes_view"
+    },
+    "midi.velocity_down_large": {
+      "keys": "cmd+shift+down",
+      "note": "MIDI Note Editing|Decrease velocity by fifteen",
+      "context": "midi_notes_view"
     },
     "midi.velocity_up": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+up",
+      "note": "MIDI Note Editing|Increase velocity by five",
+      "context": "midi_notes_view"
+    },
+    "midi.velocity_up_large": {
+      "keys": "cmd+shift+up",
+      "note": "MIDI Note Editing|Increase velocity by fifteen",
+      "context": "midi_notes_view"
     },
     "mixer.apply_default_configuration": {
       "unsupported": true,
@@ -3180,12 +4085,16 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "time.insert_silence": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+e",
+      "note": "Edit Menu|Insert Silence; same function in another view: Automation|Insert Silence (Command+Shift+E)"
     },
     "time.insert_silence_between_locators": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "time.insert_silence_with_automation_playlists": {
+      "keys": "cmd+ctrl+shift+e",
+      "note": "Automation|Insert Silence including all automation playlists*"
     },
     "time.nudge_left": {
       "unsupported": true,
@@ -3220,16 +4129,16 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "track.arm": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+r",
+      "note": "Edit Selection, Definition, and Navigation|Record enable tracks that contain the Edit cursor or Edit selection"
     },
     "track.bounce_in_place": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "track.bounce_to_new_track": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+alt+shift+b",
+      "note": "Track Menu|Bounce Track"
     },
     "track.clear_recall_solo": {
       "unsupported": true,
@@ -3242,6 +4151,10 @@
     "track.color_by_clip": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.commit": {
+      "keys": "alt+shift+c",
+      "note": "Track Menu|Commit Track"
     },
     "track.create_folder_stack": {
       "unsupported": true,
@@ -3268,8 +4181,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "track.duplicate": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "alt+shift+d",
+      "note": "Track Menu|Duplicate Tracks"
     },
     "track.duplicate_alternative": {
       "unsupported": true,
@@ -3292,8 +4205,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "track.fold_toggle": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+f",
+      "note": "Edit Selection, Definition, and Navigation|Open or Close Folder tracks that contain the Edit cursor or Edit selection"
     },
     "track.freeze": {
       "unsupported": true,
@@ -3308,8 +4221,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "track.group": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+g",
+      "note": "Track Menu|Group Tracks; same function in another view: Mix Groups List and Edit Groups List|New Group (Command+G)"
     },
     "track.hide_grouped": {
       "unsupported": true,
@@ -3318,6 +4231,14 @@
     "track.move_left": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.move_midi_record_enable_to_next": {
+      "keys": "cmd+down",
+      "note": "Edit Selection, Definition, and Navigation|Move MIDI Record Enable to the next MIDI or Instrument track"
+    },
+    "track.move_midi_record_enable_to_previous": {
+      "keys": "cmd+up",
+      "note": "Edit Selection, Definition, and Navigation|Move MIDI Record Enable to the previous MIDI or Instrument track"
     },
     "track.move_nonadjacent_down": {
       "unsupported": true,
@@ -3339,17 +4260,29 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "track.move_target_next": {
+      "keys": "shift+bracketright",
+      "note": "Memory Locations and Markers|Move the Target to the previous or next visible track"
+    },
+    "track.move_target_previous": {
+      "keys": "shift+bracketleft",
+      "note": "Memory Locations and Markers|Move the Target to the previous or next visible track"
+    },
+    "track.move_to_new_folder": {
+      "keys": "cmd+alt+shift+n",
+      "note": "Track Menu|Move to New Folder"
+    },
     "track.mute": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+m",
+      "note": "Edit Selection, Definition, and Navigation|Mute tracks that contain the Edit cursor or Edit selection"
     },
     "track.name_by_clip": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "track.new": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+n",
+      "note": "Track Menu|New Track"
     },
     "track.new_alternative": {
       "unsupported": true,
@@ -3399,6 +4332,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "track.save_preset": {
+      "keys": "alt+shift+p",
+      "note": "Track Menu|Save Track Preset"
+    },
     "track.search_and_select": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3412,16 +4349,56 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "track.solo": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+s",
+      "note": "Edit Selection, Definition, and Navigation|Solo tracks that contain the Edit cursor or Edit selection; same function in another view: Track Compositing|Solo the Playlist lane containing the Edit cursor (Shift+S)"
     },
     "track.solo_selected_regions": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "track.target_first_in_selection": {
+      "keys": "shift+x",
+      "note": "Memory Locations and Markers|Target first track in edit selection or toggle between track and ruler"
+    },
     "track.toggle_activation_all": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_auto_input_monitoring": {
+      "keys": "alt+k",
+      "note": "Track Menu|Auto Input Monitoring/Input Only Monitoring (Pro Tools only); same function in another view: Track Menu|Set Record Tracks to Input Only/Set Record Tracks to Auto Input (Pro Tools Ultimate) (Option+K)"
+    },
+    "track.toggle_bypass_all_inserts": {
+      "keys": "shift+a",
+      "note": "Plugin Inserts and Sends|Bypass (or unbypass) all inserts on selected tracks"
+    },
+    "track.toggle_bypass_delay_plugins": {
+      "keys": "shift+d",
+      "note": "Plugin Inserts and Sends|Bypass (or unbypass) all Delay plugins on selected tracks"
+    },
+    "track.toggle_bypass_dynamics_plugins": {
+      "keys": "shift+c",
+      "note": "Plugin Inserts and Sends|Bypass (or unbypass) all Dynamics plugins on selected tracks"
+    },
+    "track.toggle_bypass_eq_plugins": {
+      "keys": "shift+e",
+      "note": "Plugin Inserts and Sends|Bypass (or unbypass) all EQ plugins on selected tracks"
+    },
+    "track.toggle_bypass_inserts_a_to_e": {
+      "keys": "shift+2",
+      "note": "Plugin Inserts and Sends|Bypass (or unbypass) inserts A–E on selected tracks"
+    },
+    "track.toggle_bypass_inserts_f_to_j": {
+      "keys": "shift+3",
+      "note": "Plugin Inserts and Sends|Bypass (or unbypass) inserts F–J on selected tracks"
+    },
+    "track.toggle_bypass_modulation_plugins": {
+      "keys": "shift+w",
+      "note": "Plugin Inserts and Sends|Bypass (or unbypass) all Modulation plugins on selected tracks"
+    },
+    "track.toggle_bypass_reverb_plugins": {
+      "keys": "shift+v",
+      "note": "Plugin Inserts and Sends|Bypass (or unbypass) all Reverb plugins on selected tracks"
     },
     "track.toggle_hide": {
       "unsupported": true,
@@ -3432,8 +4409,20 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "track.toggle_input_monitoring": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+i",
+      "note": "Edit Selection, Definition, and Navigation|TrackInput Monitor enable tracks that contain the Edit cursor or Edit selection"
+    },
+    "track.toggle_mute_all_sends": {
+      "keys": "shift+q",
+      "note": "Plugin Inserts and Sends|Mute (or unmute) all sends (A–J) on selected tracks"
+    },
+    "track.toggle_mute_sends_a_to_e": {
+      "keys": "shift+4",
+      "note": "Plugin Inserts and Sends|Mute (or unmute) Sends A–E on selected tracks"
+    },
+    "track.toggle_mute_sends_f_to_j": {
+      "keys": "shift+5",
+      "note": "Plugin Inserts and Sends|Mute (or unmute) Sends F–J on selected tracks"
     },
     "track.toggle_on": {
       "unsupported": true,
@@ -3442,6 +4431,10 @@
     "track.toggle_pan_envelope": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "track.toggle_view_on_all_tracks": {
+      "keys": "alt+minus",
+      "note": "Automation|Toggle Track View on all tracks"
     },
     "track.toggle_volume_envelope": {
       "unsupported": true,
@@ -3463,6 +4456,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "track.view_next_on_all": {
+      "keys": "cmd+ctrl+alt+right",
+      "note": "Automation|Change to previous/next Track View on all tracks"
+    },
+    "track.view_next_on_selected": {
+      "keys": "cmd+ctrl+right",
+      "note": "Automation|Change to previous/next Track View on all tracks included in the current selection"
+    },
+    "track.view_previous_on_all": {
+      "keys": "cmd+ctrl+alt+left",
+      "note": "Automation|Change to previous/next Track View on all tracks"
+    },
+    "track.view_previous_on_selected": {
+      "keys": "cmd+ctrl+left",
+      "note": "Automation|Change to previous/next Track View on all tracks included in the current selection"
+    },
     "transient.adjust_sensitivity": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3483,9 +4492,29 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "transport.cue_to_selection_end": {
+      "keys": "cmd+right",
+      "note": "Auditioning (Transport = MMC)|Cue Transport to selection start/end",
+      "context": "transport_mmc"
+    },
+    "transport.cue_to_selection_start": {
+      "keys": "cmd+left",
+      "note": "Auditioning (Transport = MMC)|Cue Transport to selection start/end",
+      "context": "transport_mmc"
+    },
+    "transport.cue_with_roll_to_selection_end": {
+      "keys": "alt+right",
+      "note": "Auditioning (Transport = MMC)|Cue Transport with pre/post-roll to selection start/end",
+      "context": "transport_mmc"
+    },
+    "transport.cue_with_roll_to_selection_start": {
+      "keys": "alt+left",
+      "note": "Auditioning (Transport = MMC)|Cue Transport with pre/post-roll to selection start/end",
+      "context": "transport_mmc"
+    },
     "transport.discard_recording": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+period",
+      "note": "Recording|Stop record and discard recording take (not undoable)"
     },
     "transport.fast_forward_bit": {
       "unsupported": true,
@@ -3508,16 +4537,16 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "transport.go_to_end": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "alt+enter",
+      "note": "Edit Selection, Definition, and Navigation|Go to end of session"
     },
     "transport.go_to_position": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "transport.loop_toggle": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+l",
+      "note": "Playback|Loop playback toggle; same function in another view: Options Menu|Loop Playback (Command+Shift+L)"
     },
     "transport.metronome_toggle": {
       "unsupported": true,
@@ -3527,6 +4556,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "transport.pause_pre_prime": {
+      "keys": "ctrl+space",
+      "note": "Playback|Pause (pre-prime deck for instant playback and record)"
+    },
+    "transport.play_edit_selection": {
+      "keys": "alt+bracketleft",
+      "note": "Playback|Play Edit selection; same function in another view: Edit Menu|Selection > Play Edit Selection (Option+[)"
+    },
     "transport.play_from_insert_marker": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3535,9 +4572,37 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "transport.play_half_speed": {
+      "keys": "shift+space",
+      "note": "Playback|Half-speed playback"
+    },
     "transport.play_pause": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.play_post_roll_from_selection_end": {
+      "keys": "cmd+right",
+      "note": "Auditioning (Transport = Pro Tools)|Play by post-roll value from selection start/end (or current cursor location if no selection)"
+    },
+    "transport.play_post_roll_from_selection_start": {
+      "keys": "cmd+left",
+      "note": "Auditioning (Transport = Pro Tools)|Play by post-roll value from selection start/end (or current cursor location if no selection)"
+    },
+    "transport.play_pre_post_roll_through_selection_end": {
+      "keys": "cmd+alt+right",
+      "note": "Auditioning (Transport = Pro Tools)|Play by pre- and post-roll value through selection start/end"
+    },
+    "transport.play_pre_post_roll_through_selection_start": {
+      "keys": "cmd+alt+left",
+      "note": "Auditioning (Transport = Pro Tools)|Play by pre- and post-roll value through selection start/end"
+    },
+    "transport.play_pre_roll_to_selection_end": {
+      "keys": "alt+right",
+      "note": "Auditioning (Transport = Pro Tools)|Play by pre-roll value up to selection start/end (or current location if no selection)"
+    },
+    "transport.play_pre_roll_to_selection_start": {
+      "keys": "alt+left",
+      "note": "Auditioning (Transport = Pro Tools)|Play by pre-roll value up to selection start/end (or current location if no selection)"
     },
     "transport.play_skip_time_selection": {
       "unsupported": true,
@@ -3545,11 +4610,19 @@
     },
     "transport.play_stop": {
       "keys": "space",
-      "note": "Playback|Start/stop playback"
+      "note": "Playback|Start/stop playback; same function in another view: Recording|Stop record (Spacebar)"
+    },
+    "transport.play_timeline_selection": {
+      "keys": "alt+bracketright",
+      "note": "Edit Menu|Selection > Play Timeline Selection (in Dynamic Transport Mode or when Link Timeline and Edit Selection is disabled)"
     },
     "transport.record": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "f12",
+      "note": "Recording|Start record; also cmd+space; Command+Space (the first key in the guide) is also Spotlight in macOS. F12 is used instead.; same function in another view: Recording|Enter/Exit record during playback in QuickPunch (Command+Spacebar, F12, or click Transport Record button*)"
+    },
+    "transport.record_half_speed": {
+      "keys": "shift+f12",
+      "note": "Recording|Half-speed record; also cmd+shift+space; Command+Shift+Space (the first key in the guide) is also a macOS shortcut. Shift+F12 is used instead."
     },
     "transport.record_into_cell": {
       "unsupported": true,
@@ -3559,9 +4632,13 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "transport.retrospective_record": {
+      "keys": "alt+shift+z",
+      "note": "Event Menu|Retrospective Record"
+    },
     "transport.rewind": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+enter",
+      "note": "Edit Selection, Definition, and Navigation|Go to Song Start; same function in another view: Edit Selection, Definition, and Navigation|Return to start of session (Return)"
     },
     "transport.rewind_bit": {
       "unsupported": true,
@@ -3571,6 +4648,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "transport.set_pre_post_roll_from_insertion": {
+      "keys": "cmd+ctrl+alt+k",
+      "note": "Recording|Set the Pre-Roll or Post-Roll from the current Edit insertion point"
+    },
     "transport.toggle_autopunch": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3578,6 +4659,42 @@
     "transport.toggle_count_in": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "transport.toggle_dynamic_transport": {
+      "keys": "cmd+ctrl+p",
+      "note": "Playback|Dynamic Transport Mode toggle; same function in another view: Options Menu|Dynamic Transport (Command+Control+P)"
+    },
+    "transport.toggle_insertion_follows_playback": {
+      "keys": "ctrl+n",
+      "note": "Memory Locations and Markers|Toggle the Timeline Insertion/Play Start Marker Follows Playback preference on and off"
+    },
+    "transport.toggle_loop_record": {
+      "keys": "alt+l",
+      "note": "Recording|Loop Record toggle; same function in another view: Options Menu|Loop Record (Option+L)"
+    },
+    "transport.toggle_master": {
+      "keys": "cmd+backslash",
+      "note": "Playback|Transport Master toggle (Pro Tools/Machine/MMC)"
+    },
+    "transport.toggle_online": {
+      "keys": "cmd+j",
+      "note": "Playback|Enable/disable online playback; also alt+space; same function in another view: Options Menu|Transport Online (Command+J)"
+    },
+    "transport.toggle_online_record": {
+      "keys": "cmd+alt+space",
+      "note": "Recording|Enable/disable online record; macOS uses Command+Option+Space too. The guide says to disable or remap the macOS shortcut for Pro Tools."
+    },
+    "transport.toggle_pre_post_roll": {
+      "keys": "cmd+k",
+      "note": "Recording|Enable or disable pre/post-roll time; same function in another view: Options Menu|Pre/Post-Roll (Command+K‘)"
+    },
+    "transport.toggle_quick_punch": {
+      "keys": "cmd+shift+p",
+      "note": "Recording|QuickPunch toggle; same function in another view: Options Menu|QuickPunch (Command+Shift+P)"
+    },
+    "transport.toggle_track_punch": {
+      "keys": "cmd+shift+t",
+      "note": "Recording|TrackPunch toggle (Pro Tools Ultimate only); same function in another view: Options Menu|TrackPunch (Command+Shift+T)"
     },
     "value.cancel_entry": {
       "unsupported": true,
@@ -3627,9 +4744,21 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "view.audio_tracks_zoom_vertical": {
+      "keys": "cmd+alt+bracketleft",
+      "note": "Zoom|Incrementally zoom vertically on all audio tracks; also cmd+alt+bracketright; same function in another view: Zoom|Incrementally zoom vertically on all audio tracks (2) (Command+Option+[ or Command+Option+])"
+    },
     "view.back_to_arrangement": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.cancel_zoom_toggle": {
+      "keys": "alt+shift+e",
+      "note": "Edit Selection, Definition, and Navigation|Cancel Zoom toggle and remain at the same zoom level; same function in another view: Zoom|Cancel Zoom Toggle and remain at the same zoom level (Option+Shift+E)"
+    },
+    "view.clear_clip_indicators": {
+      "keys": "alt+c",
+      "note": "Track Menu|Clear all Clip indicators"
     },
     "view.configure_global_tracks": {
       "unsupported": true,
@@ -3639,6 +4768,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "view.cycle_video_track_online": {
+      "keys": "shift+j",
+      "note": "Options Menu|Cycle Video Track Online through all shown video tracks (Pro Tools Ultimate only)"
+    },
     "view.fit_content_height": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3646,6 +4779,10 @@
     "view.fit_content_width": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.fit_tracks_to_window": {
+      "keys": "cmd+ctrl+alt+up",
+      "note": "Edit Selection, Definition, and Navigation|Fit all shown tracks in the Edit window; also cmd+ctrl+alt+down"
     },
     "view.go_to_play_cursor": {
       "unsupported": true,
@@ -3662,6 +4799,10 @@
     "view.navigation_forward": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.open_melodyne_editor_full_height": {
+      "keys": "ctrl+alt+8",
+      "note": "View Menu|Open Melodyne Editor to full height"
     },
     "view.page_down": {
       "unsupported": true,
@@ -3699,6 +4840,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "view.reset_waveform_zoom": {
+      "keys": "cmd+ctrl+alt+bracketleft",
+      "note": "Zoom|Vertical zoom to show default waveform height (Audio)"
+    },
     "view.save_zoom_one": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3724,8 +4869,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "view.scroll_to_selection": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+alt+f",
+      "note": "Track Menu|Scroll to Track"
     },
     "view.scroll_up": {
       "unsupported": true,
@@ -3783,6 +4928,18 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "view.toggle_clip_effects_display": {
+      "keys": "alt+6",
+      "note": "Clip Effects|Show or hide the Clip Effects display (Pro Tools Ultimate and Studio only); same function in another view: View Menu|Show/Hide docked Clip Effects (Option+6)"
+    },
+    "view.toggle_clip_gain_info": {
+      "keys": "ctrl+shift+equal",
+      "note": "Clip Gain|Show or hide Clip Gain Info"
+    },
+    "view.toggle_clip_gain_line": {
+      "keys": "ctrl+shift+minus",
+      "note": "Clip Gain|Show or hide the Clip Gain Line"
+    },
     "view.toggle_clip_view": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3795,6 +4952,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "view.toggle_docked_melodyne_editor": {
+      "keys": "alt+8",
+      "note": "View Menu|Show/Hide docked Melodyne Editor"
+    },
+    "view.toggle_docked_midi_editor": {
+      "keys": "ctrl+alt+shift+equal",
+      "note": "View Menu|Show/Hide docked MIDI Editor; same function in another view: Window Menu|Open Docked MIDI Editor (Shift+Option+Control+Equal (=))"
+    },
     "view.toggle_filter_view": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3804,8 +4969,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "view.toggle_floating_windows": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+ctrl+alt+w",
+      "note": "Window Menu|Hide All Floating Windows"
     },
     "view.toggle_follow": {
       "unsupported": true,
@@ -3843,9 +5008,17 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "view.toggle_marker_folder_lines": {
+      "keys": "cmd+ctrl+alt+f",
+      "note": "Memory Locations and Markers|Show/Hide Marker Folder lines"
+    },
+    "view.toggle_marker_ruler_lines": {
+      "keys": "cmd+ctrl+alt+r",
+      "note": "Memory Locations and Markers|Show/Hide Marker Ruler lines"
+    },
     "view.toggle_marker_track": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+u",
+      "note": "Memory Locations and Markers|Show/Hide Marker Track Lane"
     },
     "view.toggle_marker_track_only": {
       "unsupported": true,
@@ -3862,6 +5035,10 @@
     "view.toggle_movie_track": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.toggle_narrow_mix": {
+      "keys": "cmd+alt+m",
+      "note": "View Menu|View Narrow Mix window option"
     },
     "view.toggle_output_track": {
       "unsupported": true,
@@ -3911,6 +5088,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "view.toggle_track_transcription_lane": {
+      "keys": "ctrl+shift+u",
+      "note": "View Menu|Show/Hide Track Transcription Lane"
+    },
     "view.toggle_track_zoom": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -3919,21 +5100,29 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "view.toggle_universe_display": {
+      "keys": "alt+7",
+      "note": "View Menu|Show/Hide Universe display"
+    },
+    "view.toggle_video_track_online": {
+      "keys": "cmd+shift+j",
+      "note": "Options Menu|Video Track Online"
+    },
     "view.toggle_zoom_focused_track": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "view.toggle_zoom_to_fit": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+e",
+      "note": "Zoom|Zoom Toggle; Logic's function is a toggle on the selection. Pro Tools toggles between the zoom before and the zoom after."
     },
     "view.track_height_decrease": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+down",
+      "note": "Edit Selection, Definition, and Navigation|Increase or decrease the height of any lane that contains the Edit cursor or an Edit selection*"
     },
     "view.track_height_increase": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+up",
+      "note": "Edit Selection, Definition, and Navigation|Increase or decrease the height of any lane that contains the Edit cursor or an Edit selection*"
     },
     "view.track_zoom_reset": {
       "unsupported": true,
@@ -3948,28 +5137,44 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "view.zoom_in": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+bracketright",
+      "note": "Zoom|Horizontal zoom in or out; The guide writes \"in or out\" with the keys \"] or [\", so the first key is zoom in."
+    },
+    "view.zoom_in_horizontally_on_selection": {
+      "keys": "cmd+ctrl+bracketright",
+      "note": "Zoom|Zoom in horizontally on a selection without affecting vertical zoom or scrolling"
     },
     "view.zoom_in_vertical": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+bracketright",
+      "note": "Zoom|Vertical zoom in or out (MIDI); The guide writes \"in or out\" with the keys \"] or [\", so the first key is zoom in."
     },
     "view.zoom_out": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+bracketleft",
+      "note": "Zoom|Horizontal zoom in or out; The guide writes \"in or out\" with the keys \"] or [\", so the first key is zoom in."
     },
     "view.zoom_out_project": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+ctrl+bracketleft",
+      "note": "Zoom|Zoom to show entire session horizontally without affecting vertical zoom or scrolling"
     },
     "view.zoom_out_vertical": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "cmd+shift+bracketleft",
+      "note": "Zoom|Vertical zoom in or out (MIDI); The guide writes \"in or out\" with the keys \"] or [\", so the first key is zoom in."
     },
     "view.zoom_time_selection": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+alt+f",
+      "note": "Zoom|Horizontal zoom to selection, including MIDI events"
+    },
+    "view.zoom_to_all_clips": {
+      "keys": "ctrl+alt+a",
+      "note": "Zoom|Horizontal zoom to show all clips but do not reset amplitude zoom"
+    },
+    "view.zoom_to_all_clips_reset_amplitude": {
+      "keys": "alt+a",
+      "note": "Zoom|Horizontal zoom to show all clips and reset amplitude zoom; same function in another view: Zoom|View entire session and reset waveform display to the default height (Double-click on Zoomer tool or Option+A)"
+    },
+    "view.zoom_to_all_notes": {
+      "keys": "cmd+ctrl+shift+bracketleft",
+      "note": "Zoom|Vertical zoom to show all notes (lowest to highest) in MIDI and Instrument (MIDI)"
     },
     "view.zoom_to_clip_selection": {
       "unsupported": true,
@@ -3978,6 +5183,15 @@
     "view.zoom_to_locators": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "view.zoom_to_selection_excluding_midi": {
+      "keys": "alt+f",
+      "note": "Zoom|Horizontal zoom and scroll timeline excluding MIDI events; same function in another view: Zoom|Fill window with selection (Option-click on Zoomer tool or Option+F)"
+    },
+    "warp.delete_all_in_selection": {
+      "keys": "backspace",
+      "note": "Elastic Audio|Delete all Warp markers in a selection",
+      "context": "elastic_audio"
     },
     "warp.delete_marker": {
       "unsupported": true,
@@ -4002,6 +5216,10 @@
     "warp.select_marker_right": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.bring_to_front": {
+      "keys": "alt+j",
+      "note": "Window Menu|Bring to Front"
     },
     "window.close_dialog": {
       "unsupported": true,
@@ -4063,17 +5281,21 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "window.open_dashboard": {
+      "keys": "cmd+alt+o",
+      "note": "Dashboard Shortcuts|Open Dashboard; same function in another view: File Menu|Open Dashboard (Command+Option+O)"
+    },
     "window.open_environment": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "window.open_event_list": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "alt+equal",
+      "note": "Window Menu|Open/Close MIDI Event List window"
     },
     "window.open_key_commands": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+shift+k",
+      "note": "Setup Menu|Keyboard Shortcuts"
     },
     "window.open_main_window": {
       "unsupported": true,
@@ -4111,13 +5333,29 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "window.open_workspace": {
+      "keys": "alt+i",
+      "note": "Window Menu|Open new Workspace (default)"
+    },
+    "window.open_workspace_soundbase": {
+      "keys": "ctrl+alt+i",
+      "note": "Window Menu|Open new Workspace (Soundbase)"
+    },
     "window.search_add_plugin": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "window.send_to_back": {
+      "keys": "alt+shift+j",
+      "note": "Window Menu|Send to Back"
+    },
     "window.show_big_clock": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.show_configuration_list": {
+      "keys": "cmd+alt+j",
+      "note": "Window Menu|Show Window Configuration List"
     },
     "window.show_docker": {
       "unsupported": true,
@@ -4143,6 +5381,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "window.show_project": {
+      "keys": "alt+o",
+      "note": "Window Menu|Show Project"
+    },
     "window.show_project_bay": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
@@ -4155,13 +5397,29 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
+    "window.show_search": {
+      "keys": "ctrl+shift+s",
+      "note": "Window Menu|Pro Tools Search; same function in another view: Pro Tools Search|Open the Pro Tools Search field (Control+Shift+S)"
+    },
+    "window.show_task_manager": {
+      "keys": "alt+quote",
+      "note": "Window Menu|Show Task Manager"
+    },
     "window.show_track_manager": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "window.show_virtual_keyboard": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "shift+k",
+      "note": "Window Menu|Open/Close the MIDI Keyboard window"
+    },
+    "window.sketch_to_front": {
+      "keys": "cmd+ctrl+alt+equal",
+      "note": "Window Menu|Sketch to Front"
+    },
+    "window.toggle_artist_chat": {
+      "keys": "cmd+shift+equal",
+      "note": "Window Menu|Show/Hide Artist Chat window"
     },
     "window.toggle_assistant": {
       "unsupported": true,
@@ -4174,6 +5432,10 @@
     "window.toggle_colors": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_dolby_atmos_renderer": {
+      "keys": "cmd+ctrl+equal",
+      "note": "Window Menu|Show/Hide Dolby Atmos® Renderer window"
     },
     "window.toggle_editor": {
       "unsupported": true,
@@ -4194,6 +5456,14 @@
     "window.toggle_local_inspector": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_midi_editor": {
+      "keys": "ctrl+equal",
+      "note": "Window Menu|Open/Close MIDI Editor"
+    },
+    "window.toggle_mix_and_edit": {
+      "keys": "cmd+equal",
+      "note": "Window Menu|Toggle Mix and Edit windows"
     },
     "window.toggle_note_pad": {
       "unsupported": true,
@@ -4216,8 +5486,8 @@
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     },
     "window.toggle_score_editor": {
-      "unsupported": true,
-      "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+      "keys": "ctrl+alt+equal",
+      "note": "Window Menu|Open /Close Score Editor"
     },
     "window.toggle_score_sets": {
       "unsupported": true,
@@ -4250,6 +5520,10 @@
     "window.toggle_video": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
+    },
+    "window.toggle_workspace_volumes": {
+      "keys": "alt+semicolon",
+      "note": "Window Menu|Show/Hide Workspace (volumes)"
     },
     "window.zoom_window": {
       "unsupported": true,
