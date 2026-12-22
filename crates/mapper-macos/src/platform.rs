@@ -27,8 +27,8 @@ impl ActiveApp for MacPlatform {
 }
 
 impl Emitter for MacPlatform {
-    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) -> Result<(), EmitError> {
-        self.emitter.emit(chord, is_down, is_repeat)
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool, shift_fallback: bool) -> Result<(), EmitError> {
+        self.emitter.emit(chord, is_down, is_repeat, shift_fallback)
     }
 }
 

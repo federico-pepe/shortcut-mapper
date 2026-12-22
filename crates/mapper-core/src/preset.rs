@@ -27,6 +27,9 @@ pub struct Preset {
     pub version: String,
     pub platform: String,
     pub app_ids: Vec<String>,
+    /// May the emitter add Shift to a chord when the user's layout types the key only with Shift?
+    /// `false` for a DAW that reads the result as another shortcut (Pro Tools). Default `true`.
+    pub shift_fallback: bool,
     pub actions: BTreeMap<ActionId, Binding>,
 }
 
@@ -42,6 +45,10 @@ pub enum PresetError {
     BadChord { action: ActionId, source: ChordError },
 }
 
+fn yes() -> bool {
+    true
+}
+
 #[derive(serde::Deserialize)]
 struct RawPreset {
     daw: String,
@@ -49,6 +56,8 @@ struct RawPreset {
     platform: String,
     #[serde(default)]
     app_ids: Vec<String>,
+    #[serde(default = "yes")]
+    shift_fallback: bool,
     actions: BTreeMap<String, RawBinding>,
 }
 
@@ -93,6 +102,7 @@ impl Preset {
             version: raw.version,
             platform: raw.platform,
             app_ids: raw.app_ids,
+            shift_fallback: raw.shift_fallback,
             actions,
         })
     }
@@ -104,6 +114,7 @@ impl Preset {
             version: String::new(),
             platform: String::new(),
             app_ids: Vec::new(),
+            shift_fallback: true,
             actions: BTreeMap::new(),
         }
     }
@@ -148,6 +159,15 @@ mod tests {
             Binding::Fallback(Fallback::Menu { .. })
         ));
         assert!(matches!(p.actions[&ActionId::new("clip.consolidate")], Binding::Unsupported { .. }));
+    }
+
+    #[test]
+    fn shift_fallback_is_on_unless_the_preset_turns_it_off() {
+        let on = r#"{"daw":"x","version":"1","platform":"macos","actions":{"edit.undo":{"keys":"cmd+z"}}}"#;
+        assert!(Preset::load(on, &vocab()).unwrap().shift_fallback);
+        let off = r#"{"daw":"x","version":"1","platform":"macos","shift_fallback":false,"actions":{"edit.undo":{"keys":"cmd+z"}}}"#;
+        assert!(!Preset::load(off, &vocab()).unwrap().shift_fallback);
+        assert!(Preset::none().shift_fallback);
     }
 
     #[test]

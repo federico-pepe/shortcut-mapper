@@ -8,6 +8,7 @@
     "daw": { "type": "string", "minLength": 1 },
     "version": { "type": "string", "minLength": 1 },
     "platform": { "enum": ["macos", "windows", "linux"] },
+    "shift_fallback": { "type": "boolean" },
     "app_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
     "note": { "type": "string" },
     "actions": {

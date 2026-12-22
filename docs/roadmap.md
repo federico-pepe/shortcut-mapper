@@ -107,7 +107,7 @@ Only if people ask. X11 first (global key grab and a way to send keys), packaged
 
 ## Known limits that need a design before work
 
-- **Shift fallback sends a different shortcut in some apps.** On Italian – Pro, `=` exists only as Shift+0, so Cmd+= goes out as Cmd+Shift+0. Pro Tools reads that as another shortcut (found 2026-12-22 with Pro Tools First; it works with the English layout). Options: report "unavailable" when the only way to type a key is the Shift fallback (safe, but it also stops keys that work today in other apps); mark Pro Tools as an app that matches physical keys, so only it reports "unavailable"; or let a preset name a key by its code (the right fix, needs its own design).
+- **Shift fallback in Pro Tools** (done on branch `shift-fallback-off`, design in `docs/superpowers/specs/2026-12-22-key-matching-design.md`). Pro Tools matches the typed character, so a key that a layout types only with Shift (Cmd+= on Italian – Pro) cannot be sent, and cannot be pressed by hand either. The preset sets `shift_fallback: false` and the key reports "unavailable". Open: check each new DAW for the same problem, and German and French layouts.
 
 - **Window-scoped keys do nothing.** About 70 Live and about 220 Logic keys share a key with another function and are stored with a `context`, but the engine does not know which view or window is open. The owner said detection is probably not possible; phase 4 of the plan is a time-boxed experiment to find out.
 - **Your own keys in Live and Logic** are not read (Reaper's are: `docs/customizing.md`). Keys you moved over a Reaper default are not used either.

@@ -141,7 +141,8 @@ fn run_remapper(usermap: Option<PathBuf>, presets: Option<PathBuf>) -> Result<()
     eprintln!("shortcut-mapper running with `{}`. Press Ctrl-C to quit.", loaded.name);
     // TIS (keyboard layout) calls are main-thread only; this is the main thread.
     let layout = mapper_macos::layout_provider::install_layout_tracking();
-    let mut engine = Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
+    let mut engine = Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused)
+        .with_no_shift_fallback(loaded.no_shift_fallback);
     MacHook::new(layout).run(&mut |event| engine.handle_event(event))?;
     Ok(())
 }

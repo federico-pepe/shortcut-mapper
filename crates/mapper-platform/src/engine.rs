@@ -14,6 +14,8 @@ pub struct Engine<P> {
     resolver: Resolver,
     platform: P,
     app_to_daw: HashMap<String, String>,
+    /// DAWs whose preset turns the Shift fallback off.
+    no_shift_fallback: HashSet<String>,
     paused: Arc<AtomicBool>,
     notice: Box<dyn FnMut(&str) + Send>,
     noticed: HashSet<(String, ActionId)>,
@@ -23,6 +25,11 @@ pub struct Engine<P> {
     /// The DAW most recently seen in front, for bug reports. Written only when it changes.
     last_daw: Arc<Mutex<Option<String>>>,
     seen_daw: Option<String>,
+}
+
+/// Ids of the DAWs whose preset sets `shift_fallback` to false.
+pub fn no_shift_fallback(presets: &[Preset]) -> HashSet<String> {
+    presets.iter().filter(|p| !p.shift_fallback).map(|p| p.daw.clone()).collect()
 }
 
 /// Frontmost-app id -> DAW id, built from each preset's `app_ids`.
@@ -45,6 +52,7 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
             resolver,
             platform,
             app_to_daw,
+            no_shift_fallback: HashSet::new(),
             paused,
             notice: Box::new(|m| eprintln!("{m}")),
             noticed: HashSet::new(),
@@ -54,6 +62,16 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
             last_daw: Arc::new(Mutex::new(None)),
             seen_daw: None,
         }
+    }
+
+    /// DAWs (by id) that must not get Shift added to a chord. See `no_shift_fallback`.
+    pub fn with_no_shift_fallback(mut self, daws: HashSet<String>) -> Engine<P> {
+        self.no_shift_fallback = daws;
+        self
+    }
+
+    fn shift_fallback_for(&self, daw: Option<&str>) -> bool {
+        daw.map_or(true, |d| !self.no_shift_fallback.contains(d))
     }
 
     /// The DAW most recently seen in front (none until one was).
@@ -97,8 +115,9 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
     /// not reach us, so the DAW would see the key held down. Returns how many keys it released.
     pub fn release_held(&mut self) -> usize {
         let held = self.resolver.take_held();
+        let shift_fallback = self.shift_fallback_for(self.seen_daw.as_deref());
         for chord in &held {
-            let _ = self.platform.emit(*chord, false, false);
+            let _ = self.platform.emit(*chord, false, false, shift_fallback);
         }
         held.len()
     }
@@ -144,13 +163,25 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
                 HookDecision::Suppress
             }
             Outcome::Emit(chord) => {
-                if let Err(EmitError::KeyUnavailable(key)) = self.platform.emit(chord, input.is_down, input.is_repeat) {
-                    let daw = env.daw.clone().unwrap_or_default();
-                    if self.noticed_keys.insert((daw.clone(), key.clone())) {
-                        (self.notice)(&format!(
-                            "`{key}` cannot be typed on the active keyboard layout, so actions that need it are skipped in {daw}."
-                        ));
+                let shift_fallback = self.shift_fallback_for(env.daw.as_deref());
+                match self.platform.emit(chord, input.is_down, input.is_repeat, shift_fallback) {
+                    Err(EmitError::KeyUnavailable(key)) => {
+                        let daw = env.daw.clone().unwrap_or_default();
+                        if self.noticed_keys.insert((daw.clone(), key.clone())) {
+                            (self.notice)(&format!(
+                                "`{key}` cannot be typed on the active keyboard layout, so actions that need it are skipped in {daw}."
+                            ));
+                        }
                     }
+                    Err(EmitError::NeedsShift(key)) => {
+                        let daw = env.daw.clone().unwrap_or_default();
+                        if self.noticed_keys.insert((daw.clone(), key.clone())) {
+                            (self.notice)(&format!(
+                                "`{key}` needs Shift on the active keyboard layout, and {daw} reads that as another shortcut, so actions that need it are skipped in {daw}."
+                            ));
+                        }
+                    }
+                    Ok(()) => {}
                 }
                 HookDecision::Suppress
             }
@@ -205,6 +236,53 @@ mod tests {
         assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Suppress);
         assert_eq!(e.handle(key("cmd+e", false)), HookDecision::Suppress);
         assert_eq!(e.platform().emitted(), vec![(chord("s"), true), (chord("s"), false)]);
+    }
+
+    const REAPER_STRICT: &str = r#"{"daw":"reaper","version":"7","platform":"macos","app_ids":["com.cockos.reaper"],
+        "shift_fallback":false,"actions":{"clip.split":{"keys":"equal"}}}"#;
+    const REAPER_EQUAL: &str = r#"{"daw":"reaper","version":"7","platform":"macos","app_ids":["com.cockos.reaper"],
+        "actions":{"clip.split":{"keys":"equal"}}}"#;
+
+    fn notices(e: &mut Engine<FakePlatform>) -> Arc<Mutex<Vec<String>>> {
+        let seen = Arc::new(Mutex::new(Vec::new()));
+        let sink = seen.clone();
+        e.set_notice_handler(Box::new(move |m| sink.lock().unwrap().push(m.to_string())));
+        seen
+    }
+
+    fn shifted_engine(reaper_json: &str) -> Engine<FakePlatform> {
+        let (e, _) = engine("com.cockos.reaper", LIVE, reaper_json);
+        let off = no_shift_fallback(&[Preset::load(reaper_json, &ActionVocab::bundled()).unwrap()]);
+        let e = e.with_no_shift_fallback(off);
+        e.platform().needs_shift.lock().unwrap().insert(chord("equal").key);
+        e
+    }
+
+    #[test]
+    fn a_daw_with_the_shift_fallback_off_skips_a_key_that_needs_shift_and_says_why() {
+        let mut e = shifted_engine(REAPER_STRICT);
+        let seen = notices(&mut e);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Suppress, "the user's key is not leaked to the DAW");
+        assert_eq!(e.handle(key("cmd+e", false)), HookDecision::Suppress);
+        assert!(e.platform().emitted().is_empty(), "no other shortcut is sent");
+        let seen = seen.lock().unwrap();
+        assert_eq!(seen.len(), 1, "one notice, not one per press: {seen:?}");
+        assert!(seen[0].contains("needs Shift") && seen[0].contains("reaper"), "{}", seen[0]);
+    }
+
+    #[test]
+    fn a_daw_that_allows_the_shift_fallback_still_gets_the_key() {
+        let mut e = shifted_engine(REAPER_EQUAL);
+        assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Suppress);
+        assert_eq!(e.platform().emitted(), vec![(chord("equal"), true)]);
+    }
+
+    #[test]
+    fn the_set_of_strict_daws_comes_from_the_presets() {
+        let v = ActionVocab::bundled();
+        let strict = Preset::load(REAPER_STRICT, &v).unwrap();
+        let loose = Preset::load(LIVE, &v).unwrap();
+        assert_eq!(no_shift_fallback(&[strict, loose]), HashSet::from(["reaper".to_string()]));
     }
 
     #[test]
