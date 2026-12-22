@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 286 passed, 1 ignored
+cargo test --workspace          # all tests; expect 291 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -94,7 +94,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 
 - **Reaper keymap lines.** Any chord with Shift, Opt or Ctrl needs bit 1 set (`KEY 13 69 …`, not `KEY 12 69 …`). Reaper shows both the same way, but only one works. A keymap file cannot unbind a Reaper default. See `docs/reaper-export.md`.
 - **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit.
-- **Bundle IDs.** `com.ableton.live` and `com.cockos.reaper` are checked on a real install. `com.apple.logic10` is not.
+- **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper` and `com.avid.ProToolsFirst` are checked on a real install. `com.apple.logic10` and `com.avid.ProTools` (the full Pro Tools) are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
 - **Tests that touch the config folder** must set `SHORTCUT_MAPPER_HOME` to a temp folder.
 - **`cargo test` takes one name filter.** Run a whole crate instead of two filters.
 - **BSD `sed`** on macOS needs `sed -i ''`.
