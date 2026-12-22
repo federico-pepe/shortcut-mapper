@@ -96,7 +96,7 @@ The roadmap asks for facts from more setups before the next phases. Each tester 
 
 | Question | Write down |
 | --- | --- |
-| Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". In Pro Tools, `Cmd+=` (Mix window) does not work with the Italian layout. |
+| Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". In Pro Tools, keys that the layout types with Shift (such as `Cmd+=`, the Mix window) say "unavailable" with the Italian layout, and work with the US layout. |
 | DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version). |
 | Mac | Apple Silicon or Intel, and the macOS version. |
 | Your main DAW and your start | Which DAW has your keys, and which DAW you work in most. |

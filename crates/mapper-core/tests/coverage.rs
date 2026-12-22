@@ -415,6 +415,7 @@ fn registry_daws_are_complete_presets_named_by_the_registry() {
         assert_eq!(p.daw, id);
         assert_eq!(p.platform, daw["platform"].as_str().unwrap());
         assert_eq!(p.version, daw["version"].as_str().unwrap());
+        assert_eq!(p.shift_fallback, daw["shift_fallback"].as_bool().unwrap_or(true), "{id}: shift_fallback differs from the registry");
         for def in vocab.all() {
             assert!(p.actions.contains_key(&def.id), "{id} is missing {}", def.id);
         }

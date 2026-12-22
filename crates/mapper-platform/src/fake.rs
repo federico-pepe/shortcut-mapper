@@ -16,6 +16,8 @@ pub struct FakePlatform {
     pub focus_queries: AtomicUsize,
     /// Keys the fake layout cannot type; emitting them fails.
     pub untypable: Mutex<HashSet<Key>>,
+    /// Keys the fake layout types only with Shift; they fail when the fallback is off.
+    pub needs_shift: Mutex<HashSet<Key>>,
     pub menu_calls: Mutex<Vec<(AppId, Vec<String>)>>,
 }
 
@@ -42,9 +44,12 @@ impl Focus for FakePlatform {
     }
 }
 impl Emitter for FakePlatform {
-    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) -> Result<(), EmitError> {
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool, shift_fallback: bool) -> Result<(), EmitError> {
         if self.untypable.lock().unwrap().contains(&chord.key) {
             return Err(EmitError::KeyUnavailable(chord.key.name().to_string()));
+        }
+        if !shift_fallback && self.needs_shift.lock().unwrap().contains(&chord.key) {
+            return Err(EmitError::NeedsShift(chord.key.name().to_string()));
         }
         self.emitted.lock().unwrap().push((chord, is_down));
         self.emitted_repeats.lock().unwrap().push(is_repeat);

@@ -1,6 +1,6 @@
 # Design: a per-DAW switch for the Shift fallback
 
-Date: 2026-12-22. Status: decided with the owner after a test (see below). Nothing here is built yet.
+Date: 2026-12-22. Status: built on branch `shift-fallback-off` (2026-12-22).
 
 ## The problem
 

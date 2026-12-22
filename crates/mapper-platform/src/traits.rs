@@ -20,11 +20,15 @@ pub trait Focus {
 pub enum EmitError {
     #[error("`{0}` cannot be typed on the active keyboard layout")]
     KeyUnavailable(String),
+    #[error("`{0}` can be typed on the active keyboard layout only with Shift added")]
+    NeedsShift(String),
 }
 
 pub trait Emitter {
     /// Post a synthetic key event, tagged so the hook reports it with `synthetic: true`.
-    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool) -> Result<(), EmitError>;
+    /// When `shift_fallback` is false, a key that the layout types only with Shift is refused
+    /// (`EmitError::NeedsShift`) instead of being sent with Shift added.
+    fn emit(&self, chord: Chord, is_down: bool, is_repeat: bool, shift_fallback: bool) -> Result<(), EmitError>;
 }
 
 #[derive(Debug, thiserror::Error)]

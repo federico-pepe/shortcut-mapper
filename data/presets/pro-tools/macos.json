@@ -5526,5 +5526,6 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)"
     }
-  }
+  },
+  "shift_fallback": false
 }

@@ -584,7 +584,8 @@ mod mac {
                                     let handle = std::thread::spawn(move || {
                                         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                                             let mut engine =
-                                                Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused);
+                                                Engine::new(loaded.resolver, MacPlatform::new(layout.clone()), loaded.app_to_daw, paused)
+                                                    .with_no_shift_fallback(loaded.no_shift_fallback);
                                             engine.set_reload_receiver(rx);
                                             core2.lock().expect("app core lock").last_daw = engine.last_daw_handle();
                                             // No file work on this thread: the main thread logs the notice.

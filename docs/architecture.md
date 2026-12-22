@@ -61,7 +61,7 @@ Shortcuts in manuals are written as characters (`Cmd+-`). DAWs also match charac
 So presets and user maps write printable keys as characters (`minus`, `z`). Only the macOS layer knows about key codes:
 
 - **In:** key code → the character it types with no modifiers (using the active layout) → key name.
-- **Out:** key name → key code on the active layout. If the character needs Shift, Shift is added. If it cannot be typed even then (for example `[` on Italian – Pro, which needs Option), the action is reported unavailable.
+- **Out:** key name → key code on the active layout. If the character needs Shift, Shift is added, unless the front DAW's preset sets `shift_fallback` to `false` (Pro Tools does: it reads the added Shift as another shortcut). Then the action is reported unavailable. If it cannot be typed even with Shift (for example `[` on Italian – Pro, which needs Option), the action is reported unavailable.
 
 The layout is read again whenever it changes. macOS needs this done on the main thread, so the CLI and tray read it once at start and listen for changes.
 

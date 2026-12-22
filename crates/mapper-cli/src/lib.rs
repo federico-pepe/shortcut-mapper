@@ -95,6 +95,8 @@ pub struct Loaded {
     pub name: String,
     pub resolver: Resolver,
     pub app_to_daw: HashMap<String, String>,
+    /// DAWs whose preset turns the Shift fallback off (see `Preset::shift_fallback`).
+    pub no_shift_fallback: std::collections::HashSet<String>,
 }
 
 /// Keys the tester bound in a DAW themselves, per DAW id: they fill gaps in that DAW's output.
@@ -178,6 +180,7 @@ pub fn load_all_with(usermap_path: &Path, presets_dir: Option<&Path>, local: &Lo
         name,
         resolver: Resolver::new(profiles),
         app_to_daw: mapper_platform::engine::app_to_daw(&presets),
+        no_shift_fallback: mapper_platform::engine::no_shift_fallback(&presets),
     })
 }
 
@@ -220,6 +223,14 @@ mod tests {
             }
             assert_eq!(p.app_ids.len(), daw["app_ids"].as_array().unwrap().len());
         }
+    }
+
+    #[test]
+    fn only_pro_tools_turns_the_shift_fallback_off() {
+        let presets = load_presets(None, &ActionVocab::bundled()).unwrap();
+        let off = mapper_platform::engine::no_shift_fallback(&presets);
+        // Tested 2026-12-22 on the Italian layout: Pro Tools reads Cmd+Shift+0 as another shortcut.
+        assert_eq!(off, std::collections::HashSet::from(["pro-tools".to_string()]));
     }
 
     #[test]

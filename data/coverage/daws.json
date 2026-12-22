@@ -1,5 +1,5 @@
 {
- "note": "DAWs whose preset is generated from a source table and a decisions file, in addition to Live, Reaper and Logic (those three are wired into tools/coverage/sync.py). Add a DAW here and the tools and the coverage tests pick it up. `decide_kinds` are the source row kinds that need a decision.",
+ "note": "DAWs whose preset is generated from a source table and a decisions file, in addition to Live, Reaper and Logic (those three are wired into tools/coverage/sync.py). Add a DAW here and the tools and the coverage tests pick it up. `decide_kinds` are the source row kinds that need a decision. `shift_fallback: false` means the app never adds Shift to a chord for this DAW: it says \"unavailable\" instead (see docs/superpowers/specs/2026-12-22-key-matching-design.md).",
  "daws": [
   {
    "id": "pro-tools",
@@ -10,6 +10,7 @@
    "version": "2025.6",
    "platform": "macos",
    "app_ids": ["com.avid.ProTools", "com.avid.ProToolsFirst"],
+   "shift_fallback": false,
    "decide_kinds": ["keys", "other"],
    "no_key_note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)",
    "note": "Source: Avid, Pro Tools Shortcuts Guide 2025.6 (resources.avid.com), Mac column. Generated from data/coverage/pro-tools.json. Keys come from the guide. app_ids: com.avid.ProToolsFirst is the id of Pro Tools First, checked on a real install here (version 21.6.0.101). com.avid.ProTools is the id of the full Pro Tools. It is not checked on a full install: it is the signing identifier of the helper apps inside Pro Tools First, and SoundFlow users script the full Pro Tools with it. The keys come from the guide for the full Pro Tools, so a Pro Tools First user may find a few that do not exist there."

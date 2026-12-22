@@ -149,7 +149,7 @@ Some actions have no shortcut in a DAW. When you press such a key, you see a not
 
 Key names are **characters**, not key positions. So `minus` means "the key that types `-` on your keyboard". The tool reads your active layout and follows it when you switch layouts. It is tested on *Italian – Pro*.
 
-One limit: characters that need the Option key (for example `[` on the Italian layout) cannot be sent. The tool tells you once and ignores the key.
+One limit: characters that need the Option key (for example `[` on the Italian layout) cannot be sent. The tool tells you once and ignores the key. The same happens in Pro Tools for keys that the layout types only with Shift (for example `Cmd+=` on the Italian layout): Pro Tools reads the added Shift as another shortcut, so the tool sends nothing. Those keys cannot be pressed by hand on that layout either.
 
 ## More documentation
 

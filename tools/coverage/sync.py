@@ -161,6 +161,8 @@ def main():
     for daw in load("data/coverage/daws.json")["daws"]:
         preset = {"daw": daw["id"], "version": daw["version"], "platform": daw["platform"],
                   "app_ids": daw["app_ids"], "note": daw["note"], "actions": {}}
+        if daw.get("shift_fallback") is False:
+            preset["shift_fallback"] = False   # a DAW that reads an added Shift as another shortcut
         rows = {r["key"]: r for r in load(daw["source"])["rows"]}
         earlier = [(live, "no equivalent in Live"), (reaper, "no equivalent in Reaper"), (logic, "no equivalent in Logic Pro")]
         earlier += [(p, f"no equivalent in {d['name']}") for d, p in registry]

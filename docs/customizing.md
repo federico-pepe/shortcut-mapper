@@ -123,6 +123,7 @@ A preset says which shortcut a DAW uses for each action. Presets are in `data/pr
 | `version` | The DAW version you checked the keys against. |
 | `platform` | `macos` for now. |
 | `app_ids` | The app's bundle IDs. This is how the tool knows which DAW is in front. |
+| `shift_fallback` | Optional. `false` means the tool never adds Shift to a chord for this DAW when your layout types the key only with Shift. The key is reported unavailable instead. The default is `true`. |
 | `actions` | One entry per action. |
 
 Each action entry is one of three kinds:
