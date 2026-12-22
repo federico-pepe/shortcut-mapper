@@ -59,7 +59,7 @@ Platform decision (owner, 2026-12-22; `docs/superpowers/specs/2026-12-22-platfor
 - A key that exists on one platform only is "unavailable" on the other, which the engine already handles.
 
 Pro Tools notes (2026-12-22):
-- Pro Tools First cannot start here (no iLok license), so no key was checked in the app. The 2018 guide inside the app matches the 2025.6 table on 320 of 322 comparable rows.
+- Checked 2026-12-22 in Pro Tools First 21.6 by reading its menu bar: 48 of 56 menu keys match. The other 8 are macOS keys, numeric keypad keys and a spelling difference in the check. In the app, Command+Option+O is Convert Session (the guide says Open Dashboard), so that key differs by edition. The 2018 guide inside the app matches the 2025.6 table on 320 of 322 comparable rows. Keys outside the menus are not checked.
 - `com.avid.ProTools` (the full edition) is not checked on a real install. `com.avid.ProToolsFirst` is.
 - `Command+Option+L` and `Command+P` are left out because the guide gives each key to two functions. A tester with the full app can say which is right.
 - Single-key "Commands Keyboard Focus" shortcuts are out of scope: the engine cannot know that mode is on.

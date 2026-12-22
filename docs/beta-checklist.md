@@ -108,7 +108,7 @@ For Logic Pro, Logic's keys come from Apple's guide and are not checked in the r
 - [ ] Open Logic and press a few of your remapped keys. They do what the label says.
 - [ ] Run **Copy diagnostic info** while Logic is in front. It must show the front DAW as `logic-pro`. If it does not, the bundle id `com.apple.logic10` is wrong: write down the id you see (`osascript -e 'id of app "Logic Pro"'` in Terminal).
 
-For Pro Tools, the keys come from Avid's guide and are not checked in the real app. If you have Pro Tools or Pro Tools First, also do these lines:
+For Pro Tools, the menu keys are checked in Pro Tools First. The other keys come from Avid's guide. If you have Pro Tools or Pro Tools First, also do these lines:
 
 - [ ] Open Pro Tools and press a few of your remapped keys (play, record, split, undo). They do what the label says.
 - [ ] Run **Copy diagnostic info** while Pro Tools is in front. It must show the front DAW as `pro-tools`. If it does not, write down the id you see (`osascript -e 'id of app "Pro Tools"'` in Terminal).
