@@ -2,3 +2,4 @@
 target/
 .superpowers/
 *.pxd
+__pycache__/

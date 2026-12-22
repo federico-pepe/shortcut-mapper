@@ -7,6 +7,7 @@ This page lists the source of every shortcut table in `data/`, so a reader can c
 | Ableton Live 12 | Ableton, Live 12 manual, "Live Keyboard Shortcuts" (https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/), Mac column | 2026-12-18 | `sources/live-12-mac.json` (292 rows) |
 | Reaper 7.86 | The action list of an installed copy (Reaper 7.86, macOS), read with `tools/reaper/dump_actions.lua`. Not copied from a document. | 2026-12-18 | `sources/reaper-7-86-main.json` (4,389 rows) |
 | Logic Pro | Apple, Logic Pro User Guide, key command tables (https://support.apple.com/en-gb/guide/logicpro) | 2026-12-18 | `sources/logic-pro-mac.json` (847 rows) |
+| Pro Tools 2025.6 | Avid, Pro Tools Shortcuts Guide 2025.6, Mac column (PDF from Avid's website). Checked against the older shortcuts guide (2018) inside the Pro Tools First app: 320 of 322 comparable rows match. | 2026-12-22 | `sources/pro-tools-2025.6-mac.json` (605 rows) |
 
 ## What we made ourselves
 
@@ -17,11 +18,11 @@ This page lists the source of every shortcut table in `data/`, so a reader can c
 
 ## What we did not check
 
-Logic Pro is not installed on the machine where this was built, so its keys come only from Apple's guide. Live's keys come from the manual and were checked in the real app only for the actions we tried. Keys can change between versions of a program.
+Logic Pro is not installed on the machine where this was built, so its keys come only from Apple's guide. Pro Tools First is installed but cannot start without a license, so the Pro Tools keys come from Avid's guide only. Live's keys come from the manual and were checked in the real app only for the actions we tried. Keys can change between versions of a program.
 
 ## Trademarks
 
-Ableton, Live, Reaper, Cockos, Logic Pro and Apple are trademarks of their owners. This project is not affiliated with or endorsed by them. See `../NOTICE`.
+Ableton, Live, Reaper, Cockos, Logic Pro, Pro Tools, Avid and Apple are trademarks of their owners. This project is not affiliated with or endorsed by them. See `../NOTICE`.
 
 ## Requests
 

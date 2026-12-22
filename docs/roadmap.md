@@ -51,12 +51,22 @@ Launch at login and the Edit menu (Cmd+V in the search box) are done: a `Launch 
 
 ### Phase 3: more DAW presets (macOS)
 
-Reason first (the owner asked for it). Source: https://docs.reasonstudios.com/reason13/key-commands. Then one or two DAWs that testers ask for. Candidates: Cubase or Nuendo, Pro Tools, Studio One, Bitwig, FL Studio, Digital Performer, Ardour. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
+Order (owner, 2026-12-22): Pro Tools (done on branch `preset-pro-tools`), Cubase then Nuendo, Studio One, FL Studio, Bitwig, Reason (source: https://docs.reasonstudios.com/reason13/key-commands). Then DAWs that testers ask for: GarageBand, Digital Performer, Ardour, Samplitude. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
 
 Platform decision (owner, 2026-12-22; `docs/superpowers/specs/2026-12-22-platform-presets-design.md`):
 - One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), with shared action ids. Linux may extend the Windows file.
 - A user map keeps a platform-free `base`. Overrides translate `cmd` to `ctrl` when a map moves to Windows or Linux, and conflicts are reported.
 - A key that exists on one platform only is "unavailable" on the other, which the engine already handles.
+
+Pro Tools notes (2026-12-22):
+- Pro Tools First cannot start here (no iLok license), so no key was checked in the app. The 2018 guide inside the app matches the 2025.6 table on 320 of 322 comparable rows.
+- `com.avid.ProTools` (the full edition) is not checked on a real install. `com.avid.ProToolsFirst` is.
+- `Command+Option+L` and `Command+P` are left out because the guide gives each key to two functions. A tester with the full app can say which is right.
+- Single-key "Commands Keyboard Focus" shortcuts are out of scope: the engine cannot know that mode is on.
+
+### Idea for later: pick the DAW by hand
+
+Today the front app is matched to a DAW by its bundle id. A global "select your DAW" setting would break the point of the tool, because the tool follows the front app. A better idea to explore: a "Teach this app" button. The user brings a DAW to the front, clicks "This is Pro Tools", and the app stores that bundle id for that DAW. It would cover an unchecked id (full Pro Tools, Logic), other editions and DAWs we have not added. It needs a small design: where the ids are stored, how they join `app_ids`, and what happens when two DAWs claim one id.
 
 ### Phase 4: experiment, view-aware keys
 

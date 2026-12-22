@@ -49,11 +49,11 @@ Data lives in `data/` (actions, presets, sources, coverage decisions, export tab
 
 ## Changing shortcut data
 
-The presets for Live, Reaper and Logic are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
+The presets for Live, Reaper, Logic and Pro Tools are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
 
 1. A source row is a Live manual row (`data/sources/live-12-mac.json`), a Reaper action (`data/sources/reaper-7-86-main.json`) or a Logic key-command row (`data/sources/logic-pro-mac.json`).
 2. Record a decision for it: `python3 -I tools/coverage/decide.py live|reaper|logic < lines.txt`. Line format is in the script's docstring (`row => action [also=..] [use=N] [cmd=N] [ctx=view] [alias]` or `row => x reason`).
-3. Run `python3 -I tools/coverage/sync.py --final`. It rebuilds from the decisions (a changed decision leaves nothing behind), exits non-zero on a key conflict, and updates `data/actions.json`, the three presets and the Reaper export table, and prints any key conflict. Logic conflicts can be scoped by page order with `tools/logic/autoscope.py` (see `tools/README.md`).
+3. Run `python3 -I tools/coverage/sync.py --final`. It rebuilds from the decisions (a changed decision leaves nothing behind), exits non-zero on a key conflict, and updates `data/actions.json`, the presets and the Reaper export table, and prints any key conflict. Logic conflicts can be scoped by page order with `tools/logic/autoscope.py` (see `tools/README.md`).
 4. Run `python3 -I tools/coverage/report.py` to refresh `docs/coverage.md`.
 5. Run `cargo test --workspace`. The coverage tests check that every row is decided, that presets match the sources, and that no two actions share a key and view.
 
