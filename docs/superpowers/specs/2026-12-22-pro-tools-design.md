@@ -81,6 +81,6 @@ In the order red, then green:
 
 ## Open questions
 
-- The bundle id. Without the app, the id comes from an official page or stays unchecked. If it stays unchecked, the app cannot recognize Pro Tools, so the preset works as a user base but not as a target. Decide with the owner whether to ship it that way or to wait for a tester who has Pro Tools.
+- The bundle id. Pro Tools First is installed here and its id is `com.avid.ProToolsFirst` (version 21.6.0.101), checked on a real install. The full Pro Tools probably has another id, which we cannot check. Without the full app, the id comes from an official page or stays unchecked. If it stays unchecked, the app cannot recognize Pro Tools, so the preset works as a user base but not as a target. Decide with the owner whether to ship it that way or to wait for a tester who has Pro Tools.
 - Whether the first preset includes Workspace shortcuts (see the table above).
 - The Mac keys for Mix window and Edit window rows that the guide shows once for both windows. Check the first 50 rows by eye against the PDF.
