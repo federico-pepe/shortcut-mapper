@@ -93,7 +93,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 ## Things that are easy to get wrong
 
 - **Reaper keymap lines.** Any chord with Shift, Opt or Ctrl needs bit 1 set (`KEY 13 69 …`, not `KEY 12 69 …`). Reaper shows both the same way, but only one works. A keymap file cannot unbind a Reaper default. See `docs/reaper-export.md`.
-- **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit. `=` also needs Shift there, and the Shift fallback sends Cmd+Shift+0. Pro Tools reads that as a different shortcut (tested with Pro Tools First: Live's mixer key opened a project). With the US or British layout it works. Ideas for a fix are in `docs/roadmap.md` (known limits).
+- **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit. `=` also needs Shift there, and the Shift fallback sends Cmd+Shift+0. Pro Tools reads that as a different shortcut (tested with Pro Tools First: Live's mixer key opened a project). With the US or British layout it works. The fix is designed in `docs/superpowers/specs/2026-12-22-key-matching-design.md`: a per-DAW `shift_fallback` setting, off for Pro Tools.
 - **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper` and `com.avid.ProToolsFirst` are checked on a real install. `com.apple.logic10` and `com.avid.ProTools` (the full Pro Tools) are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
 - **Tests that touch the config folder** must set `SHORTCUT_MAPPER_HOME` to a temp folder.
 - **`cargo test` takes one name filter.** Run a whole crate instead of two filters.
