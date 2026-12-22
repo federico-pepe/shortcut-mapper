@@ -30,9 +30,10 @@ pub const PLATFORM: &str = if cfg!(target_os = "macos") {
     "linux"
 };
 
-const BUNDLED_PRESETS: [&str; 3] = [
+const BUNDLED_PRESETS: [&str; 4] = [
     include_str!("../../../data/presets/ableton-live/macos.json"),
     include_str!("../../../data/presets/logic-pro/macos.json"),
+    include_str!("../../../data/presets/pro-tools/macos.json"),
     include_str!("../../../data/presets/reaper/macos.json"),
 ];
 
@@ -204,6 +205,31 @@ mod tests {
     use super::*;
     use mapper_core::chord::Chord;
     use mapper_core::resolver::{Env, KeyInput, Outcome};
+
+    #[test]
+    fn every_generated_daw_is_bundled_and_found_by_its_app_ids() {
+        let registry: serde_json::Value =
+            serde_json::from_str(include_str!("../../../data/coverage/daws.json")).unwrap();
+        let presets = load_presets(None, &ActionVocab::bundled()).unwrap();
+        let by_app = mapper_platform::engine::app_to_daw(&presets);
+        for daw in registry["daws"].as_array().unwrap() {
+            let id = daw["id"].as_str().unwrap();
+            let p = presets.iter().find(|p| p.daw == id).unwrap_or_else(|| panic!("{id} is not compiled in"));
+            for app in daw["app_ids"].as_array().unwrap() {
+                assert_eq!(by_app.get(app.as_str().unwrap()).map(String::as_str), Some(id), "{app} should find {id}");
+            }
+            assert_eq!(p.app_ids.len(), daw["app_ids"].as_array().unwrap().len());
+        }
+    }
+
+    #[test]
+    fn both_pro_tools_editions_find_the_pro_tools_preset() {
+        let presets = load_presets(None, &ActionVocab::bundled()).unwrap();
+        let by_app = mapper_platform::engine::app_to_daw(&presets);
+        // Pro Tools First is checked on a real install. The full Pro Tools id is not (see the preset note).
+        assert_eq!(by_app.get("com.avid.ProToolsFirst").map(String::as_str), Some("pro-tools"));
+        assert_eq!(by_app.get("com.avid.ProTools").map(String::as_str), Some("pro-tools"));
+    }
 
     #[test]
     fn an_oversized_keymap_gives_no_keys_and_a_normal_one_does() {

@@ -6,7 +6,7 @@ Every DAW has its own shortcuts. If you know Ableton Live well, switching to Log
 
 Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
 
-> **Status: beta (0.1.1-beta).** It works on macOS with Ableton Live, Logic Pro and Reaper. Windows and Linux are planned but not built yet.
+> **Status: beta (0.1.1-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Windows and Linux are planned but not built yet.
 
 ## For testers: the app
 
@@ -130,9 +130,9 @@ Read the full guide: [Customizing your shortcuts](docs/customizing.md).
 
 ## How much is covered
 
-The tool knows **1062 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, and every key command in Apple's Logic Pro key-command tables. Where DAWs do the same thing, they share one action name. Where a DAW has no such function, it marks the action `unsupported`: you see a notice once and the key does nothing.
+The tool knows **1352 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, and the Pro Tools 2025.6 shortcuts guide. Where DAWs do the same thing, they share one action name. Where a DAW has no such function, it marks the action `unsupported`: you see a notice once and the key does nothing.
 
-Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live and about 220 in Logic). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
+Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live, about 220 in Logic and 110 in Pro Tools). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
 
 ## Supported DAWs
 
@@ -141,6 +141,7 @@ Many keys do different jobs in different views or windows. The tool does not kno
 | Ableton Live | 12 | Every keyboard shortcut in the manual (Mac column). |
 | Reaper | 7.86 | Every default shortcut in the Main section, read from the installed app. Can also be exported as a keymap file. |
 | Logic Pro | 13 docs | Every key command in Apple's key-command tables (numeric-keypad keys and the Step Input Keyboard are left out). Not tested in the real app: there is no Logic install here. |
+| Pro Tools | 2025.6 guide | Every key in Avid's Pro Tools Shortcuts Guide for the Mac, except the mouse actions, the numeric keypad and the single-key "Commands Keyboard Focus" mode. Works with Pro Tools and Pro Tools First. Menu keys checked in Pro Tools First 21.6 (see below). The rest is not tested in the real app. The app ids are `com.avid.ProTools` (not checked) and `com.avid.ProToolsFirst` (checked). Of the 56 menu items with a key in Pro Tools First, 48 match the preset. The other 8 are macOS keys (Quit, Close Window), numeric keypad keys that the menu shows as plain digits (Window menu, Elastic and MIDI Real-Time Properties) and one key that only needs a different spelling in the check. Pro Tools First has fewer functions than the full version, so some keys may not exist there. |
 
 Some actions have no shortcut in a DAW. When you press such a key, you see a notice once and the key is ignored. The exception is plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home and End): these are left alone by default, so the front DAW keeps its own use of them. You can change this per key in your user map (see [customizing](docs/customizing.md#keys-the-front-daw-cannot-handle)).
 
@@ -173,7 +174,7 @@ One test is marked *ignored*. It needs a real Accessibility permission. Run it b
 - macOS only.
 - View-specific keys (for example "only in Session View") are stored but not used yet. The tool cannot tell which view is open.
 - You cannot remove a Reaper default key with a keymap file. Delete it in Reaper's action list.
-- The Logic Pro bundle ID is not checked against a real install.
+- The Logic Pro bundle ID and the Pro Tools bundle ID (`com.avid.ProTools`) are not checked against a real install.
 
 ## Privacy
 
@@ -188,4 +189,4 @@ The app has to see your key presses, so here is exactly what it does with them.
 
 ## License
 
-The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation. Names and trademarks belong to their owners, and this project is not affiliated with them. Where each table comes from is in [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md), and the notice is in [`NOTICE`](NOTICE).
+The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro, Pro Tools) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation. Names and trademarks belong to their owners, and this project is not affiliated with them. Where each table comes from is in [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md), and the notice is in [`NOTICE`](NOTICE).

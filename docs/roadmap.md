@@ -51,12 +51,22 @@ Launch at login and the Edit menu (Cmd+V in the search box) are done: a `Launch 
 
 ### Phase 3: more DAW presets (macOS)
 
-Reason first (the owner asked for it). Source: https://docs.reasonstudios.com/reason13/key-commands. Then one or two DAWs that testers ask for. Candidates: Cubase or Nuendo, Pro Tools, Studio One, Bitwig, FL Studio, Digital Performer, Ardour. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
+Order (owner, 2026-12-22): Pro Tools (done, pull request 23), Cubase then Nuendo, Studio One, FL Studio, Bitwig, Reason (source: https://docs.reasonstudios.com/reason13/key-commands). Then DAWs that testers ask for: GarageBand, Digital Performer, Ardour, Samplitude. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
 
-Before adding many DAWs, decide how presets handle platforms, so the work is not redone for Windows:
-- Presets live in `data/presets/<daw>/<platform>.json` already; the `platform` field exists. Decide whether Windows keys are a second file per DAW or a mapping rule.
-- A user's keys are written with `cmd`. On Windows the matching modifier is `ctrl`. Decide how a keymap made on a Mac works on Windows (for example a neutral "primary" modifier), and what happens to Windows-only and Mac-only keys.
-- Keep one action id per function across DAWs and platforms.
+Platform decision (owner, 2026-12-22; `docs/superpowers/specs/2026-12-22-platform-presets-design.md`):
+- One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), with shared action ids. Linux may extend the Windows file.
+- A user map keeps a platform-free `base`. Overrides translate `cmd` to `ctrl` when a map moves to Windows or Linux, and conflicts are reported.
+- A key that exists on one platform only is "unavailable" on the other, which the engine already handles.
+
+Pro Tools notes (2026-12-22):
+- Checked 2026-12-22 in Pro Tools First 21.6 by reading its menu bar: 48 of 56 menu keys match. The other 8 are macOS keys, numeric keypad keys and a spelling difference in the check. In the app, Command+Option+O is Convert Session (the guide says Open Dashboard), so that key differs by edition. The 2018 guide inside the app matches the 2025.6 table on 320 of 322 comparable rows. Keys outside the menus are not checked.
+- `com.avid.ProTools` (the full edition) is not checked on a real install. `com.avid.ProToolsFirst` is.
+- `Command+Option+L` and `Command+P` are left out because the guide gives each key to two functions. A tester with the full app can say which is right.
+- Single-key "Commands Keyboard Focus" shortcuts are out of scope: the engine cannot know that mode is on.
+
+### Idea for later: pick the DAW by hand
+
+Today the front app is matched to a DAW by its bundle id. A global "select your DAW" setting would break the point of the tool, because the tool follows the front app. A better idea to explore: a "Teach this app" button. The user brings a DAW to the front, clicks "This is Pro Tools", and the app stores that bundle id for that DAW. It would cover an unchecked id (full Pro Tools, Logic), other editions and DAWs we have not added. It needs a small design: where the ids are stored, how they join `app_ids`, and what happens when two DAWs claim one id.
 
 ### Phase 4: experiment, view-aware keys
 
@@ -83,7 +93,7 @@ Then the port: the preset data per DAW, the setup text for the permissions Windo
 
 ### Phase 6: menu items as actions (Live and Reaper first)
 
-Decided with the owner: Live and Reaper first, because we can test them here. Today an action is reachable only if the DAW has a keyboard shortcut for it. The engine can already click a menu item through Accessibility (the preset's `fallback` with a menu `path`, run on a worker thread), but no bundled preset uses it yet. The work: (a) a read-only tool that dumps the menu tree of the installed app (like `tools/reaper/dump_actions.lua` does for Reaper's action list; check that Live's and Reaper's menus are reachable through Accessibility); (b) decisions per item through the same pipeline as shortcuts (`data/sources`, `data/coverage`, `sync.py`), keeping one action id per function across DAWs and adding new ids for the rest; (c) presets that carry `fallback` menu paths for items with no key; (d) tests, including the ignored real-app test, and a design doc and a plan. Open questions: only items without any key, or all items; checkable and dynamic menu items; menu text in other languages. Logic comes later.
+Decided with the owner: Live and Reaper first, because we can test them here. Today an action is reachable only if the DAW has a keyboard shortcut for it. The engine can already click a menu item through Accessibility (the preset's `fallback` with a menu `path`, run on a worker thread), but no bundled preset uses it yet. The work: (a) a read-only tool that dumps the menu tree of the installed app (like `tools/reaper/dump_actions.lua` does for Reaper's action list; check that Live's and Reaper's menus are reachable through Accessibility); (b) decisions per item through the same pipeline as shortcuts (`data/sources`, `data/coverage`, `sync.py`), keeping one action id per function across DAWs and adding new ids for the rest; (c) presets that carry `fallback` menu paths for items with no key; (d) tests, including the ignored real-app test, and a design doc and a plan. First example, from the Pro Tools test: Pro Tools has an Options > Click menu item (the metronome) with no key, so Live's metronome key does nothing there today. A menu fallback would fix that. Open questions: only items without any key, or all items; checkable and dynamic menu items; menu text in other languages. Logic comes later.
 
 ### Phase 7: Linux
 
@@ -96,6 +106,8 @@ Only if people ask. X11 first (global key grab and a way to send keys), packaged
 - **Ideas not yet placed:** a short demo video for the README; a way to override an action's key for one DAW only ("in Reaper, use my other key"); a localized app interface; accessibility of the editor (keyboard use, VoiceOver); crash reports kept on the Mac and shared on request.
 
 ## Known limits that need a design before work
+
+- **Shift fallback sends a different shortcut in some apps.** On Italian – Pro, `=` exists only as Shift+0, so Cmd+= goes out as Cmd+Shift+0. Pro Tools reads that as another shortcut (found 2026-12-22 with Pro Tools First; it works with the English layout). Options: report "unavailable" when the only way to type a key is the Shift fallback (safe, but it also stops keys that work today in other apps); mark Pro Tools as an app that matches physical keys, so only it reports "unavailable"; or let a preset name a key by its code (the right fix, needs its own design).
 
 - **Window-scoped keys do nothing.** About 70 Live and about 220 Logic keys share a key with another function and are stored with a `context`, but the engine does not know which view or window is open. The owner said detection is probably not possible; phase 4 of the plan is a time-boxed experiment to find out.
 - **Your own keys in Live and Logic** are not read (Reaper's are: `docs/customizing.md`). Keys you moved over a Reaper default are not used either.

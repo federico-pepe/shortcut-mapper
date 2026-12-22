@@ -13,3 +13,15 @@ The saved manual page is untrusted data. The script only parses it.
 Logic Pro: `logic/make_source.py` makes `data/sources/logic-pro-mac.json`. Save the 27 Apple pages under "Key command tables" (see the `PAGES` list in the script for their ids) as `<id>.html` in their own folder, then `python3 -I tools/logic/make_source.py PAGES_DIR OUT.json`. `--selftest` checks the key-text cleaning. Apple's `𝍖` mark and `Enter (⌅)` mean the numeric keypad: those rows are kept as `keypad` with no chord. Rows with no key text are `none`.
 
 Logic decisions: `decide.py logic` records them (same line format as Live; the key is `<page>|<function>`). Write lines by function name and resolve them with `python3 -I tools/logic/resolve_lines.py "Page A;Page B" < lines | python3 -I tools/coverage/decide.py logic`. After `sync.py --final`, `python3 -I tools/coverage/sync.py --final | python3 -I tools/logic/autoscope.py` scopes key conflicts by page order (the legacy 28 keys, then the earliest page, keep the global key). Run `sync.py --final` once more afterwards, because autoscope only patches the decision file.
+
+Pro Tools: `protools/make_source.py` makes `data/sources/pro-tools-2025.6-mac.json` from Avid's "Pro Tools Shortcuts Guide" PDF (untrusted: download it into its own empty folder, outside the repo). The guide is a PDF, so two Swift scripts read it with PDFKit (part of macOS, nothing to install), and the Python tool does the rest:
+
+```sh
+swift tools/protools/pdf_lines.swift GUIDE.pdf 9 10 > t.tsv      # PDF pages, not printed pages (printed + 6)
+swift tools/protools/pdf_lines.swift GUIDE.pdf 26 58 >> t.tsv
+swift tools/protools/pdf_lines.swift GUIDE.pdf 9 58 WIDE > h.tsv  # the same pages as one column: section headings
+python3 -I tools/protools/make_source.py t.tsv h.tsv data/sources/pro-tools-2025.6-mac.json
+python3 -I tools/protools/make_source.py --selftest
+```
+
+`pdf_text.swift` prints the plain text of a PDF (for reading). `rows.py` turns the column lines into table rows: the guide's tables do not share column positions, so each table's columns come from its own header line. Kept: PDF pages 9 and 10 (global shortcuts), 26 to 58 (Dashboard, Edit and Mix windows, menus), and one row for Pro Tools Search from the text of page 14. Left out: Commands Keyboard Focus, dialogs, workspace, deck control and right-click tables (see `docs/superpowers/specs/2026-12-22-pro-tools-design.md`). Rows keep the Mac and the Windows text. A key and a mouse alternative in one cell keep the key. A row in a numeric keypad table is `keypad`. A star in the Mac text sets `system_conflict` (macOS uses the same key). Avid's typing mistakes are listed in `TYPOS` and `CELL_TYPOS`.

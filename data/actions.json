@@ -5310,6 +5310,1456 @@
       "id": "window.cycle_smart_controls_subviews",
       "label": "Cycle Through Subviews",
       "category": "window"
+    },
+    {
+      "id": "transport.cue_to_selection_start",
+      "label": "Cue Transport to selection start/end",
+      "category": "transport"
+    },
+    {
+      "id": "transport.cue_to_selection_end",
+      "label": "Cue Transport to selection start/end (cue_to_selection_end)",
+      "category": "transport"
+    },
+    {
+      "id": "transport.cue_with_roll_to_selection_start",
+      "label": "Cue Transport with pre/post-roll to selection start/end",
+      "category": "transport"
+    },
+    {
+      "id": "transport.cue_with_roll_to_selection_end",
+      "label": "Cue Transport with pre/post-roll to selection start/end (cue_with_roll_to_selection_end)",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_post_roll_from_selection_start",
+      "label": "Play by post-roll value from selection start/end (or current cursor location if no selection)",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_post_roll_from_selection_end",
+      "label": "Play by post-roll value from selection start/end (or current cursor location if no selection) (play_post_roll_from_selection_end)",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_pre_post_roll_through_selection_start",
+      "label": "Play by pre- and post-roll value through selection start/end",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_pre_post_roll_through_selection_end",
+      "label": "Play by pre- and post-roll value through selection start/end (play_pre_post_roll_through_selection_end)",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_pre_roll_to_selection_start",
+      "label": "Play by pre-roll value up to selection start/end (or current location if no selection)",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_pre_roll_to_selection_end",
+      "label": "Play by pre-roll value up to selection start/end (or current location if no selection) (play_pre_roll_to_selection_end)",
+      "category": "transport"
+    },
+    {
+      "id": "track.view_previous_on_all",
+      "label": "Change to previous/next Track View on all tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.view_next_on_all",
+      "label": "Change to previous/next Track View on all tracks (view_next_on_all)",
+      "category": "track"
+    },
+    {
+      "id": "track.view_previous_on_selected",
+      "label": "Change to previous/next Track View on all tracks included in the current selection",
+      "category": "track"
+    },
+    {
+      "id": "track.view_next_on_selected",
+      "label": "Change to previous/next Track View on all tracks included in the current selection (view_next_on_selected)",
+      "category": "track"
+    },
+    {
+      "id": "edit.clear_with_automation_playlists",
+      "label": "Clear, including all automation playlists*",
+      "category": "edit"
+    },
+    {
+      "id": "automation.copy_to_send",
+      "label": "Copy Automation to Send",
+      "category": "automation"
+    },
+    {
+      "id": "edit.copy_with_automation_playlists",
+      "label": "Copy, including all automation playlists*",
+      "category": "edit"
+    },
+    {
+      "id": "edit.cut_with_automation_playlists",
+      "label": "Cut, including all automation playlists*",
+      "category": "edit"
+    },
+    {
+      "id": "edit.duplicate_with_automation_playlists",
+      "label": "Duplicate including all automation playlists*",
+      "category": "edit"
+    },
+    {
+      "id": "automation.glide_to_all_enabled_parameters",
+      "label": "Glide Automation to All Enabled parameters (Pro Tools Ultimate and Studio only)",
+      "category": "automation"
+    },
+    {
+      "id": "automation.glide_to_current_parameter",
+      "label": "Glide Automation to Current parameter (Pro Tools Ultimate and Studio only)",
+      "category": "automation"
+    },
+    {
+      "id": "time.insert_silence_with_automation_playlists",
+      "label": "Insert Silence including all automation playlists*",
+      "category": "time"
+    },
+    {
+      "id": "automation.special_paste",
+      "label": "Special Paste of automation data between different controls",
+      "category": "automation"
+    },
+    {
+      "id": "automation.thin",
+      "label": "Thin Automation",
+      "category": "automation"
+    },
+    {
+      "id": "track.toggle_view_on_all_tracks",
+      "label": "Toggle Track View on all tracks",
+      "category": "track"
+    },
+    {
+      "id": "automation.trim_to_all_enabled_parameters",
+      "label": "Trim Automation to All Enabled Parameters (Pro Tools Ultimate and Studio only)",
+      "category": "automation"
+    },
+    {
+      "id": "automation.trim_to_current_parameter",
+      "label": "Trim Automation to Current Parameter (Pro Tools Ultimate and Studio only)",
+      "category": "automation"
+    },
+    {
+      "id": "automation.write_to_all_enabled_parameters",
+      "label": "Write Automation to All Enabled parameters (Pro Tools Ultimate and Studio only)",
+      "category": "automation"
+    },
+    {
+      "id": "automation.write_to_current_parameter",
+      "label": "Write Automation to Current parameter (Pro Tools Ultimate and Studio only)",
+      "category": "automation"
+    },
+    {
+      "id": "clip.clear_effects",
+      "label": "Clear Clip Effects",
+      "category": "clip"
+    },
+    {
+      "id": "clip.copy_effects",
+      "label": "Copy Clip Effects (Pro Tools Ultimate and Studio only)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.cut_effects",
+      "label": "Cut Clip Effects (Pro Tools Ultimate and Studio only)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.save_effects_preset",
+      "label": "Save Preset (Pro Tools Ultimate and Studio only)",
+      "category": "clip"
+    },
+    {
+      "id": "view.toggle_clip_effects_display",
+      "label": "Show or hide the Clip Effects display (Pro Tools Ultimate and Studio only)",
+      "category": "view"
+    },
+    {
+      "id": "clip.add_gain_breakpoint",
+      "label": "Add a Clip Gain breakpoint at the current Edit location",
+      "category": "clip"
+    },
+    {
+      "id": "clip.clear_gain",
+      "label": "Clear Clip Gain",
+      "category": "clip"
+    },
+    {
+      "id": "clip.copy_gain",
+      "label": "Copy Clip Gain",
+      "category": "clip"
+    },
+    {
+      "id": "clip.cut_gain",
+      "label": "Cut Clip Gain",
+      "category": "clip"
+    },
+    {
+      "id": "clip.nudge_gain_back",
+      "label": "Nudge the selected clip gain back",
+      "category": "clip"
+    },
+    {
+      "id": "clip.nudge_gain_down",
+      "label": "Nudge the selected clip gain down",
+      "category": "clip"
+    },
+    {
+      "id": "clip.nudge_gain_forward",
+      "label": "Nudge the selected clip gain forward",
+      "category": "clip"
+    },
+    {
+      "id": "clip.nudge_gain_up",
+      "label": "Nudge the selected clip gain up",
+      "category": "clip"
+    },
+    {
+      "id": "view.toggle_clip_gain_info",
+      "label": "Show or hide Clip Gain Info",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_clip_gain_line",
+      "label": "Show or hide the Clip Gain Line",
+      "category": "view"
+    },
+    {
+      "id": "clip.list_batch_rename",
+      "label": "Batch Rename selected Clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.clear_find",
+      "label": "Clear Find",
+      "category": "clip"
+    },
+    {
+      "id": "clip.list_clear",
+      "label": "Clear selected Clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.list_export_definition",
+      "label": "Export Clip Definition",
+      "category": "clip"
+    },
+    {
+      "id": "clip.list_export_as_files",
+      "label": "Export Clips as Files",
+      "category": "clip"
+    },
+    {
+      "id": "clip.find",
+      "label": "Find Clip",
+      "category": "clip"
+    },
+    {
+      "id": "clip.list_select_all",
+      "label": "Select All Clips in Clip List",
+      "category": "clip"
+    },
+    {
+      "id": "clip.list_select_unused",
+      "label": "Select Unused Clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.toggle_auto_created",
+      "label": "Show/Hide Auto-Created Clip",
+      "category": "clip"
+    },
+    {
+      "id": "clip.list_time_stamp",
+      "label": "Time Stamp selected Clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.bring_to_front",
+      "label": "Bring to Front",
+      "category": "clip"
+    },
+    {
+      "id": "clip.capture",
+      "label": "Capture Clip",
+      "category": "clip"
+    },
+    {
+      "id": "clip.edit_with_melodyne",
+      "label": "Edit selected audio clip with Melodyne",
+      "category": "clip"
+    },
+    {
+      "id": "clip.identify_sync_point",
+      "label": "Identify Sync Point",
+      "category": "clip"
+    },
+    {
+      "id": "clip.toggle_lock",
+      "label": "Lock/Unlock Clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.quantize_midi",
+      "label": "Quantize MIDI to Nearest Grid",
+      "category": "clip"
+    },
+    {
+      "id": "clip.regroup",
+      "label": "Regroup Clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.send_to_back",
+      "label": "Send to Back",
+      "category": "clip"
+    },
+    {
+      "id": "clip.toggle_time_lock",
+      "label": "Time Lock/Unlock the selected Clip",
+      "category": "clip"
+    },
+    {
+      "id": "dashboard.toggle_interleaved",
+      "label": "Enable or disable the Interleaved option",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.list_up",
+      "label": "Navigate through focused Template, Session, or Project list",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.list_down",
+      "label": "Navigate through focused Template, Session, or Project list (list_down)",
+      "category": "dashboard"
+    },
+    {
+      "id": "window.open_dashboard",
+      "label": "Open Dashboard",
+      "category": "window"
+    },
+    {
+      "id": "dashboard.open_from_disk",
+      "label": "Open from Disk (sessions only)",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.list_page_up",
+      "label": "Scroll up or down through focused Template, Session, or Project list",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.list_page_down",
+      "label": "Scroll up or down through focused Template, Session, or Project list (list_page_down)",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.select_getting_started_tab",
+      "label": "Select Getting Started tab",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.list_first",
+      "label": "Select the item at the top or bottom of the displayed list",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.list_last",
+      "label": "Select the item at the top or bottom of the displayed list (list_last)",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.sign_in_out",
+      "label": "Sign in or Sign out",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.toggle_file_type",
+      "label": "Toggle between Files types (WAV or AIFF)",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.toggle_bit_depth",
+      "label": "Toggle through Bit Depth options (16-bit, 24-bit, or 32-bit floating)",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.toggle_sample_rate",
+      "label": "Toggle through Sample Rate options",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.toggle_io_setup",
+      "label": "Toggle through the available IO Setup options",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.type_previous",
+      "label": "Type menu (Project or Session)",
+      "category": "dashboard"
+    },
+    {
+      "id": "dashboard.type_next",
+      "label": "Type menu (Project or Session) (type_next)",
+      "category": "dashboard"
+    },
+    {
+      "id": "edit.clear",
+      "label": "Clear",
+      "category": "edit"
+    },
+    {
+      "id": "edit.cut_all_automation",
+      "label": "Cut Special Cut All Automation",
+      "category": "edit"
+    },
+    {
+      "id": "clip.heal_separation",
+      "label": "Heal Separation",
+      "category": "clip"
+    },
+    {
+      "id": "edit.paste_merge_midi",
+      "label": "Paste Special Merge MIDI",
+      "category": "edit"
+    },
+    {
+      "id": "edit.paste_repeat_to_fill_selection",
+      "label": "Paste Special Repeat to Fill Selection",
+      "category": "edit"
+    },
+    {
+      "id": "edit.paste_merge_markers",
+      "label": "Paster Special Merge Markers",
+      "category": "edit"
+    },
+    {
+      "id": "edit.restore_last_selection",
+      "label": "Restore Last Selection",
+      "category": "edit"
+    },
+    {
+      "id": "edit.double_selection",
+      "label": "Selection > Double Selection",
+      "category": "edit"
+    },
+    {
+      "id": "edit.duplicate_and_extend",
+      "label": "Selection > Duplicate and Extend",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_edit_down",
+      "label": "Selection > Extend Edit Down",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_next_marker_zone",
+      "label": "Selection > Extend Edit Selection to Next Marker Zone",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_previous_marker_zone",
+      "label": "Selection > Extend Edit Selection to Previous Marker Zone",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_edit_up",
+      "label": "Selection > Extend Edit Up",
+      "category": "edit"
+    },
+    {
+      "id": "edit.halve_selection",
+      "label": "Selection > Halve Selection",
+      "category": "edit"
+    },
+    {
+      "id": "edit.move_edit_down",
+      "label": "Selection > Move Edit Down",
+      "category": "edit"
+    },
+    {
+      "id": "edit.move_edit_left",
+      "label": "Selection > Move Edit Left (by the selection amount)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.move_edit_right",
+      "label": "Selection > Move Edit Right (by the selection amount)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.move_selection_to_next_marker_zone",
+      "label": "Selection > Move Edit Selection to Next Marker Zone",
+      "category": "edit"
+    },
+    {
+      "id": "edit.move_selection_to_previous_marker_zone",
+      "label": "Selection > Move Edit Selection to Previous Marker Zone",
+      "category": "edit"
+    },
+    {
+      "id": "edit.move_edit_up",
+      "label": "Selection > Move Edit Up",
+      "category": "edit"
+    },
+    {
+      "id": "transport.play_timeline_selection",
+      "label": "Selection > Play Timeline Selection (in Dynamic Transport Mode or when Link Timeline and Edit Selection is disabled)",
+      "category": "transport"
+    },
+    {
+      "id": "edit.remove_edit_from_bottom",
+      "label": "Selection > Remove Edit from Bottom",
+      "category": "edit"
+    },
+    {
+      "id": "edit.remove_edit_from_top",
+      "label": "Selection > Remove Edit from Top",
+      "category": "edit"
+    },
+    {
+      "id": "edit.shift_selection",
+      "label": "Shift selection",
+      "category": "edit"
+    },
+    {
+      "id": "clip.space",
+      "label": "Space Clips",
+      "category": "clip"
+    },
+    {
+      "id": "edit.tce_edit_to_timeline_selection",
+      "label": "TCE Edit to Timeline selection (Pro Tools Ultimate only)",
+      "category": "edit"
+    },
+    {
+      "id": "clip.trim_end_to_insertion",
+      "label": "Trim Clip End to Insertion",
+      "category": "clip"
+    },
+    {
+      "id": "clip.trim_start_to_insertion",
+      "label": "Trim Clip Start to Insertion",
+      "category": "clip"
+    },
+    {
+      "id": "clip.trim_to_file_boundaries",
+      "label": "Trim Clip to File Boundaries",
+      "category": "clip"
+    },
+    {
+      "id": "clip.trim_to_file_end",
+      "label": "Trim Clip to File End",
+      "category": "clip"
+    },
+    {
+      "id": "clip.trim_to_file_start",
+      "label": "Trim Clip to File Start",
+      "category": "clip"
+    },
+    {
+      "id": "clip.trim_to_selection",
+      "label": "Trim Clip to Selection",
+      "category": "clip"
+    },
+    {
+      "id": "edit.snap_to_grid_temporary",
+      "label": "Enable Snap To Grid while in another Edit mode",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_grabber",
+      "label": "Grabber tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.mode_grid",
+      "label": "Grid mode",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_pencil",
+      "label": "Pencil tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_scrubber",
+      "label": "Scrubber tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_selector",
+      "label": "Selector tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.mode_shuffle",
+      "label": "Shuffle mode",
+      "category": "edit"
+    },
+    {
+      "id": "edit.mode_slip",
+      "label": "Slip mode",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_smart",
+      "label": "Smart Tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.mode_spot",
+      "label": "Spot mode",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_trimmer",
+      "label": "Trimmer tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_zoomer",
+      "label": "Zoomer tool",
+      "category": "edit"
+    },
+    {
+      "id": "view.cancel_zoom_toggle",
+      "label": "Cancel Zoom toggle and remain at the same zoom level",
+      "category": "view"
+    },
+    {
+      "id": "edit.match_edit_selection_end_to_timeline",
+      "label": "Change the Edit selection to match the Timeline selection end",
+      "category": "edit"
+    },
+    {
+      "id": "edit.match_edit_selection_start_to_timeline",
+      "label": "Change the Edit selection to match the Timeline selection start",
+      "category": "edit"
+    },
+    {
+      "id": "edit.match_timeline_selection_end_to_edit",
+      "label": "Change the Timeline selection to match the Edit selection end",
+      "category": "edit"
+    },
+    {
+      "id": "edit.match_timeline_selection_start_to_edit",
+      "label": "Change the Timeline selection to match the Edit selection start",
+      "category": "edit"
+    },
+    {
+      "id": "edit.toggle_tab_to_transients",
+      "label": "Enable or disable Tab to Transients command",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_song_start",
+      "label": "Extend selection to Song Start",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_session_end",
+      "label": "Extend selection to end of session",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_include_next_clip",
+      "label": "Extend selection to include next Clip",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_include_previous_clip",
+      "label": "Extend selection to include previous Clip",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_next_clip_boundary",
+      "label": "Extend selection to next Clip-boundary",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_previous_clip_boundary",
+      "label": "Extend selection to previous Clip-boundary",
+      "category": "edit"
+    },
+    {
+      "id": "edit.extend_selection_to_session_start",
+      "label": "Extend selection to start of session",
+      "category": "edit"
+    },
+    {
+      "id": "view.fit_tracks_to_window",
+      "label": "Fit all shown tracks in the Edit window",
+      "category": "view"
+    },
+    {
+      "id": "edit.toggle_link_timeline_and_edit_selection",
+      "label": "Link Timeline and Edit selection",
+      "category": "edit"
+    },
+    {
+      "id": "edit.toggle_link_track_and_edit_selection",
+      "label": "Link Track and Edit selection",
+      "category": "edit"
+    },
+    {
+      "id": "cursor.move_to_next_clip_boundary",
+      "label": "Locate cursor to next Clip-boundary/sync point",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.move_to_previous_clip_boundary",
+      "label": "Locate cursor to previous Clip boundary/sync point",
+      "category": "cursor"
+    },
+    {
+      "id": "track.move_midi_record_enable_to_next",
+      "label": "Move MIDI Record Enable to the next MIDI or Instrument track",
+      "category": "track"
+    },
+    {
+      "id": "track.move_midi_record_enable_to_previous",
+      "label": "Move MIDI Record Enable to the previous MIDI or Instrument track",
+      "category": "track"
+    },
+    {
+      "id": "edit.set_selection_start_during_playback",
+      "label": "Set selection start/end during playback",
+      "category": "edit"
+    },
+    {
+      "id": "edit.set_selection_end_during_playback",
+      "label": "Set selection start/end during playback (set_selection_end_during_playback)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.shrink_selection_end_to_previous_edit",
+      "label": "Shrink end of Edit selection and move insertion point to previous edit",
+      "category": "edit"
+    },
+    {
+      "id": "edit.shrink_selection_start_to_next_edit",
+      "label": "Shrink start of Edit selection and move insertion point to next edit",
+      "category": "edit"
+    },
+    {
+      "id": "clip.snap_to_next",
+      "label": "Snap Clip to Next",
+      "category": "clip"
+    },
+    {
+      "id": "clip.snap_to_previous",
+      "label": "Snap Clip to Previous",
+      "category": "clip"
+    },
+    {
+      "id": "warp.delete_all_in_selection",
+      "label": "Delete all Warp markers in a selection",
+      "category": "warp"
+    },
+    {
+      "id": "event.change_duration",
+      "label": "Change Duration (in Event Operations window)",
+      "category": "event"
+    },
+    {
+      "id": "event.identify_beat",
+      "label": "Identify Beat",
+      "category": "event"
+    },
+    {
+      "id": "event.quantize",
+      "label": "Quantize (in Event Operations window)",
+      "category": "event"
+    },
+    {
+      "id": "transport.retrospective_record",
+      "label": "Retrospective Record",
+      "category": "transport"
+    },
+    {
+      "id": "event.select_split_notes",
+      "label": "Select/Split Notes (in Event Operations window)",
+      "category": "event"
+    },
+    {
+      "id": "event.transpose",
+      "label": "Transpose (in Event Operations window)",
+      "category": "event"
+    },
+    {
+      "id": "clip.fade_to_end",
+      "label": "Fade to End",
+      "category": "clip"
+    },
+    {
+      "id": "clip.fade_to_start",
+      "label": "Fade to Start",
+      "category": "clip"
+    },
+    {
+      "id": "file.bounce_mix",
+      "label": "Bounce Mix",
+      "category": "file"
+    },
+    {
+      "id": "file.import_session_data",
+      "label": "Import Session Data",
+      "category": "file"
+    },
+    {
+      "id": "file.import_video",
+      "label": "Import Video",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent",
+      "label": "Open Most Recent",
+      "category": "file"
+    },
+    {
+      "id": "file.open_revision_history",
+      "label": "Open Revision History window (projects only)",
+      "category": "file"
+    },
+    {
+      "id": "file.open_sketch",
+      "label": "Open Sketch",
+      "category": "file"
+    },
+    {
+      "id": "midi.add_next_note_to_selection",
+      "label": "Add next note to the current selection",
+      "category": "midi"
+    },
+    {
+      "id": "midi.add_previous_note_to_selection",
+      "label": "Add previous note to the current selection",
+      "category": "midi"
+    },
+    {
+      "id": "midi.copy_transpose_down_in_key",
+      "label": "Copy and transpose down in key",
+      "category": "midi"
+    },
+    {
+      "id": "midi.copy_transpose_down_octave",
+      "label": "Copy and transpose down one octave",
+      "category": "midi"
+    },
+    {
+      "id": "midi.copy_transpose_down_semitone",
+      "label": "Copy and transpose down one semitone",
+      "category": "midi"
+    },
+    {
+      "id": "midi.copy_transpose_up_in_key",
+      "label": "Copy and transpose up in key",
+      "category": "midi"
+    },
+    {
+      "id": "midi.copy_transpose_up_octave",
+      "label": "Copy and transpose up one octave",
+      "category": "midi"
+    },
+    {
+      "id": "midi.copy_transpose_up_semitone",
+      "label": "Copy and transpose up one semitone",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_down_large",
+      "label": "Decrease velocity by fifteen",
+      "category": "midi"
+    },
+    {
+      "id": "midi.velocity_up_large",
+      "label": "Increase velocity by fifteen",
+      "category": "midi"
+    },
+    {
+      "id": "midi.transpose_down_in_key",
+      "label": "Transpose down in key",
+      "category": "midi"
+    },
+    {
+      "id": "midi.transpose_up_in_key",
+      "label": "Transpose up in key",
+      "category": "midi"
+    },
+    {
+      "id": "midi.trim_note_end_left",
+      "label": "Trim note end to the left",
+      "category": "midi"
+    },
+    {
+      "id": "midi.trim_note_end_left_by_next_value",
+      "label": "Trim note end to the left by the next value",
+      "category": "midi"
+    },
+    {
+      "id": "midi.trim_note_end_right",
+      "label": "Trim note end to the right",
+      "category": "midi"
+    },
+    {
+      "id": "midi.trim_note_end_right_by_next_value",
+      "label": "Trim note end to the right by the next value",
+      "category": "midi"
+    },
+    {
+      "id": "midi.trim_note_start_left",
+      "label": "Trim note start to the left",
+      "category": "midi"
+    },
+    {
+      "id": "midi.trim_note_start_left_by_next_value",
+      "label": "Trim note start to the left by the next value",
+      "category": "midi"
+    },
+    {
+      "id": "midi.trim_note_start_right",
+      "label": "Trim note start to the right",
+      "category": "midi"
+    },
+    {
+      "id": "midi.trim_note_start_right_by_next_value",
+      "label": "Trim note start to the right by the next value",
+      "category": "midi"
+    },
+    {
+      "id": "marker.select_ruler_previous",
+      "label": "Change the Marker ruler selection",
+      "category": "marker"
+    },
+    {
+      "id": "marker.select_ruler_next",
+      "label": "Change the Marker ruler selection (select_ruler_next)",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_delete",
+      "label": "Delete a memory location in the Memory Locations window",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_extend_to_top",
+      "label": "Extend Selection to Top/Bottom in the Memory Locations window",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_extend_to_bottom",
+      "label": "Extend Selection to Top/Bottom in the Memory Locations window (list_extend_to_bottom)",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_extend_selection_up",
+      "label": "Extend selection in the Memory Locations window",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_extend_selection_down",
+      "label": "Extend selection in the Memory Locations window (list_extend_selection_down)",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_up",
+      "label": "Move selection and recall marker in the Memory Locations window",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_down",
+      "label": "Move selection and recall marker in the Memory Locations window (list_down)",
+      "category": "marker"
+    },
+    {
+      "id": "track.move_target_previous",
+      "label": "Move the Target to the previous or next visible track",
+      "category": "track"
+    },
+    {
+      "id": "track.move_target_next",
+      "label": "Move the Target to the previous or next visible track (move_target_next)",
+      "category": "track"
+    },
+    {
+      "id": "marker.list_scroll_page_up",
+      "label": "Scroll the Memory Locations window by current window height without updating the selection or active memory location",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_scroll_page_down",
+      "label": "Scroll the Memory Locations window by current window height without updating the selection or active memory location (list_scroll_page_down)",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_scroll_to_top",
+      "label": "Scroll to top/bottom of the list without updating the selection or active memory location in the Memory Locations window",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_scroll_to_bottom",
+      "label": "Scroll to top/bottom of the list without updating the selection or active memory location in the Memory Locations window (list_scroll_to_bottom)",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_select_all",
+      "label": "Select all memory locations in the Memory Locations window without updating the active memory location",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_select_first",
+      "label": "Select first/last memory location in the Memory Locations window",
+      "category": "marker"
+    },
+    {
+      "id": "marker.list_select_last",
+      "label": "Select first/last memory location in the Memory Locations window (list_select_last)",
+      "category": "marker"
+    },
+    {
+      "id": "view.toggle_marker_folder_lines",
+      "label": "Show/Hide Marker Folder lines",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_marker_ruler_lines",
+      "label": "Show/Hide Marker Ruler lines",
+      "category": "view"
+    },
+    {
+      "id": "track.target_first_in_selection",
+      "label": "Target first track in edit selection or toggle between track and ruler",
+      "category": "track"
+    },
+    {
+      "id": "marker.toggle_follows_edit",
+      "label": "Toggle Marker Follows Edit (MFE) on or off",
+      "category": "marker"
+    },
+    {
+      "id": "marker.toggle_names_and_comments",
+      "label": "Toggle between Marker Names and Comments for any tracks in the edit selection regardless of whether the Marker controls are shown or not",
+      "category": "marker"
+    },
+    {
+      "id": "transport.toggle_insertion_follows_playback",
+      "label": "Toggle the Timeline Insertion/Play Start Marker Follows Playback preference on and off",
+      "category": "transport"
+    },
+    {
+      "id": "group.suspend_all",
+      "label": "Suspend All Groups",
+      "category": "group"
+    },
+    {
+      "id": "view.cycle_video_track_online",
+      "label": "Cycle Video Track Online through all shown video tracks (Pro Tools Ultimate only)",
+      "category": "view"
+    },
+    {
+      "id": "edit.toggle_tool_mode_keyboard_lock",
+      "label": "Edit Tool Mode Keyboard Lock",
+      "category": "edit"
+    },
+    {
+      "id": "view.toggle_video_track_online",
+      "label": "Video Track Online",
+      "category": "view"
+    },
+    {
+      "id": "transport.toggle_dynamic_transport",
+      "label": "Dynamic Transport Mode toggle",
+      "category": "transport"
+    },
+    {
+      "id": "transport.toggle_online",
+      "label": "Enable/disable online playback",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_half_speed",
+      "label": "Half-speed playback",
+      "category": "transport"
+    },
+    {
+      "id": "transport.pause_pre_prime",
+      "label": "Pause (pre-prime deck for instant playback and record)",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_edit_selection",
+      "label": "Play Edit selection",
+      "category": "transport"
+    },
+    {
+      "id": "transport.toggle_master",
+      "label": "Transport Master toggle (Pro Tools/Machine/MMC)",
+      "category": "transport"
+    },
+    {
+      "id": "track.toggle_bypass_delay_plugins",
+      "label": "Bypass (or unbypass) all Delay plugins on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_bypass_dynamics_plugins",
+      "label": "Bypass (or unbypass) all Dynamics plugins on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_bypass_eq_plugins",
+      "label": "Bypass (or unbypass) all EQ plugins on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_bypass_modulation_plugins",
+      "label": "Bypass (or unbypass) all Modulation plugins on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_bypass_reverb_plugins",
+      "label": "Bypass (or unbypass) all Reverb plugins on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_bypass_all_inserts",
+      "label": "Bypass (or unbypass) all inserts on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_bypass_inserts_a_to_e",
+      "label": "Bypass (or unbypass) inserts A–E on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_bypass_inserts_f_to_j",
+      "label": "Bypass (or unbypass) inserts F–J on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_mute_sends_a_to_e",
+      "label": "Mute (or unmute) Sends A–E on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_mute_sends_f_to_j",
+      "label": "Mute (or unmute) Sends F–J on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "track.toggle_mute_all_sends",
+      "label": "Mute (or unmute) all sends (A–J) on selected tracks",
+      "category": "track"
+    },
+    {
+      "id": "transport.toggle_pre_post_roll",
+      "label": "Enable or disable pre/post-roll time",
+      "category": "transport"
+    },
+    {
+      "id": "transport.toggle_online_record",
+      "label": "Enable/disable online record",
+      "category": "transport"
+    },
+    {
+      "id": "transport.record_half_speed",
+      "label": "Half-speed record",
+      "category": "transport"
+    },
+    {
+      "id": "transport.toggle_loop_record",
+      "label": "Loop Record toggle",
+      "category": "transport"
+    },
+    {
+      "id": "transport.toggle_quick_punch",
+      "label": "QuickPunch toggle",
+      "category": "transport"
+    },
+    {
+      "id": "transport.set_pre_post_roll_from_insertion",
+      "label": "Set the Pre-Roll or Post-Roll from the current Edit insertion point",
+      "category": "transport"
+    },
+    {
+      "id": "transport.toggle_track_punch",
+      "label": "TrackPunch toggle (Pro Tools Ultimate only)",
+      "category": "transport"
+    },
+    {
+      "id": "lane.copy_selection_to_new",
+      "label": "Copy the selection to a new playlist",
+      "category": "lane"
+    },
+    {
+      "id": "lane.copy_selection_to_target",
+      "label": "Copy the selection to the Target playlist",
+      "category": "lane"
+    },
+    {
+      "id": "lane.new_playlist_each_selected_track",
+      "label": "Create a new playlist for each selected track in the session",
+      "category": "lane"
+    },
+    {
+      "id": "lane.new_playlist_every_track",
+      "label": "Create a new playlist for each track in the session",
+      "category": "lane"
+    },
+    {
+      "id": "lane.new_playlist_first_selected_track",
+      "label": "Create a new playlist for the first selected track in the session",
+      "category": "lane"
+    },
+    {
+      "id": "lane.duplicate_playlist_each_selected_track",
+      "label": "Duplicate the main playlist for each selected track in the session",
+      "category": "lane"
+    },
+    {
+      "id": "lane.duplicate_playlist_every_track",
+      "label": "Duplicate the main playlist for each track in the session",
+      "category": "lane"
+    },
+    {
+      "id": "lane.duplicate_playlist_first_selected_track",
+      "label": "Duplicate the main playlist for the first selected track in the session",
+      "category": "lane"
+    },
+    {
+      "id": "lane.focus_first_playlist",
+      "label": "Focus the first playlist (with Edit selection in the Main playlist)",
+      "category": "lane"
+    },
+    {
+      "id": "lane.focus_last_playlist",
+      "label": "Focus the last playlist (with Edit selection in the Main playlist)",
+      "category": "lane"
+    },
+    {
+      "id": "lane.move_ahead_five_playlists",
+      "label": "Move ahead five playlists (with Edit selection in the Main playlist)",
+      "category": "lane"
+    },
+    {
+      "id": "lane.move_back_five_playlists",
+      "label": "Move back five playlists (with Edit selection in the Main playlist)",
+      "category": "lane"
+    },
+    {
+      "id": "lane.move_selection_to_new",
+      "label": "Move the selection to a new playlist",
+      "category": "lane"
+    },
+    {
+      "id": "lane.move_selection_to_target",
+      "label": "Move the selection to the Target playlist",
+      "category": "lane"
+    },
+    {
+      "id": "lane.show_previous_playlist",
+      "label": "Show the previous or next playlist in the main playlist for tracks that contain the Edit cursor",
+      "category": "lane"
+    },
+    {
+      "id": "lane.show_next_playlist",
+      "label": "Show the previous or next playlist in the main playlist for tracks that contain the Edit cursor (show_next_playlist)",
+      "category": "lane"
+    },
+    {
+      "id": "lane.cycle_in_from_next",
+      "label": "To cycle in material in the Edit selection from the next playlist",
+      "category": "lane"
+    },
+    {
+      "id": "lane.cycle_in_from_previous",
+      "label": "To cycle in material in the Edit selection from the previous playlist",
+      "category": "lane"
+    },
+    {
+      "id": "lane.set_target_playlist",
+      "label": "To designate the Target playlist for the playlist containing the Edit insertion",
+      "category": "lane"
+    },
+    {
+      "id": "lane.set_target_playlist_all_tracks",
+      "label": "To designate the Target playlist for the playlist containing the Edit insertion for all tracks",
+      "category": "lane"
+    },
+    {
+      "id": "lane.show_target_as_main",
+      "label": "To show the Target playlist as the Main Playlist",
+      "category": "lane"
+    },
+    {
+      "id": "lane.toggle_main_and_previous",
+      "label": "To toggle between the current and most recent Main playlists",
+      "category": "lane"
+    },
+    {
+      "id": "track.toggle_auto_input_monitoring",
+      "label": "Auto Input Monitoring/Input Only Monitoring (Pro Tools only)",
+      "category": "track"
+    },
+    {
+      "id": "view.clear_clip_indicators",
+      "label": "Clear all Clip indicators",
+      "category": "view"
+    },
+    {
+      "id": "track.commit",
+      "label": "Commit Track",
+      "category": "track"
+    },
+    {
+      "id": "track.move_to_new_folder",
+      "label": "Move to New Folder",
+      "category": "track"
+    },
+    {
+      "id": "track.save_preset",
+      "label": "Save Track Preset",
+      "category": "track"
+    },
+    {
+      "id": "view.open_melodyne_editor_full_height",
+      "label": "Open Melodyne Editor to full height",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_track_transcription_lane",
+      "label": "Show/Hide Track Transcription Lane",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_universe_display",
+      "label": "Show/Hide Universe display",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_docked_midi_editor",
+      "label": "Show/Hide docked MIDI Editor",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_docked_melodyne_editor",
+      "label": "Show/Hide docked Melodyne Editor",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_narrow_mix",
+      "label": "View Narrow Mix window option",
+      "category": "view"
+    },
+    {
+      "id": "window.bring_to_front",
+      "label": "Bring to Front",
+      "category": "window"
+    },
+    {
+      "id": "window.open_workspace_soundbase",
+      "label": "Open new Workspace (Soundbase)",
+      "category": "window"
+    },
+    {
+      "id": "window.open_workspace",
+      "label": "Open new Workspace (default)",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_midi_editor",
+      "label": "Open/Close MIDI Editor",
+      "category": "window"
+    },
+    {
+      "id": "window.show_search",
+      "label": "Pro Tools Search",
+      "category": "window"
+    },
+    {
+      "id": "window.send_to_back",
+      "label": "Send to Back",
+      "category": "window"
+    },
+    {
+      "id": "window.show_project",
+      "label": "Show Project",
+      "category": "window"
+    },
+    {
+      "id": "window.show_task_manager",
+      "label": "Show Task Manager",
+      "category": "window"
+    },
+    {
+      "id": "window.show_configuration_list",
+      "label": "Show Window Configuration List",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_artist_chat",
+      "label": "Show/Hide Artist Chat window",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_dolby_atmos_renderer",
+      "label": "Show/Hide Dolby Atmos® Renderer window",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_workspace_volumes",
+      "label": "Show/Hide Workspace (volumes)",
+      "category": "window"
+    },
+    {
+      "id": "window.sketch_to_front",
+      "label": "Sketch to Front",
+      "category": "window"
+    },
+    {
+      "id": "view.zoom_to_selection_excluding_midi",
+      "label": "Horizontal zoom and scroll timeline excluding MIDI events",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_to_all_clips_reset_amplitude",
+      "label": "Horizontal zoom to show all clips and reset amplitude zoom",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_to_all_clips",
+      "label": "Horizontal zoom to show all clips but do not reset amplitude zoom",
+      "category": "view"
+    },
+    {
+      "id": "view.audio_tracks_zoom_vertical",
+      "label": "Incrementally zoom vertically on all audio tracks",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_to_all_notes",
+      "label": "Vertical zoom to show all notes (lowest to highest) in MIDI and Instrument (MIDI)",
+      "category": "view"
+    },
+    {
+      "id": "view.reset_waveform_zoom",
+      "label": "Vertical zoom to show default waveform height (Audio)",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_in_horizontally_on_selection",
+      "label": "Zoom in horizontally on a selection without affecting vertical zoom or scrolling",
+      "category": "view"
     }
   ]
 }

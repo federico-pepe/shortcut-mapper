@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 279 passed, 1 ignored
+cargo test --workspace          # all tests; expect 292 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -49,17 +49,19 @@ Data lives in `data/` (actions, presets, sources, coverage decisions, export tab
 
 ## Changing shortcut data
 
-The presets for Live, Reaper and Logic are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
+The presets for Live, Reaper, Logic and Pro Tools are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
 
 1. A source row is a Live manual row (`data/sources/live-12-mac.json`), a Reaper action (`data/sources/reaper-7-86-main.json`) or a Logic key-command row (`data/sources/logic-pro-mac.json`).
 2. Record a decision for it: `python3 -I tools/coverage/decide.py live|reaper|logic < lines.txt`. Line format is in the script's docstring (`row => action [also=..] [use=N] [cmd=N] [ctx=view] [alias]` or `row => x reason`).
-3. Run `python3 -I tools/coverage/sync.py --final`. It rebuilds from the decisions (a changed decision leaves nothing behind), exits non-zero on a key conflict, and updates `data/actions.json`, the three presets and the Reaper export table, and prints any key conflict. Logic conflicts can be scoped by page order with `tools/logic/autoscope.py` (see `tools/README.md`).
+3. Run `python3 -I tools/coverage/sync.py --final`. It rebuilds from the decisions (a changed decision leaves nothing behind), exits non-zero on a key conflict, and updates `data/actions.json`, the presets and the Reaper export table, and prints any key conflict. Logic conflicts can be scoped by page order with `tools/logic/autoscope.py` (see `tools/README.md`).
 4. Run `python3 -I tools/coverage/report.py` to refresh `docs/coverage.md`.
 5. Run `cargo test --workspace`. The coverage tests check that every row is decided, that presets match the sources, and that no two actions share a key and view.
 
 Rules for matching are in `docs/coverage.md`. The short version: same function means one action ID, even across Live views; when two functions share a key, the older or first-in-manual one keeps the global key and the other gets a `context`; a doubt is a separate ID plus a `doubt` note.
 
 To rebuild a source table, see `tools/README.md`.
+
+One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), with shared action ids: see `docs/superpowers/specs/2026-12-22-platform-presets-design.md`. The plan for adding DAWs is `docs/superpowers/plans/2026-12-22-more-daw-presets.md`.
 
 ## The app
 
@@ -91,20 +93,21 @@ To rebuild a source table, see `tools/README.md`.
 ## Things that are easy to get wrong
 
 - **Reaper keymap lines.** Any chord with Shift, Opt or Ctrl needs bit 1 set (`KEY 13 69 …`, not `KEY 12 69 …`). Reaper shows both the same way, but only one works. A keymap file cannot unbind a Reaper default. See `docs/reaper-export.md`.
-- **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit.
-- **Bundle IDs.** `com.ableton.live` and `com.cockos.reaper` are checked on a real install. `com.apple.logic10` is not.
+- **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit. `=` also needs Shift there, and the Shift fallback sends Cmd+Shift+0. Pro Tools reads that as a different shortcut (tested with Pro Tools First: Live's mixer key opened a project). With the US or British layout it works. Ideas for a fix are in `docs/roadmap.md` (known limits).
+- **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper` and `com.avid.ProToolsFirst` are checked on a real install. `com.apple.logic10` and `com.avid.ProTools` (the full Pro Tools) are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
 - **Tests that touch the config folder** must set `SHORTCUT_MAPPER_HOME` to a temp folder.
 - **`cargo test` takes one name filter.** Run a whole crate instead of two filters.
 - **BSD `sed`** on macOS needs `sed -i ''`.
 
 ## Known gaps
 
-The plan for what comes next, including the beta app and Reason, is in `docs/roadmap.md`.
+The plan for what comes next, including the beta app and the next DAWs (Cubase, Studio One, FL Studio, Bitwig, Reason), is in `docs/roadmap.md`.
 
 - Repeats can leak if the environment changes while a key is held.
 - The app is not signed or notarized (no Apple Developer account). an ad-hoc build makes testers grant the two permissions again after every update (confirmed); builds signed with the self-signed certificate keep them (`docs/signing.md`, `tools/app/bundle.sh`); never commit the certificate or its `.p12`; see `docs/beta-spike.md`.
 - Held keys are released when the tap is disabled, the listener stops, a panic happens in the handler, or the tray quits (`Engine::release_held`, tested with the fake platform only, not yet on a real Mac). `mapper-cli run` stopped with Ctrl-C does not release them, and a hard kill (SIGKILL, power loss) cannot.
 - Only keys you bound in Reaper to functions with no default key are read from `reaper-kb.ini` (`docs/customizing.md`); keys you moved over a default are not.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open.
+- Pro Tools is checked in Pro Tools First only for the keys in its menus (48 of 56 match). The rest comes from Avid's guide, and the full Pro Tools id is unchecked.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.

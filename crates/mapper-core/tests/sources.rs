@@ -75,3 +75,43 @@ fn logic_source_is_well_formed() {
     let stop = rows.iter().find(|r| r["key"] == "Global Commands|Stop").unwrap();
     assert_eq!(stop["kind"], "keypad");
 }
+
+#[test]
+fn pro_tools_source_is_well_formed() {
+    let src = load("pro-tools-2025.6-mac.json");
+    let rows = src["rows"].as_array().expect("pro tools rows");
+    assert!(rows.len() >= 300, "pro tools rows: {}", rows.len());
+    let mut keys = std::collections::HashSet::new();
+    for r in rows {
+        let key = r["key"].as_str().unwrap();
+        assert!(keys.insert(key.to_string()), "duplicate pro tools key {key}");
+        assert!(r["page"].as_u64().is_some(), "{key}: no page");
+        assert!(r["windows_text"].is_string(), "{key}: no windows_text");
+        let chords = r["chords"].as_array().unwrap();
+        match r["kind"].as_str().unwrap() {
+            "keys" => {
+                assert!(!chords.is_empty(), "{key}: kind keys without chords");
+                for c in chords {
+                    Chord::parse(c.as_str().unwrap()).unwrap_or_else(|e| panic!("{key}: bad chord {c}: {e}"));
+                }
+            }
+            _ => assert!(chords.is_empty(), "{key}: non-key row with chords"),
+        }
+    }
+    let row = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}")).clone();
+    assert_eq!(row("Playback|Start/stop playback")["chords"], serde_json::json!(["space"]));
+    assert_eq!(
+        row("Recording|Stop record and discard recording take (not undoable)")["chords"],
+        serde_json::json!(["cmd+period"])
+    );
+    // A key and a mouse alternative in one cell: only the key is kept.
+    assert_eq!(row("Playback|Loop playback toggle")["chords"], serde_json::json!(["cmd+shift+l"]));
+    // Two key alternatives keep the guide's order.
+    assert_eq!(
+        row("Playback|Enable/disable online playback")["chords"],
+        serde_json::json!(["cmd+j", "alt+space"])
+    );
+    assert_eq!(row("Playback|Solo-safe track")["kind"], "mouse");
+    // The star marks a key that macOS also uses.
+    assert_eq!(row("Recording|Enable/disable online record")["system_conflict"], true);
+}

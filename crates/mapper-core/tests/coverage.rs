@@ -210,7 +210,10 @@ fn no_two_actions_share_a_chord_and_context() {
     // `Profile::build` rejects two actions on the same (chord, context), so a complete preset must not have any.
     let (live, reaper) = presets();
     let logic = logic_preset();
-    for (name, p) in [("ableton-live", &live), ("reaper", &reaper), ("logic-pro", &logic)] {
+    let extra: Vec<(String, Preset)> = registry().iter().map(|d| (d["id"].as_str().unwrap().to_string(), registry_preset(d))).collect();
+    let mut all: Vec<(&str, &Preset)> = vec![("ableton-live", &live), ("reaper", &reaper), ("logic-pro", &logic)];
+    all.extend(extra.iter().map(|(n, p)| (n.as_str(), p)));
+    for (name, p) in all {
         let mut seen: HashMap<(Chord, Option<String>), &ActionId> = HashMap::new();
         for (id, b) in &p.actions {
             if let Binding::Keys { chord, context } = b {
@@ -380,4 +383,120 @@ fn every_logic_row_is_decided() {
         .filter(|k| !decided.contains_key(k))
         .collect();
     assert!(missing.is_empty(), "{} undecided Logic rows with a key, first: {:?}", missing.len(), &missing[..missing.len().min(8)]);
+}
+
+// ---- DAWs listed in data/coverage/daws.json (generated like Logic, with one set of tests for all of them) ----
+
+fn registry() -> Vec<Value> {
+    read("data/coverage/daws.json")["daws"].as_array().expect("daws list").clone()
+}
+
+fn registry_decisions(daw: &Value) -> BTreeMap<String, Value> {
+    read(daw["decisions"].as_str().unwrap())["decisions"]
+        .as_object()
+        .expect("decisions object")
+        .iter()
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect()
+}
+
+fn registry_preset(daw: &Value) -> Preset {
+    let path = format!("{}/../../{}", env!("CARGO_MANIFEST_DIR"), daw["preset"].as_str().unwrap());
+    let json = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"));
+    Preset::load(&json, &ActionVocab::bundled()).unwrap_or_else(|e| panic!("{path}: {e}"))
+}
+
+#[test]
+fn registry_daws_are_complete_presets_named_by_the_registry() {
+    let vocab = ActionVocab::bundled();
+    for daw in registry() {
+        let id = daw["id"].as_str().unwrap();
+        let p = registry_preset(&daw);
+        assert_eq!(p.daw, id);
+        assert_eq!(p.platform, daw["platform"].as_str().unwrap());
+        assert_eq!(p.version, daw["version"].as_str().unwrap());
+        for def in vocab.all() {
+            assert!(p.actions.contains_key(&def.id), "{id} is missing {}", def.id);
+        }
+    }
+}
+
+#[test]
+fn registry_decisions_refer_to_real_rows_and_actions() {
+    let vocab = ActionVocab::bundled();
+    for daw in registry() {
+        let id = daw["id"].as_str().unwrap();
+        let rows = rows_by_key(daw["source"].as_str().unwrap());
+        for (key, d) in registry_decisions(&daw) {
+            assert!(rows.contains_key(&key), "{id}: decision for unknown source row `{key}`");
+            if let Some(reason) = d.get("excluded") {
+                assert!(!reason.as_str().unwrap_or("").trim().is_empty(), "{id}: `{key}` excluded without a reason");
+            } else {
+                let mut ids = vec![d["action"].as_str().unwrap_or_else(|| panic!("{id}: `{key}` has neither action nor excluded"))];
+                ids.extend(d["also"].as_array().into_iter().flatten().map(|v| v.as_str().unwrap()));
+                for a in ids {
+                    assert!(vocab.contains(&ActionId::new(a)), "{id}: `{key}` names unknown action {a}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn decided_registry_keys_match_the_presets() {
+    for daw in registry() {
+        let id = daw["id"].as_str().unwrap();
+        let preset = registry_preset(&daw);
+        let rows = rows_by_key(daw["source"].as_str().unwrap());
+        for (key, d) in registry_decisions(&daw) {
+            let Some(action) = d["action"].as_str() else { continue };
+            if d["alias"] == true {
+                continue;
+            }
+            let chords: Vec<Chord> = rows[&key]["chords"].as_array().unwrap().iter().map(|c| Chord::parse(c.as_str().unwrap()).unwrap()).collect();
+            let also: Vec<&str> = d["also"].as_array().into_iter().flatten().map(|v| v.as_str().unwrap()).collect();
+            let ids: Vec<&str> = std::iter::once(action).chain(also.iter().copied()).collect();
+            for (i, a) in ids.iter().enumerate() {
+                let want = if ids.len() == 1 { chords.get(use_index(&d)) } else { chords.get(i) };
+                let want = want.unwrap_or_else(|| panic!("{id} `{key}` ({a}): no chord to bind"));
+                assert_eq!(bound_chord(&preset, a), Some(*want), "{id} preset key for {a} (row {key})");
+                if let Some(ctx) = d["context"].as_str() {
+                    assert!(matches!(preset.actions.get(&ActionId::new(a)), Some(Binding::Keys { context: Some(c), .. }) if c == ctx),
+                        "{id}: {a} should be scoped to {ctx}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn registry_rows_that_are_not_key_presses_are_never_mapped() {
+    for daw in registry() {
+        let id = daw["id"].as_str().unwrap();
+        let rows = rows_by_key(daw["source"].as_str().unwrap());
+        for (key, d) in registry_decisions(&daw) {
+            if d.get("action").is_some() {
+                let kind = rows[&key]["kind"].as_str().unwrap();
+                assert!(kind == "keys", "{id} `{key}` maps a `{kind}` row");
+            }
+        }
+    }
+}
+
+#[test]
+fn every_registry_row_that_needs_a_decision_has_one() {
+    for daw in registry() {
+        let id = daw["id"].as_str().unwrap();
+        let kinds: Vec<&str> = daw["decide_kinds"].as_array().unwrap().iter().map(|k| k.as_str().unwrap()).collect();
+        let decided = registry_decisions(&daw);
+        let missing: Vec<String> = read(daw["source"].as_str().unwrap())["rows"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|r| kinds.contains(&r["kind"].as_str().unwrap()))
+            .map(|r| r["key"].as_str().unwrap().to_string())
+            .filter(|k| !decided.contains_key(k))
+            .collect();
+        assert!(missing.is_empty(), "{id}: {} undecided rows, first: {:?}", missing.len(), &missing[..missing.len().min(8)]);
+    }
 }

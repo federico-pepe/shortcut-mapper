@@ -1,6 +1,6 @@
 // The page holds no rules: it shows what Rust sends and sends back what the tester does.
 "use strict";
-const NAMES = { "ableton-live": "Ableton Live", "reaper": "Reaper", "logic-pro": "Logic Pro", "none": "nothing" };
+const NAMES = { "ableton-live": "Ableton Live", "reaper": "Reaper", "logic-pro": "Logic Pro", "pro-tools": "Pro Tools", "none": "nothing" };
 const dawName = (id) => NAMES[id] || id;
 
 let nextId = 1;

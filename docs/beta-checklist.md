@@ -32,7 +32,7 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 - [ ] **Load Preset** drop-down: pick Reaper. The keys you press are now Reaper's own. Change one key: the label becomes "My preset (based on Reaper)".
 - [ ] With changes made, pick a DAW in **Load Preset**: the page asks first, then reloads that DAW's original keys. `usermap.backup.json` in the config folder holds your old keys.
 - [ ] "Hide actions this DAW doesn't have" removes the rows that say "not available" (also when searching).
-- [ ] The drop-down "Show Reaper / Live / Logic Pro" changes the text under each action (the key that DAW receives, or "not available").
+- [ ] The drop-down "Show Reaper / Live / Logic Pro / Pro Tools" changes the text under each action (the key that DAW receives, or "not available").
 - [ ] Pressing Cmd+W, Cmd+Q or Cmd+C while recording a key: write down what happened (the window may not receive these).
 - [ ] Copy text, then paste it with Cmd+V in the search box. Cmd+A, Cmd+C and Cmd+X work there too. The menu bar shows an **Edit** menu while the window is in front.
 
@@ -96,8 +96,8 @@ The roadmap asks for facts from more setups before the next phases. Each tester 
 
 | Question | Write down |
 | --- | --- |
-| Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". |
-| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version). |
+| Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". In Pro Tools, `Cmd+=` (Mix window) does not work with the Italian layout. |
+| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version). |
 | Mac | Apple Silicon or Intel, and the macOS version. |
 | Your main DAW and your start | Which DAW has your keys, and which DAW you work in most. |
 | Days used | How many days, and about how many hours a day. |
@@ -107,6 +107,12 @@ For Logic Pro, Logic's keys come from Apple's guide and are not checked in the r
 
 - [ ] Open Logic and press a few of your remapped keys. They do what the label says.
 - [ ] Run **Copy diagnostic info** while Logic is in front. It must show the front DAW as `logic-pro`. If it does not, the bundle id `com.apple.logic10` is wrong: write down the id you see (`osascript -e 'id of app "Logic Pro"'` in Terminal).
+
+For Pro Tools, the menu keys are checked in Pro Tools First. The other keys come from Avid's guide. If you have Pro Tools or Pro Tools First, also do these lines:
+
+- [ ] Open Pro Tools and press a few of your remapped keys (play, record, split, undo). They do what the label says.
+- [ ] Run **Copy diagnostic info** while Pro Tools is in front. It must show the front DAW as `pro-tools`. If it does not, write down the id you see (`osascript -e 'id of app "Pro Tools"'` in Terminal).
+- [ ] Try Command+Option+L and Command+P. The guide gives each of them to two functions, so the preset leaves them out. Write down what each key does in your version.
 
 ## What to put in an issue
 

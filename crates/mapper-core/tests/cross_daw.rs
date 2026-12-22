@@ -12,13 +12,14 @@ fn presets() -> (Preset, Preset) {
     (all[0].clone(), all[1].clone())
 }
 
-/// Live, Reaper, Logic Pro (in that order).
+/// Live, Reaper, Logic Pro, Pro Tools (in that order).
 fn all_presets() -> Vec<Preset> {
     let v = ActionVocab::bundled();
     [
         include_str!("../../../data/presets/ableton-live/macos.json"),
         include_str!("../../../data/presets/reaper/macos.json"),
         include_str!("../../../data/presets/logic-pro/macos.json"),
+        include_str!("../../../data/presets/pro-tools/macos.json"),
     ]
     .iter()
     .map(|j| Preset::load(j, &v).unwrap())
@@ -200,4 +201,51 @@ fn a_pass_key_reaches_the_front_daw() {
     let mut r = Resolver::new(std::collections::HashMap::from([(presets[1].daw.clone(), profile)]));
     // Without the setting Cmd+M (Live's MIDI map mode) is swallowed in Reaper; with it, Reaper keeps its own Cmd+M.
     assert_eq!(press_in(&mut r, &presets[1].daw, chord("cmd+m")), Outcome::PassThrough);
+}
+
+#[test]
+fn a_shared_action_sends_pro_tools_own_key_and_back() {
+    let all = all_presets();
+    let (live, pro_tools) = (&all[0], &all[3]);
+    // Loop toggle: Live Cmd+L -> Pro Tools Cmd+Shift+L (Avid: "Loop playback toggle"), and back.
+    let mut r = resolver_for(live, pro_tools);
+    assert_eq!(press_in(&mut r, "pro-tools", chord("cmd+l")), Outcome::Emit(chord("cmd+shift+l")));
+    let mut r = resolver_for(pro_tools, live);
+    assert_eq!(press_in(&mut r, "ableton-live", chord("cmd+shift+l")), Outcome::Emit(chord("cmd+l")));
+}
+
+#[test]
+fn a_pro_tools_only_key_is_swallowed_in_live() {
+    let all = all_presets();
+    // Cmd+K is Pro Tools' "Pre/Post-Roll" toggle. Live has no such action, and its own Cmd+K must not fire.
+    let mut r = resolver_for(&all[3], &all[0]);
+    assert_eq!(
+        press_in(&mut r, "ableton-live", chord("cmd+k")),
+        Outcome::Unavailable(ActionId::new("transport.toggle_pre_post_roll"))
+    );
+}
+
+#[test]
+fn pro_tools_window_scoped_keys_never_reach_the_daw_in_front() {
+    let pro_tools = &all_presets()[3];
+    // Dashboard keys (Cmd+B toggles the bit depth there) are stored with their window and stay inert.
+    assert!(matches!(
+        pro_tools.actions.get(&ActionId::new("dashboard.toggle_bit_depth")),
+        Some(Binding::Keys { context: Some(c), .. }) if c == "dashboard"
+    ));
+    // The plain arrow keys of the Dashboard list and the MIDI note editor are scoped too.
+    for a in ["dashboard.list_up", "midi.select_next_note"] {
+        assert!(
+            matches!(pro_tools.actions.get(&ActionId::new(a)), Some(Binding::Keys { context: Some(_), .. })),
+            "{a} must be window-scoped"
+        );
+    }
+}
+
+#[test]
+fn lives_mixer_key_sends_pro_tools_mix_window_key() {
+    let all = all_presets();
+    // Live Cmd+Option+M (show/hide mixer) -> Pro Tools Cmd+= (Window > Mix, read from the menu of Pro Tools First 21.6).
+    let mut r = resolver_for(&all[0], &all[3]);
+    assert_eq!(press_in(&mut r, "pro-tools", chord("cmd+alt+m")), Outcome::Emit(chord("cmd+equal")));
 }

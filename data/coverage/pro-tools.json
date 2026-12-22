@@ -1,0 +1,1507 @@
+{
+ "decisions": {
+  "Auditioning (Transport = MMC)|Cue Transport to selection start/end": {
+   "action": "transport.cue_to_selection_start",
+   "also": [
+    "transport.cue_to_selection_end"
+   ],
+   "context": "transport_mmc"
+  },
+  "Auditioning (Transport = MMC)|Cue Transport with pre/post-roll to selection start/end": {
+   "action": "transport.cue_with_roll_to_selection_start",
+   "also": [
+    "transport.cue_with_roll_to_selection_end"
+   ],
+   "context": "transport_mmc"
+  },
+  "Auditioning (Transport = Pro Tools)|Play by post-roll value from selection start/end (or current cursor location if no selection)": {
+   "action": "transport.play_post_roll_from_selection_start",
+   "also": [
+    "transport.play_post_roll_from_selection_end"
+   ]
+  },
+  "Auditioning (Transport = Pro Tools)|Play by pre- and post-roll value through selection start/end": {
+   "action": "transport.play_pre_post_roll_through_selection_start",
+   "also": [
+    "transport.play_pre_post_roll_through_selection_end"
+   ]
+  },
+  "Auditioning (Transport = Pro Tools)|Play by pre-roll value up to selection start/end (or current location if no selection)": {
+   "action": "transport.play_pre_roll_to_selection_start",
+   "also": [
+    "transport.play_pre_roll_to_selection_end"
+   ]
+  },
+  "Automation|Change to previous/next Track View on all tracks": {
+   "action": "track.view_previous_on_all",
+   "also": [
+    "track.view_next_on_all"
+   ]
+  },
+  "Automation|Change to previous/next Track View on all tracks included in the current selection": {
+   "action": "track.view_previous_on_selected",
+   "also": [
+    "track.view_next_on_selected"
+   ]
+  },
+  "Automation|Clear": {
+   "action": "edit.clear",
+   "alias": true
+  },
+  "Automation|Clear, including all automation playlists*": {
+   "action": "edit.clear_with_automation_playlists"
+  },
+  "Automation|Copy": {
+   "action": "edit.copy",
+   "alias": true
+  },
+  "Automation|Copy Automation to Send": {
+   "action": "automation.copy_to_send"
+  },
+  "Automation|Copy, including all automation playlists*": {
+   "action": "edit.copy_with_automation_playlists",
+   "use": 1
+  },
+  "Automation|Cut": {
+   "action": "edit.cut",
+   "alias": true
+  },
+  "Automation|Cut, including all automation playlists*": {
+   "action": "edit.cut_with_automation_playlists",
+   "use": 1
+  },
+  "Automation|Delete": {
+   "action": "clip.delete",
+   "alias": true
+  },
+  "Automation|Duplicate": {
+   "action": "clip.duplicate",
+   "alias": true
+  },
+  "Automation|Duplicate and extend edit selection including all automation playlists*": {
+   "action": "edit.duplicate_and_extend",
+   "alias": true
+  },
+  "Automation|Duplicate including all automation playlists*": {
+   "action": "edit.duplicate_with_automation_playlists"
+  },
+  "Automation|Glide Automation to All Enabled parameters (Pro Tools Ultimate and Studio only)": {
+   "action": "automation.glide_to_all_enabled_parameters"
+  },
+  "Automation|Glide Automation to Current parameter (Pro Tools Ultimate and Studio only)": {
+   "action": "automation.glide_to_current_parameter"
+  },
+  "Automation|Insert Silence": {
+   "action": "time.insert_silence",
+   "alias": true
+  },
+  "Automation|Insert Silence including all automation playlists*": {
+   "action": "time.insert_silence_with_automation_playlists"
+  },
+  "Automation|Special Paste of automation data between different controls": {
+   "action": "automation.special_paste"
+  },
+  "Automation|Thin Automation": {
+   "action": "automation.thin"
+  },
+  "Automation|Toggle Track View on all tracks": {
+   "action": "track.toggle_view_on_all_tracks"
+  },
+  "Automation|Trim Automation to All Enabled Parameters (Pro Tools Ultimate and Studio only)": {
+   "action": "automation.trim_to_all_enabled_parameters"
+  },
+  "Automation|Trim Automation to Current Parameter (Pro Tools Ultimate and Studio only)": {
+   "action": "automation.trim_to_current_parameter"
+  },
+  "Automation|Write Automation to All Enabled parameters (Pro Tools Ultimate and Studio only)": {
+   "action": "automation.write_to_all_enabled_parameters"
+  },
+  "Automation|Write Automation to Current parameter (Pro Tools Ultimate and Studio only)": {
+   "action": "automation.write_to_current_parameter"
+  },
+  "Clip Effects|Clear Clip Effects": {
+   "action": "clip.clear_effects"
+  },
+  "Clip Effects|Copy Clip Effects (Pro Tools Ultimate and Studio only)": {
+   "action": "clip.copy_effects"
+  },
+  "Clip Effects|Cut Clip Effects (Pro Tools Ultimate and Studio only)": {
+   "action": "clip.cut_effects"
+  },
+  "Clip Effects|Paste Clip Effects (Pro Tools Ultimate and Studio only)": {
+   "action": "edit.paste",
+   "alias": true
+  },
+  "Clip Effects|Save Preset (Pro Tools Ultimate and Studio only)": {
+   "action": "clip.save_effects_preset"
+  },
+  "Clip Effects|Show or hide the Clip Effects display (Pro Tools Ultimate and Studio only)": {
+   "action": "view.toggle_clip_effects_display"
+  },
+  "Clip Gain|Add a Clip Gain breakpoint at the current Edit location": {
+   "action": "clip.add_gain_breakpoint"
+  },
+  "Clip Gain|Clear Clip Gain": {
+   "action": "clip.clear_gain"
+  },
+  "Clip Gain|Copy Clip Gain": {
+   "action": "clip.copy_gain"
+  },
+  "Clip Gain|Cut Clip Gain": {
+   "action": "clip.cut_gain"
+  },
+  "Clip Gain|Nudge the selected clip gain back": {
+   "action": "clip.nudge_gain_back",
+   "use": 2
+  },
+  "Clip Gain|Nudge the selected clip gain down": {
+   "action": "clip.nudge_gain_down"
+  },
+  "Clip Gain|Nudge the selected clip gain forward": {
+   "action": "clip.nudge_gain_forward",
+   "use": 2
+  },
+  "Clip Gain|Nudge the selected clip gain up": {
+   "action": "clip.nudge_gain_up"
+  },
+  "Clip Gain|Paste Clip Gain": {
+   "action": "edit.paste",
+   "alias": true
+  },
+  "Clip Gain|Show or hide Clip Gain Info": {
+   "action": "view.toggle_clip_gain_info"
+  },
+  "Clip Gain|Show or hide the Clip Gain Line": {
+   "action": "view.toggle_clip_gain_line"
+  },
+  "Clip List|Batch Rename selected Clips": {
+   "action": "clip.list_batch_rename",
+   "context": "clip_list"
+  },
+  "Clip List|Clear Find": {
+   "action": "clip.clear_find",
+   "context": "clip_list"
+  },
+  "Clip List|Clear selected Clips": {
+   "action": "clip.list_clear",
+   "context": "clip_list"
+  },
+  "Clip List|Export Clip Definition": {
+   "action": "clip.list_export_definition",
+   "context": "clip_list"
+  },
+  "Clip List|Export Clips as Files": {
+   "action": "clip.list_export_as_files",
+   "context": "clip_list"
+  },
+  "Clip List|Find Clip": {
+   "action": "clip.find",
+   "context": "clip_list"
+  },
+  "Clip List|Rename selected Clips": {
+   "action": "clip.rename",
+   "alias": true
+  },
+  "Clip List|Select All Clips in Clip List": {
+   "action": "clip.list_select_all",
+   "context": "clip_list"
+  },
+  "Clip List|Select Unused Clips": {
+   "action": "clip.list_select_unused",
+   "context": "clip_list"
+  },
+  "Clip List|Show/Hide Auto-Created Clip": {
+   "action": "clip.toggle_auto_created",
+   "context": "clip_list"
+  },
+  "Clip List|Time Stamp selected Clips": {
+   "action": "clip.list_time_stamp",
+   "context": "clip_list"
+  },
+  "Clip Menu|Bring to Front": {
+   "action": "clip.bring_to_front"
+  },
+  "Clip Menu|Capture Clip": {
+   "action": "clip.capture"
+  },
+  "Clip Menu|Edit selected audio clip with Melodyne": {
+   "action": "clip.edit_with_melodyne"
+  },
+  "Clip Menu|Group Clips": {
+   "action": "clip.group"
+  },
+  "Clip Menu|Identify Sync Point": {
+   "action": "clip.identify_sync_point"
+  },
+  "Clip Menu|Lock/Unlock Clips": {
+   "action": "clip.toggle_lock"
+  },
+  "Clip Menu|Loop Clip": {
+   "action": "clip.toggle_loop"
+  },
+  "Clip Menu|Quantize Clip to Nearest Grid": {
+   "action": "clip.quantize"
+  },
+  "Clip Menu|Quantize MIDI to Nearest Grid": {
+   "action": "clip.quantize_midi"
+  },
+  "Clip Menu|Regroup Clips": {
+   "action": "clip.regroup"
+  },
+  "Clip Menu|Rename": {
+   "action": "clip.rename"
+  },
+  "Clip Menu|Send to Back": {
+   "action": "clip.send_to_back"
+  },
+  "Clip Menu|Time Lock/Unlock the selected Clip": {
+   "action": "clip.toggle_time_lock"
+  },
+  "Clip Menu|Ungroup Clips": {
+   "action": "clip.ungroup"
+  },
+  "Dashboard Shortcuts|Enable or disable the Create from Template option": {
+   "excluded": "the cell holds two keys joined with no separator, so the row may be two rows merged. Check in the app."
+  },
+  "Dashboard Shortcuts|Enable or disable the Interleaved option": {
+   "action": "dashboard.toggle_interleaved",
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Navigate through focused Template, Session, or Project list": {
+   "action": "dashboard.list_up",
+   "also": [
+    "dashboard.list_down"
+   ],
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Open Dashboard": {
+   "action": "window.open_dashboard"
+  },
+  "Dashboard Shortcuts|Open from Disk (sessions only)": {
+   "action": "dashboard.open_from_disk",
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Scroll up or down through focused Template, Session, or Project list": {
+   "action": "dashboard.list_page_up",
+   "also": [
+    "dashboard.list_page_down"
+   ],
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Select Create tab": {
+   "excluded": "the cell lists three keys (Command+1, +2, +3) and does not say which key opens the Create tab. Check in the app."
+  },
+  "Dashboard Shortcuts|Select Getting Started tab": {
+   "action": "dashboard.select_getting_started_tab",
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Select the item at the top or bottom of the displayed list": {
+   "action": "dashboard.list_first",
+   "also": [
+    "dashboard.list_last"
+   ],
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Sign in or Sign out": {
+   "action": "dashboard.sign_in_out",
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Toggle between Files types (WAV or AIFF)": {
+   "action": "dashboard.toggle_file_type",
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Toggle through Bit Depth options (16-bit, 24-bit, or 32-bit floating)": {
+   "action": "dashboard.toggle_bit_depth",
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Toggle through Sample Rate options": {
+   "action": "dashboard.toggle_sample_rate",
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Toggle through the available IO Setup options": {
+   "action": "dashboard.toggle_io_setup",
+   "context": "dashboard"
+  },
+  "Dashboard Shortcuts|Type menu (Project or Session)": {
+   "action": "dashboard.type_previous",
+   "also": [
+    "dashboard.type_next"
+   ],
+   "context": "dashboard"
+  },
+  "Edit Menu|Clear": {
+   "action": "edit.clear"
+  },
+  "Edit Menu|Clear Special Clear Clip Effects": {
+   "action": "clip.clear_effects",
+   "alias": true
+  },
+  "Edit Menu|Clear Special Clear Clip Gain": {
+   "action": "clip.clear_gain",
+   "alias": true
+  },
+  "Edit Menu|Consolidate Clip": {
+   "action": "clip.consolidate"
+  },
+  "Edit Menu|Copy": {
+   "action": "edit.copy"
+  },
+  "Edit Menu|Copy Selection to New Playlist": {
+   "action": "lane.copy_selection_to_new",
+   "alias": true
+  },
+  "Edit Menu|Copy Selection to Target Playlist": {
+   "action": "lane.copy_selection_to_target",
+   "alias": true
+  },
+  "Edit Menu|Copy Special Copy Clip Effects (Pro Tools Ultimate Only)": {
+   "action": "clip.copy_effects",
+   "alias": true
+  },
+  "Edit Menu|Copy Special Copy Clip Gain": {
+   "action": "clip.copy_gain",
+   "alias": true
+  },
+  "Edit Menu|Cut": {
+   "action": "edit.cut"
+  },
+  "Edit Menu|Cut Special Cut All Automation": {
+   "action": "edit.cut_all_automation"
+  },
+  "Edit Menu|Cut Special Cut Clip Effects (Pro Tools Ultimate Only)": {
+   "action": "clip.cut_effects",
+   "alias": true
+  },
+  "Edit Menu|Cut Special Cut Clip Gain": {
+   "action": "clip.cut_gain",
+   "alias": true
+  },
+  "Edit Menu|Duplicate selection": {
+   "action": "clip.duplicate"
+  },
+  "Edit Menu|Heal Separation": {
+   "action": "clip.heal_separation"
+  },
+  "Edit Menu|Insert Silence": {
+   "action": "time.insert_silence"
+  },
+  "Edit Menu|Move Selection to New Playlist": {
+   "action": "lane.move_selection_to_new",
+   "alias": true
+  },
+  "Edit Menu|Move Selection to Target Playlist": {
+   "action": "lane.move_selection_to_target",
+   "alias": true
+  },
+  "Edit Menu|Mute/Unmute Clips": {
+   "action": "clip.toggle_mute"
+  },
+  "Edit Menu|Paste": {
+   "action": "edit.paste"
+  },
+  "Edit Menu|Paste Special Merge MIDI": {
+   "action": "edit.paste_merge_midi"
+  },
+  "Edit Menu|Paste Special Repeat to Fill Selection": {
+   "action": "edit.paste_repeat_to_fill_selection"
+  },
+  "Edit Menu|Paste Special to Current Automation Type": {
+   "action": "automation.special_paste",
+   "alias": true
+  },
+  "Edit Menu|Paster Special Merge Markers": {
+   "action": "edit.paste_merge_markers"
+  },
+  "Edit Menu|Redo": {
+   "action": "edit.redo"
+  },
+  "Edit Menu|Repeat selection": {
+   "action": "clip.repeat"
+  },
+  "Edit Menu|Restore Last Selection": {
+   "action": "edit.restore_last_selection"
+  },
+  "Edit Menu|Select All": {
+   "action": "edit.select_all"
+  },
+  "Edit Menu|Selection > Double Selection": {
+   "action": "edit.double_selection"
+  },
+  "Edit Menu|Selection > Duplicate and Extend": {
+   "action": "edit.duplicate_and_extend"
+  },
+  "Edit Menu|Selection > Extend Edit Down": {
+   "action": "edit.extend_edit_down"
+  },
+  "Edit Menu|Selection > Extend Edit Selection to Next Marker Zone": {
+   "action": "edit.extend_selection_to_next_marker_zone"
+  },
+  "Edit Menu|Selection > Extend Edit Selection to Previous Marker Zone": {
+   "action": "edit.extend_selection_to_previous_marker_zone"
+  },
+  "Edit Menu|Selection > Extend Edit Up": {
+   "action": "edit.extend_edit_up"
+  },
+  "Edit Menu|Selection > Halve Selection": {
+   "action": "edit.halve_selection"
+  },
+  "Edit Menu|Selection > Move Edit Down": {
+   "action": "edit.move_edit_down"
+  },
+  "Edit Menu|Selection > Move Edit Left (by the selection amount)": {
+   "action": "edit.move_edit_left"
+  },
+  "Edit Menu|Selection > Move Edit Right (by the selection amount)": {
+   "action": "edit.move_edit_right"
+  },
+  "Edit Menu|Selection > Move Edit Selection to Next Marker Zone": {
+   "action": "edit.move_selection_to_next_marker_zone"
+  },
+  "Edit Menu|Selection > Move Edit Selection to Previous Marker Zone": {
+   "action": "edit.move_selection_to_previous_marker_zone"
+  },
+  "Edit Menu|Selection > Move Edit Up": {
+   "action": "edit.move_edit_up"
+  },
+  "Edit Menu|Selection > Play Edit Selection": {
+   "action": "transport.play_edit_selection",
+   "alias": true
+  },
+  "Edit Menu|Selection > Play Timeline Selection (in Dynamic Transport Mode or when Link Timeline and Edit Selection is disabled)": {
+   "action": "transport.play_timeline_selection"
+  },
+  "Edit Menu|Selection > Remove Edit from Bottom": {
+   "action": "edit.remove_edit_from_bottom"
+  },
+  "Edit Menu|Selection > Remove Edit from Top": {
+   "action": "edit.remove_edit_from_top"
+  },
+  "Edit Menu|Separate Clip at Selection": {
+   "action": "clip.split"
+  },
+  "Edit Menu|Shift selection": {
+   "action": "edit.shift_selection"
+  },
+  "Edit Menu|Snap to Next": {
+   "action": "clip.snap_to_next",
+   "alias": true
+  },
+  "Edit Menu|Snap to Previous": {
+   "action": "clip.snap_to_previous",
+   "alias": true
+  },
+  "Edit Menu|Space Clips": {
+   "action": "clip.space"
+  },
+  "Edit Menu|Strip Silence": {
+   "action": "audio.remove_silence"
+  },
+  "Edit Menu|TCE Edit to Timeline selection (Pro Tools Ultimate only)": {
+   "action": "edit.tce_edit_to_timeline_selection"
+  },
+  "Edit Menu|Trim Clip End to Insertion": {
+   "action": "clip.trim_end_to_insertion"
+  },
+  "Edit Menu|Trim Clip Start to Insertion": {
+   "action": "clip.trim_start_to_insertion"
+  },
+  "Edit Menu|Trim Clip to File Boundaries": {
+   "action": "clip.trim_to_file_boundaries"
+  },
+  "Edit Menu|Trim Clip to File End": {
+   "action": "clip.trim_to_file_end"
+  },
+  "Edit Menu|Trim Clip to File Start": {
+   "action": "clip.trim_to_file_start"
+  },
+  "Edit Menu|Trim Clip to Selection": {
+   "action": "clip.trim_to_selection"
+  },
+  "Edit Menu|Undo": {
+   "action": "edit.undo"
+  },
+  "Edit Modes and Edit Tools|Cycle through Edit tools": {
+   "action": "edit.next_tool",
+   "context": "edit_window"
+  },
+  "Edit Modes and Edit Tools|Enable Snap To Grid while in another Edit mode": {
+   "action": "edit.snap_to_grid_temporary"
+  },
+  "Edit Modes and Edit Tools|Enable Snap to Grid and Shuffle mode": {
+   "excluded": "two keys held together (F1+F4): not one chord"
+  },
+  "Edit Modes and Edit Tools|Enable Snap to Grid and Slip mode": {
+   "excluded": "two keys held together (F2+F4): not one chord"
+  },
+  "Edit Modes and Edit Tools|Enable Snap to Grid and Spot mode": {
+   "excluded": "two keys held together (F3+F4): not one chord"
+  },
+  "Edit Modes and Edit Tools|Grabber tool": {
+   "action": "edit.tool_grabber"
+  },
+  "Edit Modes and Edit Tools|Grid mode": {
+   "action": "edit.mode_grid"
+  },
+  "Edit Modes and Edit Tools|Pencil tool": {
+   "action": "edit.tool_pencil"
+  },
+  "Edit Modes and Edit Tools|Scrubber tool": {
+   "action": "edit.tool_scrubber"
+  },
+  "Edit Modes and Edit Tools|Selector tool": {
+   "action": "edit.tool_selector"
+  },
+  "Edit Modes and Edit Tools|Shuffle mode": {
+   "action": "edit.mode_shuffle"
+  },
+  "Edit Modes and Edit Tools|Slip mode": {
+   "action": "edit.mode_slip"
+  },
+  "Edit Modes and Edit Tools|Smart Tool": {
+   "action": "edit.tool_smart"
+  },
+  "Edit Modes and Edit Tools|Spot mode": {
+   "action": "edit.mode_spot"
+  },
+  "Edit Modes and Edit Tools|Trimmer tool": {
+   "action": "edit.tool_trimmer"
+  },
+  "Edit Modes and Edit Tools|Zoomer tool": {
+   "action": "edit.tool_zoomer"
+  },
+  "Edit Selection, Definition, and Navigation|Cancel Zoom toggle and remain at the same zoom level": {
+   "action": "view.cancel_zoom_toggle"
+  },
+  "Edit Selection, Definition, and Navigation|Change the Edit selection to match the Timeline selection end": {
+   "action": "edit.match_edit_selection_end_to_timeline"
+  },
+  "Edit Selection, Definition, and Navigation|Change the Edit selection to match the Timeline selection start": {
+   "action": "edit.match_edit_selection_start_to_timeline"
+  },
+  "Edit Selection, Definition, and Navigation|Change the Timeline selection to match the Edit selection end": {
+   "action": "edit.match_timeline_selection_end_to_edit"
+  },
+  "Edit Selection, Definition, and Navigation|Change the Timeline selection to match the Edit selection start": {
+   "action": "edit.match_timeline_selection_start_to_edit"
+  },
+  "Edit Selection, Definition, and Navigation|Enable or disable Tab to Transients command": {
+   "action": "edit.toggle_tab_to_transients"
+  },
+  "Edit Selection, Definition, and Navigation|Extend selection to Song Start": {
+   "action": "edit.extend_selection_to_song_start"
+  },
+  "Edit Selection, Definition, and Navigation|Extend selection to end of session": {
+   "action": "edit.extend_selection_to_session_end"
+  },
+  "Edit Selection, Definition, and Navigation|Extend selection to include next Clip": {
+   "action": "edit.extend_selection_to_include_next_clip"
+  },
+  "Edit Selection, Definition, and Navigation|Extend selection to include previous Clip": {
+   "action": "edit.extend_selection_to_include_previous_clip"
+  },
+  "Edit Selection, Definition, and Navigation|Extend selection to next Clip-boundary": {
+   "action": "edit.extend_selection_to_next_clip_boundary"
+  },
+  "Edit Selection, Definition, and Navigation|Extend selection to previous Clip-boundary": {
+   "action": "edit.extend_selection_to_previous_clip_boundary"
+  },
+  "Edit Selection, Definition, and Navigation|Extend selection to start of session": {
+   "action": "edit.extend_selection_to_session_start"
+  },
+  "Edit Selection, Definition, and Navigation|Fit all shown tracks in the Edit window": {
+   "action": "view.fit_tracks_to_window"
+  },
+  "Edit Selection, Definition, and Navigation|Go to Song Start": {
+   "action": "transport.rewind",
+   "label": "Go to Song Start"
+  },
+  "Edit Selection, Definition, and Navigation|Go to and select next Clip": {
+   "action": "edit.select_next_on_track"
+  },
+  "Edit Selection, Definition, and Navigation|Go to and select previous Clip": {
+   "action": "edit.select_previous_on_track"
+  },
+  "Edit Selection, Definition, and Navigation|Go to end of session": {
+   "action": "transport.go_to_end"
+  },
+  "Edit Selection, Definition, and Navigation|Increase or decrease the height of any lane that contains the Edit cursor or an Edit selection*": {
+   "action": "view.track_height_increase",
+   "also": [
+    "view.track_height_decrease"
+   ]
+  },
+  "Edit Selection, Definition, and Navigation|Link Timeline and Edit selection": {
+   "action": "edit.toggle_link_timeline_and_edit_selection"
+  },
+  "Edit Selection, Definition, and Navigation|Link Track and Edit selection": {
+   "action": "edit.toggle_link_track_and_edit_selection"
+  },
+  "Edit Selection, Definition, and Navigation|Locate cursor to next Clip-boundary/sync point": {
+   "action": "cursor.move_to_next_clip_boundary",
+   "context": "edit_window_tab_to_transients_off"
+  },
+  "Edit Selection, Definition, and Navigation|Locate cursor to next transient": {
+   "action": "cursor.move_to_next_transient",
+   "context": "edit_window_tab_to_transients_on"
+  },
+  "Edit Selection, Definition, and Navigation|Locate cursor to previous Clip boundary/sync point": {
+   "action": "cursor.move_to_previous_clip_boundary",
+   "context": "edit_window_tab_to_transients_off"
+  },
+  "Edit Selection, Definition, and Navigation|Locate cursor to previous transient": {
+   "action": "cursor.move_to_previous_transient",
+   "context": "edit_window_tab_to_transients_on"
+  },
+  "Edit Selection, Definition, and Navigation|Move MIDI Record Enable to the next MIDI or Instrument track": {
+   "action": "track.move_midi_record_enable_to_next"
+  },
+  "Edit Selection, Definition, and Navigation|Move MIDI Record Enable to the previous MIDI or Instrument track": {
+   "action": "track.move_midi_record_enable_to_previous"
+  },
+  "Edit Selection, Definition, and Navigation|Move the insertion to the beginning of the Edit selection": {
+   "action": "cursor.go_to_selection_start",
+   "context": "edit_window_stopped"
+  },
+  "Edit Selection, Definition, and Navigation|Move the insertion to the end of the Edit selection": {
+   "action": "cursor.go_to_selection_end",
+   "context": "edit_window_stopped"
+  },
+  "Edit Selection, Definition, and Navigation|Mute tracks that contain the Edit cursor or Edit selection": {
+   "action": "track.mute"
+  },
+  "Edit Selection, Definition, and Navigation|Open or Close Folder tracks that contain the Edit cursor or Edit selection": {
+   "action": "track.fold_toggle"
+  },
+  "Edit Selection, Definition, and Navigation|Record enable tracks that contain the Edit cursor or Edit selection": {
+   "action": "track.arm"
+  },
+  "Edit Selection, Definition, and Navigation|Return to start of session": {
+   "action": "transport.rewind",
+   "alias": true
+  },
+  "Edit Selection, Definition, and Navigation|Select all Clips in all tracks in Edit window": {
+   "excluded": "the key is a sequence (Return, then Command+A), not one chord"
+  },
+  "Edit Selection, Definition, and Navigation|Set selection start/end during playback": {
+   "action": "edit.set_selection_start_during_playback",
+   "also": [
+    "edit.set_selection_end_during_playback"
+   ],
+   "context": "edit_window_during_playback"
+  },
+  "Edit Selection, Definition, and Navigation|Set selection start/end to incoming time code while stopped": {
+   "excluded": "the same plain up and down keys as the row for playback. They work only with incoming time code while stopped."
+  },
+  "Edit Selection, Definition, and Navigation|Shrink end of Edit selection and move insertion point to previous edit": {
+   "action": "edit.shrink_selection_end_to_previous_edit"
+  },
+  "Edit Selection, Definition, and Navigation|Shrink start of Edit selection and move insertion point to next edit": {
+   "action": "edit.shrink_selection_start_to_next_edit"
+  },
+  "Edit Selection, Definition, and Navigation|Solo tracks that contain the Edit cursor or Edit selection": {
+   "action": "track.solo"
+  },
+  "Edit Selection, Definition, and Navigation|TrackInput Monitor enable tracks that contain the Edit cursor or Edit selection": {
+   "action": "track.toggle_input_monitoring"
+  },
+  "Editing, Nudging, and Trimming|Change Grid value": {
+   "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
+  },
+  "Editing, Nudging, and Trimming|Change Nudge value": {
+   "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
+  },
+  "Editing, Nudging, and Trimming|Delete selection in playlist": {
+   "action": "clip.delete"
+  },
+  "Editing, Nudging, and Trimming|Nudge data within current Clip to left (+) or right (–) by Nudge value (keeps Clip start/end and moves underlying audio)": {
+   "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
+  },
+  "Editing, Nudging, and Trimming|Nudge left selection boundary right/left by Nudge value": {
+   "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
+  },
+  "Editing, Nudging, and Trimming|Nudge right selection boundary right/left by Nudge value": {
+   "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
+  },
+  "Editing, Nudging, and Trimming|Nudge start/end data to left/right by Nudge value (keeps underlying audio and moves start/end)": {
+   "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
+  },
+  "Editing, Nudging, and Trimming|Snap Clip to Next": {
+   "action": "clip.snap_to_next"
+  },
+  "Editing, Nudging, and Trimming|Snap Clip to Previous": {
+   "action": "clip.snap_to_previous"
+  },
+  "Editing, Nudging, and Trimming|Trim left edge of Clip to right/left by Nudge value": {
+   "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
+  },
+  "Editing, Nudging, and Trimming|Trim right edge of Clip to right/left by Nudge value": {
+   "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
+  },
+  "Elastic Audio|Delete all Warp markers in a selection": {
+   "action": "warp.delete_all_in_selection",
+   "context": "elastic_audio"
+  },
+  "Event Menu|All MIDI Notes Off": {
+   "action": "midi.panic"
+  },
+  "Event Menu|Change Duration (in Event Operations window)": {
+   "action": "event.change_duration",
+   "context": "event_operations_window"
+  },
+  "Event Menu|Identify Beat": {
+   "action": "event.identify_beat"
+  },
+  "Event Menu|Quantize (in Event Operations window)": {
+   "action": "event.quantize",
+   "context": "event_operations_window"
+  },
+  "Event Menu|Retrospective Record": {
+   "action": "transport.retrospective_record"
+  },
+  "Event Menu|Select/Split Notes (in Event Operations window)": {
+   "action": "event.select_split_notes",
+   "context": "event_operations_window"
+  },
+  "Event Menu|Transpose (in Event Operations window)": {
+   "action": "event.transpose",
+   "context": "event_operations_window"
+  },
+  "Fades|Apply crossfade without opening Fades dialog": {
+   "action": "clip.apply_default_crossfade"
+  },
+  "Fades|Create Fades (open Fades dialog)": {
+   "action": "clip.create_fade"
+  },
+  "Fades|Fade to End": {
+   "action": "clip.fade_to_end"
+  },
+  "Fades|Fade to Start": {
+   "action": "clip.fade_to_start"
+  },
+  "File Menu|Bounce Mix": {
+   "action": "file.bounce_mix"
+  },
+  "File Menu|Close session": {
+   "action": "file.close_project"
+  },
+  "File Menu|Import Audio": {
+   "action": "file.import_audio"
+  },
+  "File Menu|Import MIDI": {
+   "excluded": "the guide gives the same key (Command+Option+L) to Loop Clip in the Clip menu. Check in the app."
+  },
+  "File Menu|Import Session Data": {
+   "action": "file.import_session_data"
+  },
+  "File Menu|Import Video": {
+   "action": "file.import_video"
+  },
+  "File Menu|New Session": {
+   "action": "file.new"
+  },
+  "File Menu|Open Dashboard": {
+   "action": "window.open_dashboard",
+   "alias": true
+  },
+  "File Menu|Open Most Recent": {
+   "action": "file.open_recent"
+  },
+  "File Menu|Open Revision History window (projects only)": {
+   "action": "file.open_revision_history"
+  },
+  "File Menu|Open Session": {
+   "action": "file.open"
+  },
+  "File Menu|Open Sketch": {
+   "action": "file.open_sketch"
+  },
+  "File Menu|Print Score from Pro Tools Session": {
+   "action": "file.print"
+  },
+  "File Menu|Save As (sessions) or Save As New Version (projects)": {
+   "action": "file.save_as"
+  },
+  "File Menu|Save Session": {
+   "action": "file.save"
+  },
+  "MIDI Note Editing|Add next note to the current selection": {
+   "action": "midi.add_next_note_to_selection",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Add previous note to the current selection": {
+   "action": "midi.add_previous_note_to_selection",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Copy and transpose down in key": {
+   "action": "midi.copy_transpose_down_in_key",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Copy and transpose down one octave": {
+   "action": "midi.copy_transpose_down_octave",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Copy and transpose down one semitone": {
+   "action": "midi.copy_transpose_down_semitone",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Copy and transpose up in key": {
+   "action": "midi.copy_transpose_up_in_key",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Copy and transpose up one octave": {
+   "action": "midi.copy_transpose_up_octave",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Copy and transpose up one semitone": {
+   "action": "midi.copy_transpose_up_semitone",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Decrease velocity by fifteen": {
+   "action": "midi.velocity_down_large",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Decrease velocity by five": {
+   "action": "midi.velocity_down",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Increase velocity by fifteen": {
+   "action": "midi.velocity_up_large",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Increase velocity by five": {
+   "action": "midi.velocity_up",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Select next note": {
+   "action": "midi.select_next_note",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Select previous note": {
+   "action": "midi.select_previous_note",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Transpose down in key": {
+   "action": "midi.transpose_down_in_key",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Transpose down one octave": {
+   "action": "edit.transpose_down_octave",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Transpose down one semitone": {
+   "action": "edit.transpose_down_semitone",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Transpose up in key": {
+   "action": "midi.transpose_up_in_key",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Transpose up one octave": {
+   "action": "edit.transpose_up_octave",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Transpose up one semitone": {
+   "action": "edit.transpose_up_semitone",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Trim note end to the left": {
+   "action": "midi.trim_note_end_left",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Trim note end to the left by the next value": {
+   "action": "midi.trim_note_end_left_by_next_value",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Trim note end to the right": {
+   "action": "midi.trim_note_end_right",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Trim note end to the right by the next value": {
+   "action": "midi.trim_note_end_right_by_next_value",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Trim note start to the left": {
+   "action": "midi.trim_note_start_left",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Trim note start to the left by the next value": {
+   "action": "midi.trim_note_start_left_by_next_value",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Trim note start to the right": {
+   "action": "midi.trim_note_start_right",
+   "context": "midi_notes_view"
+  },
+  "MIDI Note Editing|Trim note start to the right by the next value": {
+   "action": "midi.trim_note_start_right_by_next_value",
+   "context": "midi_notes_view"
+  },
+  "Memory Locations and Markers|Add marker to the Marker ruler at the current edit location or playback location without opening the New Memory Location dialog": {
+   "excluded": "the key is Command+Enter (Mac). The guide does not say whether this is Return or the keypad Enter."
+  },
+  "Memory Locations and Markers|Change the Marker ruler selection": {
+   "action": "marker.select_ruler_previous",
+   "also": [
+    "marker.select_ruler_next"
+   ],
+   "context": "marker_ruler"
+  },
+  "Memory Locations and Markers|Delete a memory location in the Memory Locations window": {
+   "action": "marker.list_delete",
+   "context": "memory_locations_window"
+  },
+  "Memory Locations and Markers|Extend Selection to Top/Bottom in the Memory Locations window": {
+   "action": "marker.list_extend_to_top",
+   "also": [
+    "marker.list_extend_to_bottom"
+   ],
+   "context": "memory_locations_window"
+  },
+  "Memory Locations and Markers|Extend selection in the Memory Locations window (2)": {
+   "action": "marker.list_extend_selection_up",
+   "also": [
+    "marker.list_extend_selection_down"
+   ],
+   "context": "memory_locations_window"
+  },
+  "Memory Locations and Markers|Move selection and recall marker in the Memory Locations window": {
+   "action": "marker.list_up",
+   "also": [
+    "marker.list_down"
+   ],
+   "context": "memory_locations_window"
+  },
+  "Memory Locations and Markers|Move the Target to the previous or next visible track": {
+   "action": "track.move_target_previous",
+   "also": [
+    "track.move_target_next"
+   ]
+  },
+  "Memory Locations and Markers|Scroll the Memory Locations window by current window height without updating the selection or active memory location": {
+   "action": "marker.list_scroll_page_up",
+   "also": [
+    "marker.list_scroll_page_down"
+   ],
+   "context": "memory_locations_window"
+  },
+  "Memory Locations and Markers|Scroll to top/bottom of the list without updating the selection or active memory location in the Memory Locations window": {
+   "action": "marker.list_scroll_to_top",
+   "also": [
+    "marker.list_scroll_to_bottom"
+   ],
+   "context": "memory_locations_window"
+  },
+  "Memory Locations and Markers|Select all memory locations in the Memory Locations window without updating the active memory location": {
+   "action": "marker.list_select_all",
+   "context": "memory_locations_window"
+  },
+  "Memory Locations and Markers|Select first/last memory location in the Memory Locations window": {
+   "action": "marker.list_select_first",
+   "also": [
+    "marker.list_select_last"
+   ],
+   "context": "memory_locations_window"
+  },
+  "Memory Locations and Markers|Set the location to the targeted track": {
+   "excluded": "the key is Command+Enter. The guide does not say whether this is Return or the keypad Enter."
+  },
+  "Memory Locations and Markers|Set the selection to the Main Ruler.": {
+   "excluded": "the key is Enter. The guide does not say whether this is Return or the keypad Enter."
+  },
+  "Memory Locations and Markers|Show/Hide Marker Folder lines": {
+   "action": "view.toggle_marker_folder_lines"
+  },
+  "Memory Locations and Markers|Show/Hide Marker Ruler lines": {
+   "action": "view.toggle_marker_ruler_lines"
+  },
+  "Memory Locations and Markers|Show/Hide Marker Track Lane": {
+   "action": "view.toggle_marker_track"
+  },
+  "Memory Locations and Markers|Target first track in edit selection or toggle between track and ruler": {
+   "action": "track.target_first_in_selection"
+  },
+  "Memory Locations and Markers|Toggle Marker Follows Edit (MFE) on or off": {
+   "action": "marker.toggle_follows_edit"
+  },
+  "Memory Locations and Markers|Toggle between Marker Names and Comments for any tracks in the edit selection regardless of whether the Marker controls are shown or not": {
+   "action": "marker.toggle_names_and_comments"
+  },
+  "Memory Locations and Markers|Toggle the Timeline Insertion/Play Start Marker Follows Playback preference on and off": {
+   "action": "transport.toggle_insertion_follows_playback"
+  },
+  "Mix Groups List and Edit Groups List|New Group": {
+   "action": "track.group",
+   "alias": true
+  },
+  "Mix Groups List and Edit Groups List|Suspend All Groups": {
+   "action": "group.suspend_all"
+  },
+  "Options Menu|Auto-Spot Clips": {
+   "excluded": "the guide gives the same key (Command+P) to Print Score in the File menu. Check in the app."
+  },
+  "Options Menu|Cycle Video Track Online through all shown video tracks (Pro Tools Ultimate only)": {
+   "action": "view.cycle_video_track_online"
+  },
+  "Options Menu|Dynamic Transport": {
+   "action": "transport.toggle_dynamic_transport",
+   "alias": true
+  },
+  "Options Menu|Edit Tool Mode Keyboard Lock": {
+   "action": "edit.toggle_tool_mode_keyboard_lock"
+  },
+  "Options Menu|Enable/Disable Link Timeline and Edit selection": {
+   "action": "edit.toggle_link_timeline_and_edit_selection",
+   "alias": true
+  },
+  "Options Menu|Enable/Disable Link Track and Edit selection": {
+   "action": "edit.toggle_link_track_and_edit_selection",
+   "alias": true
+  },
+  "Options Menu|Enable/Disable Tab to Transients": {
+   "action": "edit.toggle_tab_to_transients",
+   "alias": true
+  },
+  "Options Menu|Loop Playback": {
+   "action": "transport.loop_toggle",
+   "alias": true
+  },
+  "Options Menu|Loop Record": {
+   "action": "transport.toggle_loop_record",
+   "alias": true
+  },
+  "Options Menu|Pre/Post-Roll": {
+   "action": "transport.toggle_pre_post_roll",
+   "alias": true
+  },
+  "Options Menu|QuickPunch": {
+   "action": "transport.toggle_quick_punch",
+   "alias": true
+  },
+  "Options Menu|TrackPunch": {
+   "action": "transport.toggle_track_punch",
+   "alias": true
+  },
+  "Options Menu|Transport Online": {
+   "action": "transport.toggle_online",
+   "alias": true
+  },
+  "Options Menu|Video Track Online": {
+   "action": "view.toggle_video_track_online"
+  },
+  "Playback|Center on selection start/end": {
+   "excluded": "plain left and right arrow keys that work only when the selection is wider than the window. The guide names no window."
+  },
+  "Playback|Dynamic Transport Mode toggle": {
+   "action": "transport.toggle_dynamic_transport"
+  },
+  "Playback|Enable/disable online playback": {
+   "action": "transport.toggle_online"
+  },
+  "Playback|Half-speed playback": {
+   "action": "transport.play_half_speed"
+  },
+  "Playback|Loop playback toggle": {
+   "action": "transport.loop_toggle"
+  },
+  "Playback|Pause (pre-prime deck for instant playback and record)": {
+   "action": "transport.pause_pre_prime",
+   "label": "Pause (pre-prime deck for instant playback and record)"
+  },
+  "Playback|Play Edit selection": {
+   "action": "transport.play_edit_selection"
+  },
+  "Playback|Start/stop playback": {
+   "action": "transport.play_stop"
+  },
+  "Playback|Transport Master toggle (Pro Tools/Machine/MMC)": {
+   "action": "transport.toggle_master",
+   "label": "Transport Master toggle (Pro Tools/Machine/MMC)"
+  },
+  "Plugin Inserts and Sends|Bypass (or unbypass) all Delay plugins on selected tracks": {
+   "action": "track.toggle_bypass_delay_plugins"
+  },
+  "Plugin Inserts and Sends|Bypass (or unbypass) all Dynamics plugins on selected tracks": {
+   "action": "track.toggle_bypass_dynamics_plugins"
+  },
+  "Plugin Inserts and Sends|Bypass (or unbypass) all EQ plugins on selected tracks": {
+   "action": "track.toggle_bypass_eq_plugins"
+  },
+  "Plugin Inserts and Sends|Bypass (or unbypass) all Modulation plugins on selected tracks": {
+   "action": "track.toggle_bypass_modulation_plugins"
+  },
+  "Plugin Inserts and Sends|Bypass (or unbypass) all Reverb plugins on selected tracks": {
+   "action": "track.toggle_bypass_reverb_plugins"
+  },
+  "Plugin Inserts and Sends|Bypass (or unbypass) all inserts on selected tracks": {
+   "action": "track.toggle_bypass_all_inserts"
+  },
+  "Plugin Inserts and Sends|Bypass (or unbypass) inserts A–E on selected tracks": {
+   "action": "track.toggle_bypass_inserts_a_to_e"
+  },
+  "Plugin Inserts and Sends|Bypass (or unbypass) inserts F–J on selected tracks": {
+   "action": "track.toggle_bypass_inserts_f_to_j"
+  },
+  "Plugin Inserts and Sends|Mute (or unmute) Sends A–E on selected tracks": {
+   "action": "track.toggle_mute_sends_a_to_e"
+  },
+  "Plugin Inserts and Sends|Mute (or unmute) Sends F–J on selected tracks": {
+   "action": "track.toggle_mute_sends_f_to_j"
+  },
+  "Plugin Inserts and Sends|Mute (or unmute) all sends (A–J) on selected tracks": {
+   "action": "track.toggle_mute_all_sends"
+  },
+  "Pro Tools Search|Open the Pro Tools Search field": {
+   "action": "window.show_search",
+   "alias": true
+  },
+  "Recording|Enable or disable pre/post-roll time": {
+   "action": "transport.toggle_pre_post_roll"
+  },
+  "Recording|Enable/disable online record": {
+   "action": "transport.toggle_online_record",
+   "doubt": "macOS uses Command+Option+Space too. The guide says to disable or remap the macOS shortcut for Pro Tools."
+  },
+  "Recording|Enter/Exit record during playback in QuickPunch": {
+   "action": "transport.record",
+   "alias": true
+  },
+  "Recording|Half-speed record": {
+   "action": "transport.record_half_speed",
+   "use": 1,
+   "doubt": "Command+Shift+Space (the first key in the guide) is also a macOS shortcut. Shift+F12 is used instead."
+  },
+  "Recording|Loop Record toggle": {
+   "action": "transport.toggle_loop_record"
+  },
+  "Recording|QuickPunch toggle": {
+   "action": "transport.toggle_quick_punch"
+  },
+  "Recording|Set the Pre-Roll or Post-Roll from the current Edit insertion point": {
+   "action": "transport.set_pre_post_roll_from_insertion"
+  },
+  "Recording|Start record": {
+   "action": "transport.record",
+   "use": 1,
+   "doubt": "Command+Space (the first key in the guide) is also Spotlight in macOS. F12 is used instead."
+  },
+  "Recording|Stop record": {
+   "action": "transport.play_stop",
+   "alias": true
+  },
+  "Recording|Stop record and discard recording take (not undoable)": {
+   "action": "transport.discard_recording"
+  },
+  "Recording|TrackPunch toggle (Pro Tools Ultimate only)": {
+   "action": "transport.toggle_track_punch",
+   "label": "TrackPunch toggle (Pro Tools Ultimate only)"
+  },
+  "Scrub (Jog)/Shuttle|Exit Shuttle Lock mode (Classic or Transport mode)": {
+   "excluded": "plain space and escape keys that work only in Shuttle Lock mode (Classic or Transport mode)"
+  },
+  "Setup Menu|Keyboard Shortcuts": {
+   "action": "window.open_key_commands"
+  },
+  "Shuttle Mode (Numeric Keypad)|1/16 x Backward playback speed": {
+   "excluded": "numeric keypad shuttle key"
+  },
+  "Shuttle Mode (Numeric Keypad)|1/16 x Forward playback speed": {
+   "excluded": "numeric keypad shuttle key"
+  },
+  "Shuttle Mode (Numeric Keypad)|1/2 x Forward playback speed": {
+   "excluded": "numeric keypad shuttle key"
+  },
+  "Shuttle Mode (Numeric Keypad)|1/2 x Rewind playback speed": {
+   "excluded": "numeric keypad shuttle key"
+  },
+  "Shuttle Mode (Numeric Keypad)|2 x Backward playback speed": {
+   "excluded": "numeric keypad shuttle key"
+  },
+  "Shuttle Mode (Numeric Keypad)|2 x Forward playback speed": {
+   "excluded": "numeric keypad shuttle key"
+  },
+  "Track Compositing|Copy the selection to a new playlist": {
+   "action": "lane.copy_selection_to_new",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Copy the selection to the Target playlist": {
+   "action": "lane.copy_selection_to_target",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Create a new playlist for each selected track in the session": {
+   "action": "lane.new_playlist_each_selected_track",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Create a new playlist for each track in the session": {
+   "action": "lane.new_playlist_every_track",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Create a new playlist for the first selected track in the session": {
+   "action": "lane.new_playlist_first_selected_track",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Duplicate the main playlist for each selected track in the session": {
+   "action": "lane.duplicate_playlist_each_selected_track",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Duplicate the main playlist for each track in the session": {
+   "action": "lane.duplicate_playlist_every_track",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Duplicate the main playlist for the first selected track in the session": {
+   "action": "lane.duplicate_playlist_first_selected_track",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Focus the first playlist (with Edit selection in the Main playlist)": {
+   "action": "lane.focus_first_playlist",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Focus the last playlist (with Edit selection in the Main playlist)": {
+   "action": "lane.focus_last_playlist",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Move ahead five playlists (with Edit selection in the Main playlist)": {
+   "action": "lane.move_ahead_five_playlists",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Move back five playlists (with Edit selection in the Main playlist)": {
+   "action": "lane.move_back_five_playlists",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Move the Edit cursor up and down through Playlist lanes": {
+   "action": "edit.move_edit_up",
+   "alias": true
+  },
+  "Track Compositing|Move the selection to a new playlist": {
+   "action": "lane.move_selection_to_new",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Move the selection to the Target playlist": {
+   "action": "lane.move_selection_to_target",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Show the previous or next playlist in the main playlist for tracks that contain the Edit cursor": {
+   "action": "lane.show_previous_playlist",
+   "also": [
+    "lane.show_next_playlist"
+   ],
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|Solo the Playlist lane containing the Edit cursor": {
+   "action": "track.solo",
+   "alias": true
+  },
+  "Track Compositing|To cycle in material in the Edit selection from the next playlist": {
+   "action": "lane.cycle_in_from_next",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|To cycle in material in the Edit selection from the previous playlist": {
+   "action": "lane.cycle_in_from_previous",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|To designate the Target playlist for the playlist containing the Edit insertion": {
+   "action": "lane.set_target_playlist",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|To designate the Target playlist for the playlist containing the Edit insertion for all tracks": {
+   "action": "lane.set_target_playlist_all_tracks",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|To show the Target playlist as the Main Playlist": {
+   "action": "lane.show_target_as_main",
+   "context": "playlist_lanes"
+  },
+  "Track Compositing|To toggle between the current and most recent Main playlists": {
+   "action": "lane.toggle_main_and_previous",
+   "context": "playlist_lanes"
+  },
+  "Track Menu|Auto Input Monitoring/Input Only Monitoring (Pro Tools only)": {
+   "action": "track.toggle_auto_input_monitoring"
+  },
+  "Track Menu|Bounce Track": {
+   "action": "track.bounce_to_new_track"
+  },
+  "Track Menu|Clear all Clip indicators": {
+   "action": "view.clear_clip_indicators"
+  },
+  "Track Menu|Commit Track": {
+   "action": "track.commit"
+  },
+  "Track Menu|Designate as Target Playlist": {
+   "action": "lane.set_target_playlist",
+   "alias": true
+  },
+  "Track Menu|Duplicate Tracks": {
+   "action": "track.duplicate"
+  },
+  "Track Menu|Group Tracks": {
+   "action": "track.group"
+  },
+  "Track Menu|Move to New Folder": {
+   "action": "track.move_to_new_folder"
+  },
+  "Track Menu|New Track": {
+   "action": "track.new"
+  },
+  "Track Menu|Save Track Preset": {
+   "action": "track.save_preset"
+  },
+  "Track Menu|Scroll to Track": {
+   "action": "view.scroll_to_selection"
+  },
+  "Track Menu|Set Record Tracks to Input Only/Set Record Tracks to Auto Input (Pro Tools Ultimate)": {
+   "action": "track.toggle_auto_input_monitoring",
+   "alias": true
+  },
+  "Track Menu|Show Target Playlist": {
+   "action": "lane.show_target_as_main",
+   "alias": true
+  },
+  "Track Menu|Toggle Recent Playlist": {
+   "action": "lane.toggle_main_and_previous",
+   "alias": true
+  },
+  "View Menu|Open Melodyne Editor to full height": {
+   "action": "view.open_melodyne_editor_full_height"
+  },
+  "View Menu|Show/Hide Track Transcription Lane": {
+   "action": "view.toggle_track_transcription_lane"
+  },
+  "View Menu|Show/Hide Universe display": {
+   "action": "view.toggle_universe_display"
+  },
+  "View Menu|Show/Hide docked Clip Effects": {
+   "action": "view.toggle_clip_effects_display",
+   "alias": true
+  },
+  "View Menu|Show/Hide docked MIDI Editor": {
+   "action": "view.toggle_docked_midi_editor"
+  },
+  "View Menu|Show/Hide docked Melodyne Editor": {
+   "action": "view.toggle_docked_melodyne_editor"
+  },
+  "View Menu|View Narrow Mix window option": {
+   "action": "view.toggle_narrow_mix"
+  },
+  "Window Menu|Bring to Front": {
+   "action": "window.bring_to_front"
+  },
+  "Window Menu|Hide All Floating Windows": {
+   "action": "view.toggle_floating_windows"
+  },
+  "Window Menu|Open /Close Score Editor": {
+   "action": "window.toggle_score_editor"
+  },
+  "Window Menu|Open Docked MIDI Editor": {
+   "action": "view.toggle_docked_midi_editor",
+   "alias": true
+  },
+  "Window Menu|Open new Workspace (Soundbase)": {
+   "action": "window.open_workspace_soundbase"
+  },
+  "Window Menu|Open new Workspace (default)": {
+   "action": "window.open_workspace"
+  },
+  "Window Menu|Open/Close MIDI Editor": {
+   "action": "window.toggle_midi_editor"
+  },
+  "Window Menu|Open/Close MIDI Event List window": {
+   "action": "window.open_event_list"
+  },
+  "Window Menu|Open/Close the MIDI Keyboard window": {
+   "action": "window.show_virtual_keyboard"
+  },
+  "Window Menu|Pro Tools Search": {
+   "action": "window.show_search"
+  },
+  "Window Menu|Send to Back": {
+   "action": "window.send_to_back"
+  },
+  "Window Menu|Show Project": {
+   "action": "window.show_project"
+  },
+  "Window Menu|Show Task Manager": {
+   "action": "window.show_task_manager"
+  },
+  "Window Menu|Show Window Configuration List": {
+   "action": "window.show_configuration_list"
+  },
+  "Window Menu|Show/Hide Artist Chat window": {
+   "action": "window.toggle_artist_chat"
+  },
+  "Window Menu|Show/Hide Dolby Atmos® Renderer window": {
+   "action": "window.toggle_dolby_atmos_renderer"
+  },
+  "Window Menu|Show/Hide Workspace (volumes)": {
+   "action": "window.toggle_workspace_volumes"
+  },
+  "Window Menu|Sketch to Front": {
+   "action": "window.sketch_to_front"
+  },
+  "Window Menu|Toggle Mix and Edit windows": {
+   "action": "view.toggle_mixer",
+   "label": "Show/hide the Mix window",
+   "doubt": "Pro Tools switches between the Mix and Edit windows with this key (checked in Pro Tools First: Window > Mix is Command+=). Live shows or hides the mixer in its layout. The effect is close but not identical."
+  },
+  "Zoom|Cancel Zoom Toggle and remain at the same zoom level": {
+   "action": "view.cancel_zoom_toggle",
+   "alias": true
+  },
+  "Zoom|Fill window with selection": {
+   "action": "view.zoom_to_selection_excluding_midi",
+   "alias": true
+  },
+  "Zoom|Horizontal zoom and scroll timeline excluding MIDI events": {
+   "action": "view.zoom_to_selection_excluding_midi"
+  },
+  "Zoom|Horizontal zoom in or out": {
+   "action": "view.zoom_in",
+   "also": [
+    "view.zoom_out"
+   ],
+   "doubt": "The guide writes \"in or out\" with the keys \"] or [\", so the first key is zoom in."
+  },
+  "Zoom|Horizontal zoom to selection, including MIDI events": {
+   "action": "view.zoom_time_selection"
+  },
+  "Zoom|Horizontal zoom to show all clips and reset amplitude zoom": {
+   "action": "view.zoom_to_all_clips_reset_amplitude"
+  },
+  "Zoom|Horizontal zoom to show all clips but do not reset amplitude zoom": {
+   "action": "view.zoom_to_all_clips"
+  },
+  "Zoom|Incrementally zoom vertically on all audio tracks": {
+   "action": "view.audio_tracks_zoom_vertical"
+  },
+  "Zoom|Incrementally zoom vertically on all audio tracks (2)": {
+   "action": "view.audio_tracks_zoom_vertical",
+   "alias": true
+  },
+  "Zoom|Vertical zoom in or out (MIDI)": {
+   "action": "view.zoom_in_vertical",
+   "also": [
+    "view.zoom_out_vertical"
+   ],
+   "doubt": "The guide writes \"in or out\" with the keys \"] or [\", so the first key is zoom in."
+  },
+  "Zoom|Vertical zoom to show all notes (lowest to highest) in MIDI and Instrument (MIDI)": {
+   "action": "view.zoom_to_all_notes"
+  },
+  "Zoom|Vertical zoom to show default waveform height (Audio)": {
+   "action": "view.reset_waveform_zoom"
+  },
+  "Zoom|View entire session and reset waveform display to the default height": {
+   "action": "view.zoom_to_all_clips_reset_amplitude",
+   "alias": true
+  },
+  "Zoom|Zoom Toggle": {
+   "action": "view.toggle_zoom_to_fit",
+   "doubt": "Logic's function is a toggle on the selection. Pro Tools toggles between the zoom before and the zoom after."
+  },
+  "Zoom|Zoom in horizontally on a selection without affecting vertical zoom or scrolling": {
+   "action": "view.zoom_in_horizontally_on_selection"
+  },
+  "Zoom|Zoom to show entire session horizontally without affecting vertical zoom or scrolling": {
+   "action": "view.zoom_out_project"
+  }
+ }
+}
