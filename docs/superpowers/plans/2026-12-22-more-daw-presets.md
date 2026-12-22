@@ -16,7 +16,7 @@ The owner asked for the most used DAW first. We have no usage data, so the order
 
 | Step | DAW | Note |
 | --- | --- | --- |
-| A | Pro Tools | Its Mac and Windows keys differ for some functions, so keep the platform in the file name. |
+| A | Pro Tools | Done (pull request 23). Its Mac and Windows keys differ for some functions, so keep the platform in the file name. Lessons: read each guide table's own column edges, check section sentences such as "numeric keypad only", read the app's menu bar through Accessibility to check keys, and test with the English layout. |
 | B | Cubase (then Nuendo) | Nuendo shares most keys with Cubase. Decide after Cubase whether it needs its own file. |
 | C | Studio One (Fender) | Check the current product name on the official site before using it in the app. |
 | D | FL Studio | The Mac version is small, but the key set is large. Use its Mac manual page, not the Windows one. |

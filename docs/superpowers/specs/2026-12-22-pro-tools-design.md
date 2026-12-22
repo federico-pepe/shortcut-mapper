@@ -79,8 +79,8 @@ In the order red, then green:
 3. The cross-DAW test: every pair with Pro Tools builds a profile, and play and undo map in both directions.
 4. A front app with the Pro Tools id resolves the Pro Tools profile. This test needs the id, so it waits until we have a checked id or we agree to a marked-unchecked one with the owner.
 
-## Open questions
+## Answers to the open questions (2026-12-22)
 
-- The bundle id. Pro Tools First is installed here and its id is `com.avid.ProToolsFirst` (version 21.6.0.101), checked on a real install. The full Pro Tools probably has another id, which we cannot check. Without the full app, the id comes from an official page or stays unchecked. If it stays unchecked, the app cannot recognize Pro Tools, so the preset works as a user base but not as a target. Decide with the owner whether to ship it that way or to wait for a tester who has Pro Tools.
-- Whether the first preset includes Workspace shortcuts (see the table above).
-- The Mac keys for Mix window and Edit window rows that the guide shows once for both windows. Check the first 50 rows by eye against the PDF.
+- The bundle id. The preset lists both `com.avid.ProToolsFirst` (checked on a real install, version 21.6.0.101) and `com.avid.ProTools` (the full Pro Tools, not checked). The id of the full app comes from the signing identifier of the helper apps inside Pro Tools First and from SoundFlow users. A tester with the full app confirms it with Copy diagnostic info (`docs/beta-checklist.md`). A "Teach this app" button is a later idea in `docs/roadmap.md`.
+- Workspace shortcuts are not in the first preset.
+- Mix and Edit window rows: the Mac keys were compared with the menus of Pro Tools First. `Cmd+=` is Window > Mix, so Live's mixer key uses it. 48 of 56 menu keys match the preset, and the 8 others are explained in `docs/roadmap.md`.
