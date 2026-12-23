@@ -98,7 +98,7 @@ def main():
     table("Reaper actions", "reaper", rd, rrows, lambda r: f"{r['name']} ({', '.join(r['shortcuts'])})")
     table("Logic Pro rows", "logic", gd, grows, lambda r: f"{r['page']}: {r['function']} ({r['mac_text']})")
     for d, rows, dec, actions in registry:
-        table(f"{d['name']} rows", d["id"], dec, rows, lambda r: f"{r['section']}: {r['function']} ({r['mac_text']})")
+        table(f"{d['name']} rows", d["id"], dec, rows, lambda r: f"{r.get('section', r['page'])}: {r['function']} ({r['mac_text']})")
 
     w("## Matches to check (doubts)\n")
     w("| Source row | Action | Note |\n| --- | --- | --- |")

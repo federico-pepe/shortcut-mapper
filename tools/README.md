@@ -26,6 +26,16 @@ python3 -I tools/protools/make_source.py --selftest
 
 `pdf_text.swift` prints the plain text of a PDF (for reading). `rows.py` turns the column lines into table rows: the guide's tables do not share column positions, so each table's columns come from its own header line. Kept: PDF pages 9 and 10 (global shortcuts), 26 to 58 (Dashboard, Edit and Mix windows, menus), and one row for Pro Tools Search from the text of page 14. Left out: Commands Keyboard Focus, dialogs, workspace, deck control and right-click tables (see `docs/superpowers/specs/2026-12-22-pro-tools-design.md`). Rows keep the Mac and the Windows text. A key and a mouse alternative in one cell keep the key. A row in a numeric keypad table is `keypad`. A star in the Mac text sets `system_conflict` (macOS uses the same key). Avid's typing mistakes are listed in `TYPOS` and `CELL_TYPOS`.
 
+Cubase: `cubase/make_source.py` makes `data/sources/cubase-16-mac.json` from the "Default Key Commands" pages of Steinberg's Operation Manual (a PDF: untrusted, keep it in its own empty folder outside the repo; steinberg.help needs a browser to download it):
+
+```sh
+swift tools/cubase/pdf_lines.swift MANUAL.pdf 1510 1523 > lines.tsv
+python3 -I tools/cubase/make_source.py lines.tsv data/sources/cubase-16-mac.json
+python3 -I tools/cubase/make_source.py --selftest
+```
+
+The manual writes one text for both systems: `Ctrl/Cmd` is Command on a Mac and `Alt/Opt` is Option. `Return` is the main key and `Enter` is the one on the keypad. A range such as "Set Marker 3 to 9" becomes one row per number. The tool stops when a key text has no function or a function has no key text.
+
 Merging or renaming an action: change the decisions, add the old name to `data/renamed_actions.json`, then run `sync.py --final`. A Reaper command for an action with no default key goes in `data/coverage/reaper_extra_commands.json`.
 
 Matching names: `python3 -I tools/coverage/suggest.py` lists pairs of actions in two DAWs that may be the same function, and Reaper commands that may do an action. For a new DAW, `--draft <daw> > lines.txt` writes a first set of `decide.py` lines. It compares names only, so a person checks every line: with `--score <daw>` you see how often a draft agrees with decisions that were already made (about 7 of 10 at `--min 0.8`).

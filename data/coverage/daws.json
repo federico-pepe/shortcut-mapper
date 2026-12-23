@@ -17,6 +17,20 @@
    },
    "no_key_note": "no keyboard shortcut for this in Avid's Pro Tools Shortcuts Guide (2025.6)",
    "note": "Source: Avid, Pro Tools Shortcuts Guide 2025.6 (resources.avid.com), Mac column. Generated from data/coverage/pro-tools.json. Keys come from the guide. app_ids: com.avid.ProToolsFirst is the id of Pro Tools First, checked on a real install here (version 21.6.0.101). com.avid.ProTools is the id of the full Pro Tools. It is not checked on a full install: it is the signing identifier of the helper apps inside Pro Tools First, and SoundFlow users script the full Pro Tools with it. The keys come from the guide for the full Pro Tools, so a Pro Tools First user may find a few that do not exist there."
+  },
+  {
+   "id": "cubase",
+   "name": "Cubase",
+   "source": "data/sources/cubase-16-mac.json",
+   "decisions": "data/coverage/cubase.json",
+   "preset": "data/presets/cubase/macos.json",
+   "version": "16",
+   "platform": "macos",
+   "app_ids": ["com.steinberg.cubase16"],
+   "shift_fallback": false,
+   "decide_kinds": ["keys", "other"],
+   "no_key_note": "no main-keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual",
+   "note": "Source: Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), Default Key Commands, pages 1510 to 1523. Generated from data/coverage/cubase.json. Keys come from the manual and are not checked in the real app. app_ids: com.steinberg.cubase16 is not checked on a real install. It follows the pattern of older versions (com.steinberg.cubase11 and com.steinberg.cubase13 in reports from real installs). Keys on the numeric keypad (Record, Cycle, Go to Project Start) are left out, because the app does not send keypad keys."
   }
  ]
 }

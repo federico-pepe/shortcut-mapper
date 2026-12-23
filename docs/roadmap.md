@@ -52,12 +52,18 @@ Launch at login and the Edit menu (Cmd+V in the search box) are done: a `Launch 
 
 ### Phase 3: more DAW presets (macOS)
 
-Order (owner, 2026-12-22): Pro Tools (done, pull request 23), Cubase then Nuendo, Studio One, FL Studio, Bitwig, Reason (source: https://docs.reasonstudios.com/reason13/key-commands). Then DAWs that testers ask for: GarageBand, Digital Performer, Ardour, Samplitude. The actions of the first four DAWs are matched with each other (2026-12-23). For a new DAW, `tools/coverage/suggest.py --draft` writes the first decisions, and a person checks each one. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
+Order (owner, 2026-12-22): Pro Tools (done, pull request 23), Cubase (preset done 2026-12-23, not checked in the app), then Nuendo, Studio One, FL Studio, Bitwig, Reason (source: https://docs.reasonstudios.com/reason13/key-commands). Then DAWs that testers ask for: GarageBand, Digital Performer, Ardour, Samplitude. The actions of the first four DAWs are matched with each other (2026-12-23). For a new DAW, `tools/coverage/suggest.py --draft` writes the first decisions, and a person checks each one. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
 
 Platform decision (owner, 2026-12-22; `docs/superpowers/specs/2026-12-22-platform-presets-design.md`):
 - One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), with shared action ids. Linux may extend the Windows file.
 - A user map keeps a platform-free `base`. Overrides translate `cmd` to `ctrl` when a map moves to Windows or Linux, and conflicts are reported.
 - A key that exists on one platform only is "unavailable" on the other, which the engine already handles.
+
+Cubase notes (2026-12-23, design in `docs/superpowers/specs/2026-12-23-cubase-design.md`):
+- Record, Cycle, Go to Project Start and other functions (37 rows) have only numeric keypad keys. To reach them, the app must learn to send keypad keys: a small change in the core and the macOS layer. Useful for Logic and Pro Tools too.
+- The bundle id `com.steinberg.cubase16` is not checked. Older versions have their own id and other keys (one preset is for one version).
+- The manual does not list macOS keys such as Settings (Cmd+,). When a tester reports them, add them to `extra_keys`.
+- Nuendo: its newest manual on steinberg.help is version 15. Compare its keys with Cubase 15 and 16 first.
 
 Pro Tools notes (2026-12-22):
 - Checked 2026-12-22 in Pro Tools First 21.6 by reading its menu bar: 48 of 56 menu keys match. The other 8 are macOS keys, numeric keypad keys and a spelling difference in the check. In the app, Command+Option+O is Convert Session (the guide says Open Dashboard), so that key differs by edition. The 2018 guide inside the app matches the 2025.6 table on 320 of 322 comparable rows. Keys outside the menus are not checked.

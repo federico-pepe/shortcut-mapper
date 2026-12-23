@@ -115,3 +115,33 @@ fn pro_tools_source_is_well_formed() {
     // The star marks a key that macOS also uses.
     assert_eq!(row("Recording|Enable/disable online record")["system_conflict"], true);
 }
+
+#[test]
+fn cubase_source_is_well_formed() {
+    let s = load("cubase-16-mac.json");
+    let rows = s["rows"].as_array().unwrap();
+    assert!(rows.len() >= 240, "{} rows", rows.len());
+    let mut keys = std::collections::HashSet::new();
+    for r in rows {
+        let key = r["key"].as_str().unwrap();
+        assert!(keys.insert(key), "duplicate {key}");
+        assert!(!r["mac_text"].as_str().unwrap().is_empty(), "{key} has no key text");
+        let chords = r["chords"].as_array().unwrap();
+        assert_eq!(r["kind"] == "keys", !chords.is_empty(), "{key}");
+        for c in chords {
+            assert!(Chord::parse(c.as_str().unwrap()).is_ok(), "{key}: {c}");
+        }
+    }
+    let row = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}"));
+    // The manual has 25 categories: a lost page would lose some.
+    let pages: std::collections::HashSet<_> = rows.iter().map(|r| r["page"].as_str().unwrap()).collect();
+    assert_eq!(pages.len(), 25, "{pages:?}");
+    assert_eq!(row("Transport|Start/Stop")["chords"], serde_json::json!(["space"]));
+    assert_eq!(row("Edit|Undo")["chords"], serde_json::json!(["cmd+z"]));
+    assert_eq!(row("Edit|Primary Parameter: Decrease")["chords"], serde_json::json!(["cmd+shift+down"]));
+    assert_eq!(row("Window Zones|Show/Hide Lower Zone")["chords"], serde_json::json!(["cmd+alt+e", "cmd+alt+b"]));
+    assert_eq!(row("Transport|Enter Right Locator")["chords"], serde_json::json!(["shift+r"]));
+    assert_eq!(row("Transport|Exchange Time Formats")["chords"], serde_json::json!(["period"]));
+    assert_eq!(row("Transport|Record")["kind"], "keypad");
+    assert_eq!(row("Transport|Start")["kind"], "keypad", "Cubase writes Return for the main key and Enter for the keypad");
+}
