@@ -7340,6 +7340,956 @@
       "id": "view.zoom_to_selection_both",
       "label": "Zoom to Selection (Both Directions)",
       "category": "view"
+    },
+    {
+      "id": "browser.collapse_expanded_folders",
+      "label": "Browser: Collapse all expanded folders",
+      "category": "browser"
+    },
+    {
+      "id": "browser.find_next_search_match",
+      "label": "Browser: Find next search match",
+      "category": "browser"
+    },
+    {
+      "id": "browser.next_folder_item",
+      "label": "Browser: Next folder/item (navigation history)",
+      "category": "browser"
+    },
+    {
+      "id": "browser.previous_folder_item",
+      "label": "Browser: Previous folder/item (navigation history)",
+      "category": "browser"
+    },
+    {
+      "id": "browser.replace_channel_item_browser",
+      "label": "Browser: Replace channel with item from Browser",
+      "category": "browser"
+    },
+    {
+      "id": "browser.step_through_items_preview_down",
+      "label": "Browser: Step through items with preview (down-arrow)",
+      "category": "browser"
+    },
+    {
+      "id": "browser.step_through_items_preview_up",
+      "label": "Browser: Step through items with preview (up-arrow)",
+      "category": "browser"
+    },
+    {
+      "id": "sequencer.clone_channels",
+      "label": "Channel Rack: Clone selected Channels",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.delete_channel_s",
+      "label": "Channel Rack: Delete selected Channel/s",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.focus_playlist",
+      "label": "Channel Rack: Focus Playlist",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.force_restretch_audio_clip_channels",
+      "label": "Channel Rack: Force restretch of all Audio Clip Channels",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.group_channels",
+      "label": "Channel Rack: Group selected Channels",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.moves_channel_selection_down",
+      "label": "Channel Rack: Moves Channel selection Down",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.moves_channel_selection_up",
+      "label": "Channel Rack: Moves Channel selection Up",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.moves_channel_s_down",
+      "label": "Channel Rack: Moves the selected Channel/s down",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.moves_channel_s_up",
+      "label": "Channel Rack: Moves the selected Channel/s up",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_zero",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (0)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_one",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (1)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_two",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (2)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_three",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (3)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_four",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (4)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_five",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (5)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_six",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (6)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_seven",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (7)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_eight",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (8)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.mute_unmute_channel_nine",
+      "label": "Channel Rack: Mute/Unmute first 10 Channels (9)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.open_graph_editor",
+      "label": "Channel Rack: Open the Graph editor",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.route_channel_s_free_mixer_track_s",
+      "label": "Channel Rack: Route selected Channel/s to free mixer track/s",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_channel_above",
+      "label": "Channel Rack: Select Channel above",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_channel_below",
+      "label": "Channel Rack: Select Channel below",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_next_channel_group",
+      "label": "Channel Rack: Select next Channel Group",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_previous_channel_group",
+      "label": "Channel Rack: Select previous Channel Group",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.shift_steps_left",
+      "label": "Channel Rack: Shift Steps Left",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.shift_steps_right",
+      "label": "Channel Rack: Shift Steps Right",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_zero",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (0)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_one",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (1)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_two",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (2)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_three",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (3)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_four",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (4)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_five",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (5)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_six",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (6)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_seven",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (7)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_eight",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (8)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.solo_unsolo_channel_nine",
+      "label": "Channel Rack: Solo/UnSolo first 10 Channels (9)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.toggle_mixer_track_selectors",
+      "label": "Channel Rack: Toggle Mixer Track Selectors",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.unzip_channel_s",
+      "label": "Channel Rack: Unzip selected Channel/s",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.zip_channel_s",
+      "label": "Channel Rack: Zip selected Channel/s",
+      "category": "sequencer"
+    },
+    {
+      "id": "event.background_waveform",
+      "label": "Event Editor: Background waveform (show/hide)",
+      "category": "event"
+    },
+    {
+      "id": "event.import_midi",
+      "label": "Event Editor: Import MIDI",
+      "category": "event"
+    },
+    {
+      "id": "event.insert_current_controller_value",
+      "label": "Event Editor: Insert current controller value",
+      "category": "event"
+    },
+    {
+      "id": "event.interpolate_tool",
+      "label": "Event Editor: Interpolate tool",
+      "category": "event"
+    },
+    {
+      "id": "event.lfo",
+      "label": "Event Editor: LFO",
+      "category": "event"
+    },
+    {
+      "id": "event.paste_midi_clipboard",
+      "label": "Event Editor: Paste from MIDI clipboard",
+      "category": "event"
+    },
+    {
+      "id": "event.scale_levels",
+      "label": "Event Editor: Scale levels",
+      "category": "event"
+    },
+    {
+      "id": "window.arrange",
+      "label": "Arrange Windows",
+      "category": "window"
+    },
+    {
+      "id": "file.export_compressed_audio",
+      "label": "Export as MP3",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_zero",
+      "label": "Open Recent File 0",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_one",
+      "label": "Open Recent File 1",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_two",
+      "label": "Open Recent File 2",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_three",
+      "label": "Open Recent File 3",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_four",
+      "label": "Open Recent File 4",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_five",
+      "label": "Open Recent File 5",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_six",
+      "label": "Open Recent File 6",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_seven",
+      "label": "Open Recent File 7",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_eight",
+      "label": "Open Recent File 8",
+      "category": "file"
+    },
+    {
+      "id": "file.open_recent_slot_nine",
+      "label": "Open Recent File 9",
+      "category": "file"
+    },
+    {
+      "id": "mixer.alt_solo_activate_current_track_tracks_routed",
+      "label": "Mixer: Alt Solo - Activate Current track and all tracks Routed TO/FROM It",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.link_channels_starting_mixer_track",
+      "label": "Mixer: Link selected Channels STARTING From selected Mixer Track",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.link_channels_mixer_track",
+      "label": "Mixer: Link selected Channels to selected Mixer Track",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.load_edison_first_empty_fx_slot_ready_record",
+      "label": "Mixer: Load Edison in the first empty FX slot, ready to record",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.move_mixer_track_s_left_right_left",
+      "label": "Mixer: Move selected mixer track/s Left/Right (left-arrow)",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.move_mixer_track_s_left_right_right",
+      "label": "Mixer: Move selected mixer track/s Left/Right (right-arrow)",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.render_armed_tracks_wav",
+      "label": "Mixer: Render Armed tracks to .wav",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.render_tracks_wav",
+      "label": "Mixer: Render selected tracks to .wav",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.save_mixer_track_state",
+      "label": "Mixer: Save Mixer track state",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_channels_linked_mixer_track",
+      "label": "Mixer: Select the Channels Linked to the selected Mixer Track",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_tracks_routed_mixer_track",
+      "label": "Mixer: Select the tracks routed to the selected Mixer Track",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.show_hide_mixer_track_properties",
+      "label": "Mixer: Show/hide the Mixer Track properties",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.toggle_peak_meter_wave_view",
+      "label": "Mixer: Toggle Peak-meter 'Wave' view",
+      "category": "mixer"
+    },
+    {
+      "id": "midi.typing_keyboard_octave_two",
+      "label": "Typing Keyboard Octave 2",
+      "category": "midi"
+    },
+    {
+      "id": "midi.typing_keyboard_octave_three",
+      "label": "Typing Keyboard Octave 3",
+      "category": "midi"
+    },
+    {
+      "id": "midi.typing_keyboard_octave_four",
+      "label": "Typing Keyboard Octave 4",
+      "category": "midi"
+    },
+    {
+      "id": "midi.typing_keyboard_octave_five",
+      "label": "Typing Keyboard Octave 5",
+      "category": "midi"
+    },
+    {
+      "id": "midi.typing_keyboard_octave_six",
+      "label": "Typing Keyboard Octave 6",
+      "category": "midi"
+    },
+    {
+      "id": "sequencer.clone_pattern",
+      "label": "Clone pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.delete_pattern",
+      "label": "Delete pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.first_empty_pattern",
+      "label": "Find first empty pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.insert_empty_pattern",
+      "label": "Insert empty pattern before the selected one",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.move_pattern_down",
+      "label": "Move pattern up/down in the list (down-arrow)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.move_pattern_up",
+      "label": "Move pattern up/down in the list (up-arrow)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.next_empty_pattern",
+      "label": "Next empty pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.new_pattern",
+      "label": "New Pattern (Next Empty, with Name)",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.next_pattern",
+      "label": "Next pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.show_pattern_in_browser",
+      "label": "Open the pattern in the Project Browser",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.previous_pattern",
+      "label": "Previous pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_one",
+      "label": "Select Pattern 1",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_two",
+      "label": "Select Pattern 2",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_three",
+      "label": "Select Pattern 3",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_four",
+      "label": "Select Pattern 4",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_five",
+      "label": "Select Pattern 5",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_six",
+      "label": "Select Pattern 6",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_seven",
+      "label": "Select Pattern 7",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_eight",
+      "label": "Select Pattern 8",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.select_pattern_nine",
+      "label": "Select Pattern 9",
+      "category": "sequencer"
+    },
+    {
+      "id": "midi.arpeggiator",
+      "label": "Piano Roll: Arpeggiator",
+      "category": "midi"
+    },
+    {
+      "id": "midi.change_color_note_s",
+      "label": "Piano Roll: Change color of selected note/s",
+      "category": "midi"
+    },
+    {
+      "id": "midi.cycle_through_note_properties",
+      "label": "Piano Roll: Cycle through note properties",
+      "category": "midi"
+    },
+    {
+      "id": "midi.discard_note_lengths",
+      "label": "Piano Roll: Discard selected note lengths",
+      "category": "midi"
+    },
+    {
+      "id": "midi.editable_ghosts",
+      "label": "Piano Roll: Editable ghosts",
+      "category": "midi"
+    },
+    {
+      "id": "midi.flam",
+      "label": "Piano Roll: Flam",
+      "category": "midi"
+    },
+    {
+      "id": "midi.flip_separator",
+      "label": "Piano Roll: Flip separator (show/hide the Event Editor panel)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.generate_chord_progression",
+      "label": "Piano Roll: Generate chord progression",
+      "category": "midi"
+    },
+    {
+      "id": "midi.ghost_channels_off",
+      "label": "Piano Roll: Ghost Channels ON/OFF",
+      "category": "midi"
+    },
+    {
+      "id": "midi.horizontal_zoom_fit_notes",
+      "label": "Piano Roll: Horizontal Zoom, fit the notes",
+      "category": "midi"
+    },
+    {
+      "id": "midi.import_midi_file",
+      "label": "Piano Roll: Import MIDI file",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_current_controller_value",
+      "label": "Piano Roll: Insert current controller value",
+      "category": "midi"
+    },
+    {
+      "id": "midi.interpolate",
+      "label": "Piano Roll: Interpolate (Event Editor)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.keyboard_view_mode",
+      "label": "Piano Roll: Keyboard view mode (toggle)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_articulate_tool",
+      "label": "Piano Roll: Open Articulate tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_chop_tool",
+      "label": "Piano Roll: Open Chop tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_claw_machine_tool",
+      "label": "Piano Roll: Open Claw Machine tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_lfo_tool",
+      "label": "Piano Roll: Open LFO tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_limit_tool",
+      "label": "Piano Roll: Open Limit tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_randomize_tool",
+      "label": "Piano Roll: Open Randomize tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_scale_levels_tool",
+      "label": "Piano Roll: Open Scale Levels tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_score_flipper_tool",
+      "label": "Piano Roll: Open Score Flipper tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.open_strum_tool",
+      "label": "Piano Roll: Open Strum tool",
+      "category": "midi"
+    },
+    {
+      "id": "midi.paint_drum_sequencer_mode",
+      "label": "Piano Roll: Paint drum sequencer mode",
+      "category": "midi"
+    },
+    {
+      "id": "midi.paste_midi_clipboard",
+      "label": "Piano Roll: Paste from MIDI clipboard",
+      "category": "midi"
+    },
+    {
+      "id": "midi.portamento",
+      "label": "Piano Roll: Portamento (toggle)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.quantize",
+      "label": "Piano Roll: Quantize",
+      "category": "midi"
+    },
+    {
+      "id": "midi.quick_chop",
+      "label": "Piano Roll: Quick Chop",
+      "category": "midi"
+    },
+    {
+      "id": "midi.quick_legato",
+      "label": "Piano Roll: Quick legato",
+      "category": "midi"
+    },
+    {
+      "id": "midi.quick_quantize",
+      "label": "Piano Roll: Quick quantize",
+      "category": "midi"
+    },
+    {
+      "id": "midi.riff_machine",
+      "label": "Piano Roll: Riff machine",
+      "category": "midi"
+    },
+    {
+      "id": "midi.rotate_notes_left_right_left",
+      "label": "Piano Roll: Rotate notes left/right (left-arrow)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.rotate_notes_left_right_right",
+      "label": "Piano Roll: Rotate notes left/right (right-arrow)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.run_last_script_again",
+      "label": "Piano Roll: Run last script again",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_random",
+      "label": "Piano Roll: Select at random",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_by_color",
+      "label": "Piano Roll: Select by color",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_groups_notes_random",
+      "label": "Piano Roll: Select groups of notes at random",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_next_channel_notes",
+      "label": "Piano Roll: Select next Channel with notes",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_odd_notes",
+      "label": "Piano Roll: Select odd ('swung') notes",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_channel_above",
+      "label": "Piano Roll: Select the Channel above",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_channel_above_note_data",
+      "label": "Piano Roll: Select the Channel above with note data",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_channel_below",
+      "label": "Piano Roll: Select the Channel below",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_channel_below_note_data",
+      "label": "Piano Roll: Select the Channel below with note data",
+      "category": "midi"
+    },
+    {
+      "id": "midi.select_next_channel",
+      "label": "Piano Roll: Select the next Channel",
+      "category": "midi"
+    },
+    {
+      "id": "midi.show_next_property_event_lane",
+      "label": "Piano Roll: Show next property in event lane",
+      "category": "midi"
+    },
+    {
+      "id": "midi.slide_note",
+      "label": "Piano Roll: Slide note (toggle)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.switch_waveform_helper_view",
+      "label": "Piano Roll: Switch waveform helper view",
+      "category": "midi"
+    },
+    {
+      "id": "midi.transpose_selection_octave_down",
+      "label": "Piano Roll: Transpose selection 1 Octave (down-arrow)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.transpose_selection_octave_up",
+      "label": "Piano Roll: Transpose selection 1 Octave (up-arrow)",
+      "category": "midi"
+    },
+    {
+      "id": "midi.turn_off_chord",
+      "label": "Piano Roll: Turn off selected chord",
+      "category": "midi"
+    },
+    {
+      "id": "midi.view_note_helpers",
+      "label": "Piano Roll: View note helpers",
+      "category": "midi"
+    },
+    {
+      "id": "clip.consolidate_from_start",
+      "label": "Consolidate selected Clips from start of Playlist",
+      "category": "clip"
+    },
+    {
+      "id": "view.zoom_level_one",
+      "label": "Zoom Level 1",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_level_two",
+      "label": "Zoom Level 2",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_level_three",
+      "label": "Zoom Level 3",
+      "category": "view"
+    },
+    {
+      "id": "clip.make_unique",
+      "label": "Make the selected Clips unique",
+      "category": "clip"
+    },
+    {
+      "id": "clip.merge_automation",
+      "label": "Merge automation clips",
+      "category": "clip"
+    },
+    {
+      "id": "clip.merge_similar_patterns",
+      "label": "Merge similar pattern clips",
+      "category": "clip"
+    },
+    {
+      "id": "selection.move_down",
+      "label": "Move Selection Down",
+      "category": "selection"
+    },
+    {
+      "id": "selection.move_up",
+      "label": "Move Selection Up",
+      "category": "selection"
+    },
+    {
+      "id": "window.show_project_picker",
+      "label": "Open Project Picker",
+      "category": "window"
+    },
+    {
+      "id": "window.open_picker_panel",
+      "label": "Open the Picker Panel",
+      "category": "window"
+    },
+    {
+      "id": "edit.tool_paint",
+      "label": "Paint tool",
+      "category": "edit"
+    },
+    {
+      "id": "marker.insert_loop",
+      "label": "Insert Loop Marker",
+      "category": "marker"
+    },
+    {
+      "id": "time.split_and_insert",
+      "label": "Split and Insert Time",
+      "category": "time"
+    },
+    {
+      "id": "edit.tool_slip",
+      "label": "Slip edit tool",
+      "category": "edit"
+    },
+    {
+      "id": "clip.toggle_stretch_mode",
+      "label": "Switch stretch mode",
+      "category": "clip"
+    },
+    {
+      "id": "view.toggle_performance_mode",
+      "label": "Toggle Performance Mode",
+      "category": "view"
+    },
+    {
+      "id": "clip.toggle_resize_from_left",
+      "label": "Toggle Resizing from Left",
+      "category": "clip"
+    },
+    {
+      "id": "view.zoom_performance_clips",
+      "label": "Zoom on Performance Clips",
+      "category": "view"
+    },
+    {
+      "id": "transport.toggle_song_mode",
+      "label": "Pattern/Song Mode",
+      "category": "transport"
+    },
+    {
+      "id": "transport.toggle_blend_notes",
+      "label": "Toggle blend notes",
+      "category": "transport"
+    },
+    {
+      "id": "midi.toggle_typing_keyboard",
+      "label": "Typing Keyboard to Piano",
+      "category": "midi"
+    },
+    {
+      "id": "transport.toggle_wait_for_input",
+      "label": "Toggle wait for input to start recording",
+      "category": "transport"
+    },
+    {
+      "id": "window.align_channel_editors",
+      "label": "Align all channel editors",
+      "category": "window"
+    },
+    {
+      "id": "window.close_plugin_windows",
+      "label": "Close all plugin windows",
+      "category": "window"
+    },
+    {
+      "id": "window.close_unfocused",
+      "label": "Close all unfocused windows",
+      "category": "window"
+    },
+    {
+      "id": "window.close_all",
+      "label": "Close all windows",
+      "category": "window"
+    },
+    {
+      "id": "window.cycle_nested",
+      "label": "Cycle nested windows",
+      "category": "window"
+    },
+    {
+      "id": "midi.multilink_controllers",
+      "label": "Multilink to controllers",
+      "category": "midi"
+    },
+    {
+      "id": "help.open_gopher",
+      "label": "Open Gopher",
+      "category": "help"
+    },
+    {
+      "id": "window.open_plugin_database",
+      "label": "Open the Plugin Database",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_touch_controller",
+      "label": "Show/hide Touch controller",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_dock",
+      "label": "Show/Hide macOS Dock",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_maximize_playlist",
+      "label": "Toggle Max/Min Playlist",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_playlist",
+      "label": "Toggle Playlist",
+      "category": "window"
     }
   ]
 }

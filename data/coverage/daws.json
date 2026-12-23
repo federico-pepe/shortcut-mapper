@@ -45,6 +45,23 @@
    "decide_kinds": ["keys", "other"],
    "no_key_note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read",
    "note": "Source: Fender, Fender Studio Pro 8 Key Shortcuts (PDF of 2026-01-06) and pages of the online manual for version 8.2. Generated from data/coverage/studio-pro.json. The sheet shows Windows keys: Ctrl is Command and Alt is Option on a Mac, as the sheet says. Keys are not checked in the real app. app_ids: com.presonus.studioone2 is the id that doesitarm.com lists for Studio One 6.0.1, the older name of this app. It is not checked for Studio Pro 8."
+  },
+  {
+   "id": "fl-studio",
+   "name": "FL Studio",
+   "source": "data/sources/fl-studio-mac.json",
+   "decisions": "data/coverage/fl-studio.json",
+   "preset": "data/presets/fl-studio/macos.json",
+   "version": "online manual, read 2026-12-23",
+   "platform": "macos",
+   "app_ids": ["com.image-line.flstudio"],
+   "shift_fallback": false,
+   "decide_kinds": ["keys", "other"],
+   "extra_keys": {
+    "file.quit_app": {"keys": "cmd+q", "note": "macOS key for Quit. The page gives Alt/Opt+F4 only, but moves its own Ctrl+Q function to Cmd+Opt+Q on a Mac. Not seen in the app yet."}
+   },
+   "no_key_note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual",
+   "note": "Source: Image-Line, FL Studio online manual, Keyboard & Mouse Shortcuts, Mac keys. Generated from data/coverage/fl-studio.json. Keys are not checked in the real app. Keys of the Mixer, Channel Rack, Piano roll, Browser and Event Editor are limited to that window, unless the Playlist has the same function. When 'Typing keyboard to piano keyboard' is on in FL Studio, single letters play notes. app_ids: com.image-line.flstudio comes from two app lists on the web and is not checked on a real install."
   }
  ]
 }

@@ -12,7 +12,7 @@ fn presets() -> (Preset, Preset) {
     (all[0].clone(), all[1].clone())
 }
 
-/// Live, Reaper, Logic Pro, Pro Tools, Cubase, Studio Pro (in that order).
+/// Live, Reaper, Logic Pro, Pro Tools, Cubase, Studio Pro, FL Studio (in that order).
 fn all_presets() -> Vec<Preset> {
     let v = ActionVocab::bundled();
     [
@@ -22,6 +22,7 @@ fn all_presets() -> Vec<Preset> {
         include_str!("../../../data/presets/pro-tools/macos.json"),
         include_str!("../../../data/presets/cubase/macos.json"),
         include_str!("../../../data/presets/studio-pro/macos.json"),
+        include_str!("../../../data/presets/fl-studio/macos.json"),
     ]
     .iter()
     .map(|j| Preset::load(j, &v).unwrap())
@@ -387,4 +388,32 @@ fn the_app_switcher_keys_are_never_swallowed() {
             }
         }
     }
+}
+
+/// Keys from the FL Studio manual, against the other DAWs in both directions.
+#[test]
+fn fl_studio_keys_reach_the_other_daws_and_back() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("ableton-live", "cmd+z", "fl-studio", "cmd+alt+z"), // step by step: FL's Cmd+Z would redo the second time
+        ("ableton-live", "f9", "fl-studio", "r"),            // record
+        ("ableton-live", "cmd+d", "fl-studio", "cmd+b"),     // duplicate
+        ("ableton-live", "cmd+alt+m", "fl-studio", "f9"),    // mixer
+        ("fl-studio", "f9", "ableton-live", "cmd+alt+m"),
+        ("fl-studio", "cmd+m", "logic-pro", "k"),            // metronome
+        ("fl-studio", "shift+q", "cubase", "q"),             // quantize
+    ] {
+        assert_eq!(press_in(&mut resolver_for(get(from), get(to)), to, chord(key)), Outcome::Emit(chord(want)), "{from} {key} in {to}");
+    }
+    // In FL Studio Esc closes a window. In another DAW it must stay Esc and never close the project window.
+    for front in all.iter().filter(|p| p.daw != "fl-studio") {
+        for key in ["escape", "cmd+z"] {
+            let got = press_in(&mut resolver_for(get("fl-studio"), front), &front.daw, chord(key));
+            assert_eq!(got, Outcome::PassThrough, "{key} in {}", front.daw);
+        }
+    }
+    // The Mixer's `s` (solo) is another tool in the Playlist, so it is not sent.
+    let got = press_in(&mut resolver_for(get("pro-tools"), get("fl-studio")), "fl-studio", chord("shift+s"));
+    assert_eq!(got, Outcome::Unavailable(ActionId::new("track.solo")));
 }

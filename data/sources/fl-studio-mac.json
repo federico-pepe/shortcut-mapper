@@ -1,0 +1,3947 @@
+{
+ "source": "Image-Line, FL Studio online manual, Keyboard & Mouse Shortcuts (image-line.com, read 2026-12-23)",
+ "rows": [
+  {
+   "key": "Global|Undo step-by-step",
+   "page": "Global",
+   "function": "Undo step-by-step",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Z",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+z"
+   ]
+  },
+  {
+   "key": "Global|Undo/Redo last edit",
+   "page": "Global",
+   "function": "Undo/Redo last edit",
+   "mac_text": "Ctrl/Cmd+Z",
+   "kind": "keys",
+   "chords": [
+    "cmd+z"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (0)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (0)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+0"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (1)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (1)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+1"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (2)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (2)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+2"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (3)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (3)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+3"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (4)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (4)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+4"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (5)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (5)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+5"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (6)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (6)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+6"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (7)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (7)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+7"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (8)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (8)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+8"
+   ]
+  },
+  {
+   "key": "File Operations|Open recent files 0..9 (9)",
+   "page": "File Operations",
+   "function": "Open recent files 0..9 (9)",
+   "mac_text": "Alt/Opt+0,1..9",
+   "kind": "keys",
+   "chords": [
+    "alt+9"
+   ]
+  },
+  {
+   "key": "File Operations|Save new version",
+   "page": "File Operations",
+   "function": "Save new version",
+   "mac_text": "Ctrl/Cmd+N",
+   "kind": "keys",
+   "chords": [
+    "cmd+n"
+   ]
+  },
+  {
+   "key": "File Operations|Open file",
+   "page": "File Operations",
+   "function": "Open file",
+   "mac_text": "Ctrl/Cmd+O",
+   "kind": "keys",
+   "chords": [
+    "cmd+o"
+   ]
+  },
+  {
+   "key": "File Operations|Export wave file",
+   "page": "File Operations",
+   "function": "Export wave file",
+   "mac_text": "Ctrl/Cmd+R",
+   "kind": "keys",
+   "chords": [
+    "cmd+r"
+   ]
+  },
+  {
+   "key": "File Operations|Save file",
+   "page": "File Operations",
+   "function": "Save file",
+   "mac_text": "Ctrl/Cmd+S",
+   "kind": "keys",
+   "chords": [
+    "cmd+s"
+   ]
+  },
+  {
+   "key": "File Operations|(Re)arrange windows",
+   "page": "File Operations",
+   "function": "(Re)arrange windows",
+   "mac_text": "Ctrl/Cmd+Shift+H",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+h"
+   ]
+  },
+  {
+   "key": "File Operations|Export MIDI file",
+   "page": "File Operations",
+   "function": "Export MIDI file",
+   "mac_text": "Ctrl/Cmd+Shift+M",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+m"
+   ]
+  },
+  {
+   "key": "File Operations|Export mp3 file",
+   "page": "File Operations",
+   "function": "Export mp3 file",
+   "mac_text": "Ctrl/Cmd+Shift+R",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+r"
+   ]
+  },
+  {
+   "key": "File Operations|Save As...",
+   "page": "File Operations",
+   "function": "Save As...",
+   "mac_text": "Ctrl/Cmd+Shift+S",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+s"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (1)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (1)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num1"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (2)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (2)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num2"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (3)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (3)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num3"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (4)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (4)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num4"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (5)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (5)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num5"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (6)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (6)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num6"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (7)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (7)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num7"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (8)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (8)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num8"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Select patterns 1..9 (9)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Select patterns 1..9 (9)",
+   "mac_text": "1..9",
+   "kind": "keys",
+   "chords": [
+    "num9"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Next pattern",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Next pattern",
+   "mac_text": "+",
+   "kind": "keys",
+   "chords": [
+    "numplus"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Previous pattern",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Previous pattern",
+   "mac_text": "-",
+   "kind": "keys",
+   "chords": [
+    "numminus"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Next empty pattern",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Next empty pattern",
+   "mac_text": "Ctrl/Cmd+F4",
+   "kind": "keys",
+   "chords": [
+    "cmd+f4"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Open name editor for selected pattern. Repeated presses randomly choose colors.",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Open name editor for selected pattern. Repeated presses randomly choose colors.",
+   "mac_text": "F2",
+   "kind": "keys",
+   "chords": [
+    "f2"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Next empty pattern with naming dialog",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Next empty pattern with naming dialog",
+   "mac_text": "F4",
+   "kind": "keys",
+   "chords": [
+    "f4"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Find first empty pattern",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Find first empty pattern",
+   "mac_text": "Shift+F4",
+   "kind": "keys",
+   "chords": [
+    "shift+f4"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Clone pattern",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Clone pattern",
+   "mac_text": "Shift+Ctrl/Cmd+C",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+c"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Delete pattern",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Delete pattern",
+   "mac_text": "Shift+Ctrl/Cmd+Del",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+delete"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Insert empty pattern before the selected one",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Insert empty pattern before the selected one",
+   "mac_text": "Shift+Ctrl/Cmd+Ins",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+numenter"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Open the pattern in the Project Browser",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Open the pattern in the Project Browser",
+   "mac_text": "Shift+Ctrl/Cmd+P",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+p"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Move pattern up/down in the list (up-arrow)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Move pattern up/down in the list (up-arrow)",
+   "mac_text": "Shift+Ctrl/Cmd+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+up"
+   ]
+  },
+  {
+   "key": "Pattern Selector (Numpad)|Move pattern up/down in the list (down-arrow)",
+   "page": "Pattern Selector (Numpad)",
+   "function": "Move pattern up/down in the list (down-arrow)",
+   "mac_text": "Shift+Ctrl/Cmd+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+down"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (1)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (1)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "1"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (2)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (2)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "2"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (3)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (3)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "3"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (4)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (4)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "4"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (5)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (5)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "5"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (6)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (6)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "6"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (7)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (7)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "7"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (8)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (8)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "8"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (9)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (9)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "9"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (0)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Mute/Unmute first 10 Channels (0)",
+   "mac_text": "1...9, 0",
+   "kind": "keys",
+   "chords": [
+    "0"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Select Channel below",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Select Channel below",
+   "mac_text": "Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "down"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Select previous Channel Group",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Select previous Channel Group",
+   "mac_text": "Page Down",
+   "kind": "keys",
+   "chords": [
+    "pagedown"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Select next Channel Group",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Select next Channel Group",
+   "mac_text": "Page Up",
+   "kind": "keys",
+   "chords": [
+    "pageup"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Select Channel above",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Select Channel above",
+   "mac_text": "Up-Arrow",
+   "kind": "keys",
+   "chords": [
+    "up"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Clone selected Channels",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Clone selected Channels",
+   "mac_text": "Alt/Opt+C",
+   "kind": "keys",
+   "chords": [
+    "alt+c"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Delete selected Channel/s",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Delete selected Channel/s",
+   "mac_text": "Alt/Opt+Del",
+   "kind": "keys",
+   "chords": [
+    "alt+delete"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Moves the selected Channel/s down",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Moves the selected Channel/s down",
+   "mac_text": "Alt/Opt+Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "alt+down"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Group selected Channels",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Group selected Channels",
+   "mac_text": "Alt/Opt+G",
+   "kind": "keys",
+   "chords": [
+    "alt+g"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Toggle Mixer Track Selectors",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Toggle Mixer Track Selectors",
+   "mac_text": "Alt/Opt+M",
+   "kind": "keys",
+   "chords": [
+    "alt+m"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Unzip selected Channel/s",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Unzip selected Channel/s",
+   "mac_text": "Alt/Opt+U",
+   "kind": "keys",
+   "chords": [
+    "alt+u"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Moves the selected Channel/s up",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Moves the selected Channel/s up",
+   "mac_text": "Alt/Opt+Up-Arrow",
+   "kind": "keys",
+   "chords": [
+    "alt+up"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Zip selected Channel/s",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Zip selected Channel/s",
+   "mac_text": "Alt/Opt+Z",
+   "kind": "keys",
+   "chords": [
+    "alt+z"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (1)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (1)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+1"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (2)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (2)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+2"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (3)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (3)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+3"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (4)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (4)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+4"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (5)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (5)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+5"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (6)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (6)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+6"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (7)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (7)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+7"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (8)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (8)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+8"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (9)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (9)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+9"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (0)",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Solo/UnSolo first 10 Channels (0)",
+   "mac_text": "Ctrl/Cmd+1..9,0",
+   "kind": "keys",
+   "chords": [
+    "cmd+0"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Force restretch of all Audio Clip Channels",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Force restretch of all Audio Clip Channels",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+R",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+r"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Copy Channel Steps/Score",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Copy Channel Steps/Score",
+   "mac_text": "Ctrl/Cmd+C",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Open the Graph editor",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Open the Graph editor",
+   "mac_text": "Ctrl/Cmd+K",
+   "kind": "keys",
+   "chords": [
+    "cmd+k"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Route selected Channel/s to free mixer track/s",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Route selected Channel/s to free mixer track/s",
+   "mac_text": "Ctrl/Cmd+L",
+   "kind": "keys",
+   "chords": [
+    "cmd+l"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Paste Channel Steps/Score",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Paste Channel Steps/Score",
+   "mac_text": "Ctrl/Cmd+V",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Cut Channel Steps/Score",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Cut Channel Steps/Score",
+   "mac_text": "Ctrl/Cmd+X",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Focus Playlist",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Focus Playlist",
+   "mac_text": "Ctrl+Enter/Cmd+Return",
+   "kind": "keys",
+   "chords": [
+    "cmd+enter"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Shift Steps Left",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Shift Steps Left",
+   "mac_text": "Shift+Ctrl/Cmd+Left-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+left"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Shift Steps Right",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Shift Steps Right",
+   "mac_text": "Shift+Ctrl/Cmd+Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+right"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Moves Channel selection Down",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Moves Channel selection Down",
+   "mac_text": "Shift+Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+down"
+   ]
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Changes the selected Pattern",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Changes the selected Pattern",
+   "mac_text": "Shift+Mouse-wheel (on the Title Bar)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Moves Selected Channel Up/Down",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Moves Selected Channel Up/Down",
+   "mac_text": "Shift+Mouse-wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Channel Rack & Step Sequencer|Moves Channel selection Up",
+   "page": "Channel Rack & Step Sequencer",
+   "function": "Moves Channel selection Up",
+   "mac_text": "Shift+Up-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+up"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Fast forward",
+   "page": "Record/Playback/Transport",
+   "function": "Fast forward",
+   "mac_text": "0 (NumPad)",
+   "kind": "keys",
+   "chords": [
+    "num0"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Next bar (Song mode)",
+   "page": "Record/Playback/Transport",
+   "function": "Next bar (Song mode)",
+   "mac_text": "* (NumPad)",
+   "kind": "keys",
+   "chords": [
+    "nummultiply"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Previous bar (Song mode)",
+   "page": "Record/Playback/Transport",
+   "function": "Previous bar (Song mode)",
+   "mac_text": "/ (NumPad)",
+   "kind": "keys",
+   "chords": [
+    "numdivide"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Switch Pattern/Song mode",
+   "page": "Record/Playback/Transport",
+   "function": "Switch Pattern/Song mode",
+   "mac_text": "L",
+   "kind": "keys",
+   "chords": [
+    "l"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Switch On/Off recording",
+   "page": "Record/Playback/Transport",
+   "function": "Switch On/Off recording",
+   "mac_text": "R",
+   "kind": "keys",
+   "chords": [
+    "r"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Toggle Line/None Snap",
+   "page": "Record/Playback/Transport",
+   "function": "Toggle Line/None Snap",
+   "mac_text": "Backspace",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Start/Stop Playback",
+   "page": "Record/Playback/Transport",
+   "function": "Start/Stop Playback",
+   "mac_text": "Space",
+   "kind": "keys",
+   "chords": [
+    "space"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Toggle blend notes",
+   "page": "Record/Playback/Transport",
+   "function": "Toggle blend notes",
+   "mac_text": "Ctrl/Cmd+B",
+   "kind": "keys",
+   "chords": [
+    "cmd+b"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Toggle Step Edit mode",
+   "page": "Record/Playback/Transport",
+   "function": "Toggle Step Edit mode",
+   "mac_text": "Ctrl/Cmd+E",
+   "kind": "keys",
+   "chords": [
+    "cmd+e"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Stop sound (panic)",
+   "page": "Record/Playback/Transport",
+   "function": "Stop sound (panic)",
+   "mac_text": "Ctrl/Cmd+H",
+   "kind": "keys",
+   "chords": [
+    "cmd+h"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Toggle wait for input to start recording",
+   "page": "Record/Playback/Transport",
+   "function": "Toggle wait for input to start recording",
+   "mac_text": "Ctrl/Cmd+I",
+   "kind": "keys",
+   "chords": [
+    "cmd+i"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Toggle metronome",
+   "page": "Record/Playback/Transport",
+   "function": "Toggle metronome",
+   "mac_text": "Ctrl/Cmd+M",
+   "kind": "keys",
+   "chords": [
+    "cmd+m"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Toggle recording metronome precount",
+   "page": "Record/Playback/Transport",
+   "function": "Toggle recording metronome precount",
+   "mac_text": "Ctrl/Cmd+P",
+   "kind": "keys",
+   "chords": [
+    "cmd+p"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Start/Pause Playback",
+   "page": "Record/Playback/Transport",
+   "function": "Start/Pause Playback",
+   "mac_text": "Ctrl/Cmd+Space",
+   "kind": "keys",
+   "chords": [
+    "cmd+space"
+   ]
+  },
+  {
+   "key": "Record/Playback/Transport|Toggle typing keypad to piano keypad",
+   "page": "Record/Playback/Transport",
+   "function": "Toggle typing keypad to piano keypad",
+   "mac_text": "Ctrl/Cmd+T",
+   "kind": "keys",
+   "chords": [
+    "cmd+t"
+   ]
+  },
+  {
+   "key": "Window Navigation|Toggle Max/Min Playlist",
+   "page": "Window Navigation",
+   "function": "Toggle Max/Min Playlist",
+   "mac_text": "Enter",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "Window Navigation|Closes a window",
+   "page": "Window Navigation",
+   "function": "Closes a window",
+   "mac_text": "Esc",
+   "kind": "keys",
+   "chords": [
+    "escape"
+   ]
+  },
+  {
+   "key": "Window Navigation|This Help",
+   "page": "Window Navigation",
+   "function": "This Help",
+   "mac_text": "F1",
+   "kind": "keys",
+   "chords": [
+    "f1"
+   ]
+  },
+  {
+   "key": "Window Navigation|Toggle Playlist",
+   "page": "Window Navigation",
+   "function": "Toggle Playlist",
+   "mac_text": "F5",
+   "kind": "keys",
+   "chords": [
+    "f5"
+   ]
+  },
+  {
+   "key": "Window Navigation|Toggle Step Sequencer",
+   "page": "Window Navigation",
+   "function": "Toggle Step Sequencer",
+   "mac_text": "F6",
+   "kind": "keys",
+   "chords": [
+    "f6"
+   ]
+  },
+  {
+   "key": "Window Navigation|Toggle Piano roll",
+   "page": "Window Navigation",
+   "function": "Toggle Piano roll",
+   "mac_text": "F7",
+   "kind": "keys",
+   "chords": [
+    "f7"
+   ]
+  },
+  {
+   "key": "Window Navigation|Open Plugin Picker",
+   "page": "Window Navigation",
+   "function": "Open Plugin Picker",
+   "mac_text": "F8",
+   "kind": "keys",
+   "chords": [
+    "f8"
+   ]
+  },
+  {
+   "key": "Window Navigation|Show/hide Mixer",
+   "page": "Window Navigation",
+   "function": "Show/hide Mixer",
+   "mac_text": "F9",
+   "kind": "keys",
+   "chords": [
+    "f9"
+   ]
+  },
+  {
+   "key": "Window Navigation|Show/hide MIDI settings",
+   "page": "Window Navigation",
+   "function": "Show/hide MIDI settings",
+   "mac_text": "F10",
+   "kind": "keys",
+   "chords": [
+    "f10"
+   ]
+  },
+  {
+   "key": "Window Navigation|Show/hide song info window",
+   "page": "Window Navigation",
+   "function": "Show/hide song info window",
+   "mac_text": "F11",
+   "kind": "keys",
+   "chords": [
+    "f11"
+   ]
+  },
+  {
+   "key": "Window Navigation|Close all windows",
+   "page": "Window Navigation",
+   "function": "Close all windows",
+   "mac_text": "F12",
+   "kind": "keys",
+   "chords": [
+    "f12"
+   ]
+  },
+  {
+   "key": "Window Navigation|Cycle nested windows",
+   "page": "Window Navigation",
+   "function": "Cycle nested windows",
+   "mac_text": "Tab",
+   "kind": "keys",
+   "chords": [
+    "tab"
+   ]
+  },
+  {
+   "key": "Window Navigation|Open Gopher",
+   "page": "Window Navigation",
+   "function": "Open Gopher",
+   "mac_text": "Alt/Opt+F1",
+   "kind": "keys",
+   "chords": [
+    "alt+f1"
+   ]
+  },
+  {
+   "key": "Window Navigation|Close FL Studio",
+   "page": "Window Navigation",
+   "function": "Close FL Studio",
+   "mac_text": "Alt/Opt+F4",
+   "kind": "keys",
+   "chords": [
+    "alt+f4"
+   ]
+  },
+  {
+   "key": "Window Navigation|Show/hide Touch controller",
+   "page": "Window Navigation",
+   "function": "Show/hide Touch controller",
+   "mac_text": "Alt/Opt+F7",
+   "kind": "keys",
+   "chords": [
+    "alt+f7"
+   ]
+  },
+  {
+   "key": "Window Navigation|Show/hide Sample Browser",
+   "page": "Window Navigation",
+   "function": "Show/hide Sample Browser",
+   "mac_text": "Alt/Opt+F8",
+   "kind": "keys",
+   "chords": [
+    "alt+f8"
+   ]
+  },
+  {
+   "key": "Window Navigation|Close all plugin windows",
+   "page": "Window Navigation",
+   "function": "Close all plugin windows",
+   "mac_text": "Alt/Opt+F12",
+   "kind": "keys",
+   "chords": [
+    "alt+f12"
+   ]
+  },
+  {
+   "key": "Window Navigation|Show/hide the Windows Task Bar / macOS Dock",
+   "page": "Window Navigation",
+   "function": "Show/hide the Windows Task Bar / macOS Dock",
+   "mac_text": "Alt/Opt+Enter",
+   "kind": "keys",
+   "chords": [
+    "alt+enter"
+   ]
+  },
+  {
+   "key": "Window Navigation|Hide the Toolbar",
+   "page": "Window Navigation",
+   "function": "Hide the Toolbar",
+   "mac_text": "Ctrl/Cmd+F11",
+   "kind": "keys",
+   "chords": [
+    "cmd+f11"
+   ]
+  },
+  {
+   "key": "Window Navigation|Close all unfocused windows",
+   "page": "Window Navigation",
+   "function": "Close all unfocused windows",
+   "mac_text": "Ctrl/Cmd+F12",
+   "kind": "keys",
+   "chords": [
+    "cmd+f12"
+   ]
+  },
+  {
+   "key": "Window Navigation|Multilink to controllers",
+   "page": "Window Navigation",
+   "function": "Multilink to controllers",
+   "mac_text": "Ctrl/Cmd+J",
+   "kind": "keys",
+   "chords": [
+    "cmd+j"
+   ]
+  },
+  {
+   "key": "Window Navigation|Arrange windows",
+   "page": "Window Navigation",
+   "function": "Arrange windows",
+   "mac_text": "Ctrl/Cmd+Shift+H",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+h"
+   ]
+  },
+  {
+   "key": "Window Navigation|Open the Plugin Database",
+   "page": "Window Navigation",
+   "function": "Open the Plugin Database",
+   "mac_text": "Shift+F8",
+   "kind": "keys",
+   "chords": [
+    "shift+f8"
+   ]
+  },
+  {
+   "key": "Window Navigation|Align all channel editors",
+   "page": "Window Navigation",
+   "function": "Align all channel editors",
+   "mac_text": "Shift+F12",
+   "kind": "keys",
+   "chords": [
+    "shift+f12"
+   ]
+  },
+  {
+   "key": "Mixer|Solo Current track",
+   "page": "Mixer",
+   "function": "Solo Current track",
+   "mac_text": "S",
+   "kind": "keys",
+   "chords": [
+    "s"
+   ]
+  },
+  {
+   "key": "Mixer|Select the Channels Linked to the selected Mixer Track",
+   "page": "Mixer",
+   "function": "Select the Channels Linked to the selected Mixer Track",
+   "mac_text": "Alt/Opt+L",
+   "kind": "keys",
+   "chords": [
+    "alt+l"
+   ]
+  },
+  {
+   "key": "Mixer|Move selected mixer track/s Left/Right (left-arrow)",
+   "page": "Mixer",
+   "function": "Move selected mixer track/s Left/Right (left-arrow)",
+   "mac_text": "Alt/Opt+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "alt+left"
+   ]
+  },
+  {
+   "key": "Mixer|Move selected mixer track/s Left/Right (right-arrow)",
+   "page": "Mixer",
+   "function": "Move selected mixer track/s Left/Right (right-arrow)",
+   "mac_text": "Alt/Opt+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "alt+right"
+   ]
+  },
+  {
+   "key": "Mixer|Render Armed tracks to .wav",
+   "page": "Mixer",
+   "function": "Render Armed tracks to .wav",
+   "mac_text": "Alt/Opt+R",
+   "kind": "keys",
+   "chords": [
+    "alt+r"
+   ]
+  },
+  {
+   "key": "Mixer|Alt Solo - Activate Current track and all tracks Routed TO/FROM It",
+   "page": "Mixer",
+   "function": "Alt Solo - Activate Current track and all tracks Routed TO/FROM It",
+   "mac_text": "Alt/Opt+S",
+   "kind": "keys",
+   "chords": [
+    "alt+s"
+   ]
+  },
+  {
+   "key": "Mixer|Toggle Peak-meter 'Wave' view",
+   "page": "Mixer",
+   "function": "Toggle Peak-meter 'Wave' view",
+   "mac_text": "Alt/Opt+W",
+   "kind": "keys",
+   "chords": [
+    "alt+w"
+   ]
+  },
+  {
+   "key": "Mixer|Select all Mixer Tracks",
+   "page": "Mixer",
+   "function": "Select all Mixer Tracks",
+   "mac_text": "Ctrl/Cmd+A",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "Mixer|Select the tracks routed to the selected Mixer Track",
+   "page": "Mixer",
+   "function": "Select the tracks routed to the selected Mixer Track",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+L",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+l"
+   ]
+  },
+  {
+   "key": "Mixer|Link selected Channels to selected Mixer Track",
+   "page": "Mixer",
+   "function": "Link selected Channels to selected Mixer Track",
+   "mac_text": "Ctrl/Cmd+L",
+   "kind": "keys",
+   "chords": [
+    "cmd+l"
+   ]
+  },
+  {
+   "key": "Mixer|Select multiple Mixer Tracks",
+   "page": "Mixer",
+   "function": "Select multiple Mixer Tracks",
+   "mac_text": "Ctrl/Cmd+Shift+Left-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Mixer|Save Mixer track state",
+   "page": "Mixer",
+   "function": "Save Mixer track state",
+   "mac_text": "Ctrl/Cmd+Shift+S",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+s"
+   ]
+  },
+  {
+   "key": "Mixer|Show/hide the Mixer Track properties",
+   "page": "Mixer",
+   "function": "Show/hide the Mixer Track properties",
+   "mac_text": "Ctrl+Enter/Ctrl+Return",
+   "kind": "keys",
+   "chords": [
+    "ctrl+enter"
+   ]
+  },
+  {
+   "key": "Mixer|Rename selected Mixer Track",
+   "page": "Mixer",
+   "function": "Rename selected Mixer Track",
+   "mac_text": "F2",
+   "kind": "keys",
+   "chords": [
+    "f2"
+   ]
+  },
+  {
+   "key": "Mixer|Render selected tracks to .wav",
+   "page": "Mixer",
+   "function": "Render selected tracks to .wav",
+   "mac_text": "Shift+Alt/Opt+R",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+r"
+   ]
+  },
+  {
+   "key": "Mixer|Load Edison in the first empty FX slot, ready to record",
+   "page": "Mixer",
+   "function": "Load Edison in the first empty FX slot, ready to record",
+   "mac_text": "Shift+E",
+   "kind": "keys",
+   "chords": [
+    "shift+e"
+   ]
+  },
+  {
+   "key": "Mixer|Move selected mixer track/s Left/Right",
+   "page": "Mixer",
+   "function": "Move selected mixer track/s Left/Right",
+   "mac_text": "Shift + mouse-wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Mixer|Link selected Channels STARTING From selected Mixer Track",
+   "page": "Mixer",
+   "function": "Link selected Channels STARTING From selected Mixer Track",
+   "mac_text": "Shift+Ctrl/Cmd+L",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+l"
+   ]
+  },
+  {
+   "key": "Playlist|Zoom on selection",
+   "page": "Playlist",
+   "function": "Zoom on selection",
+   "mac_text": "5",
+   "kind": "keys",
+   "chords": [
+    "5"
+   ]
+  },
+  {
+   "key": "Playlist|Zoom on Performance Clips",
+   "page": "Playlist",
+   "function": "Zoom on Performance Clips",
+   "mac_text": "6",
+   "kind": "keys",
+   "chords": [
+    "6"
+   ]
+  },
+  {
+   "key": "Playlist|Transpose down",
+   "page": "Playlist",
+   "function": "Transpose down",
+   "mac_text": "7",
+   "kind": "keys",
+   "chords": [
+    "7"
+   ]
+  },
+  {
+   "key": "Playlist|Transpose up",
+   "page": "Playlist",
+   "function": "Transpose up",
+   "mac_text": "8",
+   "kind": "keys",
+   "chords": [
+    "8"
+   ]
+  },
+  {
+   "key": "Playlist|Reverse (Audio Clips)",
+   "page": "Playlist",
+   "function": "Reverse (Audio Clips)",
+   "mac_text": "9",
+   "kind": "keys",
+   "chords": [
+    "9"
+   ]
+  },
+  {
+   "key": "Playlist|Paint tool",
+   "page": "Playlist",
+   "function": "Paint tool",
+   "mac_text": "B",
+   "kind": "keys",
+   "chords": [
+    "b"
+   ]
+  },
+  {
+   "key": "Playlist|Slice tool",
+   "page": "Playlist",
+   "function": "Slice tool",
+   "mac_text": "C",
+   "kind": "keys",
+   "chords": [
+    "c"
+   ]
+  },
+  {
+   "key": "Playlist|Delete tool",
+   "page": "Playlist",
+   "function": "Delete tool",
+   "mac_text": "D",
+   "kind": "keys",
+   "chords": [
+    "d"
+   ]
+  },
+  {
+   "key": "Playlist|Select tool",
+   "page": "Playlist",
+   "function": "Select tool",
+   "mac_text": "E",
+   "kind": "keys",
+   "chords": [
+    "e"
+   ]
+  },
+  {
+   "key": "Playlist|Draw tool (pencil)",
+   "page": "Playlist",
+   "function": "Draw tool (pencil)",
+   "mac_text": "P",
+   "kind": "keys",
+   "chords": [
+    "p"
+   ]
+  },
+  {
+   "key": "Playlist|Slip edit tool",
+   "page": "Playlist",
+   "function": "Slip edit tool",
+   "mac_text": "S",
+   "kind": "keys",
+   "chords": [
+    "s"
+   ]
+  },
+  {
+   "key": "Playlist|Mute tool",
+   "page": "Playlist",
+   "function": "Mute tool",
+   "mac_text": "T",
+   "kind": "keys",
+   "chords": [
+    "t"
+   ]
+  },
+  {
+   "key": "Playlist|Playback tool",
+   "page": "Playlist",
+   "function": "Playback tool",
+   "mac_text": "Y",
+   "kind": "keys",
+   "chords": [
+    "y"
+   ]
+  },
+  {
+   "key": "Playlist|Zoom tool",
+   "page": "Playlist",
+   "function": "Zoom tool",
+   "mac_text": "Z",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "Playlist|Bypass snap",
+   "page": "Playlist",
+   "function": "Bypass snap",
+   "mac_text": "Alt",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Toggle Global Snap",
+   "page": "Playlist",
+   "function": "Toggle Global Snap",
+   "mac_text": "Backspace",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "Playlist|Delete selected clip/pattern source data",
+   "page": "Playlist",
+   "function": "Delete selected clip/pattern source data",
+   "mac_text": "Del",
+   "kind": "keys",
+   "chords": [
+    "delete"
+   ]
+  },
+  {
+   "key": "Playlist|Open properties",
+   "page": "Playlist",
+   "function": "Open properties",
+   "mac_text": "Double Left-click on clip/pattern",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Activates the Mute tool",
+   "page": "Playlist",
+   "function": "Activates the Mute tool",
+   "mac_text": "Double Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Move playback marker to start",
+   "page": "Playlist",
+   "function": "Move playback marker to start",
+   "mac_text": "Home",
+   "kind": "keys",
+   "chords": [
+    "home"
+   ]
+  },
+  {
+   "key": "Playlist|Slice Clip at cursor position",
+   "page": "Playlist",
+   "function": "Slice Clip at cursor position",
+   "mac_text": "Insert Key",
+   "kind": "keys",
+   "chords": [
+    "numenter"
+   ]
+  },
+  {
+   "key": "Playlist|Activates the Delete tool",
+   "page": "Playlist",
+   "function": "Activates the Delete tool",
+   "mac_text": "Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Group the track with the one above",
+   "page": "Playlist",
+   "function": "Group the track with the one above",
+   "mac_text": "Right-Click+G (on a track)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Jump to Next/Previous song marker",
+   "page": "Playlist",
+   "function": "Jump to Next/Previous song marker",
+   "mac_text": "Alt/Opt+/*",
+   "kind": "other",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Ungroup selection",
+   "page": "Playlist",
+   "function": "Ungroup selection",
+   "mac_text": "Alt/Opt+G",
+   "kind": "keys",
+   "chords": [
+    "alt+g"
+   ]
+  },
+  {
+   "key": "Playlist|Grouped Tracks Mute switches - Mute/Unmute all",
+   "page": "Playlist",
+   "function": "Grouped Tracks Mute switches - Mute/Unmute all",
+   "mac_text": "Alt/Opt+Left-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Mute selection",
+   "page": "Playlist",
+   "function": "Mute selection",
+   "mac_text": "Alt/Opt+M",
+   "kind": "keys",
+   "chords": [
+    "alt+m"
+   ]
+  },
+  {
+   "key": "Playlist|Open the Picker Panel",
+   "page": "Playlist",
+   "function": "Open the Picker Panel",
+   "mac_text": "Alt/Opt+P",
+   "kind": "keys",
+   "chords": [
+    "alt+p"
+   ]
+  },
+  {
+   "key": "Playlist|Audition the clip selected",
+   "page": "Playlist",
+   "function": "Audition the clip selected",
+   "mac_text": "Alt/Opt+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Engage snap free 'Slice Mode'",
+   "page": "Playlist",
+   "function": "Engage snap free 'Slice Mode'",
+   "mac_text": "Alt/Opt+Right-Shift",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Unmute selection",
+   "page": "Playlist",
+   "function": "Unmute selection",
+   "mac_text": "Alt/Opt+Shift+M",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+m"
+   ]
+  },
+  {
+   "key": "Playlist|Add Time marker",
+   "page": "Playlist",
+   "function": "Add Time marker",
+   "mac_text": "Alt/Opt+T",
+   "kind": "keys",
+   "chords": [
+    "alt+t"
+   ]
+  },
+  {
+   "key": "Playlist|Select All",
+   "page": "Playlist",
+   "function": "Select All",
+   "mac_text": "Ctrl/Cmd+A",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "Playlist|Consolidate selected Clips starting from first Clip",
+   "page": "Playlist",
+   "function": "Consolidate selected Clips starting from first Clip",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+C",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+c"
+   ]
+  },
+  {
+   "key": "Playlist|Merge automation clips",
+   "page": "Playlist",
+   "function": "Merge automation clips",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+G",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+g"
+   ]
+  },
+  {
+   "key": "Playlist|Toggle Resizing from Left",
+   "page": "Playlist",
+   "function": "Toggle Resizing from Left",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Home",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+home"
+   ]
+  },
+  {
+   "key": "Playlist|Slice and insert space",
+   "page": "Playlist",
+   "function": "Slice and insert space",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Ins",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+numenter"
+   ]
+  },
+  {
+   "key": "Playlist|Consolidate selected Clips from start of Playlist",
+   "page": "Playlist",
+   "function": "Consolidate selected Clips from start of Playlist",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Shift+C",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+c"
+   ]
+  },
+  {
+   "key": "Playlist|Extend the track selection (up-arrow)",
+   "page": "Playlist",
+   "function": "Extend the track selection (up-arrow)",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+up"
+   ]
+  },
+  {
+   "key": "Playlist|Extend the track selection (down-arrow)",
+   "page": "Playlist",
+   "function": "Extend the track selection (down-arrow)",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+down"
+   ]
+  },
+  {
+   "key": "Playlist|Duplicate selection to the right",
+   "page": "Playlist",
+   "function": "Duplicate selection to the right",
+   "mac_text": "Ctrl/Cmd+B",
+   "kind": "keys",
+   "chords": [
+    "cmd+b"
+   ]
+  },
+  {
+   "key": "Playlist|Copy selection",
+   "page": "Playlist",
+   "function": "Copy selection",
+   "mac_text": "Ctrl/Cmd+C",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "Playlist|Deselect selection",
+   "page": "Playlist",
+   "function": "Deselect selection",
+   "mac_text": "Ctrl/Cmd+D",
+   "kind": "keys",
+   "chords": [
+    "cmd+d"
+   ]
+  },
+  {
+   "key": "Playlist|Delete space according to timeline selection",
+   "page": "Playlist",
+   "function": "Delete space according to timeline selection",
+   "mac_text": "Ctrl/Cmd+Del",
+   "kind": "keys",
+   "chords": [
+    "cmd+delete"
+   ]
+  },
+  {
+   "key": "Playlist|Open Project Picker",
+   "page": "Playlist",
+   "function": "Open Project Picker",
+   "mac_text": "Ctrl/Cmd+F8",
+   "kind": "keys",
+   "chords": [
+    "cmd+f8"
+   ]
+  },
+  {
+   "key": "Playlist|Merge selected clips",
+   "page": "Playlist",
+   "function": "Merge selected clips",
+   "mac_text": "Ctrl/Cmd+G",
+   "kind": "keys",
+   "chords": [
+    "cmd+g"
+   ]
+  },
+  {
+   "key": "Playlist|Add space according to timeline selection",
+   "page": "Playlist",
+   "function": "Add space according to timeline selection",
+   "mac_text": "Ctrl/Cmd+Ins",
+   "kind": "keys",
+   "chords": [
+    "cmd+numenter"
+   ]
+  },
+  {
+   "key": "Playlist|Select time before/after selection (left-arrow)",
+   "page": "Playlist",
+   "function": "Select time before/after selection (left-arrow)",
+   "mac_text": "Ctrl/Cmd+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+left"
+   ]
+  },
+  {
+   "key": "Playlist|Select time before/after selection (right-arrow)",
+   "page": "Playlist",
+   "function": "Select time before/after selection (right-arrow)",
+   "mac_text": "Ctrl/Cmd+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+right"
+   ]
+  },
+  {
+   "key": "Playlist|Select",
+   "page": "Playlist",
+   "function": "Select",
+   "mac_text": "Ctrl/Cmd+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Zoom at the mouse cursor position",
+   "page": "Playlist",
+   "function": "Zoom at the mouse cursor position",
+   "mac_text": "Ctrl/Cmd+Mouse-Wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Toggle Performance Mode",
+   "page": "Playlist",
+   "function": "Toggle Performance Mode",
+   "mac_text": "Ctrl/Cmd+P",
+   "kind": "keys",
+   "chords": [
+    "cmd+p"
+   ]
+  },
+  {
+   "key": "Playlist|Zoom on selection [Ctrl/Cmd+Right-Click]",
+   "page": "Playlist",
+   "function": "Zoom on selection [Ctrl/Cmd+Right-Click]",
+   "mac_text": "Ctrl/Cmd+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Add to selection",
+   "page": "Playlist",
+   "function": "Add to selection",
+   "mac_text": "Ctrl/Cmd+Shift+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Zoom to selected Clip",
+   "page": "Playlist",
+   "function": "Zoom to selected Clip",
+   "mac_text": "Ctrl/Cmd+Shift+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Add Time Marker",
+   "page": "Playlist",
+   "function": "Add Time Marker",
+   "mac_text": "Ctrl/Cmd+T",
+   "kind": "keys",
+   "chords": [
+    "cmd+t"
+   ]
+  },
+  {
+   "key": "Playlist|Change the selected track (up-arrow)",
+   "page": "Playlist",
+   "function": "Change the selected track (up-arrow)",
+   "mac_text": "Ctrl/Cmd+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+up"
+   ]
+  },
+  {
+   "key": "Playlist|Change the selected track (down-arrow)",
+   "page": "Playlist",
+   "function": "Change the selected track (down-arrow)",
+   "mac_text": "Ctrl/Cmd+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "Playlist|Paste selection",
+   "page": "Playlist",
+   "function": "Paste selection",
+   "mac_text": "Ctrl/Cmd+V",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "Playlist|Cut selection",
+   "page": "Playlist",
+   "function": "Cut selection",
+   "mac_text": "Ctrl/Cmd+X",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "Playlist|Select time around selection",
+   "page": "Playlist",
+   "function": "Select time around selection",
+   "mac_text": "Ctrl+Enter/Cmd+Return",
+   "kind": "keys",
+   "chords": [
+    "cmd+enter"
+   ]
+  },
+  {
+   "key": "Playlist|Change resize mode to ripple editing",
+   "page": "Playlist",
+   "function": "Change resize mode to ripple editing",
+   "mac_text": "Left-Shift+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Pan view",
+   "page": "Playlist",
+   "function": "Pan view",
+   "mac_text": "Left-Shift+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Pan view (hold & drag)",
+   "page": "Playlist",
+   "function": "Pan view (hold & drag)",
+   "mac_text": "Middle-Mouse-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Open Playlist Context Tool Menu",
+   "page": "Playlist",
+   "function": "Open Playlist Context Tool Menu",
+   "mac_text": "Middle-Mouse-Click+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Zoom in/Zoom out (pgup)",
+   "page": "Playlist",
+   "function": "Zoom in/Zoom out (pgup)",
+   "mac_text": "PgUp/PgDown",
+   "kind": "keys",
+   "chords": [
+    "pageup"
+   ]
+  },
+  {
+   "key": "Playlist|Zoom in/Zoom out (pgdown)",
+   "page": "Playlist",
+   "function": "Zoom in/Zoom out (pgdown)",
+   "mac_text": "PgUp/PgDown",
+   "kind": "keys",
+   "chords": [
+    "pagedown"
+   ]
+  },
+  {
+   "key": "Playlist|Mute selected",
+   "page": "Playlist",
+   "function": "Mute selected",
+   "mac_text": "Right-Alt/Opt+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Quantize selected",
+   "page": "Playlist",
+   "function": "Quantize selected",
+   "mac_text": "Right-Alt/Opt+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Vertical Slice clip",
+   "page": "Playlist",
+   "function": "Vertical Slice clip",
+   "mac_text": "Right-Alt/Opt+Right-Shift+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Slice clip/pattern",
+   "page": "Playlist",
+   "function": "Slice clip/pattern",
+   "mac_text": "Right-Shift+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Slice & delete smallest part",
+   "page": "Playlist",
+   "function": "Slice & delete smallest part",
+   "mac_text": "Right-Shift+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Center Playlist to play-head position",
+   "page": "Playlist",
+   "function": "Center Playlist to play-head position",
+   "mac_text": "Shift + 0 (zero)",
+   "kind": "keys",
+   "chords": [
+    "shift+0"
+   ]
+  },
+  {
+   "key": "Playlist|Horizontal Zoom levels 1 to 3 (1)",
+   "page": "Playlist",
+   "function": "Horizontal Zoom levels 1 to 3 (1)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+1"
+   ]
+  },
+  {
+   "key": "Playlist|Horizontal Zoom levels 1 to 3 (2)",
+   "page": "Playlist",
+   "function": "Horizontal Zoom levels 1 to 3 (2)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+2"
+   ]
+  },
+  {
+   "key": "Playlist|Horizontal Zoom levels 1 to 3 (3)",
+   "page": "Playlist",
+   "function": "Horizontal Zoom levels 1 to 3 (3)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+3"
+   ]
+  },
+  {
+   "key": "Playlist|Horizontal Zoom, show all",
+   "page": "Playlist",
+   "function": "Horizontal Zoom, show all",
+   "mac_text": "Shift + 4",
+   "kind": "keys",
+   "chords": [
+    "shift+4"
+   ]
+  },
+  {
+   "key": "Playlist|Zoom to selection",
+   "page": "Playlist",
+   "function": "Zoom to selection",
+   "mac_text": "Shift + 5",
+   "kind": "keys",
+   "chords": [
+    "shift+5"
+   ]
+  },
+  {
+   "key": "Playlist|Fit Performance Zone",
+   "page": "Playlist",
+   "function": "Fit Performance Zone",
+   "mac_text": "Shift + 6",
+   "kind": "keys",
+   "chords": [
+    "shift+6"
+   ]
+  },
+  {
+   "key": "Playlist|Re-order Clip Tracks",
+   "page": "Playlist",
+   "function": "Re-order Clip Tracks",
+   "mac_text": "Shift + Mouse-wheel (Track area)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Nudge Clip position",
+   "page": "Playlist",
+   "function": "Nudge Clip position",
+   "mac_text": "Shift+Alt/Opt + Mouse-wheel (on Clips)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Set a Time Signature",
+   "page": "Playlist",
+   "function": "Set a Time Signature",
+   "mac_text": "Shift+Alt/Opt+T",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+t"
+   ]
+  },
+  {
+   "key": "Playlist|Select all Clips by source",
+   "page": "Playlist",
+   "function": "Select all Clips by source",
+   "mac_text": "Shift+C",
+   "kind": "keys",
+   "chords": [
+    "shift+c"
+   ]
+  },
+  {
+   "key": "Playlist|Clone selected playlist tracks",
+   "page": "Playlist",
+   "function": "Clone selected playlist tracks",
+   "mac_text": "Shift+Ctrl/Cmd+B",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+b"
+   ]
+  },
+  {
+   "key": "Playlist|Merge similar pattern clips",
+   "page": "Playlist",
+   "function": "Merge similar pattern clips",
+   "mac_text": "Shift+Ctrl/Cmd+G",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+g"
+   ]
+  },
+  {
+   "key": "Playlist|Make the selected Clips unique",
+   "page": "Playlist",
+   "function": "Make the selected Clips unique",
+   "mac_text": "Shift+Ctrl/Cmd+V",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+v"
+   ]
+  },
+  {
+   "key": "Playlist|Group selected Clips",
+   "page": "Playlist",
+   "function": "Group selected Clips",
+   "mac_text": "Shift+G",
+   "kind": "keys",
+   "chords": [
+    "shift+g"
+   ]
+  },
+  {
+   "key": "Playlist|Invert selection",
+   "page": "Playlist",
+   "function": "Invert selection",
+   "mac_text": "Shift+I",
+   "kind": "keys",
+   "chords": [
+    "shift+i"
+   ]
+  },
+  {
+   "key": "Playlist|Move selection Left/Right (left-arrow)",
+   "page": "Playlist",
+   "function": "Move selection Left/Right (left-arrow)",
+   "mac_text": "Shift+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+left"
+   ]
+  },
+  {
+   "key": "Playlist|Move selection Left/Right (right-arrow)",
+   "page": "Playlist",
+   "function": "Move selection Left/Right (right-arrow)",
+   "mac_text": "Shift+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+right"
+   ]
+  },
+  {
+   "key": "Playlist|Clone selection",
+   "page": "Playlist",
+   "function": "Clone selection",
+   "mac_text": "Shift+Left-click (on clip/pattern)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Switch stretch mode",
+   "page": "Playlist",
+   "function": "Switch stretch mode",
+   "mac_text": "Shift+M",
+   "kind": "keys",
+   "chords": [
+    "shift+m"
+   ]
+  },
+  {
+   "key": "Playlist|Quick quantize Clip start times",
+   "page": "Playlist",
+   "function": "Quick quantize Clip start times",
+   "mac_text": "Shift+Q",
+   "kind": "keys",
+   "chords": [
+    "shift+q"
+   ]
+  },
+  {
+   "key": "Playlist|Place loop (adds a loop return Time Marker)",
+   "page": "Playlist",
+   "function": "Place loop (adds a loop return Time Marker)",
+   "mac_text": "Shift+T",
+   "kind": "keys",
+   "chords": [
+    "shift+t"
+   ]
+  },
+  {
+   "key": "Playlist|Move selection Up/Down (up-arrow)",
+   "page": "Playlist",
+   "function": "Move selection Up/Down (up-arrow)",
+   "mac_text": "Shift+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+up"
+   ]
+  },
+  {
+   "key": "Playlist|Move selection Up/Down (down-arrow)",
+   "page": "Playlist",
+   "function": "Move selection Up/Down (down-arrow)",
+   "mac_text": "Shift+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+down"
+   ]
+  },
+  {
+   "key": "Playlist|Make the Clip unique",
+   "page": "Playlist",
+   "function": "Make the Clip unique",
+   "mac_text": "Shift+V+Left-Click and drag (on a Clip)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Playlist|Zoom to selection [Shift+Z]",
+   "page": "Playlist",
+   "function": "Zoom to selection [Shift+Z]",
+   "mac_text": "Shift+Z",
+   "kind": "keys",
+   "chords": [
+    "shift+z"
+   ]
+  },
+  {
+   "key": "Piano roll|Paint tool",
+   "page": "Piano roll",
+   "function": "Paint tool",
+   "mac_text": "B",
+   "kind": "keys",
+   "chords": [
+    "b"
+   ]
+  },
+  {
+   "key": "Piano roll|Slice tool",
+   "page": "Piano roll",
+   "function": "Slice tool",
+   "mac_text": "C",
+   "kind": "keys",
+   "chords": [
+    "c"
+   ]
+  },
+  {
+   "key": "Piano roll|Delete tool",
+   "page": "Piano roll",
+   "function": "Delete tool",
+   "mac_text": "D",
+   "kind": "keys",
+   "chords": [
+    "d"
+   ]
+  },
+  {
+   "key": "Piano roll|Select tool",
+   "page": "Piano roll",
+   "function": "Select tool",
+   "mac_text": "E",
+   "kind": "keys",
+   "chords": [
+    "e"
+   ]
+  },
+  {
+   "key": "Piano roll|Show next property in event lane",
+   "page": "Piano roll",
+   "function": "Show next property in event lane",
+   "mac_text": "F",
+   "kind": "keys",
+   "chords": [
+    "f"
+   ]
+  },
+  {
+   "key": "Piano roll|Select the Channel above",
+   "page": "Piano roll",
+   "function": "Select the Channel above",
+   "mac_text": "G",
+   "kind": "keys",
+   "chords": [
+    "g"
+   ]
+  },
+  {
+   "key": "Piano roll|Select the Channel above with note data",
+   "page": "Piano roll",
+   "function": "Select the Channel above with note data",
+   "mac_text": "H",
+   "kind": "keys",
+   "chords": [
+    "h"
+   ]
+  },
+  {
+   "key": "Piano roll|Interpolate (Event Editor)",
+   "page": "Piano roll",
+   "function": "Interpolate (Event Editor)",
+   "mac_text": "I",
+   "kind": "keys",
+   "chords": [
+    "i"
+   ]
+  },
+  {
+   "key": "Piano roll|Select the Channel below with note data",
+   "page": "Piano roll",
+   "function": "Select the Channel below with note data",
+   "mac_text": "J",
+   "kind": "keys",
+   "chords": [
+    "j"
+   ]
+  },
+  {
+   "key": "Piano roll|Select the Channel below",
+   "page": "Piano roll",
+   "function": "Select the Channel below",
+   "mac_text": "K",
+   "kind": "keys",
+   "chords": [
+    "k"
+   ]
+  },
+  {
+   "key": "Piano roll|Keyboard view mode (toggle)",
+   "page": "Piano roll",
+   "function": "Keyboard view mode (toggle)",
+   "mac_text": "M",
+   "kind": "keys",
+   "chords": [
+    "m"
+   ]
+  },
+  {
+   "key": "Piano roll|Paint drum sequencer mode",
+   "page": "Piano roll",
+   "function": "Paint drum sequencer mode",
+   "mac_text": "N",
+   "kind": "keys",
+   "chords": [
+    "n"
+   ]
+  },
+  {
+   "key": "Piano roll|Portamento (toggle)",
+   "page": "Piano roll",
+   "function": "Portamento (toggle)",
+   "mac_text": "O",
+   "kind": "keys",
+   "chords": [
+    "o"
+   ]
+  },
+  {
+   "key": "Piano roll|Draw tool (pencil)",
+   "page": "Piano roll",
+   "function": "Draw tool (pencil)",
+   "mac_text": "P",
+   "kind": "keys",
+   "chords": [
+    "p"
+   ]
+  },
+  {
+   "key": "Piano roll|Slide note (toggle)",
+   "page": "Piano roll",
+   "function": "Slide note (toggle)",
+   "mac_text": "S",
+   "kind": "keys",
+   "chords": [
+    "s"
+   ]
+  },
+  {
+   "key": "Piano roll|Mute tool",
+   "page": "Piano roll",
+   "function": "Mute tool",
+   "mac_text": "T",
+   "kind": "keys",
+   "chords": [
+    "t"
+   ]
+  },
+  {
+   "key": "Piano roll|Playback tool",
+   "page": "Piano roll",
+   "function": "Playback tool",
+   "mac_text": "Y",
+   "kind": "keys",
+   "chords": [
+    "y"
+   ]
+  },
+  {
+   "key": "Piano roll|Zoom tool",
+   "page": "Piano roll",
+   "function": "Zoom tool",
+   "mac_text": "Z",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "Piano roll|Bypass snap",
+   "page": "Piano roll",
+   "function": "Bypass snap",
+   "mac_text": "Alt",
+   "kind": "modifier",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Global Snap (toggle)",
+   "page": "Piano roll",
+   "function": "Global Snap (toggle)",
+   "mac_text": "Backspace",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "Piano roll|Delete selected",
+   "page": "Piano roll",
+   "function": "Delete selected",
+   "mac_text": "Del",
+   "kind": "keys",
+   "chords": [
+    "delete"
+   ]
+  },
+  {
+   "key": "Piano roll|Open note properties",
+   "page": "Piano roll",
+   "function": "Open note properties",
+   "mac_text": "Double Left-click on note",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Swap to Ghost Channel",
+   "page": "Piano roll",
+   "function": "Swap to Ghost Channel",
+   "mac_text": "Double Right-Click on Ghost note",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Zoom in/Zoom out (pgup)",
+   "page": "Piano roll",
+   "function": "Zoom in/Zoom out (pgup)",
+   "mac_text": "PgUp/PgDown",
+   "kind": "keys",
+   "chords": [
+    "pageup"
+   ]
+  },
+  {
+   "key": "Piano roll|Zoom in/Zoom out (pgdown)",
+   "page": "Piano roll",
+   "function": "Zoom in/Zoom out (pgdown)",
+   "mac_text": "PgUp/PgDown",
+   "kind": "keys",
+   "chords": [
+    "pagedown"
+   ]
+  },
+  {
+   "key": "Piano roll|Delete Selected Note/s",
+   "page": "Piano roll",
+   "function": "Delete Selected Note/s",
+   "mac_text": "Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Arpeggiator",
+   "page": "Piano roll",
+   "function": "Arpeggiator",
+   "mac_text": "Alt/Opt+A",
+   "kind": "keys",
+   "chords": [
+    "alt+a"
+   ]
+  },
+  {
+   "key": "Piano roll|Nudge position",
+   "page": "Piano roll",
+   "function": "Nudge position",
+   "mac_text": "Alt/Opt+Arrow keys",
+   "kind": "other",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|View note helpers",
+   "page": "Piano roll",
+   "function": "View note helpers",
+   "mac_text": "Alt/Opt+B",
+   "kind": "keys",
+   "chords": [
+    "alt+b"
+   ]
+  },
+  {
+   "key": "Piano roll|Change color of selected note/s",
+   "page": "Piano roll",
+   "function": "Change color of selected note/s",
+   "mac_text": "Alt/Opt+C",
+   "kind": "keys",
+   "chords": [
+    "alt+c"
+   ]
+  },
+  {
+   "key": "Piano roll|Riff machine",
+   "page": "Piano roll",
+   "function": "Riff machine",
+   "mac_text": "Alt/Opt+E",
+   "kind": "keys",
+   "chords": [
+    "alt+e"
+   ]
+  },
+  {
+   "key": "Piano roll|Flam",
+   "page": "Piano roll",
+   "function": "Flam",
+   "mac_text": "Alt/Opt+F",
+   "kind": "keys",
+   "chords": [
+    "alt+f"
+   ]
+  },
+  {
+   "key": "Piano roll|Ungroup selected notes",
+   "page": "Piano roll",
+   "function": "Ungroup selected notes",
+   "mac_text": "Alt/Opt+G",
+   "kind": "keys",
+   "chords": [
+    "alt+g"
+   ]
+  },
+  {
+   "key": "Piano roll|Open Limit tool",
+   "page": "Piano roll",
+   "function": "Open Limit tool",
+   "mac_text": "Alt/Opt+K",
+   "kind": "keys",
+   "chords": [
+    "alt+k"
+   ]
+  },
+  {
+   "key": "Piano roll|Open Articulate tool",
+   "page": "Piano roll",
+   "function": "Open Articulate tool",
+   "mac_text": "Alt/Opt+L",
+   "kind": "keys",
+   "chords": [
+    "alt+l"
+   ]
+  },
+  {
+   "key": "Piano roll|Mute selection",
+   "page": "Piano roll",
+   "function": "Mute selection",
+   "mac_text": "Alt/Opt+M",
+   "kind": "keys",
+   "chords": [
+    "alt+m"
+   ]
+  },
+  {
+   "key": "Piano roll|Change selected note property",
+   "page": "Piano roll",
+   "function": "Change selected note property",
+   "mac_text": "Alt/Opt+Mouse-wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Switch waveform helper view",
+   "page": "Piano roll",
+   "function": "Switch waveform helper view",
+   "mac_text": "Alt/Opt+N",
+   "kind": "keys",
+   "chords": [
+    "alt+n"
+   ]
+  },
+  {
+   "key": "Piano roll|Open LFO tool",
+   "page": "Piano roll",
+   "function": "Open LFO tool",
+   "mac_text": "Alt/Opt+O",
+   "kind": "keys",
+   "chords": [
+    "alt+o"
+   ]
+  },
+  {
+   "key": "Piano roll|Generate chord progression",
+   "page": "Piano roll",
+   "function": "Generate chord progression",
+   "mac_text": "Alt/Opt+P",
+   "kind": "keys",
+   "chords": [
+    "alt+p"
+   ]
+  },
+  {
+   "key": "Piano roll|Quantize",
+   "page": "Piano roll",
+   "function": "Quantize",
+   "mac_text": "Alt/Opt+Q",
+   "kind": "keys",
+   "chords": [
+    "alt+q"
+   ]
+  },
+  {
+   "key": "Piano roll|Open Randomize tool",
+   "page": "Piano roll",
+   "function": "Open Randomize tool",
+   "mac_text": "Alt/Opt+R",
+   "kind": "keys",
+   "chords": [
+    "alt+r"
+   ]
+  },
+  {
+   "key": "Piano roll|Open Strum tool",
+   "page": "Piano roll",
+   "function": "Open Strum tool",
+   "mac_text": "Alt/Opt+S",
+   "kind": "keys",
+   "chords": [
+    "alt+s"
+   ]
+  },
+  {
+   "key": "Piano roll|Unmute selection",
+   "page": "Piano roll",
+   "function": "Unmute selection",
+   "mac_text": "Alt/Opt+Shift+M",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+m"
+   ]
+  },
+  {
+   "key": "Piano roll|Open Chop tool",
+   "page": "Piano roll",
+   "function": "Open Chop tool",
+   "mac_text": "Alt/Opt+U",
+   "kind": "keys",
+   "chords": [
+    "alt+u"
+   ]
+  },
+  {
+   "key": "Piano roll|Ghost Channels ON/OFF",
+   "page": "Piano roll",
+   "function": "Ghost Channels ON/OFF",
+   "mac_text": "Alt/Opt+V",
+   "kind": "keys",
+   "chords": [
+    "alt+v"
+   ]
+  },
+  {
+   "key": "Piano roll|Open Claw Machine tool",
+   "page": "Piano roll",
+   "function": "Open Claw Machine tool",
+   "mac_text": "Alt/Opt+W",
+   "kind": "keys",
+   "chords": [
+    "alt+w"
+   ]
+  },
+  {
+   "key": "Piano roll|Open Scale Levels tool",
+   "page": "Piano roll",
+   "function": "Open Scale Levels tool",
+   "mac_text": "Alt/Opt+X",
+   "kind": "keys",
+   "chords": [
+    "alt+x"
+   ]
+  },
+  {
+   "key": "Piano roll|Open Score Flipper tool",
+   "page": "Piano roll",
+   "function": "Open Score Flipper tool",
+   "mac_text": "Alt/Opt+Y",
+   "kind": "keys",
+   "chords": [
+    "alt+y"
+   ]
+  },
+  {
+   "key": "Piano roll|Select All",
+   "page": "Piano roll",
+   "function": "Select All",
+   "mac_text": "Ctrl/Cmd+A",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "Piano roll|Allow resizing from left",
+   "page": "Piano roll",
+   "function": "Allow resizing from left",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Home",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+home"
+   ]
+  },
+  {
+   "key": "Piano roll|Slice & insert space",
+   "page": "Piano roll",
+   "function": "Slice & insert space",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Ins",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+numenter"
+   ]
+  },
+  {
+   "key": "Piano roll|Fine-tune the note property under the cursor",
+   "page": "Piano roll",
+   "function": "Fine-tune the note property under the cursor",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Mouse-wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Editable ghosts",
+   "page": "Piano roll",
+   "function": "Editable ghosts",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+V",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+v"
+   ]
+  },
+  {
+   "key": "Piano roll|Run last script again",
+   "page": "Piano roll",
+   "function": "Run last script again",
+   "mac_text": "Ctrl/Cmd+Alt/Opt+Y",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+y"
+   ]
+  },
+  {
+   "key": "Piano roll|Duplicate selection to right",
+   "page": "Piano roll",
+   "function": "Duplicate selection to right",
+   "mac_text": "Ctrl/Cmd+B",
+   "kind": "keys",
+   "chords": [
+    "cmd+b"
+   ]
+  },
+  {
+   "key": "Piano roll|Copy selection",
+   "page": "Piano roll",
+   "function": "Copy selection",
+   "mac_text": "Ctrl/Cmd+C",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "Piano roll|Deselect selection",
+   "page": "Piano roll",
+   "function": "Deselect selection",
+   "mac_text": "Ctrl/Cmd+D",
+   "kind": "keys",
+   "chords": [
+    "cmd+d"
+   ]
+  },
+  {
+   "key": "Piano roll|Delete space equal to selection",
+   "page": "Piano roll",
+   "function": "Delete space equal to selection",
+   "mac_text": "Ctrl/Cmd+Delete",
+   "kind": "keys",
+   "chords": [
+    "cmd+delete"
+   ]
+  },
+  {
+   "key": "Piano roll|Glue selected notes",
+   "page": "Piano roll",
+   "function": "Glue selected notes",
+   "mac_text": "Ctrl/Cmd+G",
+   "kind": "keys",
+   "chords": [
+    "cmd+g"
+   ]
+  },
+  {
+   "key": "Piano roll|Insert current controller value",
+   "page": "Piano roll",
+   "function": "Insert current controller value",
+   "mac_text": "Ctrl/Cmd+I",
+   "kind": "keys",
+   "chords": [
+    "cmd+i"
+   ]
+  },
+  {
+   "key": "Piano roll|Insert space equal to selection",
+   "page": "Piano roll",
+   "function": "Insert space equal to selection",
+   "mac_text": "Ctrl/Cmd+Insert",
+   "kind": "keys",
+   "chords": [
+    "cmd+numenter"
+   ]
+  },
+  {
+   "key": "Piano roll|Quick legato",
+   "page": "Piano roll",
+   "function": "Quick legato",
+   "mac_text": "Ctrl/Cmd+L",
+   "kind": "keys",
+   "chords": [
+    "cmd+l"
+   ]
+  },
+  {
+   "key": "Piano roll|Select time before or after selection (left-arrow)",
+   "page": "Piano roll",
+   "function": "Select time before or after selection (left-arrow)",
+   "mac_text": "Ctrl/Cmd+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+left"
+   ]
+  },
+  {
+   "key": "Piano roll|Select time before or after selection (right-arrow)",
+   "page": "Piano roll",
+   "function": "Select time before or after selection (right-arrow)",
+   "mac_text": "Ctrl/Cmd+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+right"
+   ]
+  },
+  {
+   "key": "Piano roll|Select",
+   "page": "Piano roll",
+   "function": "Select",
+   "mac_text": "Ctrl/Cmd+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Import MIDI file",
+   "page": "Piano roll",
+   "function": "Import MIDI file",
+   "mac_text": "Ctrl/Cmd+M",
+   "kind": "keys",
+   "chords": [
+    "cmd+m"
+   ]
+  },
+  {
+   "key": "Piano roll|Quick quantize",
+   "page": "Piano roll",
+   "function": "Quick quantize",
+   "mac_text": "Ctrl+Q/Cmd+Opt+Q",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+q"
+   ]
+  },
+  {
+   "key": "Piano roll|Select time around selection",
+   "page": "Piano roll",
+   "function": "Select time around selection",
+   "mac_text": "Ctrl/Cmd+Return",
+   "kind": "keys",
+   "chords": [
+    "cmd+enter"
+   ]
+  },
+  {
+   "key": "Piano roll|Zoom on selection",
+   "page": "Piano roll",
+   "function": "Zoom on selection",
+   "mac_text": "Ctrl/Cmd+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Add to selection",
+   "page": "Piano roll",
+   "function": "Add to selection",
+   "mac_text": "Ctrl/Cmd+Shift+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Quick Chop",
+   "page": "Piano roll",
+   "function": "Quick Chop",
+   "mac_text": "Ctrl/Cmd+U",
+   "kind": "keys",
+   "chords": [
+    "cmd+u"
+   ]
+  },
+  {
+   "key": "Piano roll|Transpose selection 1 Octave (up-arrow)",
+   "page": "Piano roll",
+   "function": "Transpose selection 1 Octave (up-arrow)",
+   "mac_text": "Ctrl/Cmd+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+up"
+   ]
+  },
+  {
+   "key": "Piano roll|Transpose selection 1 Octave (down-arrow)",
+   "page": "Piano roll",
+   "function": "Transpose selection 1 Octave (down-arrow)",
+   "mac_text": "Ctrl/Cmd+Up-Arrow/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "Piano roll|Paste selection",
+   "page": "Piano roll",
+   "function": "Paste selection",
+   "mac_text": "Ctrl/Cmd+V",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "Piano roll|Cut selection",
+   "page": "Piano roll",
+   "function": "Cut selection",
+   "mac_text": "Ctrl/Cmd+X",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "Piano roll|Extend note length",
+   "page": "Piano roll",
+   "function": "Extend note length",
+   "mac_text": "Draw tool + Shift",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Audio preview",
+   "page": "Piano roll",
+   "function": "Audio preview",
+   "mac_text": "Left-Alt/Opt+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Add and resize notes",
+   "page": "Piano roll",
+   "function": "Add and resize notes",
+   "mac_text": "Left-Shift+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Pan view",
+   "page": "Piano roll",
+   "function": "Pan view",
+   "mac_text": "Left-Shift+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Pan view (hold & drag)",
+   "page": "Piano roll",
+   "function": "Pan view (hold & drag)",
+   "mac_text": "Middle-Mouse-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Open Piano roll Context Tool Menu",
+   "page": "Piano roll",
+   "function": "Open Piano roll Context Tool Menu",
+   "mac_text": "Middle-Mouse-Click+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Quantize selected",
+   "page": "Piano roll",
+   "function": "Quantize selected",
+   "mac_text": "Right-Alt/Opt+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Slice notes",
+   "page": "Piano roll",
+   "function": "Slice notes",
+   "mac_text": "Right-Shift+Left-click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Slice notes & delete smallest part",
+   "page": "Piano roll",
+   "function": "Slice notes & delete smallest part",
+   "mac_text": "Right-Shift+Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Center the Piano roll on the play position",
+   "page": "Piano roll",
+   "function": "Center the Piano roll on the play position",
+   "mac_text": "Shift + 0 (zero)",
+   "kind": "keys",
+   "chords": [
+    "shift+0"
+   ]
+  },
+  {
+   "key": "Piano roll|Horizontal Zoom levels 1 to 3 (1)",
+   "page": "Piano roll",
+   "function": "Horizontal Zoom levels 1 to 3 (1)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+1"
+   ]
+  },
+  {
+   "key": "Piano roll|Horizontal Zoom levels 1 to 3 (2)",
+   "page": "Piano roll",
+   "function": "Horizontal Zoom levels 1 to 3 (2)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+2"
+   ]
+  },
+  {
+   "key": "Piano roll|Horizontal Zoom levels 1 to 3 (3)",
+   "page": "Piano roll",
+   "function": "Horizontal Zoom levels 1 to 3 (3)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+3"
+   ]
+  },
+  {
+   "key": "Piano roll|Horizontal Zoom, show all",
+   "page": "Piano roll",
+   "function": "Horizontal Zoom, show all",
+   "mac_text": "Shift + 4",
+   "kind": "keys",
+   "chords": [
+    "shift+4"
+   ]
+  },
+  {
+   "key": "Piano roll|Zoom to selection",
+   "page": "Piano roll",
+   "function": "Zoom to selection",
+   "mac_text": "Shift + 5",
+   "kind": "keys",
+   "chords": [
+    "shift+5"
+   ]
+  },
+  {
+   "key": "Piano roll|Horizontal Zoom, fit the notes",
+   "page": "Piano roll",
+   "function": "Horizontal Zoom, fit the notes",
+   "mac_text": "Shift + 6",
+   "kind": "keys",
+   "chords": [
+    "shift+6"
+   ]
+  },
+  {
+   "key": "Piano roll|Nudge notes, when 'Edit > Nudge notes with mouse wheel' is on",
+   "page": "Piano roll",
+   "function": "Nudge notes, when 'Edit > Nudge notes with mouse wheel' is on",
+   "mac_text": "Shift+Mouse-wheel (on notes)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Nudge notes on mouse-over",
+   "page": "Piano roll",
+   "function": "Nudge notes on mouse-over",
+   "mac_text": "Shift+Alt/Opt + Mouse-wheel (On notes)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Set a Time Signature",
+   "page": "Piano roll",
+   "function": "Set a Time Signature",
+   "mac_text": "Shift+Alt/Opt+T",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+t"
+   ]
+  },
+  {
+   "key": "Piano roll|Select by color",
+   "page": "Piano roll",
+   "function": "Select by color",
+   "mac_text": "Shift+C",
+   "kind": "keys",
+   "chords": [
+    "shift+c"
+   ]
+  },
+  {
+   "key": "Piano roll|Rotate notes left/right (left-arrow)",
+   "page": "Piano roll",
+   "function": "Rotate notes left/right (left-arrow)",
+   "mac_text": "Shift+Ctrl/Cmd+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+left"
+   ]
+  },
+  {
+   "key": "Piano roll|Rotate notes left/right (right-arrow)",
+   "page": "Piano roll",
+   "function": "Rotate notes left/right (right-arrow)",
+   "mac_text": "Shift+Ctrl/Cmd+Left-Arrow/Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+right"
+   ]
+  },
+  {
+   "key": "Piano roll|Export as MIDI file",
+   "page": "Piano roll",
+   "function": "Export as MIDI file",
+   "mac_text": "Shift+Ctrl/Cmd+M",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+m"
+   ]
+  },
+  {
+   "key": "Piano roll|Paste from MIDI clipboard",
+   "page": "Piano roll",
+   "function": "Paste from MIDI clipboard",
+   "mac_text": "Shift+Ctrl/Cmd+V",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+v"
+   ]
+  },
+  {
+   "key": "Piano roll|Discard selected note lengths",
+   "page": "Piano roll",
+   "function": "Discard selected note lengths",
+   "mac_text": "Shift+D",
+   "kind": "keys",
+   "chords": [
+    "shift+d"
+   ]
+  },
+  {
+   "key": "Piano roll|Flip separator (show/hide the Event Editor panel)",
+   "page": "Piano roll",
+   "function": "Flip separator (show/hide the Event Editor panel)",
+   "mac_text": "Shift+Enter",
+   "kind": "keys",
+   "chords": [
+    "shift+enter"
+   ]
+  },
+  {
+   "key": "Piano roll|Cycle through note properties",
+   "page": "Piano roll",
+   "function": "Cycle through note properties",
+   "mac_text": "Shift+F",
+   "kind": "keys",
+   "chords": [
+    "shift+f"
+   ]
+  },
+  {
+   "key": "Piano roll|Group selected",
+   "page": "Piano roll",
+   "function": "Group selected",
+   "mac_text": "Shift+G",
+   "kind": "keys",
+   "chords": [
+    "shift+g"
+   ]
+  },
+  {
+   "key": "Piano roll|Select next Channel with notes",
+   "page": "Piano roll",
+   "function": "Select next Channel with notes",
+   "mac_text": "Shift+H",
+   "kind": "keys",
+   "chords": [
+    "shift+h"
+   ]
+  },
+  {
+   "key": "Piano roll|Invert selection",
+   "page": "Piano roll",
+   "function": "Invert selection",
+   "mac_text": "Shift+I",
+   "kind": "keys",
+   "chords": [
+    "shift+i"
+   ]
+  },
+  {
+   "key": "Piano roll|Select the next Channel",
+   "page": "Piano roll",
+   "function": "Select the next Channel",
+   "mac_text": "Shift+K",
+   "kind": "keys",
+   "chords": [
+    "shift+k"
+   ]
+  },
+  {
+   "key": "Piano roll|Move selection Left/Right (l-arrow)",
+   "page": "Piano roll",
+   "function": "Move selection Left/Right (l-arrow)",
+   "mac_text": "Shift+L-Arrow/R-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+left"
+   ]
+  },
+  {
+   "key": "Piano roll|Move selection Left/Right (r-arrow)",
+   "page": "Piano roll",
+   "function": "Move selection Left/Right (r-arrow)",
+   "mac_text": "Shift+L-Arrow/R-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+right"
+   ]
+  },
+  {
+   "key": "Piano roll|Clone selection",
+   "page": "Piano roll",
+   "function": "Clone selection",
+   "mac_text": "Shift+L-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Piano roll|Select groups of notes at random",
+   "page": "Piano roll",
+   "function": "Select groups of notes at random",
+   "mac_text": "Shift+M",
+   "kind": "keys",
+   "chords": [
+    "shift+m"
+   ]
+  },
+  {
+   "key": "Piano roll|Turn off selected chord",
+   "page": "Piano roll",
+   "function": "Turn off selected chord",
+   "mac_text": "Shift+N",
+   "kind": "keys",
+   "chords": [
+    "shift+n"
+   ]
+  },
+  {
+   "key": "Piano roll|Select odd ('swung') notes",
+   "page": "Piano roll",
+   "function": "Select odd ('swung') notes",
+   "mac_text": "Shift+O",
+   "kind": "keys",
+   "chords": [
+    "shift+o"
+   ]
+  },
+  {
+   "key": "Piano roll|Quick quantize start times",
+   "page": "Piano roll",
+   "function": "Quick quantize start times",
+   "mac_text": "Shift+Q",
+   "kind": "keys",
+   "chords": [
+    "shift+q"
+   ]
+  },
+  {
+   "key": "Piano roll|Select at random",
+   "page": "Piano roll",
+   "function": "Select at random",
+   "mac_text": "Shift+R",
+   "kind": "keys",
+   "chords": [
+    "shift+r"
+   ]
+  },
+  {
+   "key": "Piano roll|Move selection Up/Down (up-arrow)",
+   "page": "Piano roll",
+   "function": "Move selection Up/Down (up-arrow)",
+   "mac_text": "Shift+Up/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+up"
+   ]
+  },
+  {
+   "key": "Piano roll|Move selection Up/Down (down-arrow)",
+   "page": "Piano roll",
+   "function": "Move selection Up/Down (down-arrow)",
+   "mac_text": "Shift+Up/Down-Arrow",
+   "kind": "keys",
+   "chords": [
+    "shift+down"
+   ]
+  },
+  {
+   "key": "Browser|Replace channel with item from Browser",
+   "page": "Browser",
+   "function": "Replace channel with item from Browser",
+   "mac_text": "Enter/Return",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "Browser|Replace channel with item from Browser [Ctrl + Alt + Click]",
+   "page": "Browser",
+   "function": "Replace channel with item from Browser [Ctrl + Alt + Click]",
+   "mac_text": "Ctrl + Alt + Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Browser|Start playback from cursor position",
+   "page": "Browser",
+   "function": "Start playback from cursor position",
+   "mac_text": "Right-Click/Shift+Left-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Browser|Step through items with preview (up-arrow)",
+   "page": "Browser",
+   "function": "Step through items with preview (up-arrow)",
+   "mac_text": "Shift+Arrow Up/Down",
+   "kind": "keys",
+   "chords": [
+    "shift+up"
+   ]
+  },
+  {
+   "key": "Browser|Step through items with preview (down-arrow)",
+   "page": "Browser",
+   "function": "Step through items with preview (down-arrow)",
+   "mac_text": "Shift+Arrow Up/Down",
+   "kind": "keys",
+   "chords": [
+    "shift+down"
+   ]
+  },
+  {
+   "key": "Browser|Select multiple items in Browser",
+   "page": "Browser",
+   "function": "Select multiple items in Browser",
+   "mac_text": "Shift+Left-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Browser|Previous folder/item (navigation history)",
+   "page": "Browser",
+   "function": "Previous folder/item (navigation history)",
+   "mac_text": "Backspace",
+   "kind": "keys",
+   "chords": [
+    "backspace"
+   ]
+  },
+  {
+   "key": "Browser|Find next search match",
+   "page": "Browser",
+   "function": "Find next search match",
+   "mac_text": "F3",
+   "kind": "keys",
+   "chords": [
+    "f3"
+   ]
+  },
+  {
+   "key": "Browser|Search the Browser",
+   "page": "Browser",
+   "function": "Search the Browser",
+   "mac_text": "Ctrl/Cmd+F",
+   "kind": "keys",
+   "chords": [
+    "cmd+f"
+   ]
+  },
+  {
+   "key": "Browser|Collapse all expanded folders",
+   "page": "Browser",
+   "function": "Collapse all expanded folders",
+   "mac_text": "Ctrl/Cmd+Up-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+up"
+   ]
+  },
+  {
+   "key": "Browser|Next folder/item (navigation history)",
+   "page": "Browser",
+   "function": "Next folder/item (navigation history)",
+   "mac_text": "Shift+Backspace",
+   "kind": "keys",
+   "chords": [
+    "shift+backspace"
+   ]
+  },
+  {
+   "key": "Browser|Plugin Picker: select plugins",
+   "page": "Browser",
+   "function": "Plugin Picker: select plugins",
+   "mac_text": "Up-Arrow/Down-Arrow or Ctrl/Cmd+Mouse-Wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Browser|Plugin Picker: select plugin categories",
+   "page": "Browser",
+   "function": "Plugin Picker: select plugin categories",
+   "mac_text": "Left-Arrow/Right-Arrow or Mouse-Wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Event Editor|Paint tool",
+   "page": "Event Editor",
+   "function": "Paint tool",
+   "mac_text": "B",
+   "kind": "keys",
+   "chords": [
+    "b"
+   ]
+  },
+  {
+   "key": "Event Editor|Erase tool",
+   "page": "Event Editor",
+   "function": "Erase tool",
+   "mac_text": "D",
+   "kind": "keys",
+   "chords": [
+    "d"
+   ]
+  },
+  {
+   "key": "Event Editor|Interpolate tool",
+   "page": "Event Editor",
+   "function": "Interpolate tool",
+   "mac_text": "I",
+   "kind": "keys",
+   "chords": [
+    "i"
+   ]
+  },
+  {
+   "key": "Event Editor|Draw tool",
+   "page": "Event Editor",
+   "function": "Draw tool",
+   "mac_text": "P",
+   "kind": "keys",
+   "chords": [
+    "p"
+   ]
+  },
+  {
+   "key": "Event Editor|Zoom tool",
+   "page": "Event Editor",
+   "function": "Zoom tool",
+   "mac_text": "Z",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "Event Editor|Zoom in/out (page up)",
+   "page": "Event Editor",
+   "function": "Zoom in/out (page up)",
+   "mac_text": "Page Up/Page Down",
+   "kind": "keys",
+   "chords": [
+    "pageup"
+   ]
+  },
+  {
+   "key": "Event Editor|Zoom in/out (page down)",
+   "page": "Event Editor",
+   "function": "Zoom in/out (page down)",
+   "mac_text": "Page Up/Page Down",
+   "kind": "keys",
+   "chords": [
+    "pagedown"
+   ]
+  },
+  {
+   "key": "Event Editor|Background waveform (show/hide)",
+   "page": "Event Editor",
+   "function": "Background waveform (show/hide)",
+   "mac_text": "Alt/Opt+N",
+   "kind": "keys",
+   "chords": [
+    "alt+n"
+   ]
+  },
+  {
+   "key": "Event Editor|LFO",
+   "page": "Event Editor",
+   "function": "LFO",
+   "mac_text": "Alt/Opt+O",
+   "kind": "keys",
+   "chords": [
+    "alt+o"
+   ]
+  },
+  {
+   "key": "Event Editor|Add time marker",
+   "page": "Event Editor",
+   "function": "Add time marker",
+   "mac_text": "Alt/Opt+T",
+   "kind": "keys",
+   "chords": [
+    "alt+t"
+   ]
+  },
+  {
+   "key": "Event Editor|Scale levels",
+   "page": "Event Editor",
+   "function": "Scale levels",
+   "mac_text": "Alt/Opt+X",
+   "kind": "keys",
+   "chords": [
+    "alt+x"
+   ]
+  },
+  {
+   "key": "Event Editor|Delete space",
+   "page": "Event Editor",
+   "function": "Delete space",
+   "mac_text": "Ctrl/Cmd+Del",
+   "kind": "keys",
+   "chords": [
+    "cmd+delete"
+   ]
+  },
+  {
+   "key": "Event Editor|Insert current controller value",
+   "page": "Event Editor",
+   "function": "Insert current controller value",
+   "mac_text": "Ctrl/Cmd+I",
+   "kind": "keys",
+   "chords": [
+    "cmd+i"
+   ]
+  },
+  {
+   "key": "Event Editor|Insert space",
+   "page": "Event Editor",
+   "function": "Insert space",
+   "mac_text": "Ctrl/Cmd+Ins",
+   "kind": "keys",
+   "chords": [
+    "cmd+numenter"
+   ]
+  },
+  {
+   "key": "Event Editor|Select previous",
+   "page": "Event Editor",
+   "function": "Select previous",
+   "mac_text": "Ctrl/Cmd+Left-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+left"
+   ]
+  },
+  {
+   "key": "Event Editor|Import MIDI",
+   "page": "Event Editor",
+   "function": "Import MIDI",
+   "mac_text": "Ctrl/Cmd+M",
+   "kind": "keys",
+   "chords": [
+    "cmd+m"
+   ]
+  },
+  {
+   "key": "Event Editor|Select next",
+   "page": "Event Editor",
+   "function": "Select next",
+   "mac_text": "Ctrl/Cmd+Right-Arrow",
+   "kind": "keys",
+   "chords": [
+    "cmd+right"
+   ]
+  },
+  {
+   "key": "Event Editor|Add auto time marker",
+   "page": "Event Editor",
+   "function": "Add auto time marker",
+   "mac_text": "Ctrl/Cmd+T",
+   "kind": "keys",
+   "chords": [
+    "cmd+t"
+   ]
+  },
+  {
+   "key": "Event Editor|Add time signature change",
+   "page": "Event Editor",
+   "function": "Add time signature change",
+   "mac_text": "Shift+Alt/Opt+T",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+t"
+   ]
+  },
+  {
+   "key": "Event Editor|Paste from MIDI clipboard",
+   "page": "Event Editor",
+   "function": "Paste from MIDI clipboard",
+   "mac_text": "Shift+Ctrl/Cmd+V",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+v"
+   ]
+  },
+  {
+   "key": "Event Editor|Center the Event Editor on the play position",
+   "page": "Event Editor",
+   "function": "Center the Event Editor on the play position",
+   "mac_text": "Shift + 0 (zero)",
+   "kind": "keys",
+   "chords": [
+    "shift+0"
+   ]
+  },
+  {
+   "key": "Event Editor|Quick zoom 1 to 3 (1)",
+   "page": "Event Editor",
+   "function": "Quick zoom 1 to 3 (1)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+1"
+   ]
+  },
+  {
+   "key": "Event Editor|Quick zoom 1 to 3 (2)",
+   "page": "Event Editor",
+   "function": "Quick zoom 1 to 3 (2)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+2"
+   ]
+  },
+  {
+   "key": "Event Editor|Quick zoom 1 to 3 (3)",
+   "page": "Event Editor",
+   "function": "Quick zoom 1 to 3 (3)",
+   "mac_text": "Shift + 1 to 3",
+   "kind": "keys",
+   "chords": [
+    "shift+3"
+   ]
+  },
+  {
+   "key": "Event Editor|Zoom out far",
+   "page": "Event Editor",
+   "function": "Zoom out far",
+   "mac_text": "Shift + 4",
+   "kind": "keys",
+   "chords": [
+    "shift+4"
+   ]
+  },
+  {
+   "key": "Event Editor|Zoom on selection",
+   "page": "Event Editor",
+   "function": "Zoom on selection",
+   "mac_text": "Shift + 5",
+   "kind": "keys",
+   "chords": [
+    "shift+5"
+   ]
+  },
+  {
+   "key": "Operation|Open tool selector for active window",
+   "page": "Operation",
+   "function": "Open tool selector for active window",
+   "mac_text": "F3",
+   "kind": "keys",
+   "chords": [
+    "f3"
+   ]
+  },
+  {
+   "key": "Operation|Multi-select menu options",
+   "page": "Operation",
+   "function": "Multi-select menu options",
+   "mac_text": "Right-Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Operation|Add a long space when entering text",
+   "page": "Operation",
+   "function": "Add a long space when entering text",
+   "mac_text": "Alt/Opt+Ctrl/Cmd+Space",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+space"
+   ]
+  },
+  {
+   "key": "Operation|Change octave of typing keyboard (2)",
+   "page": "Operation",
+   "function": "Change octave of typing keyboard (2)",
+   "mac_text": "Alt/Opt+Number-Pad 2-6",
+   "kind": "keys",
+   "chords": [
+    "alt+num2"
+   ]
+  },
+  {
+   "key": "Operation|Change octave of typing keyboard (3)",
+   "page": "Operation",
+   "function": "Change octave of typing keyboard (3)",
+   "mac_text": "Alt/Opt+Number-Pad 2-6",
+   "kind": "keys",
+   "chords": [
+    "alt+num3"
+   ]
+  },
+  {
+   "key": "Operation|Change octave of typing keyboard (4)",
+   "page": "Operation",
+   "function": "Change octave of typing keyboard (4)",
+   "mac_text": "Alt/Opt+Number-Pad 2-6",
+   "kind": "keys",
+   "chords": [
+    "alt+num4"
+   ]
+  },
+  {
+   "key": "Operation|Change octave of typing keyboard (5)",
+   "page": "Operation",
+   "function": "Change octave of typing keyboard (5)",
+   "mac_text": "Alt/Opt+Number-Pad 2-6",
+   "kind": "keys",
+   "chords": [
+    "alt+num5"
+   ]
+  },
+  {
+   "key": "Operation|Change octave of typing keyboard (6)",
+   "page": "Operation",
+   "function": "Change octave of typing keyboard (6)",
+   "mac_text": "Alt/Opt+Number-Pad 2-6",
+   "kind": "keys",
+   "chords": [
+    "alt+num6"
+   ]
+  },
+  {
+   "key": "Operation|Add a short space when entering text",
+   "page": "Operation",
+   "function": "Add a short space when entering text",
+   "mac_text": "Alt/Opt+Shift+Space",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+space"
+   ]
+  }
+ ]
+}

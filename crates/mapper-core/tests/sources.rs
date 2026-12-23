@@ -162,6 +162,18 @@ fn studio_pro_source_is_well_formed() {
     assert_eq!(chords("Zoom|Zoom to Selection Horizontally"), serde_json::json!(["alt+s"]), "the last row of the sheet");
 }
 
+#[test]
+fn fl_studio_source_is_well_formed() {
+    let rows = well_formed_rows("fl-studio-mac.json", 400);
+    let row = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}")).clone();
+    assert_eq!(rows.iter().map(|r| r["page"].as_str().unwrap()).collect::<std::collections::HashSet<_>>().len(), 12);
+    assert_eq!(row("Record/Playback/Transport|Start/Stop Playback")["chords"], serde_json::json!(["space"]));
+    assert_eq!(row("Playlist|Duplicate selection to the right")["chords"], serde_json::json!(["cmd+b"]));
+    assert_eq!(row("Pattern Selector (Numpad)|Next pattern")["chords"], serde_json::json!(["numplus"]));
+    assert_eq!(row("Playlist|Change the selected track (down-arrow)")["chords"], serde_json::json!(["cmd+down"]), "one row per key");
+    assert_eq!(row("Playlist|Zoom at the mouse cursor position")["kind"], "mouse");
+}
+
 /// What every source table made by a `make_source.py` must hold: unique rows with a key text and chords that parse.
 fn well_formed_rows(file: &str, at_least: usize) -> Vec<serde_json::Value> {
     let rows = load(file)["rows"].as_array().unwrap().clone();
