@@ -6980,6 +6980,366 @@
       "id": "window.workspace_x",
       "label": "Workspace X",
       "category": "window"
+    },
+    {
+      "id": "clip.create_autofades",
+      "label": "Create Autofades",
+      "category": "clip"
+    },
+    {
+      "id": "clip.nudge_gain_down_fine",
+      "label": "Decrease Event Volume Fine",
+      "category": "clip"
+    },
+    {
+      "id": "clip.nudge_gain_up_fine",
+      "label": "Increase Event Volume Fine",
+      "category": "clip"
+    },
+    {
+      "id": "automation.next_parameter",
+      "label": "Automation: Next Parameter",
+      "category": "automation"
+    },
+    {
+      "id": "automation.previous_parameter",
+      "label": "Automation: Previous Parameter",
+      "category": "automation"
+    },
+    {
+      "id": "automation.show_current_parameter",
+      "label": "Automation: Show Current Parameter",
+      "category": "automation"
+    },
+    {
+      "id": "automation.set_touch",
+      "label": "Automation: Touch",
+      "category": "automation"
+    },
+    {
+      "id": "browser.show_effects",
+      "label": "Browser: Show Effects",
+      "category": "browser"
+    },
+    {
+      "id": "browser.show_files",
+      "label": "Browser: Show Files",
+      "category": "browser"
+    },
+    {
+      "id": "browser.show_instruments",
+      "label": "Browser: Show Instruments",
+      "category": "browser"
+    },
+    {
+      "id": "browser.show_loops",
+      "label": "Browser: Show Loops",
+      "category": "browser"
+    },
+    {
+      "id": "mixer.toggle_global_mute",
+      "label": "Global Mute",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.next_bank",
+      "label": "Mixer: Next Bank",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.next_channel",
+      "label": "Mixer: Next Channel",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.previous_bank",
+      "label": "Mixer: Previous Bank",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.previous_channel",
+      "label": "Mixer: Previous Channel",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene",
+      "label": "Mixer: Select Scene",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_one",
+      "label": "Mixer: Select Scene 1",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_two",
+      "label": "Mixer: Select Scene 2",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_three",
+      "label": "Mixer: Select Scene 3",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_four",
+      "label": "Mixer: Select Scene 4",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_five",
+      "label": "Mixer: Select Scene 5",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_six",
+      "label": "Mixer: Select Scene 6",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_seven",
+      "label": "Mixer: Select Scene 7",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_eight",
+      "label": "Mixer: Select Scene 8",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.select_scene_nine",
+      "label": "Mixer: Select Scene 9",
+      "category": "mixer"
+    },
+    {
+      "id": "window.show_channel_editor",
+      "label": "Show Channel Editor",
+      "category": "window"
+    },
+    {
+      "id": "mixer.toggle_size",
+      "label": "Mixer: Toggle Size",
+      "category": "mixer"
+    },
+    {
+      "id": "edit.create_ranges",
+      "label": "Create Ranges from Selection",
+      "category": "edit"
+    },
+    {
+      "id": "edit.create_ranges_on_tracks",
+      "label": "Create Ranges on Tracks",
+      "category": "edit"
+    },
+    {
+      "id": "edit.deselect_all_on_tracks",
+      "label": "Deselect All on Tracks",
+      "category": "edit"
+    },
+    {
+      "id": "clip.duplicate_shared",
+      "label": "Duplicate Shared",
+      "category": "clip"
+    },
+    {
+      "id": "clip.duplicate_and_insert",
+      "label": "Duplicate and Insert",
+      "category": "clip"
+    },
+    {
+      "id": "selection.nudge_right_bar",
+      "label": "Nudge Selection One Bar Right",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_left_bar",
+      "label": "Nudge Selection One Bar Left",
+      "category": "selection"
+    },
+    {
+      "id": "edit.search",
+      "label": "Search",
+      "category": "edit"
+    },
+    {
+      "id": "edit.select_all_on_tracks",
+      "label": "Select All on Tracks",
+      "category": "edit"
+    },
+    {
+      "id": "edit.select_all_previous",
+      "label": "Select from Start to Event (All Tracks)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.select_previous_same_track",
+      "label": "Select from Start to Event on Same Track",
+      "category": "edit"
+    },
+    {
+      "id": "clip.split_at_locators",
+      "label": "Split at Loop Start and End",
+      "category": "clip"
+    },
+    {
+      "id": "edit.toggle_ripple",
+      "label": "Toggle Ripple Edit",
+      "category": "edit"
+    },
+    {
+      "id": "edit.copy_range_to_scratchpad",
+      "label": "Copy Range to new Scratchpad",
+      "category": "edit"
+    },
+    {
+      "id": "clip.insert_pattern",
+      "label": "Insert Pattern",
+      "category": "clip"
+    },
+    {
+      "id": "clip.merge_events",
+      "label": "Merge Events",
+      "category": "clip"
+    },
+    {
+      "id": "clip.quantize_half",
+      "label": "Quantize 50%",
+      "category": "clip"
+    },
+    {
+      "id": "file.new_mastering_project",
+      "label": "New Mastering Project",
+      "category": "file"
+    },
+    {
+      "id": "help.context_help",
+      "label": "Context Help",
+      "category": "help"
+    },
+    {
+      "id": "help.open_manual",
+      "label": "Open User Manual",
+      "category": "help"
+    },
+    {
+      "id": "lyrics.align",
+      "label": "Align Lyrics",
+      "category": "lyrics"
+    },
+    {
+      "id": "marker.set_song_range_to_selection",
+      "label": "Set Start and End Markers to Selection",
+      "category": "marker"
+    },
+    {
+      "id": "file.new_show",
+      "label": "New Show",
+      "category": "file"
+    },
+    {
+      "id": "window.show_perform",
+      "label": "Perform",
+      "category": "window"
+    },
+    {
+      "id": "edit.tool_slot_ten",
+      "label": "Tool 10 (Studio Pro)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_slot_seven",
+      "label": "Tool 7 (Studio Pro)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_slot_eight",
+      "label": "Tool 8 (Studio Pro)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_slot_nine",
+      "label": "Tool 9 (Studio Pro)",
+      "category": "edit"
+    },
+    {
+      "id": "group.dissolve",
+      "label": "Dissolve Group",
+      "category": "group"
+    },
+    {
+      "id": "transport.toggle_play_start_marker",
+      "label": "Enable Play Start Marker",
+      "category": "transport"
+    },
+    {
+      "id": "transport.forward_bar",
+      "label": "Forward Bar",
+      "category": "transport"
+    },
+    {
+      "id": "cursor.move_to_mouse",
+      "label": "Move Cursor to Mouse Position",
+      "category": "cursor"
+    },
+    {
+      "id": "transport.toggle_loop_follows_selection",
+      "label": "Loop Follows Selection",
+      "category": "transport"
+    },
+    {
+      "id": "transport.toggle_return_to_start_on_stop",
+      "label": "Return to Start on Stop",
+      "category": "transport"
+    },
+    {
+      "id": "transport.rewind_bar",
+      "label": "Rewind Bar",
+      "category": "transport"
+    },
+    {
+      "id": "view.toggle_inspector",
+      "label": "Inspector",
+      "category": "view"
+    },
+    {
+      "id": "window.toggle_record_panel",
+      "label": "Record Panel",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_detached_mixer",
+      "label": "Detach Mixer",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_detached_editor",
+      "label": "Detach Editor",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_launcher",
+      "label": "Toggle Launcher",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_optional_views",
+      "label": "Toggle Optional Views",
+      "category": "view"
+    },
+    {
+      "id": "view.store_zoom_state",
+      "label": "Store Zoom State",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_zoom_state",
+      "label": "Toggle Zoom State",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_to_selection_both",
+      "label": "Zoom to Selection (Both Directions)",
+      "category": "view"
     }
   ]
 }

@@ -1,0 +1,1884 @@
+{
+ "source": "Fender, Fender Studio Pro 8 Key Shortcuts (PDF of 2026-01-06, fmicassets.com); keys named in `detail` come from the online manual, fenderstudiopromanual.fender.com, version 8.2",
+ "rows": [
+  {
+   "key": "Audio|Create Autofades",
+   "page": "Audio",
+   "function": "Create Autofades",
+   "mac_text": "Shift + X",
+   "kind": "keys",
+   "chords": [
+    "shift+x"
+   ]
+  },
+  {
+   "key": "Audio|Create Crossfades",
+   "page": "Audio",
+   "function": "Create Crossfades",
+   "mac_text": "X",
+   "kind": "keys",
+   "chords": [
+    "x"
+   ]
+  },
+  {
+   "key": "Audio|Decrease Volume",
+   "page": "Audio",
+   "function": "Decrease Volume",
+   "mac_text": "Alt + NumPad-",
+   "kind": "keys",
+   "chords": [
+    "alt+numminus"
+   ]
+  },
+  {
+   "key": "Audio|Decrease Volume Fine",
+   "page": "Audio",
+   "function": "Decrease Volume Fine",
+   "mac_text": "Shift + Alt + NumPad-",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+numminus"
+   ]
+  },
+  {
+   "key": "Audio|Edit with Melodyne",
+   "page": "Audio",
+   "function": "Edit with Melodyne",
+   "mac_text": "Ctrl + M",
+   "kind": "keys",
+   "chords": [
+    "cmd+m"
+   ]
+  },
+  {
+   "key": "Audio|Increase Volume",
+   "page": "Audio",
+   "function": "Increase Volume",
+   "mac_text": "Alt + NumPad+",
+   "kind": "keys",
+   "chords": [
+    "alt+numplus"
+   ]
+  },
+  {
+   "key": "Audio|Increase Volume Fine",
+   "page": "Audio",
+   "function": "Increase Volume Fine",
+   "mac_text": "Shift + Al t + NumPad+",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+numplus"
+   ]
+  },
+  {
+   "key": "Audio|Normalize Audio",
+   "page": "Audio",
+   "function": "Normalize Audio",
+   "mac_text": "Alt + N",
+   "kind": "keys",
+   "chords": [
+    "alt+n"
+   ]
+  },
+  {
+   "key": "Audio|Reverse Audio",
+   "page": "Audio",
+   "function": "Reverse Audio",
+   "mac_text": "Ctrl + R",
+   "kind": "keys",
+   "chords": [
+    "cmd+r"
+   ]
+  },
+  {
+   "key": "Automation|Next Parameter",
+   "page": "Automation",
+   "function": "Next Parameter",
+   "mac_text": "H",
+   "kind": "keys",
+   "chords": [
+    "h"
+   ]
+  },
+  {
+   "key": "Automation|Previous Parameter",
+   "page": "Automation",
+   "function": "Previous Parameter",
+   "mac_text": "Shift + H",
+   "kind": "keys",
+   "chords": [
+    "shift+h"
+   ]
+  },
+  {
+   "key": "Automation|Show Current Parameter",
+   "page": "Automation",
+   "function": "Show Current Parameter",
+   "mac_text": "Alt + A",
+   "kind": "keys",
+   "chords": [
+    "alt+a"
+   ]
+  },
+  {
+   "key": "Automation|Toggle Read",
+   "page": "Automation",
+   "function": "Toggle Read",
+   "mac_text": "J",
+   "kind": "keys",
+   "chords": [
+    "j"
+   ]
+  },
+  {
+   "key": "Automation|Touch",
+   "page": "Automation",
+   "function": "Touch",
+   "mac_text": "K",
+   "kind": "keys",
+   "chords": [
+    "k"
+   ]
+  },
+  {
+   "key": "Browser|Show Instruments",
+   "page": "Browser",
+   "function": "Show Instruments",
+   "mac_text": "F6",
+   "kind": "keys",
+   "chords": [
+    "f6"
+   ]
+  },
+  {
+   "key": "Browser|Show Effects",
+   "page": "Browser",
+   "function": "Show Effects",
+   "mac_text": "F7",
+   "kind": "keys",
+   "chords": [
+    "f7"
+   ]
+  },
+  {
+   "key": "Browser|Show Loops",
+   "page": "Browser",
+   "function": "Show Loops",
+   "mac_text": "F8",
+   "kind": "keys",
+   "chords": [
+    "f8"
+   ]
+  },
+  {
+   "key": "Browser|Show Files",
+   "page": "Browser",
+   "function": "Show Files",
+   "mac_text": "F9",
+   "kind": "keys",
+   "chords": [
+    "f9"
+   ]
+  },
+  {
+   "key": "Browser|Show Pool",
+   "page": "Browser",
+   "function": "Show Pool",
+   "mac_text": "F10",
+   "kind": "keys",
+   "chords": [
+    "f10"
+   ]
+  },
+  {
+   "key": "Console|Global Mute",
+   "page": "Console",
+   "function": "Global Mute",
+   "mac_text": "Ctrl + Shift + M",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+m"
+   ]
+  },
+  {
+   "key": "Console|Global Solo",
+   "page": "Console",
+   "function": "Global Solo",
+   "mac_text": "Ctrl + Shift + S",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+s"
+   ]
+  },
+  {
+   "key": "Console|Next Bank",
+   "page": "Console",
+   "function": "Next Bank",
+   "mac_text": "}",
+   "kind": "keys",
+   "chords": [
+    "shift+bracketright"
+   ]
+  },
+  {
+   "key": "Console|Next Channel",
+   "page": "Console",
+   "function": "Next Channel",
+   "mac_text": "]",
+   "kind": "keys",
+   "chords": [
+    "bracketright"
+   ]
+  },
+  {
+   "key": "Console|Previous Bank",
+   "page": "Console",
+   "function": "Previous Bank",
+   "mac_text": "{",
+   "kind": "keys",
+   "chords": [
+    "shift+bracketleft"
+   ]
+  },
+  {
+   "key": "Console|Previous Channel",
+   "page": "Console",
+   "function": "Previous Channel",
+   "mac_text": "[",
+   "kind": "keys",
+   "chords": [
+    "bracketleft"
+   ]
+  },
+  {
+   "key": "Console|Show Channel Editor",
+   "page": "Console",
+   "function": "Show Channel Editor",
+   "mac_text": "F11",
+   "kind": "keys",
+   "chords": [
+    "f11"
+   ]
+  },
+  {
+   "key": "Console|Toggle Size",
+   "page": "Console",
+   "function": "Toggle Size",
+   "mac_text": "Shift + F3",
+   "kind": "keys",
+   "chords": [
+    "shift+f3"
+   ]
+  },
+  {
+   "key": "Console|Select Scene",
+   "page": "Console",
+   "function": "Select Scene",
+   "mac_text": "Ctrl + Numpad0",
+   "kind": "keys",
+   "chords": [
+    "cmd+num0"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 1",
+   "page": "Console",
+   "function": "Select Scene 1",
+   "mac_text": "Ctrl + Numpad1",
+   "kind": "keys",
+   "chords": [
+    "cmd+num1"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 2",
+   "page": "Console",
+   "function": "Select Scene 2",
+   "mac_text": "Ctrl + Numpad2",
+   "kind": "keys",
+   "chords": [
+    "cmd+num2"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 3",
+   "page": "Console",
+   "function": "Select Scene 3",
+   "mac_text": "Ctrl + Numpad3",
+   "kind": "keys",
+   "chords": [
+    "cmd+num3"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 4",
+   "page": "Console",
+   "function": "Select Scene 4",
+   "mac_text": "Ctrl + Numpad4",
+   "kind": "keys",
+   "chords": [
+    "cmd+num4"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 5",
+   "page": "Console",
+   "function": "Select Scene 5",
+   "mac_text": "Ctrl + Numpad5",
+   "kind": "keys",
+   "chords": [
+    "cmd+num5"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 6",
+   "page": "Console",
+   "function": "Select Scene 6",
+   "mac_text": "Ctrl + Numpad6",
+   "kind": "keys",
+   "chords": [
+    "cmd+num6"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 7",
+   "page": "Console",
+   "function": "Select Scene 7",
+   "mac_text": "Ctrl + Numpad7",
+   "kind": "keys",
+   "chords": [
+    "cmd+num7"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 8",
+   "page": "Console",
+   "function": "Select Scene 8",
+   "mac_text": "Ctrl + Numpad8",
+   "kind": "keys",
+   "chords": [
+    "cmd+num8"
+   ]
+  },
+  {
+   "key": "Console|Select Scene 9",
+   "page": "Console",
+   "function": "Select Scene 9",
+   "mac_text": "Ctrl + Numpad9",
+   "kind": "keys",
+   "chords": [
+    "cmd+num9"
+   ]
+  },
+  {
+   "key": "Edit|Autoscroll",
+   "page": "Edit",
+   "function": "Autoscroll",
+   "mac_text": "F",
+   "kind": "keys",
+   "chords": [
+    "f"
+   ]
+  },
+  {
+   "key": "Edit|Toggle Ripple Edit",
+   "page": "Edit",
+   "function": "Toggle Ripple Edit",
+   "mac_text": "Ctrl + Alt + R",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+r"
+   ]
+  },
+  {
+   "key": "Edit|Copy",
+   "page": "Edit",
+   "function": "Copy",
+   "mac_text": "Ctrl + C",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "Edit|Create Ranges",
+   "page": "Edit",
+   "function": "Create Ranges",
+   "mac_text": "Alt + R",
+   "kind": "keys",
+   "chords": [
+    "alt+r"
+   ]
+  },
+  {
+   "key": "Edit|Create Ranges on Tracks",
+   "page": "Edit",
+   "function": "Create Ranges on Tracks",
+   "mac_text": "Shift + R",
+   "kind": "keys",
+   "chords": [
+    "shift+r"
+   ]
+  },
+  {
+   "key": "Edit|Cut",
+   "page": "Edit",
+   "function": "Cut",
+   "mac_text": "Ctrl + X",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "Edit|Delete",
+   "page": "Edit",
+   "function": "Delete",
+   "mac_text": "[Backspace] or [Delete]",
+   "kind": "keys",
+   "chords": [
+    "backspace",
+    "delete"
+   ],
+   "detail": "Key from the online manual, page \"Arrange View Mouse Tools\" (fenderstudiopromanual.fender.com, version 8.2). The sheet says 'Del'."
+  },
+  {
+   "key": "Edit|Delete Time",
+   "page": "Edit",
+   "function": "Delete Time",
+   "mac_text": "Ctrl + Alt + D",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+d"
+   ]
+  },
+  {
+   "key": "Edit|Deselect All",
+   "page": "Edit",
+   "function": "Deselect All",
+   "mac_text": "Ctrl + D",
+   "kind": "keys",
+   "chords": [
+    "cmd+d"
+   ]
+  },
+  {
+   "key": "Edit|Deselect All on Tracks",
+   "page": "Edit",
+   "function": "Deselect All on Tracks",
+   "mac_text": "Ctrl + Shift + D",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+d"
+   ]
+  },
+  {
+   "key": "Edit|Duplicate",
+   "page": "Edit",
+   "function": "Duplicate",
+   "mac_text": "D",
+   "kind": "keys",
+   "chords": [
+    "d"
+   ]
+  },
+  {
+   "key": "Edit|Duplicate Shared",
+   "page": "Edit",
+   "function": "Duplicate Shared",
+   "mac_text": "Shift + D",
+   "kind": "keys",
+   "chords": [
+    "shift+d"
+   ]
+  },
+  {
+   "key": "Edit|Duplicate and Insert",
+   "page": "Edit",
+   "function": "Duplicate and Insert",
+   "mac_text": "Alt + D",
+   "kind": "keys",
+   "chords": [
+    "alt+d"
+   ]
+  },
+  {
+   "key": "Edit|Insert Silence",
+   "page": "Edit",
+   "function": "Insert Silence",
+   "mac_text": "Ctrl + Alt + I",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+i"
+   ]
+  },
+  {
+   "key": "Edit|Invert Selection",
+   "page": "Edit",
+   "function": "Invert Selection",
+   "mac_text": "Ctrl + I",
+   "kind": "keys",
+   "chords": [
+    "cmd+i"
+   ]
+  },
+  {
+   "key": "Edit|Move to Cursor",
+   "page": "Edit",
+   "function": "Move to Cursor",
+   "mac_text": "Ctrl + L",
+   "kind": "keys",
+   "chords": [
+    "cmd+l"
+   ]
+  },
+  {
+   "key": "Edit|Nudge",
+   "page": "Edit",
+   "function": "Nudge",
+   "mac_text": "Alt + ",
+   "kind": "keys",
+   "chords": [
+    "alt+right"
+   ]
+  },
+  {
+   "key": "Edit|Nudge Back",
+   "page": "Edit",
+   "function": "Nudge Back",
+   "mac_text": "Alt + ",
+   "kind": "keys",
+   "chords": [
+    "alt+left"
+   ]
+  },
+  {
+   "key": "Edit|Nudge Bar",
+   "page": "Edit",
+   "function": "Nudge Bar",
+   "mac_text": "Ctrl + Alt + ",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+right"
+   ]
+  },
+  {
+   "key": "Edit|Nudge Bar Back",
+   "page": "Edit",
+   "function": "Nudge Bar Back",
+   "mac_text": "Ctrl + Alt + ",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+left"
+   ]
+  },
+  {
+   "key": "Edit|Paste",
+   "page": "Edit",
+   "function": "Paste",
+   "mac_text": "Ctrl + V",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "Edit|Paste at Original Position",
+   "page": "Edit",
+   "function": "Paste at Original Position",
+   "mac_text": "Ctrl + Shift + V",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+v"
+   ]
+  },
+  {
+   "key": "Edit|Redo",
+   "page": "Edit",
+   "function": "Redo",
+   "mac_text": "Ctrl + Y",
+   "kind": "keys",
+   "chords": [
+    "cmd+y"
+   ]
+  },
+  {
+   "key": "Edit|Search",
+   "page": "Edit",
+   "function": "Search",
+   "mac_text": "Ctrl + F",
+   "kind": "keys",
+   "chords": [
+    "cmd+f"
+   ]
+  },
+  {
+   "key": "Edit|Select All",
+   "page": "Edit",
+   "function": "Select All",
+   "mac_text": "Ctrl + A",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "Edit|Select All in Loop",
+   "page": "Edit",
+   "function": "Select All in Loop",
+   "mac_text": "Alt + L",
+   "kind": "keys",
+   "chords": [
+    "alt+l"
+   ]
+  },
+  {
+   "key": "Edit|Select All on Tracks",
+   "page": "Edit",
+   "function": "Select All on Tracks",
+   "mac_text": "Ctrl + Shift + A",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+a"
+   ]
+  },
+  {
+   "key": "Edit|Split Loop",
+   "page": "Edit",
+   "function": "Split Loop",
+   "mac_text": "Ctrl + Shift + X",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+x"
+   ]
+  },
+  {
+   "key": "Edit|Split Range",
+   "page": "Edit",
+   "function": "Split Range",
+   "mac_text": "Ctrl + Alt + X",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+x"
+   ]
+  },
+  {
+   "key": "Edit|Split at Cursor",
+   "page": "Edit",
+   "function": "Split at Cursor",
+   "mac_text": "Alt + X",
+   "kind": "keys",
+   "chords": [
+    "alt+x"
+   ]
+  },
+  {
+   "key": "Edit|Toggle Snap",
+   "page": "Edit",
+   "function": "Toggle Snap",
+   "mac_text": "N",
+   "kind": "keys",
+   "chords": [
+    "n"
+   ]
+  },
+  {
+   "key": "Edit|Undo",
+   "page": "Edit",
+   "function": "Undo",
+   "mac_text": "Ctrl + Z",
+   "kind": "keys",
+   "chords": [
+    "cmd+z"
+   ]
+  },
+  {
+   "key": "Event|Insert Instrument Part",
+   "page": "Event",
+   "function": "Insert Instrument Part",
+   "mac_text": "Ctrl + P",
+   "kind": "keys",
+   "chords": [
+    "cmd+p"
+   ]
+  },
+  {
+   "key": "Event|Insert Pattern",
+   "page": "Event",
+   "function": "Insert Pattern",
+   "mac_text": "Ctrl + Shift + P",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+p"
+   ]
+  },
+  {
+   "key": "Event|Bounce Selection",
+   "page": "Event",
+   "function": "Bounce Selection",
+   "mac_text": "Ctrl + B",
+   "kind": "keys",
+   "chords": [
+    "cmd+b"
+   ]
+  },
+  {
+   "key": "Event|Copy Range to new Scratchpad",
+   "page": "Event",
+   "function": "Copy Range to new Scratchpad",
+   "mac_text": "V",
+   "kind": "keys",
+   "chords": [
+    "v"
+   ]
+  },
+  {
+   "key": "Event|Merge Events",
+   "page": "Event",
+   "function": "Merge Events",
+   "mac_text": "G",
+   "kind": "keys",
+   "chords": [
+    "g"
+   ]
+  },
+  {
+   "key": "Event|Quantize",
+   "page": "Event",
+   "function": "Quantize",
+   "mac_text": "Q",
+   "kind": "keys",
+   "chords": [
+    "q"
+   ]
+  },
+  {
+   "key": "Event|Quantize 50%",
+   "page": "Event",
+   "function": "Quantize 50%",
+   "mac_text": "Alt + Q",
+   "kind": "keys",
+   "chords": [
+    "alt+q"
+   ]
+  },
+  {
+   "key": "Event|Restore Timing",
+   "page": "Event",
+   "function": "Restore Timing",
+   "mac_text": "Shift + Q",
+   "kind": "keys",
+   "chords": [
+    "shift+q"
+   ]
+  },
+  {
+   "key": "Event|Toggle Mute",
+   "page": "Event",
+   "function": "Toggle Mute",
+   "mac_text": "Shift + M",
+   "kind": "keys",
+   "chords": [
+    "shift+m"
+   ]
+  },
+  {
+   "key": "File|Close",
+   "page": "File",
+   "function": "Close",
+   "mac_text": "Ctrl + W",
+   "kind": "keys",
+   "chords": [
+    "cmd+w"
+   ]
+  },
+  {
+   "key": "File|New Mastering Project",
+   "page": "File",
+   "function": "New Mastering Project",
+   "mac_text": "Ctrl + Shift + N",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+n"
+   ]
+  },
+  {
+   "key": "File|New Session",
+   "page": "File",
+   "function": "New Session",
+   "mac_text": "Ctrl + N",
+   "kind": "keys",
+   "chords": [
+    "cmd+n"
+   ]
+  },
+  {
+   "key": "File|Open",
+   "page": "File",
+   "function": "Open",
+   "mac_text": "Ctrl + O",
+   "kind": "keys",
+   "chords": [
+    "cmd+o"
+   ]
+  },
+  {
+   "key": "File|Quit",
+   "page": "File",
+   "function": "Quit",
+   "mac_text": "Ctrl + Q",
+   "kind": "keys",
+   "chords": [
+    "cmd+q"
+   ]
+  },
+  {
+   "key": "File|Save",
+   "page": "File",
+   "function": "Save",
+   "mac_text": "Ctrl + S",
+   "kind": "keys",
+   "chords": [
+    "cmd+s"
+   ]
+  },
+  {
+   "key": "File|Save As",
+   "page": "File",
+   "function": "Save As",
+   "mac_text": "Ctrl + Alt + S",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+s"
+   ]
+  },
+  {
+   "key": "File|Save New Version",
+   "page": "File",
+   "function": "Save New Version",
+   "mac_text": "Ctrl + Shift + Alt + S",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+s"
+   ]
+  },
+  {
+   "key": "File|Document Setup",
+   "page": "File",
+   "function": "Document Setup",
+   "mac_text": "Ctrl + .",
+   "kind": "keys",
+   "chords": [
+    "cmd+period"
+   ]
+  },
+  {
+   "key": "Help|Open User Manual",
+   "page": "Help",
+   "function": "Open User Manual",
+   "mac_text": "Alt + F1",
+   "kind": "keys",
+   "chords": [
+    "alt+f1"
+   ]
+  },
+  {
+   "key": "Help|Context Help",
+   "page": "Help",
+   "function": "Context Help",
+   "mac_text": "F1",
+   "kind": "keys",
+   "chords": [
+    "f1"
+   ]
+  },
+  {
+   "key": "Help|Find Command",
+   "page": "Help",
+   "function": "Find Command",
+   "mac_text": "Ctrl + K",
+   "kind": "keys",
+   "chords": [
+    "cmd+k"
+   ]
+  },
+  {
+   "key": "Lyrics|Align Lyrics",
+   "page": "Lyrics",
+   "function": "Align Lyrics",
+   "mac_text": "Alt + Return",
+   "kind": "keys",
+   "chords": [
+    "alt+enter"
+   ]
+  },
+  {
+   "key": "Marker|Goto Next Marker",
+   "page": "Marker",
+   "function": "Goto Next Marker",
+   "mac_text": "Shift + N",
+   "kind": "keys",
+   "chords": [
+    "shift+n"
+   ]
+  },
+  {
+   "key": "Marker|Goto Previous Marker",
+   "page": "Marker",
+   "function": "Goto Previous Marker",
+   "mac_text": "Shift + B",
+   "kind": "keys",
+   "chords": [
+    "shift+b"
+   ]
+  },
+  {
+   "key": "Marker|Insert",
+   "page": "Marker",
+   "function": "Insert",
+   "mac_text": "[Y]",
+   "kind": "keys",
+   "chords": [
+    "y"
+   ],
+   "detail": "Key from the online manual, page \"Using the Marker Track\" (fenderstudiopromanual.fender.com, version 8.2). The sheet says 'Ins'."
+  },
+  {
+   "key": "Marker|Insert Named",
+   "page": "Marker",
+   "function": "Insert Named",
+   "mac_text": "[Shift]+[Y]",
+   "kind": "keys",
+   "chords": [
+    "shift+y"
+   ],
+   "detail": "Key from the online manual, page \"Using the Marker Track\" (fenderstudiopromanual.fender.com, version 8.2). The sheet says 'Shift + Ins'."
+  },
+  {
+   "key": "Marker|Recall Marker 1",
+   "page": "Marker",
+   "function": "Recall Marker 1",
+   "mac_text": "NumPad3",
+   "kind": "keys",
+   "chords": [
+    "num3"
+   ]
+  },
+  {
+   "key": "Marker|Recall Marker 2",
+   "page": "Marker",
+   "function": "Recall Marker 2",
+   "mac_text": "NumPad4",
+   "kind": "keys",
+   "chords": [
+    "num4"
+   ]
+  },
+  {
+   "key": "Marker|Recall Marker 3",
+   "page": "Marker",
+   "function": "Recall Marker 3",
+   "mac_text": "NumPad5",
+   "kind": "keys",
+   "chords": [
+    "num5"
+   ]
+  },
+  {
+   "key": "Marker|Recall Marker 4",
+   "page": "Marker",
+   "function": "Recall Marker 4",
+   "mac_text": "NumPad6",
+   "kind": "keys",
+   "chords": [
+    "num6"
+   ]
+  },
+  {
+   "key": "Marker|Recall Marker 5",
+   "page": "Marker",
+   "function": "Recall Marker 5",
+   "mac_text": "NumPad7",
+   "kind": "keys",
+   "chords": [
+    "num7"
+   ]
+  },
+  {
+   "key": "Marker|Recall Marker 6",
+   "page": "Marker",
+   "function": "Recall Marker 6",
+   "mac_text": "NumPad8",
+   "kind": "keys",
+   "chords": [
+    "num8"
+   ]
+  },
+  {
+   "key": "Marker|Recall Marker 7",
+   "page": "Marker",
+   "function": "Recall Marker 7",
+   "mac_text": "NumPad9",
+   "kind": "keys",
+   "chords": [
+    "num9"
+   ]
+  },
+  {
+   "key": "Marker|Set Start and End to Selection",
+   "page": "Marker",
+   "function": "Set Start and End to Selection",
+   "mac_text": "Alt + Y",
+   "kind": "keys",
+   "chords": [
+    "alt+y"
+   ]
+  },
+  {
+   "key": "Show|Perform",
+   "page": "Show",
+   "function": "Perform",
+   "mac_text": "Ctrl + Enter",
+   "kind": "keys",
+   "chords": [
+    "cmd+numenter"
+   ]
+  },
+  {
+   "key": "Show|New Show",
+   "page": "Show",
+   "function": "New Show",
+   "mac_text": "Ctrl + Shift + Alt + N",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+n"
+   ]
+  },
+  {
+   "key": "Session|Export Mixdown",
+   "page": "Session",
+   "function": "Export Mixdown",
+   "mac_text": "Ctrl + E",
+   "kind": "keys",
+   "chords": [
+    "cmd+e"
+   ]
+  },
+  {
+   "key": "Session|Export Stems",
+   "page": "Session",
+   "function": "Export Stems",
+   "mac_text": "Ctrl + Shift + E",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+e"
+   ]
+  },
+  {
+   "key": "Session|Import File",
+   "page": "Session",
+   "function": "Import File",
+   "mac_text": "Ctrl + Shift + O",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+o"
+   ]
+  },
+  {
+   "key": "Session|Import Session Data",
+   "page": "Session",
+   "function": "Import Session Data",
+   "mac_text": "Ctrl + Shift + I",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+i"
+   ]
+  },
+  {
+   "key": "Session|Remove Track",
+   "page": "Session",
+   "function": "Remove Track",
+   "mac_text": "Shift + T",
+   "kind": "keys",
+   "chords": [
+    "shift+t"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 1",
+   "page": "Toolbar",
+   "function": "Tool 1",
+   "mac_text": "1",
+   "kind": "keys",
+   "chords": [
+    "1"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 2",
+   "page": "Toolbar",
+   "function": "Tool 2",
+   "mac_text": "2",
+   "kind": "keys",
+   "chords": [
+    "2"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 3",
+   "page": "Toolbar",
+   "function": "Tool 3",
+   "mac_text": "3",
+   "kind": "keys",
+   "chords": [
+    "3"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 4",
+   "page": "Toolbar",
+   "function": "Tool 4",
+   "mac_text": "4",
+   "kind": "keys",
+   "chords": [
+    "4"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 5",
+   "page": "Toolbar",
+   "function": "Tool 5",
+   "mac_text": "5",
+   "kind": "keys",
+   "chords": [
+    "5"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 6",
+   "page": "Toolbar",
+   "function": "Tool 6",
+   "mac_text": "6",
+   "kind": "keys",
+   "chords": [
+    "6"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 7",
+   "page": "Toolbar",
+   "function": "Tool 7",
+   "mac_text": "7",
+   "kind": "keys",
+   "chords": [
+    "7"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 8",
+   "page": "Toolbar",
+   "function": "Tool 8",
+   "mac_text": "8",
+   "kind": "keys",
+   "chords": [
+    "8"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 9",
+   "page": "Toolbar",
+   "function": "Tool 9",
+   "mac_text": "9",
+   "kind": "keys",
+   "chords": [
+    "9"
+   ]
+  },
+  {
+   "key": "Toolbar|Tool 10",
+   "page": "Toolbar",
+   "function": "Tool 10",
+   "mac_text": "0",
+   "kind": "keys",
+   "chords": [
+    "0"
+   ]
+  },
+  {
+   "key": "Track|Add Tracks",
+   "page": "Track",
+   "function": "Add Tracks",
+   "mac_text": "T",
+   "kind": "keys",
+   "chords": [
+    "t"
+   ]
+  },
+  {
+   "key": "Track|Arm",
+   "page": "Track",
+   "function": "Arm",
+   "mac_text": "R",
+   "kind": "keys",
+   "chords": [
+    "r"
+   ]
+  },
+  {
+   "key": "Track|Dissolve Group",
+   "page": "Track",
+   "function": "Dissolve Group",
+   "mac_text": "Ctrl + Shift + G",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+g"
+   ]
+  },
+  {
+   "key": "Track|Group Selected Tracks",
+   "page": "Track",
+   "function": "Group Selected Tracks",
+   "mac_text": "Ctrl + G",
+   "kind": "keys",
+   "chords": [
+    "cmd+g"
+   ]
+  },
+  {
+   "key": "Track|Monitor",
+   "page": "Track",
+   "function": "Monitor",
+   "mac_text": "U",
+   "kind": "keys",
+   "chords": [
+    "u"
+   ]
+  },
+  {
+   "key": "Track|Mute",
+   "page": "Track",
+   "function": "Mute",
+   "mac_text": "M",
+   "kind": "keys",
+   "chords": [
+    "m"
+   ]
+  },
+  {
+   "key": "Track|Show Envelopes",
+   "page": "Track",
+   "function": "Show Envelopes",
+   "mac_text": "A",
+   "kind": "keys",
+   "chords": [
+    "a"
+   ]
+  },
+  {
+   "key": "Track|Solo",
+   "page": "Track",
+   "function": "Solo",
+   "mac_text": "S",
+   "kind": "keys",
+   "chords": [
+    "s"
+   ]
+  },
+  {
+   "key": "Transport|Autopunch",
+   "page": "Transport",
+   "function": "Autopunch",
+   "mac_text": "I",
+   "kind": "keys",
+   "chords": [
+    "i"
+   ]
+  },
+  {
+   "key": "Transport|Click",
+   "page": "Transport",
+   "function": "Click",
+   "mac_text": "C",
+   "kind": "keys",
+   "chords": [
+    "c"
+   ]
+  },
+  {
+   "key": "Transport|Forward",
+   "page": "Transport",
+   "function": "Forward",
+   "mac_text": "NumPad+",
+   "kind": "keys",
+   "chords": [
+    "numplus"
+   ]
+  },
+  {
+   "key": "Transport|Forward Bar",
+   "page": "Transport",
+   "function": "Forward Bar",
+   "mac_text": "Shift + NumPad+",
+   "kind": "keys",
+   "chords": [
+    "shift+numplus"
+   ]
+  },
+  {
+   "key": "Transport|Goto Loop End",
+   "page": "Transport",
+   "function": "Goto Loop End",
+   "mac_text": "NumPad2",
+   "kind": "keys",
+   "chords": [
+    "num2"
+   ]
+  },
+  {
+   "key": "Transport|Goto Loop Start",
+   "page": "Transport",
+   "function": "Goto Loop Start",
+   "mac_text": "NumPad1",
+   "kind": "keys",
+   "chords": [
+    "num1"
+   ]
+  },
+  {
+   "key": "Transport|Goto Next Event",
+   "page": "Transport",
+   "function": "Goto Next Event",
+   "mac_text": "Shift + Alt + N",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+n"
+   ]
+  },
+  {
+   "key": "Transport|Goto Previous Event",
+   "page": "Transport",
+   "function": "Goto Previous Event",
+   "mac_text": "Shift + Alt + B",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+b"
+   ]
+  },
+  {
+   "key": "Transport|Goto Time",
+   "page": "Transport",
+   "function": "Goto Time",
+   "mac_text": "Ctrl + T",
+   "kind": "keys",
+   "chords": [
+    "cmd+t"
+   ]
+  },
+  {
+   "key": "Transport|Locate Mouse Cursor",
+   "page": "Transport",
+   "function": "Locate Mouse Cursor",
+   "mac_text": "Ctrl + Space",
+   "kind": "keys",
+   "chords": [
+    "cmd+space"
+   ]
+  },
+  {
+   "key": "Transport|Locate Selection",
+   "page": "Transport",
+   "function": "Locate Selection",
+   "mac_text": "L",
+   "kind": "keys",
+   "chords": [
+    "l"
+   ]
+  },
+  {
+   "key": "Transport|Loop Selection",
+   "page": "Transport",
+   "function": "Loop Selection",
+   "mac_text": "Shift + P",
+   "kind": "keys",
+   "chords": [
+    "shift+p"
+   ]
+  },
+  {
+   "key": "Transport|Loop Selection Snapped",
+   "page": "Transport",
+   "function": "Loop Selection Snapped",
+   "mac_text": "P",
+   "kind": "keys",
+   "chords": [
+    "p"
+   ]
+  },
+  {
+   "key": "Transport|Preroll",
+   "page": "Transport",
+   "function": "Preroll",
+   "mac_text": "O",
+   "kind": "keys",
+   "chords": [
+    "o"
+   ]
+  },
+  {
+   "key": "Transport|Record",
+   "page": "Transport",
+   "function": "Record",
+   "mac_text": "NumPad*",
+   "kind": "keys",
+   "chords": [
+    "nummultiply"
+   ]
+  },
+  {
+   "key": "Transport|Return to Zero",
+   "page": "Transport",
+   "function": "Return to Zero",
+   "mac_text": "NumPad,",
+   "kind": "keys",
+   "chords": [
+    "numdecimal"
+   ]
+  },
+  {
+   "key": "Transport|Rewind",
+   "page": "Transport",
+   "function": "Rewind",
+   "mac_text": "NumPad-",
+   "kind": "keys",
+   "chords": [
+    "numminus"
+   ]
+  },
+  {
+   "key": "Transport|Rewind Bar",
+   "page": "Transport",
+   "function": "Rewind Bar",
+   "mac_text": "Shift + NumPad-",
+   "kind": "keys",
+   "chords": [
+    "shift+numminus"
+   ]
+  },
+  {
+   "key": "Transport|Start",
+   "page": "Transport",
+   "function": "Start",
+   "mac_text": "Enter",
+   "kind": "keys",
+   "chords": [
+    "numenter"
+   ]
+  },
+  {
+   "key": "Transport|Stop",
+   "page": "Transport",
+   "function": "Stop",
+   "mac_text": "NumPad0",
+   "kind": "keys",
+   "chords": [
+    "num0"
+   ]
+  },
+  {
+   "key": "Transport|Toggle Loop",
+   "page": "Transport",
+   "function": "Toggle Loop",
+   "mac_text": "NumPad/",
+   "kind": "keys",
+   "chords": [
+    "numdivide"
+   ]
+  },
+  {
+   "key": "Transport|Toggle Start",
+   "page": "Transport",
+   "function": "Toggle Start",
+   "mac_text": "Space",
+   "kind": "keys",
+   "chords": [
+    "space"
+   ]
+  },
+  {
+   "key": "View|Browser",
+   "page": "View",
+   "function": "Browser",
+   "mac_text": "F5",
+   "kind": "keys",
+   "chords": [
+    "f5"
+   ]
+  },
+  {
+   "key": "View|Console",
+   "page": "View",
+   "function": "Console",
+   "mac_text": "F3",
+   "kind": "keys",
+   "chords": [
+    "f3"
+   ]
+  },
+  {
+   "key": "View|Editor",
+   "page": "View",
+   "function": "Editor",
+   "mac_text": "F2",
+   "kind": "keys",
+   "chords": [
+    "f2"
+   ]
+  },
+  {
+   "key": "View|Inspector",
+   "page": "View",
+   "function": "Inspector",
+   "mac_text": "F4",
+   "kind": "keys",
+   "chords": [
+    "f4"
+   ]
+  },
+  {
+   "key": "View|Next Perspective",
+   "page": "View",
+   "function": "Next Perspective",
+   "mac_text": "Ctrl + Tab",
+   "kind": "keys",
+   "chords": [
+    "cmd+tab"
+   ]
+  },
+  {
+   "key": "View|Previous Perspective",
+   "page": "View",
+   "function": "Previous Perspective",
+   "mac_text": "Ctrl + Shift + Tab",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+tab"
+   ]
+  },
+  {
+   "key": "View|Record Panel",
+   "page": "View",
+   "function": "Record Panel",
+   "mac_text": "Shift + Alt + R",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+r"
+   ]
+  },
+  {
+   "key": "View|Toggle Detached Console",
+   "page": "View",
+   "function": "Toggle Detached Console",
+   "mac_text": "Ctrl + F3",
+   "kind": "keys",
+   "chords": [
+    "cmd+f3"
+   ]
+  },
+  {
+   "key": "View|Toggle Detached Editor",
+   "page": "View",
+   "function": "Toggle Detached Editor",
+   "mac_text": "Ctrl + F2",
+   "kind": "keys",
+   "chords": [
+    "cmd+f2"
+   ]
+  },
+  {
+   "key": "View|Toggle Floating Windows",
+   "page": "View",
+   "function": "Toggle Floating Windows",
+   "mac_text": "F12",
+   "kind": "keys",
+   "chords": [
+    "f12"
+   ]
+  },
+  {
+   "key": "View|Toggle Optional Views",
+   "page": "View",
+   "function": "Toggle Optional Views",
+   "mac_text": "Shift + F12",
+   "kind": "keys",
+   "chords": [
+    "shift+f12"
+   ]
+  },
+  {
+   "key": "View|Toggle Launcher",
+   "page": "View",
+   "function": "Toggle Launcher",
+   "mac_text": "B",
+   "kind": "keys",
+   "chords": [
+    "b"
+   ]
+  },
+  {
+   "key": "Zoom|Redo Zoom",
+   "page": "Zoom",
+   "function": "Redo Zoom",
+   "mac_text": "Alt + E",
+   "kind": "keys",
+   "chords": [
+    "alt+e"
+   ]
+  },
+  {
+   "key": "Zoom|Store Zoom State",
+   "page": "Zoom",
+   "function": "Store Zoom State",
+   "mac_text": "Shift + Z",
+   "kind": "keys",
+   "chords": [
+    "shift+z"
+   ]
+  },
+  {
+   "key": "Zoom|Toggle Zoom",
+   "page": "Zoom",
+   "function": "Toggle Zoom",
+   "mac_text": "Z",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "Zoom|Undo Zoom",
+   "page": "Zoom",
+   "function": "Undo Zoom",
+   "mac_text": "Alt + W",
+   "kind": "keys",
+   "chords": [
+    "alt+w"
+   ]
+  },
+  {
+   "key": "Zoom|Zoom Full",
+   "page": "Zoom",
+   "function": "Zoom Full",
+   "mac_text": "Alt + Z",
+   "kind": "keys",
+   "chords": [
+    "alt+z"
+   ]
+  },
+  {
+   "key": "Zoom|Zoom In",
+   "page": "Zoom",
+   "function": "Zoom In",
+   "mac_text": "E",
+   "kind": "keys",
+   "chords": [
+    "e"
+   ]
+  },
+  {
+   "key": "Zoom|Zoom In Vertical",
+   "page": "Zoom",
+   "function": "Zoom In Vertical",
+   "mac_text": "Shift + E",
+   "kind": "keys",
+   "chords": [
+    "shift+e"
+   ]
+  },
+  {
+   "key": "Zoom|Zoom Out",
+   "page": "Zoom",
+   "function": "Zoom Out",
+   "mac_text": "W",
+   "kind": "keys",
+   "chords": [
+    "w"
+   ]
+  },
+  {
+   "key": "Zoom|Zoom Out Vertical",
+   "page": "Zoom",
+   "function": "Zoom Out Vertical",
+   "mac_text": "Shift + W",
+   "kind": "keys",
+   "chords": [
+    "shift+w"
+   ]
+  },
+  {
+   "key": "Zoom|Zoom to Loop",
+   "page": "Zoom",
+   "function": "Zoom to Loop",
+   "mac_text": "Shift + L",
+   "kind": "keys",
+   "chords": [
+    "shift+l"
+   ]
+  },
+  {
+   "key": "Zoom|Zoom to Selection",
+   "page": "Zoom",
+   "function": "Zoom to Selection",
+   "mac_text": "Shift + S",
+   "kind": "keys",
+   "chords": [
+    "shift+s"
+   ]
+  },
+  {
+   "key": "Zoom|Zoom to Selection Horizontally",
+   "page": "Zoom",
+   "function": "Zoom to Selection Horizontally",
+   "mac_text": "Alt + S",
+   "kind": "keys",
+   "chords": [
+    "alt+s"
+   ]
+  },
+  {
+   "key": "Edit|Select from Start to Event",
+   "page": "Edit",
+   "function": "Select from Start to Event",
+   "mac_text": "[Alt]/[Option]+[Shift]+[Home]",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+home"
+   ],
+   "detail": "Key from the online manual, page \"Arrange View Mouse Tools\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Edit|Select from Start to Event on Track",
+   "page": "Edit",
+   "function": "Select from Start to Event on Track",
+   "mac_text": "[Shift]+[Home]",
+   "kind": "keys",
+   "chords": [
+    "shift+home"
+   ],
+   "detail": "Key from the online manual, page \"Arrange View Mouse Tools\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Edit|Select from Event to End",
+   "page": "Edit",
+   "function": "Select from Event to End",
+   "mac_text": "[Alt]/[Option]+[Shift]+[End]",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+end"
+   ],
+   "detail": "Key from the online manual, page \"Arrange View Mouse Tools\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Edit|Select from Event to End on Track",
+   "page": "Edit",
+   "function": "Select from Event to End on Track",
+   "mac_text": "[Shift]+[End]",
+   "kind": "keys",
+   "chords": [
+    "shift+end"
+   ],
+   "detail": "Key from the online manual, page \"Arrange View Mouse Tools\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Transport|Precount",
+   "page": "Transport",
+   "function": "Precount",
+   "mac_text": "[Shift] + [C]",
+   "kind": "keys",
+   "chords": [
+    "shift+c"
+   ],
+   "detail": "Key from the online manual, page \"Activating Recording\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Transport|Recall Retrospective Recording",
+   "page": "Transport",
+   "function": "Recall Retrospective Recording",
+   "mac_text": "[Shift]+[NumPad*]",
+   "kind": "keys",
+   "chords": [
+    "shift+nummultiply"
+   ],
+   "detail": "Key from the online manual, page \"Retrospective Record\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Transport|Loop Follows Selection",
+   "page": "Transport",
+   "function": "Loop Follows Selection",
+   "mac_text": "[Alt]/[Option]+[Ctrl]/[Cmd]+[P]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+p"
+   ],
+   "detail": "Key from the online manual, page \"Common Editing Actions\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Transport|Enable Play Start Marker",
+   "page": "Transport",
+   "function": "Enable Play Start Marker",
+   "mac_text": "[Alt]/[Option]+[P]",
+   "kind": "keys",
+   "chords": [
+    "alt+p"
+   ],
+   "detail": "Key from the online manual, page \"Common Editing Actions\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Transport|Return to Start on Stop",
+   "page": "Transport",
+   "function": "Return to Start on Stop",
+   "mac_text": "[Alt]/[Option]+[Num Pad 0]",
+   "kind": "keys",
+   "chords": [
+    "alt+num0"
+   ],
+   "detail": "Key from the online manual, page \"Common Editing Actions\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Console|Locate Channel",
+   "page": "Console",
+   "function": "Locate Channel",
+   "mac_text": "[Ctrl]+[Alt]/[Option]+[C]",
+   "kind": "other",
+   "chords": [],
+   "detail": "Key from the online manual, page \"The Console\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Track|Locate Track",
+   "page": "Track",
+   "function": "Locate Track",
+   "mac_text": "[Ctrl]+[Alt]/[Option]+[T]",
+   "kind": "other",
+   "chords": [],
+   "detail": "Key from the online manual, page \"Key Commands\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Console|Recall Scene",
+   "page": "Console",
+   "function": "Recall Scene",
+   "mac_text": "[Ctrl]+[Alt]/[Option]+[S]",
+   "kind": "other",
+   "chords": [],
+   "detail": "Key from the online manual, page \"The Console\" (fenderstudiopromanual.fender.com, version 8.2)."
+  },
+  {
+   "key": "Marker|Recall Marker",
+   "page": "Marker",
+   "function": "Recall Marker",
+   "mac_text": "[Ctrl]+[Alt]/[Option]+[M]",
+   "kind": "other",
+   "chords": [],
+   "detail": "Key from the online manual, page \"Using the Marker Track\" (fenderstudiopromanual.fender.com, version 8.2)."
+  }
+ ]
+}

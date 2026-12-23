@@ -65,9 +65,11 @@ impl Chord {
 
     /// When the front DAW has no action for this key, is the key left alone instead of swallowed? True for plain
     /// navigation keys, so a Live-only function never takes basic navigation away from another DAW, and for
-    /// unmodified keypad keys, so that typing numbers on the keypad keeps working.
+    /// unmodified keypad keys, so that typing numbers on the keypad keeps working. Also true for Cmd+Tab and
+    /// Cmd+Shift+Tab, which switch apps on a Mac.
     pub fn stays_with_the_daw(&self) -> bool {
-        self.is_plain_navigation() || (self.mods == Mods::NONE && self.key.is_keypad())
+        let switches_apps = self.key == Key::Tab && (self.mods == Mods::CMD || self.mods == Mods::CMD | Mods::SHIFT);
+        self.is_plain_navigation() || (self.mods == Mods::NONE && self.key.is_keypad()) || switches_apps
     }
 
     pub fn parse(s: &str) -> Result<Chord, ChordError> {

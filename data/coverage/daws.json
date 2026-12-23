@@ -31,6 +31,20 @@
    "decide_kinds": ["keys", "other"],
    "no_key_note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual",
    "note": "Source: Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), Default Key Commands, pages 1510 to 1523. Generated from data/coverage/cubase.json. Keys come from the manual and are not checked in the real app. app_ids: com.steinberg.cubase16 is not checked on a real install. It follows the pattern of older versions (com.steinberg.cubase11 and com.steinberg.cubase13 in reports from real installs)."
+  },
+  {
+   "id": "studio-pro",
+   "name": "Fender Studio Pro",
+   "source": "data/sources/studio-pro-8-mac.json",
+   "decisions": "data/coverage/studio-pro.json",
+   "preset": "data/presets/studio-pro/macos.json",
+   "version": "8",
+   "platform": "macos",
+   "app_ids": ["com.presonus.studioone2"],
+   "shift_fallback": false,
+   "decide_kinds": ["keys", "other"],
+   "no_key_note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read",
+   "note": "Source: Fender, Fender Studio Pro 8 Key Shortcuts (PDF of 2026-01-06) and pages of the online manual for version 8.2. Generated from data/coverage/studio-pro.json. The sheet shows Windows keys: Ctrl is Command and Alt is Option on a Mac, as the sheet says. Keys are not checked in the real app. app_ids: com.presonus.studioone2 is the id that doesitarm.com lists for Studio One 6.0.1, the older name of this app. It is not checked for Studio Pro 8."
   }
  ]
 }

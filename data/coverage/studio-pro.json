@@ -1,0 +1,624 @@
+{
+ "decisions": {
+  "Audio|Create Autofades": {
+   "action": "clip.create_autofades"
+  },
+  "Audio|Create Crossfades": {
+   "action": "clip.create_fade"
+  },
+  "Audio|Decrease Volume": {
+   "action": "clip.nudge_gain_down"
+  },
+  "Audio|Decrease Volume Fine": {
+   "action": "clip.nudge_gain_down_fine",
+   "label": "Decrease Event Volume Fine"
+  },
+  "Audio|Edit with Melodyne": {
+   "action": "clip.edit_with_melodyne"
+  },
+  "Audio|Increase Volume": {
+   "action": "clip.nudge_gain_up"
+  },
+  "Audio|Increase Volume Fine": {
+   "action": "clip.nudge_gain_up_fine",
+   "label": "Increase Event Volume Fine"
+  },
+  "Audio|Normalize Audio": {
+   "action": "clip.normalize_each"
+  },
+  "Audio|Reverse Audio": {
+   "action": "clip.reverse"
+  },
+  "Automation|Next Parameter": {
+   "action": "automation.next_parameter",
+   "label": "Automation: Next Parameter",
+   "doubt": "Logic's automation.cycle_parameters goes through the used parameters in one direction"
+  },
+  "Automation|Previous Parameter": {
+   "action": "automation.previous_parameter",
+   "label": "Automation: Previous Parameter"
+  },
+  "Automation|Show Current Parameter": {
+   "action": "automation.show_current_parameter",
+   "label": "Automation: Show Current Parameter"
+  },
+  "Automation|Toggle Read": {
+   "action": "automation.toggle_off_read"
+  },
+  "Automation|Touch": {
+   "action": "automation.set_touch",
+   "label": "Automation: Touch"
+  },
+  "Browser|Show Effects": {
+   "action": "browser.show_effects",
+   "label": "Browser: Show Effects"
+  },
+  "Browser|Show Files": {
+   "action": "browser.show_files",
+   "label": "Browser: Show Files"
+  },
+  "Browser|Show Instruments": {
+   "action": "browser.show_instruments",
+   "label": "Browser: Show Instruments"
+  },
+  "Browser|Show Loops": {
+   "action": "browser.show_loops",
+   "label": "Browser: Show Loops"
+  },
+  "Browser|Show Pool": {
+   "action": "window.open_pool"
+  },
+  "Console|Global Mute": {
+   "action": "mixer.toggle_global_mute",
+   "label": "Global Mute",
+   "doubt": "Logic's track.unmute_all only turns mutes off"
+  },
+  "Console|Global Solo": {
+   "action": "track.clear_recall_solo",
+   "doubt": "the manual says that Global Solo Off turns all solos off and a second time brings them back, as in Logic"
+  },
+  "Console|Locate Channel": {
+   "excluded": "the manual gives \"[Ctrl]+[Alt]/[Option]+[C]\" and does not say which key replaces Ctrl on a Mac"
+  },
+  "Console|Next Bank": {
+   "action": "mixer.next_bank",
+   "label": "Mixer: Next Bank"
+  },
+  "Console|Next Channel": {
+   "action": "mixer.next_channel",
+   "label": "Mixer: Next Channel",
+   "doubt": "may be the same as Logic's mixer.select_next_strip"
+  },
+  "Console|Previous Bank": {
+   "action": "mixer.previous_bank",
+   "label": "Mixer: Previous Bank"
+  },
+  "Console|Previous Channel": {
+   "action": "mixer.previous_channel",
+   "label": "Mixer: Previous Channel",
+   "doubt": "may be the same as Logic's mixer.select_previous_strip"
+  },
+  "Console|Recall Scene": {
+   "excluded": "the manual gives \"[Ctrl]+[Alt]/[Option]+[S]\" and does not say which key replaces Ctrl on a Mac"
+  },
+  "Console|Select Scene": {
+   "action": "mixer.select_scene",
+   "label": "Mixer: Select Scene"
+  },
+  "Console|Select Scene 1": {
+   "action": "mixer.select_scene_one",
+   "label": "Mixer: Select Scene 1"
+  },
+  "Console|Select Scene 2": {
+   "action": "mixer.select_scene_two",
+   "label": "Mixer: Select Scene 2"
+  },
+  "Console|Select Scene 3": {
+   "action": "mixer.select_scene_three",
+   "label": "Mixer: Select Scene 3"
+  },
+  "Console|Select Scene 4": {
+   "action": "mixer.select_scene_four",
+   "label": "Mixer: Select Scene 4"
+  },
+  "Console|Select Scene 5": {
+   "action": "mixer.select_scene_five",
+   "label": "Mixer: Select Scene 5"
+  },
+  "Console|Select Scene 6": {
+   "action": "mixer.select_scene_six",
+   "label": "Mixer: Select Scene 6"
+  },
+  "Console|Select Scene 7": {
+   "action": "mixer.select_scene_seven",
+   "label": "Mixer: Select Scene 7"
+  },
+  "Console|Select Scene 8": {
+   "action": "mixer.select_scene_eight",
+   "label": "Mixer: Select Scene 8"
+  },
+  "Console|Select Scene 9": {
+   "action": "mixer.select_scene_nine",
+   "label": "Mixer: Select Scene 9"
+  },
+  "Console|Show Channel Editor": {
+   "action": "window.show_channel_editor"
+  },
+  "Console|Toggle Size": {
+   "action": "mixer.toggle_size",
+   "label": "Mixer: Toggle Size"
+  },
+  "Edit|Autoscroll": {
+   "action": "view.toggle_follow"
+  },
+  "Edit|Copy": {
+   "action": "edit.copy"
+  },
+  "Edit|Create Ranges": {
+   "action": "edit.create_ranges",
+   "label": "Create Ranges from Selection"
+  },
+  "Edit|Create Ranges on Tracks": {
+   "action": "edit.create_ranges_on_tracks"
+  },
+  "Edit|Cut": {
+   "action": "edit.cut"
+  },
+  "Edit|Delete": {
+   "action": "clip.delete"
+  },
+  "Edit|Delete Time": {
+   "action": "time.delete"
+  },
+  "Edit|Deselect All": {
+   "action": "edit.deselect_all"
+  },
+  "Edit|Deselect All on Tracks": {
+   "action": "edit.deselect_all_on_tracks"
+  },
+  "Edit|Duplicate": {
+   "action": "clip.duplicate"
+  },
+  "Edit|Duplicate Shared": {
+   "action": "clip.duplicate_shared"
+  },
+  "Edit|Duplicate and Insert": {
+   "action": "clip.duplicate_and_insert"
+  },
+  "Edit|Insert Silence": {
+   "action": "time.insert_silence"
+  },
+  "Edit|Invert Selection": {
+   "action": "edit.invert_selection"
+  },
+  "Edit|Move to Cursor": {
+   "action": "clip.move_to_playhead"
+  },
+  "Edit|Nudge": {
+   "action": "selection.nudge_right"
+  },
+  "Edit|Nudge Back": {
+   "action": "selection.nudge_left"
+  },
+  "Edit|Nudge Bar": {
+   "action": "selection.nudge_right_bar",
+   "label": "Nudge Selection One Bar Right"
+  },
+  "Edit|Nudge Bar Back": {
+   "action": "selection.nudge_left_bar",
+   "label": "Nudge Selection One Bar Left"
+  },
+  "Edit|Paste": {
+   "action": "edit.paste"
+  },
+  "Edit|Paste at Original Position": {
+   "action": "edit.paste_at_origin"
+  },
+  "Edit|Redo": {
+   "action": "edit.redo",
+   "doubt": "Cmd+Y follows from the sheet's rule (Ctrl is Cmd); the manual pages do not show a Mac key for Redo"
+  },
+  "Edit|Search": {
+   "action": "edit.search",
+   "label": "Search"
+  },
+  "Edit|Select All": {
+   "action": "edit.select_all"
+  },
+  "Edit|Select All in Loop": {
+   "action": "edit.select_inside_locators"
+  },
+  "Edit|Select All on Tracks": {
+   "action": "edit.select_all_on_tracks"
+  },
+  "Edit|Select from Event to End": {
+   "action": "edit.select_all_following"
+  },
+  "Edit|Select from Event to End on Track": {
+   "action": "edit.select_following_same_track"
+  },
+  "Edit|Select from Start to Event": {
+   "action": "edit.select_all_previous",
+   "label": "Select from Start to Event (All Tracks)"
+  },
+  "Edit|Select from Start to Event on Track": {
+   "action": "edit.select_previous_same_track",
+   "label": "Select from Start to Event on Same Track"
+  },
+  "Edit|Split Loop": {
+   "action": "clip.split_at_locators",
+   "label": "Split at Loop Start and End"
+  },
+  "Edit|Split Range": {
+   "action": "clip.split_at_time_selection"
+  },
+  "Edit|Split at Cursor": {
+   "action": "clip.split"
+  },
+  "Edit|Toggle Ripple Edit": {
+   "action": "edit.toggle_ripple",
+   "doubt": "Reaper's options.cycle_ripple_mode goes through three modes"
+  },
+  "Edit|Toggle Snap": {
+   "action": "grid.toggle_snap"
+  },
+  "Edit|Undo": {
+   "action": "edit.undo"
+  },
+  "Event|Bounce Selection": {
+   "action": "clip.consolidate"
+  },
+  "Event|Copy Range to new Scratchpad": {
+   "action": "edit.copy_range_to_scratchpad"
+  },
+  "Event|Insert Instrument Part": {
+   "action": "session.insert_midi_clip"
+  },
+  "Event|Insert Pattern": {
+   "action": "clip.insert_pattern"
+  },
+  "Event|Merge Events": {
+   "action": "clip.merge_events",
+   "doubt": "it puts events in one Audio Part, which Reaper and Pro Tools do with clip.group"
+  },
+  "Event|Quantize": {
+   "action": "clip.quantize"
+  },
+  "Event|Quantize 50%": {
+   "action": "clip.quantize_half",
+   "label": "Quantize 50%"
+  },
+  "Event|Restore Timing": {
+   "action": "clip.dequantize"
+  },
+  "Event|Toggle Mute": {
+   "action": "clip.toggle_mute"
+  },
+  "File|Close": {
+   "action": "window.close_window"
+  },
+  "File|Document Setup": {
+   "action": "file.project_settings"
+  },
+  "File|New Mastering Project": {
+   "action": "file.new_mastering_project"
+  },
+  "File|New Session": {
+   "action": "file.new"
+  },
+  "File|Open": {
+   "action": "file.open"
+  },
+  "File|Quit": {
+   "action": "file.quit_app"
+  },
+  "File|Save": {
+   "action": "file.save"
+  },
+  "File|Save As": {
+   "action": "file.save_as"
+  },
+  "File|Save New Version": {
+   "action": "file.save_new_version"
+  },
+  "Help|Context Help": {
+   "action": "help.context_help"
+  },
+  "Help|Find Command": {
+   "action": "window.show_search",
+   "doubt": "Pro Tools Search also finds other things than commands"
+  },
+  "Help|Open User Manual": {
+   "action": "help.open_manual"
+  },
+  "Lyrics|Align Lyrics": {
+   "action": "lyrics.align"
+  },
+  "Marker|Goto Next Marker": {
+   "action": "marker.go_to_next"
+  },
+  "Marker|Goto Previous Marker": {
+   "action": "marker.go_to_previous"
+  },
+  "Marker|Insert": {
+   "action": "marker.insert"
+  },
+  "Marker|Insert Named": {
+   "action": "marker.insert_and_edit"
+  },
+  "Marker|Recall Marker": {
+   "excluded": "the manual gives \"[Ctrl]+[Alt]/[Option]+[M]\" and does not say which key replaces Ctrl on a Mac"
+  },
+  "Marker|Recall Marker 1": {
+   "action": "marker.go_to_one"
+  },
+  "Marker|Recall Marker 2": {
+   "action": "marker.go_to_two"
+  },
+  "Marker|Recall Marker 3": {
+   "action": "marker.go_to_three"
+  },
+  "Marker|Recall Marker 4": {
+   "action": "marker.go_to_four"
+  },
+  "Marker|Recall Marker 5": {
+   "action": "marker.go_to_five"
+  },
+  "Marker|Recall Marker 6": {
+   "action": "marker.go_to_six"
+  },
+  "Marker|Recall Marker 7": {
+   "action": "marker.go_to_seven"
+  },
+  "Marker|Set Start and End to Selection": {
+   "action": "marker.set_song_range_to_selection",
+   "label": "Set Start and End Markers to Selection"
+  },
+  "Session|Export Mixdown": {
+   "action": "file.render"
+  },
+  "Session|Export Stems": {
+   "action": "file.export_all_tracks_audio"
+  },
+  "Session|Import File": {
+   "action": "file.insert_media"
+  },
+  "Session|Import Session Data": {
+   "action": "file.import_session_data"
+  },
+  "Session|Remove Track": {
+   "action": "track.delete"
+  },
+  "Show|New Show": {
+   "action": "file.new_show"
+  },
+  "Show|Perform": {
+   "action": "window.show_perform",
+   "doubt": "the sheet writes Enter, which elsewhere on the sheet is the keypad key"
+  },
+  "Toolbar|Tool 1": {
+   "action": "edit.tool_grabber"
+  },
+  "Toolbar|Tool 10": {
+   "action": "edit.tool_slot_ten",
+   "label": "Tool 10 (Studio Pro)"
+  },
+  "Toolbar|Tool 2": {
+   "action": "edit.tool_selector"
+  },
+  "Toolbar|Tool 3": {
+   "action": "edit.tool_split"
+  },
+  "Toolbar|Tool 4": {
+   "action": "edit.tool_erase"
+  },
+  "Toolbar|Tool 5": {
+   "action": "edit.toggle_draw_mode"
+  },
+  "Toolbar|Tool 6": {
+   "action": "edit.tool_mute"
+  },
+  "Toolbar|Tool 7": {
+   "action": "edit.tool_slot_seven",
+   "label": "Tool 7 (Studio Pro)"
+  },
+  "Toolbar|Tool 8": {
+   "action": "edit.tool_slot_eight",
+   "label": "Tool 8 (Studio Pro)"
+  },
+  "Toolbar|Tool 9": {
+   "action": "edit.tool_slot_nine",
+   "label": "Tool 9 (Studio Pro)"
+  },
+  "Track|Add Tracks": {
+   "action": "track.new"
+  },
+  "Track|Arm": {
+   "action": "track.arm"
+  },
+  "Track|Dissolve Group": {
+   "action": "group.dissolve"
+  },
+  "Track|Group Selected Tracks": {
+   "action": "group.create"
+  },
+  "Track|Locate Track": {
+   "excluded": "the manual gives \"[Ctrl]+[Alt]/[Option]+[T]\" and does not say which key replaces Ctrl on a Mac"
+  },
+  "Track|Monitor": {
+   "action": "track.toggle_input_monitoring"
+  },
+  "Track|Mute": {
+   "action": "track.mute"
+  },
+  "Track|Show Envelopes": {
+   "action": "automation.toggle_mode"
+  },
+  "Track|Solo": {
+   "action": "track.solo"
+  },
+  "Transport|Autopunch": {
+   "action": "transport.toggle_autopunch"
+  },
+  "Transport|Click": {
+   "action": "transport.metronome_toggle"
+  },
+  "Transport|Enable Play Start Marker": {
+   "action": "transport.toggle_play_start_marker",
+   "label": "Enable Play Start Marker"
+  },
+  "Transport|Forward": {
+   "action": "transport.forward_hold"
+  },
+  "Transport|Forward Bar": {
+   "action": "transport.forward_bar"
+  },
+  "Transport|Goto Loop End": {
+   "action": "loop.go_to_end"
+  },
+  "Transport|Goto Loop Start": {
+   "action": "loop.go_to_start"
+  },
+  "Transport|Goto Next Event": {
+   "action": "cursor.move_to_next_clip_boundary"
+  },
+  "Transport|Goto Previous Event": {
+   "action": "cursor.move_to_previous_clip_boundary"
+  },
+  "Transport|Goto Time": {
+   "action": "view.jump_to_time"
+  },
+  "Transport|Locate Mouse Cursor": {
+   "action": "cursor.move_to_mouse",
+   "label": "Move Cursor to Mouse Position",
+   "doubt": "macOS uses Cmd+Space for Spotlight by default"
+  },
+  "Transport|Locate Selection": {
+   "action": "cursor.go_to_selection_start"
+  },
+  "Transport|Loop Follows Selection": {
+   "action": "transport.toggle_loop_follows_selection"
+  },
+  "Transport|Loop Selection": {
+   "action": "loop.set_from_selection"
+  },
+  "Transport|Loop Selection Snapped": {
+   "action": "loop.set_rounded_from_selection"
+  },
+  "Transport|Precount": {
+   "action": "transport.toggle_count_in"
+  },
+  "Transport|Preroll": {
+   "action": "transport.toggle_pre_post_roll",
+   "doubt": "Pro Tools turns pre-roll and post-roll on together"
+  },
+  "Transport|Recall Retrospective Recording": {
+   "action": "transport.flashback_capture"
+  },
+  "Transport|Record": {
+   "action": "transport.record"
+  },
+  "Transport|Return to Start on Stop": {
+   "action": "transport.toggle_return_to_start_on_stop"
+  },
+  "Transport|Return to Zero": {
+   "action": "transport.rewind",
+   "doubt": "the sheet says NumPad, and the manual says the main comma key"
+  },
+  "Transport|Rewind": {
+   "action": "transport.rewind_hold"
+  },
+  "Transport|Rewind Bar": {
+   "action": "transport.rewind_bar"
+  },
+  "Transport|Start": {
+   "action": "transport.start"
+  },
+  "Transport|Stop": {
+   "action": "transport.stop"
+  },
+  "Transport|Toggle Loop": {
+   "action": "transport.loop_toggle"
+  },
+  "Transport|Toggle Start": {
+   "action": "transport.play_stop"
+  },
+  "View|Browser": {
+   "action": "view.toggle_browser"
+  },
+  "View|Console": {
+   "action": "view.toggle_mixer"
+  },
+  "View|Editor": {
+   "action": "window.toggle_editor"
+  },
+  "View|Inspector": {
+   "action": "view.toggle_inspector"
+  },
+  "View|Next Perspective": {
+   "excluded": "the sheet's rule gives Cmd+Tab, which macOS uses to switch apps"
+  },
+  "View|Previous Perspective": {
+   "excluded": "the sheet's rule gives Cmd+Shift+Tab, which macOS uses to switch apps"
+  },
+  "View|Record Panel": {
+   "action": "window.toggle_record_panel"
+  },
+  "View|Toggle Detached Console": {
+   "action": "window.toggle_detached_mixer",
+   "label": "Detach Mixer"
+  },
+  "View|Toggle Detached Editor": {
+   "action": "window.toggle_detached_editor",
+   "label": "Detach Editor"
+  },
+  "View|Toggle Floating Windows": {
+   "action": "view.toggle_floating_windows"
+  },
+  "View|Toggle Launcher": {
+   "action": "view.toggle_launcher"
+  },
+  "View|Toggle Optional Views": {
+   "action": "view.toggle_optional_views"
+  },
+  "Zoom|Redo Zoom": {
+   "action": "view.navigation_forward"
+  },
+  "Zoom|Store Zoom State": {
+   "action": "view.store_zoom_state"
+  },
+  "Zoom|Toggle Zoom": {
+   "action": "view.toggle_zoom_state",
+   "label": "Toggle Zoom State",
+   "doubt": "Logic's view.toggle_zoom_to_fit zooms to the selection"
+  },
+  "Zoom|Undo Zoom": {
+   "action": "view.zoom_back"
+  },
+  "Zoom|Zoom Full": {
+   "action": "view.zoom_out_project"
+  },
+  "Zoom|Zoom In": {
+   "action": "view.zoom_in"
+  },
+  "Zoom|Zoom In Vertical": {
+   "action": "view.zoom_in_vertical"
+  },
+  "Zoom|Zoom Out": {
+   "action": "view.zoom_out"
+  },
+  "Zoom|Zoom Out Vertical": {
+   "action": "view.zoom_out_vertical"
+  },
+  "Zoom|Zoom to Loop": {
+   "action": "view.zoom_to_locators"
+  },
+  "Zoom|Zoom to Selection": {
+   "action": "view.zoom_to_selection_both",
+   "label": "Zoom to Selection (Both Directions)"
+  },
+  "Zoom|Zoom to Selection Horizontally": {
+   "action": "view.zoom_time_selection"
+  }
+ }
+}

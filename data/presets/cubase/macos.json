@@ -363,6 +363,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "automation.next_parameter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "automation.previous_parameter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "automation.set_touch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "automation.show_current_parameter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "automation.show_event_list": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -470,6 +486,22 @@
     "browser.search": {
       "keys": "shift+f5",
       "note": "Media|Search MediaBay"
+    },
+    "browser.show_effects": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "browser.show_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "browser.show_instruments": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "browser.show_loops": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "browser.show_similar": {
       "unsupported": true,
@@ -619,6 +651,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "clip.create_autofades": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "clip.create_fade": {
       "keys": "x",
       "note": "Audio|Crossfade"
@@ -659,7 +695,15 @@
       "keys": "cmd+d",
       "note": "Edit|Duplicate"
     },
+    "clip.duplicate_and_insert": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "clip.duplicate_selected_area": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "clip.duplicate_shared": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -699,6 +743,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "clip.insert_pattern": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "clip.insert_time_and_paste": {
       "keys": "cmd+shift+v",
       "note": "Edit|Paste Time"
@@ -732,6 +780,10 @@
       "note": "Edit|Lock; Pro Tools has one key that locks and unlocks (clip.toggle_lock)"
     },
     "clip.lock_smpte": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "clip.merge_events": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -787,11 +839,19 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "clip.nudge_gain_down_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "clip.nudge_gain_forward": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "clip.nudge_gain_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "clip.nudge_gain_up_fine": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -814,6 +874,10 @@
     "clip.quantize": {
       "keys": "q",
       "note": "Quantize|Quantize"
+    },
+    "clip.quantize_half": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "clip.quantize_midi": {
       "unsupported": true,
@@ -926,6 +990,10 @@
     "clip.split": {
       "keys": "alt+x",
       "note": "Edit|Split At Cursor"
+    },
+    "clip.split_at_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "clip.split_at_play_cursor": {
       "unsupported": true,
@@ -1064,6 +1132,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "cursor.move_right_pixel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "cursor.move_to_mouse": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -1207,7 +1279,19 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "edit.copy_range_to_scratchpad": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "edit.copy_with_automation_playlists": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "edit.create_ranges": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "edit.create_ranges_on_tracks": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -1230,6 +1314,10 @@
     "edit.deselect_all": {
       "keys": "cmd+shift+a",
       "note": "Edit|Select None"
+    },
+    "edit.deselect_all_on_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "edit.double_selection": {
       "unsupported": true,
@@ -1451,6 +1539,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "edit.search": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "edit.secondary_parameter_decrease": {
       "keys": "cmd+shift+left",
       "note": "Edit|Secondary Parameter: Decrease"
@@ -1464,6 +1556,14 @@
       "note": "Edit|Select All"
     },
     "edit.select_all_following": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "edit.select_all_on_tracks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "edit.select_all_previous": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -1508,6 +1608,10 @@
       "note": "Navigate|Left"
     },
     "edit.select_previous_on_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "edit.select_previous_same_track": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -1591,6 +1695,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "edit.toggle_ripple": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "edit.toggle_selection": {
       "keys": "cmd+space",
       "note": "Navigate|Toggle Selection; macOS uses Cmd+Space for Spotlight by default"
@@ -1634,6 +1742,22 @@
     "edit.tool_selector": {
       "keys": "2",
       "note": "Tool|Range Selection Tool"
+    },
+    "edit.tool_slot_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "edit.tool_slot_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "edit.tool_slot_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "edit.tool_slot_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "edit.tool_smart": {
       "unsupported": true,
@@ -1879,6 +2003,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "file.new_mastering_project": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "file.new_show": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "file.new_tab": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -2035,6 +2167,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "group.dissolve": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "group.toggle_enabled": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -2079,7 +2215,15 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "help.context_help": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "help.mouse_modifiers": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "help.open_manual": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -2300,6 +2444,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "loop.toggle_preview": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "lyrics.align": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -2536,6 +2684,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "marker.set_locators_by_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "marker.set_song_range_to_selection": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -2815,6 +2967,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "mixer.next_bank": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.next_channel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.previous_bank": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.previous_channel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "mixer.redo_step": {
       "keys": "alt+shift+z",
       "note": "MixConsole History|Redo MixConsole Step"
@@ -2855,6 +3023,50 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "mixer.select_scene": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.select_scene_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.toggle_global_mute": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "mixer.toggle_grouping": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -2864,6 +3076,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "mixer.toggle_notes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.toggle_size": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -3455,6 +3671,10 @@
       "keys": "cmd+left",
       "note": "Nudge|Left"
     },
+    "selection.nudge_left_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "selection.nudge_length_left": {
       "keys": "alt+shift+left",
       "note": "Nudge|Nudge End Left"
@@ -3466,6 +3686,10 @@
     "selection.nudge_right": {
       "keys": "cmd+right",
       "note": "Nudge|Right"
+    },
+    "selection.nudge_right_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "selection.nudge_start_left": {
       "keys": "alt+left",
@@ -4539,6 +4763,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "transport.forward_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "transport.forward_hold": {
       "keys": "numplus",
       "note": "Transport|Forward"
@@ -4647,6 +4875,10 @@
       "keys": "numdecimal",
       "note": "Transport|Go to Project Start"
     },
+    "transport.rewind_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "transport.rewind_hold": {
       "keys": "numminus",
       "note": "Transport|Rewind"
@@ -4683,6 +4915,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "transport.toggle_loop_follows_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "transport.toggle_loop_record": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -4699,7 +4935,15 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "transport.toggle_play_start_marker": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "transport.toggle_pre_post_roll": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "transport.toggle_return_to_start_on_stop": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -4899,6 +5143,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "view.store_zoom_state": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "view.switch_editor_tab": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -5003,6 +5251,14 @@
       "keys": "cmd+i",
       "note": "Window Zones|Show/Hide Info Line"
     },
+    "view.toggle_inspector": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "view.toggle_launcher": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "view.toggle_learn_view": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -5048,6 +5304,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "view.toggle_narrow_mix": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "view.toggle_optional_views": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -5112,6 +5372,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "view.toggle_zoom_focused_track": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "view.toggle_zoom_state": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -5184,6 +5448,10 @@
       "note": "Zoom|Zoom to Event"
     },
     "view.zoom_to_locators": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "view.zoom_to_selection_both": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -5383,6 +5651,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "window.show_channel_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "window.show_configuration_list": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -5402,6 +5674,10 @@
     "window.show_marker_manager": {
       "keys": "cmd+m",
       "note": "Project|Open Markers"
+    },
+    "window.show_perform": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "window.show_performance_meter": {
       "unsupported": true,
@@ -5463,6 +5739,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "window.toggle_detached_editor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "window.toggle_detached_mixer": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "window.toggle_dolby_atmos_renderer": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -5500,6 +5784,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "window.toggle_project_files": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "window.toggle_record_panel": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },

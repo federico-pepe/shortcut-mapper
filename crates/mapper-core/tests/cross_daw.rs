@@ -12,7 +12,7 @@ fn presets() -> (Preset, Preset) {
     (all[0].clone(), all[1].clone())
 }
 
-/// Live, Reaper, Logic Pro, Pro Tools, Cubase (in that order).
+/// Live, Reaper, Logic Pro, Pro Tools, Cubase, Studio Pro (in that order).
 fn all_presets() -> Vec<Preset> {
     let v = ActionVocab::bundled();
     [
@@ -21,6 +21,7 @@ fn all_presets() -> Vec<Preset> {
         include_str!("../../../data/presets/logic-pro/macos.json"),
         include_str!("../../../data/presets/pro-tools/macos.json"),
         include_str!("../../../data/presets/cubase/macos.json"),
+        include_str!("../../../data/presets/studio-pro/macos.json"),
     ]
     .iter()
     .map(|j| Preset::load(j, &v).unwrap())
@@ -349,5 +350,41 @@ fn typing_numbers_on_the_keypad_keeps_working() {
     let mut r = resolver_for(get("ableton-live"), get("cubase"));
     for key in ["num1", "nummultiply", "cmd+num1"] {
         assert_eq!(press_in(&mut r, "cubase", chord(key)), Outcome::PassThrough, "{key}");
+    }
+}
+
+/// Keys from Fender's Studio Pro 8 sheet and manual, against the other DAWs in both directions.
+#[test]
+fn studio_pro_keys_reach_the_other_daws_and_back() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("studio-pro", "alt+x", "ableton-live", "cmd+e"), // split at cursor
+        ("ableton-live", "cmd+e", "studio-pro", "alt+x"),
+        ("ableton-live", "cmd+d", "studio-pro", "d"),     // duplicate
+        ("ableton-live", "f9", "studio-pro", "nummultiply"), // record
+        ("studio-pro", "n", "logic-pro", "cmd+g"),        // snap
+        ("reaper", "3", "studio-pro", "num5"),            // marker 3 is keypad 5 in Studio Pro
+        ("studio-pro", "y", "reaper", "m"),               // insert marker
+        ("cubase", "f3", "studio-pro", "f3"),             // mixer: the same key
+    ] {
+        let mut r = resolver_for(get(from), get(to));
+        let want = if key == want { Outcome::PassThrough } else { Outcome::Emit(chord(want)) };
+        assert_eq!(press_in(&mut r, to, chord(key)), want, "{from} {key} in {to}");
+    }
+}
+
+/// Cmd+Tab switches apps on a Mac. Reaper lists it for its docker tabs, but with Reaper's keys it must still switch
+/// apps when another DAW is in front.
+#[test]
+fn the_app_switcher_keys_are_never_swallowed() {
+    let all = all_presets();
+    for base in &all {
+        for front in &all {
+            let mut r = resolver_for(base, front);
+            for key in ["cmd+tab", "cmd+shift+tab"] {
+                assert_eq!(press_in(&mut r, &front.daw, chord(key)), Outcome::PassThrough, "{} keys, {} in front: {key}", base.daw, front.daw);
+            }
+        }
     }
 }

@@ -29,9 +29,10 @@ fn file_stamp(path: &std::path::Path) -> Option<(std::time::SystemTime, u64)> {
 }
 
 /// How each DAW is called in the menu and on the page.
-const DAW_NAMES: [(&str, &str); 5] = [
+const DAW_NAMES: [(&str, &str); 6] = [
     ("ableton-live", "Ableton Live"),
     ("cubase", "Cubase"),
+    ("studio-pro", "Fender Studio Pro"),
     ("logic-pro", "Logic Pro"),
     ("pro-tools", "Pro Tools"),
     ("reaper", "Reaper"),
@@ -304,9 +305,10 @@ impl AppCore {
         }
     }
 
+    /// Every DAW that has a preset, in the order of the names that the user sees.
     fn daw_ids(&self) -> Vec<String> {
         let mut ids: Vec<String> = self.presets.iter().map(|p| p.daw.clone()).collect();
-        ids.sort();
+        ids.sort_by_key(|id| daw_name(id).to_lowercase());
         ids
     }
 
@@ -1137,7 +1139,7 @@ mod tests {
         assert_eq!(checked(&f), None, "no user map yet");
         setup(&mut f);
         let labels: Vec<String> = f.core.preset_menu().daws.into_iter().map(|c| c.label).collect();
-        assert_eq!(labels, ["Ableton Live", "Cubase", "Logic Pro", "Pro Tools", "Reaper", "Empty (no keys)"]);
+        assert_eq!(labels, ["Ableton Live", "Cubase", "Fender Studio Pro", "Logic Pro", "Pro Tools", "Reaper", "Empty (no keys)"]);
         assert_eq!(checked(&f).as_deref(), Some("Ableton Live"));
         edit_split(&mut f);
         assert_eq!(checked(&f), None, "changed keys are no longer Live's own");

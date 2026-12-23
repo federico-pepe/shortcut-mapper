@@ -2,12 +2,13 @@ use mapper_core::actions::ActionVocab;
 use mapper_core::preset::Preset;
 use mapper_core::usermap::{Profile, UserMap};
 
-const PRESETS: [(&str, &str); 5] = [
+const PRESETS: [(&str, &str); 6] = [
     ("reaper", include_str!("../../../data/presets/reaper/macos.json")),
     ("ableton-live", include_str!("../../../data/presets/ableton-live/macos.json")),
     ("logic-pro", include_str!("../../../data/presets/logic-pro/macos.json")),
     ("pro-tools", include_str!("../../../data/presets/pro-tools/macos.json")),
     ("cubase", include_str!("../../../data/presets/cubase/macos.json")),
+    ("studio-pro", include_str!("../../../data/presets/studio-pro/macos.json")),
 ];
 
 #[test]

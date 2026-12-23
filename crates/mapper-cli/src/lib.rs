@@ -30,9 +30,10 @@ pub const PLATFORM: &str = if cfg!(target_os = "macos") {
     "linux"
 };
 
-const BUNDLED_PRESETS: [&str; 5] = [
+const BUNDLED_PRESETS: [&str; 6] = [
     include_str!("../../../data/presets/ableton-live/macos.json"),
     include_str!("../../../data/presets/cubase/macos.json"),
+    include_str!("../../../data/presets/studio-pro/macos.json"),
     include_str!("../../../data/presets/logic-pro/macos.json"),
     include_str!("../../../data/presets/pro-tools/macos.json"),
     include_str!("../../../data/presets/reaper/macos.json"),
@@ -227,12 +228,13 @@ mod tests {
     }
 
     #[test]
-    fn pro_tools_and_cubase_turn_the_shift_fallback_off() {
+    fn some_daws_turn_the_shift_fallback_off() {
         let presets = load_presets(None, &ActionVocab::bundled()).unwrap();
         let off = mapper_platform::engine::no_shift_fallback(&presets);
         // Tested 2026-12-22 on the Italian layout: Pro Tools reads Cmd+Shift+0 as another shortcut. Cubase is not
         // tested, but it has other functions on Shift and a number (Shift+1 to 9 go to a marker).
-        assert_eq!(off, std::collections::HashSet::from(["cubase".to_string(), "pro-tools".to_string()]));
+        // Studio Pro is not tested either: it has a function on nearly every key, also with Shift.
+        assert_eq!(off, std::collections::HashSet::from(["cubase", "pro-tools", "studio-pro"].map(String::from)));
     }
 
     #[test]
