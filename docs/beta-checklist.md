@@ -17,6 +17,7 @@ Shortcuts from one DAW to another (choose the first DAW's keys in **Load Preset*
 - [ ] Live to Logic: Cmd+Option+3 shows and hides the Piano Roll. Cmd+Shift+R opens Bounce.
 - [ ] Logic to Pro Tools: Cmd+Shift+G opens Move to New Folder. Ctrl+Cmd+G opens New Group (the mix group).
 - [ ] Pro Tools to Live: Cmd+G does nothing and shows a note. It must not group tracks.
+- [ ] With Live's keys and Pro Tools in front, Cmd+Q quits Pro Tools.
 - [ ] Use your own usual keys in a second DAW for an hour. Write down each key that does something you did not expect.
 
 Reaper commands with no default key:

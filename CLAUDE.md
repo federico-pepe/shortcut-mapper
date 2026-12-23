@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 321 passed, 1 ignored
+cargo test --workspace          # all tests; expect 322 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -100,6 +100,8 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 - **Tests that touch the config folder** must set `SHORTCUT_MAPPER_HOME` to a temp folder.
 - **`cargo test` takes one name filter.** Run a whole crate instead of two filters.
 - **BSD `sed`** on macOS needs `sed -i ''`.
+
+- **macOS keys are missing from the DAW guides.** Avid's guide does not list Cmd+Q, so the app swallowed it in Pro Tools. Such a key goes in `extra_keys` in `data/coverage/daws.json`, after you saw it in the DAW. Do not let macOS keys through in general: in Pro Tools, Cmd+H and Cmd+M do something else.
 
 ## Known gaps
 

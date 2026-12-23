@@ -166,6 +166,10 @@ def main():
         earlier = [(live, "no equivalent in Live"), (reaper, "no equivalent in Reaper"), (logic, "no equivalent in Logic Pro")]
         earlier += [(p, f"no equivalent in {d['name']}") for d, p in registry]
         apply_rows(daw["name"], daw["decisions"], rows, preset, [(p, why) for p, why in earlier])
+        for action, entry in daw.get("extra_keys", {}).items():   # keys the DAW has but its source does not list
+            if action not in known or "keys" in preset["actions"].get(action, {}):
+                raise SystemExit(f"{daw['id']}: extra key for {action}: unknown action, or the source already gives a key")
+            preset["actions"][action] = dict(entry)
         registry.append((daw, preset))
 
     # An action nobody decides (for example after its rows were excluded) leaves the vocabulary, so no dead IDs stay.
