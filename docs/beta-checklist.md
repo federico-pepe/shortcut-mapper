@@ -78,7 +78,7 @@ Keys and presets:
 - [ ] Search finds an action by name ("split"), by group ("transport") and by key ("cmd+z").
 - [ ] **Change** on "Split" then pressing a new key (for example Ctrl+Option+Shift+K) shows the new key at once.
 - [ ] Press a key in your DAW: the new key works there without restarting the app.
-- [ ] Pressing a key that another action uses shows which action, and **Use it here and remove it from…** works.
+- [ ] Pressing a key that another action uses shows which action, and **Use it here and remove it from previous mapping** works.
 - [ ] **Reset** brings back the DAW's key. **Remove** leaves the action with no key.
 - [ ] The tabs have icons, and the window follows macOS light and dark mode (switch it in System Settings > Appearance while the window is open).
 - [ ] Action ids such as `transport.play_stop` are hidden. **Settings > Advanced mode** shows them again, and the choice stays after restarting the app.

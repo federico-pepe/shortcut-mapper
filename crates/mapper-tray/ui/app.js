@@ -259,7 +259,7 @@ function renderNotice() {
     parts.push(el("div", { class: "dialog panel danger" },
       el("div", {}, `${conflict.chord} is already used by "${conflict.label}".`),
       el("div", { class: "btns", style: "margin-top:8px" },
-        el("button", { class: "primary", onclick: () => setKey(conflict.action, conflict.chord, true) }, `Use it here and remove it from "${conflict.label}"`),
+        el("button", { class: "primary", onclick: () => setKey(conflict.action, conflict.chord, true) }, "Use it here and remove it from previous mapping"),
         el("button", { onclick: () => { conflict = null; renderList(); } }, "Cancel"))));
   }
   n.replaceChildren(...parts);
@@ -388,7 +388,7 @@ function renderSettings(body) {
     el("h2", {}, "Help"),
     el("div", { class: "btns" }, copyBtn, el("button", { onclick: open("feedback") }, "Send feedback"), el("button", { onclick: open("releases") }, "Check for updates")),
     el("h2", {}, "About"),
-    el("p", {}, "DAW Shortcuts Mapper is made by federico-pepe. It is free and open source, under the MIT License."),
+    el("p", {}, "DAW Shortcuts Mapper is made by Federico Pepe. It is free and open source, under the MIT License."),
     el("p", { class: "muted" }, "Icons in this window: Bootstrap Icons, by The Bootstrap Authors (MIT License)."),
     el("div", { class: "btns" },
       el("button", { onclick: open("author") }, "Author on GitHub"),
