@@ -2,7 +2,7 @@
 
 The main changes in each version. The [release notes](docs/releases) have the details.
 
-## 0.1.2-beta
+## 0.1.2-beta (2026-12-23)
 
 - New: Pro Tools and Pro Tools First.
 - New: many more shortcuts work from one DAW to another.
