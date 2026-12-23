@@ -44,7 +44,7 @@ fn press(r: &mut Resolver, chord: Chord) -> Outcome {
 
 fn press_in(r: &mut Resolver, daw: &str, chord: Chord) -> Outcome {
     let env = Env { daw: Some(daw.into()), ..Env::default() };
-    let down = KeyInput { chord: Some(chord), is_down: true, is_repeat: false, synthetic: false };
+    let down = KeyInput { chord: Some(chord), shifted: None, is_down: true, is_repeat: false, synthetic: false };
     let out = r.resolve(&down, &env);
     let up = KeyInput { is_down: false, ..down };
     r.resolve(&up, &env); // release, so the next press starts clean
@@ -66,11 +66,12 @@ fn every_global_key_resolves_in_every_other_daw() {
                 let Binding::Keys { chord: key, context: None } = binding else { continue };
                 let expected = match target.actions.get(action) {
                     Some(Binding::Keys { chord: native, .. }) if native == key => Outcome::PassThrough,
-                    Some(Binding::Keys { chord: native, .. }) => Outcome::Emit(*native),
+                    Some(Binding::Keys { chord: native, context: None }) => Outcome::Emit(*native),
                     Some(Binding::Fallback(f)) => Outcome::RunFallback(f.clone()),
                     // Plain navigation keys (Tab, arrows, Enter, Esc, ...) are left alone, never swallowed.
-                    Some(Binding::Unsupported { .. }) | None if key.is_plain_navigation() => Outcome::PassThrough,
-                    Some(Binding::Unsupported { .. }) | None => Outcome::Unavailable(action.clone()),
+                    // A native key that works in one window only counts as unavailable.
+                    Some(Binding::Keys { .. } | Binding::Unsupported { .. }) | None if key.is_plain_navigation() => Outcome::PassThrough,
+                    Some(Binding::Keys { .. } | Binding::Unsupported { .. }) | None => Outcome::Unavailable(action.clone()),
                 };
                 assert_eq!(
                     press_in(&mut r, &target.daw, *key),

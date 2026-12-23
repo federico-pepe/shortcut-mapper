@@ -35,6 +35,31 @@ pub fn pause_file_change(last_seen: &mut bool, exists_now: bool) -> Option<bool>
     Some(exists_now)
 }
 
+/// Decides when the key listener may start again after it stopped. Every request from the page asks for a
+/// start, so without this a listener that cannot start would fail, open the window and start again, for ever.
+#[derive(Debug, Default)]
+pub struct StartGate {
+    blocked: bool,
+}
+
+/// A listener that ran at least this long was working: after a failure it may start again by itself.
+const WORKED_FOR: std::time::Duration = std::time::Duration::from_secs(30);
+
+impl StartGate {
+    /// The listener stopped after `ran_for`. `ready` says whether the user map and both permissions are in place.
+    pub fn stopped(&mut self, ready: bool, ran_for: std::time::Duration) {
+        self.blocked = ready && ran_for < WORKED_FOR;
+    }
+
+    /// May it start now?
+    pub fn may_start(&mut self, running: bool, ready: bool) -> bool {
+        if !ready {
+            self.blocked = false; // something changed, so the next start is worth a try
+        }
+        !running && ready && !self.blocked
+    }
+}
+
 /// `Some(now)` when a polled value differs from the last one seen (and remembers it), else none.
 pub fn changed_value<T: PartialEq + Clone>(last: &mut T, now: T) -> Option<T> {
     if *last == now {
@@ -142,6 +167,31 @@ mod tests {
         assert_eq!(pause_file_change(&mut seen, true), None, "no repeat while the file stays");
         assert_eq!(pause_file_change(&mut seen, false), Some(false), "`mapper-cli resume`");
         assert_eq!(pause_file_change(&mut seen, false), None);
+    }
+
+    #[test]
+    fn a_listener_that_cannot_start_is_not_started_again_and_again() {
+        use std::time::Duration;
+        let mut gate = StartGate::default();
+        assert!(gate.may_start(false, true));
+        assert!(!gate.may_start(true, true), "one listener at a time");
+        // Both permissions read as granted, yet it failed at once: trying again would only loop.
+        gate.stopped(true, Duration::from_millis(5));
+        assert!(!gate.may_start(false, true));
+        assert!(!gate.may_start(false, true), "still blocked");
+        // Turning a permission off and on again is a real change.
+        assert!(!gate.may_start(false, false));
+        assert!(gate.may_start(false, true));
+    }
+
+    #[test]
+    fn a_listener_starts_again_after_a_permission_comes_back_or_a_failure_after_a_long_run() {
+        use std::time::Duration;
+        let mut gate = StartGate::default();
+        gate.stopped(false, Duration::from_millis(5));
+        assert!(gate.may_start(false, true), "the missing permission was granted");
+        gate.stopped(true, Duration::from_secs(3600));
+        assert!(gate.may_start(false, true), "it was working for an hour");
     }
 
     #[test]
@@ -408,6 +458,8 @@ mod mac {
         }
         let mut ui: Option<Ui> = None;
         let mut engine_running = false;
+        let mut engine_started = Instant::now();
+        let mut gate = super::StartGate::default();
         // To stop the key listener and wait for it to release held keys before the app quits.
         let mut engine_thread: Option<(mapper_macos::hook::StopHandle, std::thread::JoinHandle<()>)> = None;
 
@@ -531,6 +583,7 @@ mod mac {
                     // The event tap stopped (usually a missing permission). Keep the app alive and say so.
                     engine_running = false;
                     engine_thread = None;
+                    gate.stopped(engine_prerequisites_met(), engine_started.elapsed());
                     activity.push(&format!("The key listener stopped: {msg}"));
                     last_notice = Some((Instant::now(), "Key listener stopped: see Activity".to_string()));
                     // The old engine took its channel with it: make a new one so a later start works,
@@ -569,13 +622,14 @@ mod mac {
                 }
                 Event::UserEvent(UserEvent::OpenEditor) => open_window(&mut ui, target, &core, &layout, &proxy),
                 Event::UserEvent(UserEvent::MaybeStartEngine) => {
-                    if !engine_running && engine_prerequisites_met() {
+                    if gate.may_start(engine_running, engine_prerequisites_met()) {
                         let usermap = config_dir().join("usermap.json");
                         match load_all(&usermap, None) {
                             Ok(loaded) => {
                                 last_load_error = None;
                                 if let Some(rx) = reload_rx.take() {
                                     engine_running = true;
+                                    engine_started = Instant::now();
                                     core.lock().expect("app core lock").set_engine_error(None);
                                     let (layout, paused, proxy2) = (layout.clone(), paused.clone(), proxy.clone());
                                     let (notice_proxy, core2) = (proxy.clone(), core.clone());

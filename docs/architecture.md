@@ -90,6 +90,10 @@ The editor's **Load Preset** drop-down has two kinds of entries. A DAW's own key
 
 The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (universal, ad-hoc signed) and released by the GitHub Actions workflow `release.yml` (a manual run builds and signs without publishing) when a tag such as `v0.1.0-beta` is pushed.
 
+A press with Shift has two names: Shift and `=` on a US keyboard is `cmd+shift+equal` and also `cmd+plus`. The Resolver looks for the first name, then the second.
+
+If the key listener fails soon after it starts although both permissions are granted, the tray does not start it again by itself (`StartGate`). The user restarts the app, or changes a permission.
+
 ## The macOS layer
 
 | File | Job |

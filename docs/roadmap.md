@@ -70,6 +70,10 @@ Today the front app is matched to a DAW by its bundle id. A global "select your 
 
 ### Phase 4: experiment, view-aware keys
 
+**On hold (owner, 2026-12-23).** The tool must work the same way in every DAW and on every platform, with nothing more to set up. The ideas below need a script inside the DAW, so they stay ideas for later. Until then a key that works in one window only is not used: the user's own key passes through, and a DAW's key is treated as unavailable (the editor says so).
+
+Ideas for later: in Live, a Remote Script can read `focused_document_view` (Session or Arrangement) and should work on macOS and Windows. In Reaper, a script or extension may report the focused area. In Logic and Pro Tools, only the system's accessibility functions are left, and what they show is not tested.
+
 About 70 Live keys and about 220 Logic keys share a key with another function. They are stored with a `context` but do nothing, because the engine cannot tell which view or window is open. The owner thought detection was probably not possible, so this is a time-boxed experiment, not a feature:
 - Live: a Remote Script (Python, installed into Live's MIDI Remote Scripts folder) may be able to read the focused view and report it to the app over a local connection. To verify.
 - Reaper: a script or extension may report which window has focus (arrange, MIDI editor, mixer). To verify.

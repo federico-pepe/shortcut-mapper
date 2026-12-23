@@ -13,7 +13,8 @@ const COMMON: &str = include_str!("../../../data/common_actions.json");
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Native {
     /// `local`: the tester's own key in that DAW (not the DAW's default).
-    Key { key: String, local: bool },
+    /// `window`: the one window it works in, when the app therefore does not send it.
+    Key { key: String, local: bool, window: Option<String> },
     Menu { path: Vec<String> },
     Unavailable,
 }
@@ -102,7 +103,12 @@ pub fn rows(
                 }
             };
             let native = match target.actions.get(id) {
-                Some(Binding::Keys { chord, .. }) => Native::Key { key: chord.to_string(), local: filled.contains(id) },
+                Some(Binding::Keys { chord, context }) => {
+                    let native = chord.to_string();
+                    // The resolver leaves the press alone when it already is the DAW's key, so no warning then.
+                    let window = context.clone().filter(|_| key.as_ref() != Some(&native));
+                    Native::Key { key: native, local: filled.contains(id), window }
+                }
                 Some(Binding::Fallback(Fallback::Menu { path })) => Native::Menu { path: path.clone() },
                 Some(Binding::Unsupported { .. }) | None => Native::Unavailable,
             };
@@ -170,10 +176,10 @@ mod tests {
         keys.insert(id, mapper_core::chord::Chord::parse("o").unwrap());
         let local: LocalKeys = std::collections::HashMap::from([("reaper".to_string(), keys)]);
         let rs = rows(LIVE_MAP, &presets(), &vocab(), "reaper", &local).unwrap();
-        assert_eq!(find(&rs, "transport.metronome_toggle").native, Native::Key { key: "o".into(), local: true });
-        assert_eq!(find(&rs, "clip.split").native, Native::Key { key: "s".into(), local: false });
+        assert_eq!(find(&rs, "transport.metronome_toggle").native, Native::Key { key: "o".into(), local: true, window: None });
+        assert_eq!(find(&rs, "clip.split").native, Native::Key { key: "s".into(), local: false, window: None });
         let live = rows(LIVE_MAP, &presets(), &vocab(), "ableton-live", &local).unwrap();
-        assert_eq!(find(&live, "transport.metronome_toggle").native, Native::Key { key: "o".into(), local: false });
+        assert_eq!(find(&live, "transport.metronome_toggle").native, Native::Key { key: "o".into(), local: false, window: None });
         assert_eq!(find(&rows_for(LIVE_MAP, "reaper"), "transport.metronome_toggle").native, Native::Unavailable);
     }
     fn find<'a>(rows: &'a [Row], id: &str) -> &'a Row {
@@ -224,10 +230,18 @@ mod tests {
     #[test]
     fn native_shows_the_target_daws_key_or_unavailable() {
         let r = rows_for(LIVE_MAP, "reaper");
-        assert_eq!(find(&r, "clip.split").native, Native::Key { key: "s".into(), local: false });
+        assert_eq!(find(&r, "clip.split").native, Native::Key { key: "s".into(), local: false, window: None });
         assert_eq!(find(&r, "loop.go_to_start").native, Native::Unavailable, "a Logic-only action");
         let l = rows_for(LIVE_MAP, "ableton-live");
-        assert_eq!(find(&l, "clip.split").native, Native::Key { key: "cmd+e".into(), local: false });
+        assert_eq!(find(&l, "clip.split").native, Native::Key { key: "cmd+e".into(), local: false, window: None });
+    }
+
+    #[test]
+    fn a_native_key_for_one_window_only_says_so() {
+        let r = rows(r#"{"name":"m","base":"logic-pro"}"#, &presets(), &vocab(), "ableton-live", &LocalKeys::new()).unwrap();
+        // Logic's `m` mutes a track. Live's `0` does that with a track selected only; the app does not send it.
+        assert!(matches!(&find(&r, "track.mute").native, Native::Key { key, window: Some(w), .. } if key == "0" && w == "tracks"));
+        assert!(matches!(&find(&r, "edit.undo").native, Native::Key { window: None, .. }));
     }
 
     #[test]

@@ -266,7 +266,7 @@ mod tests {
 
     fn press(profiles: &HashMap<String, Profile>, daw: &str, key: &str) -> Outcome {
         let mut r = Resolver::new(profiles.clone());
-        let input = KeyInput { chord: Some(Chord::parse(key).unwrap()), is_down: true, is_repeat: false, synthetic: false };
+        let input = KeyInput { chord: Some(Chord::parse(key).unwrap()), shifted: None, is_down: true, is_repeat: false, synthetic: false };
         r.resolve(&input, &Env { daw: Some(daw.into()), ..Env::default() })
     }
 
@@ -308,7 +308,7 @@ mod tests {
         std::fs::write(&path, r#"{"name":"m","base":"none","overrides":{"clip.split":"ctrl+k"}}"#).unwrap();
         let mut loaded = load_all_with(&path, None, &LocalKeys::new()).unwrap();
         let input = KeyInput {
-            chord: Some(Chord::parse("ctrl+k").unwrap()),
+            chord: Some(Chord::parse("ctrl+k").unwrap()), shifted: None,
             is_down: true,
             is_repeat: false,
             synthetic: false,
@@ -324,7 +324,7 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/usermap.json");
         let mut loaded = load_all_with(&path, None, &LocalKeys::new()).unwrap();
         let input = KeyInput {
-            chord: Some(Chord::parse("ctrl+shift+e").unwrap()),
+            chord: Some(Chord::parse("ctrl+shift+e").unwrap()), shifted: None,
             is_down: true,
             is_repeat: false,
             synthetic: false,
