@@ -110,7 +110,7 @@ function renderSetup(step) {
       others.map((d) => el("option", { value: d, selected: d === setupChoice.other }, dawName(d))))),
     radio("empty", "Start with no keys and set my own"),
     setupError ? el("p", { class: "bad panel" }, setupError) : "",
-    askReplace ? el("div", { class: "dialog panel" },
+    askReplace ? el("div", { class: "dialog panel danger" },
       el("div", {}, "You already have shortcuts saved. Replace them with this choice?"),
       el("div", { class: "btns", style: "margin-top:8px" },
         el("button", { class: "primary", onclick: () => finishSetup(true) }, "Replace them"),
@@ -220,7 +220,7 @@ function renderNotice() {
     const what = askLoad.type === "preset" ? `your preset "${askLoad.id}"`
       : askLoad.id === "none" ? "an empty set" : `${dawName(askLoad.id)}'s own keys`;
     const go = () => (askLoad.type === "preset" ? switchPreset(askLoad.id, true) : loadPreset(askLoad.id, true));
-    parts.push(el("div", { class: "dialog panel" },
+    parts.push(el("div", { class: "dialog panel danger" },
       el("div", {}, `Replace your changes with ${what}? Your current shortcuts are saved to usermap.backup.json in the config folder.`),
       el("div", { class: "btns", style: "margin-top:8px" },
         el("button", { class: "primary", onclick: go }, "Replace my changes"),
@@ -238,14 +238,14 @@ function renderNotice() {
     setTimeout(() => input.focus(), 0);
   }
   if (presetPanel === "delete") {
-    parts.push(el("div", { class: "dialog panel" },
+    parts.push(el("div", { class: "dialog panel danger" },
       el("div", {}, `Delete the preset "${state.active_preset}"? Your keys stay as they are now, but they are no longer saved under this name.`),
       el("div", { class: "btns", style: "margin-top:8px" },
         el("button", { class: "primary", onclick: deletePreset }, "Delete"),
         el("button", { onclick: () => { presetPanel = null; renderEditor(); } }, "Cancel"))));
   }
   if (conflict) {
-    parts.push(el("div", { class: "dialog panel" },
+    parts.push(el("div", { class: "dialog panel danger" },
       el("div", {}, `${conflict.chord} is already used by "${conflict.label}".`),
       el("div", { class: "btns", style: "margin-top:8px" },
         el("button", { class: "primary", onclick: () => setKey(conflict.action, conflict.chord, true) }, `Use it here and remove it from "${conflict.label}"`),
