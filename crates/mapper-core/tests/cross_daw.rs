@@ -419,7 +419,7 @@ fn fl_studio_keys_reach_the_other_daws_and_back() {
     assert_eq!(got, Outcome::Unavailable(ActionId::new("track.solo")));
 }
 
-/// Keys from the Bitwig guide, and the everyday keys that it does not list, against the other DAWs.
+/// Keys from the Shortcuts page of Bitwig Studio 6, against the other DAWs.
 #[test]
 fn bitwig_keys_reach_the_other_daws_and_back() {
     let all = all_presets();
@@ -432,11 +432,15 @@ fn bitwig_keys_reach_the_other_daws_and_back() {
         ("bitwig", "shift+down", "reaper", "cmd+alt+shift+down"),
         ("reaper", "s", "bitwig", "cmd+e"),                    // split
         ("fl-studio", "cmd+b", "bitwig", "cmd+d"),             // duplicate
+        ("ableton-live", "o", "bitwig", "c"),                  // metronome
+        ("ableton-live", "cmd+u", "bitwig", "q"),              // quantize
+        ("ableton-live", "cmd+t", "bitwig", "cmd+shift+t"),    // new audio track
+        ("cubase", "5", "bitwig", "6"),                        // eraser: 4 in Bitwig 5
+        ("bitwig", "m", "ableton-live", "cmd+alt+m"),          // mixer
     ] {
         assert_eq!(press_in(&mut resolver_for(get(from), get(to)), to, chord(key)), Outcome::Emit(chord(want)), "{from} {key} in {to}");
     }
-    // Without the extra keys the app would swallow these in Bitwig.
-    for key in ["cmd+z", "cmd+shift+z", "cmd+s", "cmd+shift+s", "cmd+n", "cmd+o", "cmd+comma"] {
+    for key in ["cmd+h", "cmd+shift+x", "cmd+z", "cmd+shift+z", "cmd+s", "cmd+shift+s", "cmd+n", "cmd+o", "cmd+comma"] {
         let got = press_in(&mut resolver_for(get("ableton-live"), get("bitwig")), "bitwig", chord(key));
         assert_eq!(got, Outcome::PassThrough, "{key}");
     }

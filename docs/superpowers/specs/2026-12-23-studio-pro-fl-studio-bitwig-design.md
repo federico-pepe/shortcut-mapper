@@ -1,7 +1,7 @@
 # Fender Studio Pro, FL Studio and Bitwig presets: design
 
 Date: 2026-12-23. The owner asked for these three DAWs in this order and named the source of each one.
-None of them is installed on the machine where the presets were built, so no key was tried in the real app.
+Bitwig was installed later the same day, and its preset was made again from the app. Studio Pro and FL Studio are not installed, so none of their keys was tried in the real app.
 
 ## Sources
 
@@ -9,7 +9,7 @@ None of them is installed on the machine where the presets were built, so no key
 | --- | --- | --- | --- | --- |
 | Fender Studio Pro 8 (before: PreSonus Studio One) | Fender's Key Command Sheet (PDF), corrected with the online manual 8.2 | 187 | 181 | 181 |
 | FL Studio | The page "Keyboard & Mouse Shortcuts" of Image-Line's online manual. It names no version. | 406, of which 57 are mouse actions or single modifier keys | 269 | 147 |
-| Bitwig Studio 5.3 | The User Guide (PDF) and Bitwig's release notes 2.3 to 6.0 | 65 | 72 | 63 |
+| Bitwig Studio 6.1.10 | The Shortcuts page of the installed app, "Default keyboard mappings" | 283 | 185 | 147 |
 
 The other keys belong to one window of the DAW. They are stored with a `context` and are not used, because the tool cannot tell which window is open.
 
@@ -32,21 +32,19 @@ All three presets set `shift_fallback` to `false`, as Cubase does: we do not kno
 
 ## Bitwig Studio
 
-- The guide has no table of keys. A person read it and wrote the rows in `tools/bitwig/make_source.py`. The script makes sure that each quote is on the page that the row names, and it reads the key from the quote.
-- Bitwig 6 is newer than the guide. Six keys come from the 6.0 release notes and may do nothing in version 5. In version 6, `A` turns the automation mode on and off.
-- Alt+A is left out, because the guide gives it to two functions.
-- Escape (Unselect all) is left out, because Escape must stay Escape: it also closes dialogs.
+- The first preset came from the 5.3 guide, which names only a few keys, and nine everyday keys had no official source. Then the owner installed Bitwig Studio 6.1.10, and the preset was made again from its own Shortcuts page. The nine keys were right.
+- The page was read from the screen. Nothing was pressed or changed in Bitwig. `tools/bitwig/default-keys-6.1.10.txt` is the copy.
+- Bitwig gives one key to several functions and picks one by the panel in focus. The function of the arranger or the whole window keeps the key. The others have a `context`.
+- Keys that only move or extend a selection (arrows, Home, End, Enter, Tab) are left out, because their function depends on the selection.
+- A "larger" beat grid is a finer one: the 5.3 guide says that 8 becomes 16. So `.` is `grid.narrow`.
+- Cut, Paste and Duplicate Time use the actions behind the same functions in Live.
 - Group is `device.group`, the action behind Live's Cmd+G. The keys for `clip.group` in Reaper, Cubase, Studio Pro and FL Studio do not reach it.
-
-### Keys without an official source
-
-The guide and the release notes do not give these Mac keys: Undo, Redo, Save, Save As, New, Open, Close, Settings and Quit. Without them, the app would swallow Cmd+Z and Cmd+S in Bitwig for everybody who uses another DAW's keys. So they are in `extra_keys` in `data/coverage/daws.json`, and each note says where the key comes from. FL Studio has one such key: Quit. A person with each DAW must check these first.
-
-We found two public lists that agree on more Bitwig keys, for example Q for Quantize and Cmd+B for Bounce in Place. They are not official, so they are not in the preset.
+- Zoom In is Cmd and `+`, which needs Shift on a US layout. The Shift fallback is off, because Cmd+Shift and `+` is another function (zoom in vertically). So the app cannot send Zoom In on such a layout.
+- FL Studio still has one key without an official source: Quit.
 
 ## App ids
 
-`com.presonus.studioone2`, `com.image-line.flstudio` and `com.bitwig.studio` come from public app lists. If one is wrong, the app does nothing in that DAW.
+`com.bitwig.studio` is checked on the installed app. `com.presonus.studioone2` and `com.image-line.flstudio` come from public app lists. If one is wrong, the app does nothing in that DAW.
 
 ## A bug found on the way
 

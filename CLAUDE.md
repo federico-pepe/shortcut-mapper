@@ -100,7 +100,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 
 - **Reaper keymap lines.** Any chord with Shift, Opt or Ctrl needs bit 1 set (`KEY 13 69 …`, not `KEY 12 69 …`). Reaper shows both the same way, but only one works. A keymap file cannot unbind a Reaper default. See `docs/reaper-export.md`.
 - **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit. `=` also needs Shift there, and the Shift fallback would send Cmd+Shift+0. Pro Tools reads that as a different shortcut (tested with Pro Tools First: it opened a project). So a preset can set `shift_fallback: false` (all but Live, Reaper and Logic do, through `shift_fallback` in `data/coverage/daws.json`), and the key reports "unavailable". With the US or British layout it works. Design: `docs/superpowers/specs/2026-12-22-key-matching-design.md`.
-- **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper` and `com.avid.ProToolsFirst` are checked on a real install. `com.apple.logic10`, `com.avid.ProTools` (the full Pro Tools) `com.steinberg.cubase16`, `com.presonus.studioone2`, `com.image-line.flstudio` and `com.bitwig.studio` are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
+- **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper`, `com.avid.ProToolsFirst` and `com.bitwig.studio` are checked on a real install. `com.apple.logic10`, `com.avid.ProTools` (the full Pro Tools) `com.steinberg.cubase16`, `com.presonus.studioone2` and `com.image-line.flstudio` are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
 - **Tests that touch the config folder** must set `SHORTCUT_MAPPER_HOME` to a temp folder.
 - **`cargo test` takes one name filter.** Run a whole crate instead of two filters.
 - **BSD `sed`** on macOS needs `sed -i ''`.
@@ -118,6 +118,7 @@ The plan for what comes next, including the beta app and the next DAWs (Nuendo, 
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open. The same holds for the DAW in front: a native key with a `context` counts as unavailable, because in another window it can do something else (Live's `0` mutes a track or a clip).
 - Pro Tools is checked in Pro Tools First only for the keys in its menus (48 of 56 match). The rest comes from Avid's guide, and the full Pro Tools id is unchecked.
 - Cubase is not checked in the real app: its keys come from the Cubase Pro 16 manual and its app id is a guess from older versions.
-- Fender Studio Pro, FL Studio and Bitwig are not checked in the real apps: keys come from the manuals, app ids from public lists. Bitwig's guide names few keys. Nine everyday Bitwig keys and FL Studio's Quit are in `extra_keys` without an official source (see their notes): check them first when somebody has the app.
+- Fender Studio Pro and FL Studio are not checked in the real apps: keys come from the manuals, app ids from public lists. FL Studio's Quit is in `extra_keys` without an official source (see its note).
+- Bitwig's keys were read from the Shortcuts page of 6.1.10 (`tools/bitwig/default-keys-6.1.10.txt`), not pressed. Version 5 differs.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.

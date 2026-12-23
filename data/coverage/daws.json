@@ -66,27 +66,19 @@
   {
    "id": "bitwig",
    "name": "Bitwig Studio",
-   "source": "data/sources/bitwig-5-mac.json",
+   "source": "data/sources/bitwig-6-mac.json",
    "decisions": "data/coverage/bitwig.json",
    "preset": "data/presets/bitwig/macos.json",
-   "version": "5.3",
+   "version": "6.1.10",
    "platform": "macos",
    "app_ids": ["com.bitwig.studio"],
    "shift_fallback": false,
    "decide_kinds": ["keys", "other"],
    "extra_keys": {
-    "edit.undo": {"keys": "cmd+z", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
-    "edit.redo": {"keys": "cmd+shift+z", "note": "Not in the guide or the release notes. One public list gives Cmd+Shift+Z and another gives Ctrl+Y for Windows. Not seen in the app yet."},
-    "file.save": {"keys": "cmd+s", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
-    "file.save_as": {"keys": "cmd+shift+s", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
-    "file.new": {"keys": "cmd+n", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
-    "file.open": {"keys": "cmd+o", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
-    "file.close_project": {"keys": "cmd+w", "note": "Release notes 2.2 name Ctrl+W for File > Close. The Mac key is not written there. Not seen in the app yet."},
-    "options.show_preferences": {"keys": "cmd+comma", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
-    "file.quit_app": {"keys": "cmd+q", "note": "macOS key for Quit. A public list gives Ctrl+Q for Windows. Not seen in the app yet."}
+    "window.minimize": {"keys": "cmd+h", "note": "macOS key: Hide Bitwig Studio. Read from the menu bar of Bitwig Studio 6.1.10 on 2026-12-23."}
    },
-   "no_key_note": "no keyboard shortcut for this in the Bitwig Studio User Guide 5.3 or the release notes",
-   "note": "Source: Bitwig Studio User Guide 5.3 (its text names keys, it has no table) and Bitwig's release notes, default key commands, Mac. Generated from data/coverage/bitwig.json. The preset is small because the guide names few keys. Keys are not checked in the real app. The keys in extra_keys (undo, save and so on) have no official source: see their notes. app_ids: com.bitwig.studio comes from public app lists and is not checked on a real install."
+   "no_key_note": "no default keyboard shortcut for this in Bitwig Studio 6.1.10",
+   "note": "Source: the default keyboard mappings of Bitwig Studio 6.1.10 for macOS, read in the installed app (Dashboard > Settings > Shortcuts) on 2026-12-23. Generated from data/coverage/bitwig.json. The keys were read, not pressed. Version 5 differs, for example the Eraser is 4 there and 6 here. app_ids: com.bitwig.studio is checked on that install."
   }
  ]
 }

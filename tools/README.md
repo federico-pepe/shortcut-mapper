@@ -46,12 +46,7 @@ python3 -I tools/studio-pro/make_source.py p2.tsv p1.tsv data/sources/studio-pro
 
 FL Studio: save the "Keyboard & Mouse Shortcuts" page of the online manual in its own folder, then `python3 -I tools/fl-studio/make_source.py PAGE.htm data/sources/fl-studio-mac.json`.
 
-Bitwig: the guide has no table of keys, so the rows are in `bitwig/make_source.py` and the script makes sure that each quote is on its page:
-
-```sh
-swift tools/pdf/pages.swift GUIDE.pdf > pages.tsv
-python3 -I tools/bitwig/make_source.py pages.tsv NOTES_DIR data/sources/bitwig-5-mac.json   # NOTES_DIR: 2.3.html, 2.4.html, 5.2.html, 6.0.html
-```
+Bitwig: `bitwig/default-keys-6.1.10.txt` is a copy by hand of the app's own Shortcuts page. `python3 -I tools/bitwig/make_source.py data/sources/bitwig-6-mac.json` turns it into the source table.
 
 All three have `--selftest`.
 

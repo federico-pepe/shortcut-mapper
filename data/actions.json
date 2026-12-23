@@ -8307,49 +8307,9 @@
       "category": "edit"
     },
     {
-      "id": "selection.nudge_left_fine",
-      "label": "Nudge Selection Left (Fine)",
-      "category": "selection"
-    },
-    {
-      "id": "selection.nudge_right_fine",
-      "label": "Nudge Selection Right (Fine)",
-      "category": "selection"
-    },
-    {
-      "id": "clip.fade_in_to_cursor",
-      "label": "Fade In to Cursor",
-      "category": "clip"
-    },
-    {
-      "id": "clip.fade_out_from_cursor",
-      "label": "Fade Out from Cursor",
-      "category": "clip"
-    },
-    {
       "id": "transport.play_from_start",
       "label": "Play from Start",
       "category": "transport"
-    },
-    {
-      "id": "midi.gain_down_small",
-      "label": "Editor: Gain -1 dB",
-      "category": "midi"
-    },
-    {
-      "id": "midi.gain_down_large",
-      "label": "Editor: Gain -6 dB",
-      "category": "midi"
-    },
-    {
-      "id": "midi.gain_up_small",
-      "label": "Editor: Gain +1 dB",
-      "category": "midi"
-    },
-    {
-      "id": "midi.gain_up_large",
-      "label": "Editor: Gain +6 dB",
-      "category": "midi"
     },
     {
       "id": "grid.next_subdivision",
@@ -8364,6 +8324,366 @@
     {
       "id": "browser.toggle_all_sources",
       "label": "Browser: All Sources Page",
+      "category": "browser"
+    },
+    {
+      "id": "automation.toggle_flying_lane",
+      "label": "Toggle Flying Automation Lane",
+      "category": "automation"
+    },
+    {
+      "id": "browser.clear_filter",
+      "label": "Browser: Clear Focused Filter",
+      "category": "browser"
+    },
+    {
+      "id": "browser.focus_category",
+      "label": "Browser: Category or Creator",
+      "category": "browser"
+    },
+    {
+      "id": "browser.focus_device",
+      "label": "Browser: Device",
+      "category": "browser"
+    },
+    {
+      "id": "browser.focus_file_kind",
+      "label": "Browser: File Kind or Type",
+      "category": "browser"
+    },
+    {
+      "id": "browser.focus_location",
+      "label": "Browser: Location",
+      "category": "browser"
+    },
+    {
+      "id": "browser.focus_tags",
+      "label": "Browser: Tags",
+      "category": "browser"
+    },
+    {
+      "id": "browser.focus_vendor",
+      "label": "Browser: Vendor",
+      "category": "browser"
+    },
+    {
+      "id": "browser.remove_from_collections",
+      "label": "Browser: Remove from All Collections",
+      "category": "browser"
+    },
+    {
+      "id": "browser.select_everything",
+      "label": "Browser: Everything",
+      "category": "browser"
+    },
+    {
+      "id": "browser.next_filter",
+      "label": "Browser: Next Filter",
+      "category": "browser"
+    },
+    {
+      "id": "browser.previous_filter",
+      "label": "Browser: Previous Filter",
+      "category": "browser"
+    },
+    {
+      "id": "browser.toggle_favorite",
+      "label": "Browser: Favorite",
+      "category": "browser"
+    },
+    {
+      "id": "midi.next_editor_mode",
+      "label": "Editor: Next Mode",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_snap_to_key",
+      "label": "Editor: Snap to Key",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_automation_lane",
+      "label": "Editor: Automation Lane",
+      "category": "midi"
+    },
+    {
+      "id": "audio.toggle_expression",
+      "label": "Audio Editor: Expression",
+      "category": "audio"
+    },
+    {
+      "id": "audio.toggle_gain",
+      "label": "Audio Editor: Gain",
+      "category": "audio"
+    },
+    {
+      "id": "audio.toggle_transpose",
+      "label": "Audio Editor: Transpose",
+      "category": "audio"
+    },
+    {
+      "id": "midi.toggle_note_expression",
+      "label": "Editor: Note Expression",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_note_gain",
+      "label": "Editor: Note Gain",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_note_transpose",
+      "label": "Editor: Note Transpose",
+      "category": "midi"
+    },
+    {
+      "id": "midi.toggle_note_expression_lane",
+      "label": "Editor: Note Expression Lane",
+      "category": "midi"
+    },
+    {
+      "id": "automation.flatten_as_track",
+      "label": "Flatten as Track Automation",
+      "category": "automation"
+    },
+    {
+      "id": "edit.paste_as_alias",
+      "label": "Paste as Alias",
+      "category": "edit"
+    },
+    {
+      "id": "automation.toggle_hold",
+      "label": "Toggle Hold of Automation Points",
+      "category": "automation"
+    },
+    {
+      "id": "automation.wrap_as_clip",
+      "label": "Wrap as Automation Clip",
+      "category": "automation"
+    },
+    {
+      "id": "file.new_from_template",
+      "label": "New Project from Template",
+      "category": "file"
+    },
+    {
+      "id": "clip.bounce_in_place_post_fader",
+      "label": "Bounce in Place (Post-Fader)",
+      "category": "clip"
+    },
+    {
+      "id": "clip.bounce_in_place_pre_fader",
+      "label": "Bounce in Place (Pre-Fader)",
+      "category": "clip"
+    },
+    {
+      "id": "window.open_commander",
+      "label": "Open Commander",
+      "category": "window"
+    },
+    {
+      "id": "clip.make_legato",
+      "label": "Make Legato",
+      "category": "clip"
+    },
+    {
+      "id": "curve.tool_pencil",
+      "label": "Curve Editor: Pencil Tool",
+      "category": "curve"
+    },
+    {
+      "id": "curve.tool_pulse",
+      "label": "Curve Editor: Pulse Tool",
+      "category": "curve"
+    },
+    {
+      "id": "clip.quantize_length",
+      "label": "Quantize Length",
+      "category": "clip"
+    },
+    {
+      "id": "curve.tool_ramp",
+      "label": "Curve Editor: Ramp Tool",
+      "category": "curve"
+    },
+    {
+      "id": "curve.tool_saw",
+      "label": "Curve Editor: Saw Tool",
+      "category": "curve"
+    },
+    {
+      "id": "clip.slide_content_left",
+      "label": "Slide Clip Content Left",
+      "category": "clip"
+    },
+    {
+      "id": "clip.slide_content_right",
+      "label": "Slide Clip Content Right",
+      "category": "clip"
+    },
+    {
+      "id": "grid.toggle_snap_offset",
+      "label": "Snap Relative to Original Event",
+      "category": "grid"
+    },
+    {
+      "id": "grid.toggle_snap_to_grid",
+      "label": "Snap to Beat Grid",
+      "category": "grid"
+    },
+    {
+      "id": "grid.toggle_snap_to_events",
+      "label": "Snap to Other Events",
+      "category": "grid"
+    },
+    {
+      "id": "edit.tool_spray",
+      "label": "Spray Can Tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_step_input",
+      "label": "Step Input Tool",
+      "category": "edit"
+    },
+    {
+      "id": "curve.tool_step",
+      "label": "Curve Editor: Step Tool",
+      "category": "curve"
+    },
+    {
+      "id": "curve.tool_triangle",
+      "label": "Curve Editor: Triangle Tool",
+      "category": "curve"
+    },
+    {
+      "id": "automation.wrap_related_as_clips",
+      "label": "Wrap Related Automation as Clips",
+      "category": "automation"
+    },
+    {
+      "id": "focus.panel_above",
+      "label": "Focus Panel Above",
+      "category": "focus"
+    },
+    {
+      "id": "focus.panel_below",
+      "label": "Focus Panel Below",
+      "category": "focus"
+    },
+    {
+      "id": "focus.panel_left",
+      "label": "Focus Panel to the Left",
+      "category": "focus"
+    },
+    {
+      "id": "focus.panel_right",
+      "label": "Focus Panel to the Right",
+      "category": "focus"
+    },
+    {
+      "id": "window.next_project",
+      "label": "Next Open Project",
+      "category": "window"
+    },
+    {
+      "id": "window.previous_project",
+      "label": "Previous Open Project",
+      "category": "window"
+    },
+    {
+      "id": "focus.track_headers",
+      "label": "Focus Track Headers",
+      "category": "focus"
+    },
+    {
+      "id": "view.toggle_arranger_panel",
+      "label": "Show/Hide Arranger Timeline",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_clip_launcher",
+      "label": "Show/Hide Clip Launcher",
+      "category": "view"
+    },
+    {
+      "id": "window.next_sub_panel",
+      "label": "Next Sub-panel",
+      "category": "window"
+    },
+    {
+      "id": "window.previous_sub_panel",
+      "label": "Previous Sub-panel",
+      "category": "window"
+    },
+    {
+      "id": "window.sub_panel_one",
+      "label": "Sub-panel 1",
+      "category": "window"
+    },
+    {
+      "id": "window.sub_panel_two",
+      "label": "Sub-panel 2",
+      "category": "window"
+    },
+    {
+      "id": "window.sub_panel_three",
+      "label": "Sub-panel 3",
+      "category": "window"
+    },
+    {
+      "id": "window.sub_panel_four",
+      "label": "Sub-panel 4",
+      "category": "window"
+    },
+    {
+      "id": "window.mode_one",
+      "label": "Window Mode 1",
+      "category": "window"
+    },
+    {
+      "id": "window.mode_two",
+      "label": "Window Mode 2",
+      "category": "window"
+    },
+    {
+      "id": "window.mode_three",
+      "label": "Window Mode 3",
+      "category": "window"
+    },
+    {
+      "id": "window.mode_four",
+      "label": "Window Mode 4",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_edit_view",
+      "label": "Show/Hide Edit View",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_track_clip_editing",
+      "label": "Edit Track Timeline or Clip Content",
+      "category": "view"
+    },
+    {
+      "id": "track.new_empty_group",
+      "label": "New Empty Group Track",
+      "category": "track"
+    },
+    {
+      "id": "automation.restore_control",
+      "label": "Restore Automation Control",
+      "category": "automation"
+    },
+    {
+      "id": "automation.toggle_global_behavior",
+      "label": "Toggle Global Automation Behavior",
+      "category": "automation"
+    },
+    {
+      "id": "browser.focus_files",
+      "label": "Browser: File List",
       "category": "browser"
     }
   ]

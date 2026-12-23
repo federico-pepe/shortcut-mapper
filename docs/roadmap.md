@@ -66,9 +66,8 @@ Cubase notes (2026-12-23, design in `docs/superpowers/specs/2026-12-23-cubase-de
 - Nuendo: its newest manual on steinberg.help is version 15. Compare its keys with Cubase 15 and 16 first.
 
 Studio Pro, FL Studio and Bitwig notes (2026-12-23, design in `docs/superpowers/specs/2026-12-23-studio-pro-fl-studio-bitwig-design.md`):
-- No app id and no key is checked in the real apps. The first tester of each DAW runs the lines in `docs/beta-checklist.md`.
-- Bitwig: nine everyday keys (Undo, Save and so on) have no official source. The full list of default keys is in the app (Dashboard > Settings > Shortcuts). A tester can send it, and then the preset can grow: Quantize, Bounce, the metronome and the track commands are missing now.
-- Bitwig 6 is out and changed some keys. The preset follows the 5.3 guide.
+- Bitwig's keys and app id come from the installed app (6.1.10). Studio Pro and FL Studio are not checked in the real apps. The first tester of each DAW runs the lines in `docs/beta-checklist.md`.
+- Bitwig: the preset is for version 6. Some keys differ in version 5 (the Eraser is 4 there and 6 here). The closed lists on its Shortcuts page (Select Track, Launch Scene, Launch Slot) are not read yet.
 
 Pro Tools notes (2026-12-22):
 - Checked 2026-12-22 in Pro Tools First 21.6 by reading its menu bar: 48 of 56 menu keys match. The other 8 are macOS keys, numeric keypad keys and a spelling difference in the check. In the app, Command+Option+O is Convert Session (the guide says Open Dashboard), so that key differs by edition. The 2018 guide inside the app matches the 2025.6 table on 320 of 322 comparable rows. Keys outside the menus are not checked.

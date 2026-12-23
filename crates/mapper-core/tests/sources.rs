@@ -176,11 +176,12 @@ fn fl_studio_source_is_well_formed() {
 
 #[test]
 fn bitwig_source_is_well_formed() {
-    let rows = well_formed_rows("bitwig-5-mac.json", 60);
+    let rows = well_formed_rows("bitwig-6-mac.json", 280);
     let row = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}")).clone();
-    assert_eq!(row("User Guide p. 156|Split")["chords"], serde_json::json!(["cmd+e"]), "the Mac key, not Ctrl+E");
-    assert_eq!(row("User Guide p. 88|Extend track selection down")["chords"], serde_json::json!(["shift+down"]));
-    assert_eq!(row("Release Notes 6.0|View follows playhead")["chords"], serde_json::json!(["shift+f"]));
+    assert_eq!(row("File|Quit")["chords"], serde_json::json!(["cmd+q", "alt+f4"]));
+    assert_eq!(row("General|Larger Beat Grid")["chords"], serde_json::json!(["period"]));
+    assert_eq!(row("General|Larger Beat Grid Subdivision")["chords"], serde_json::json!(["alt+comma"]), "the other way round, as in the app");
+    assert_eq!(row("Browser|Toggle Show Favorites")["kind"], "other", "no key name for *");
 }
 
 /// What every source table made by a `make_source.py` must hold: unique rows with a key text and chords that parse.

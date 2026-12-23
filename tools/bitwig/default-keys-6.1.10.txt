@@ -1,0 +1,305 @@
+# Bitwig Studio 6.1.10 (macOS), Dashboard > Settings > Shortcuts > Keyboard, "Default keyboard mappings".
+# Read from the screen on 2026-12-23. Actions without a key are left out. "..." means that the page cut the list of keys off.
+# Extra keys that Bitwig adds for other keyboard layouts (such as è for 7) and media keys (Play, Stop) are left out.
+# The lists that the page keeps closed (Select Track, Launch Scene, Launch Slot and similar) were not opened.
+[File]
+Close | Cmd+W
+New From Template... | Cmd+Shift+N
+New Project | Cmd+N
+Open... | Cmd+O
+Quit | Cmd+Q ; Alt+F4
+Save | Cmd+S
+Save as... | Cmd+Shift+S
+[General]
+Adaptive Beat Grid | /
+Add Automation Lane | Enter
+Adjust Value Down (fine) | Down ; Shift+Down ; Cmd+Shift+Down ; ...
+Adjust Value Step Down | Down ; Cmd+Down ; ...
+Adjust Value Step Up | Up ; Cmd+Up ; ...
+Adjust Value Up (fine) | Up ; Shift+Up ; Cmd+Shift+Up ; ...
+Audition tool | 7
+Auto-Crossfade | Cmd+Shift+F
+Auto-Fade | Cmd+F
+Bounce In Place (Post-Fader) | Cmd+Shift+Alt+B
+Bounce In Place (Pre-Fader) | Cmd+Alt+B
+Bounce In Place (Pre-FX) | Cmd+B
+Commander... | Ctrl+Enter
+Consolidate | Cmd+J
+Cut Time | Cmd+Shift+X
+Duplicate Time | Cmd+Shift+D
+Eraser tool | 6
+Extend Time Selection Range to First Item | Cmd+Shift+Left ; Shift+Home
+Extend Time Selection Range to Last Item | Cmd+Shift+Right ; Shift+End
+Extend Time Selection Range to Next Item | Shift+Right ; Ctrl+Shift+Right ; Shift+Alt+Right
+Extend Time Selection Range to Next Step | Shift+Right ; Ctrl+Shift+Right ; Shift+Alt+Right
+Extend Time Selection Range to Previous Item | Shift+Left ; Ctrl+Shift+Left ; Shift+Alt+Left
+Extend Time Selection Range to Previous Step | Shift+Left ; Ctrl+Shift+Left ; Shift+Alt+Left
+Fade In to Here | Shift+7
+Fade Out from Here | Shift+0
+Focus/toggle Browser Panel | Alt+B
+Gain +1dB | Shift+Alt+Up
+Gain +6dB | Alt+Up
+Gain -1dB | Shift+Alt+Down
+Gain -6dB | Alt+Down
+Insert from Library... | B ; Insert
+Insert Silence | Cmd+Shift+P
+Knife tool | 5
+Larger Beat Grid | .
+Larger Beat Grid Subdivision | Alt+,
+Launch | Enter
+Loop Selected Region | Cmd+L
+Make Events Fine/Alternate Amount Longer | Shift+Up ; Ctrl+Shift+Right
+Make Events Fine/Alternate Amount Shorter | Shift+Down ; Ctrl+Shift+Left ; ...
+Make Events One Step Longer | Up ; Ctrl+Right
+Make Events One Step Shorter | Down ; Ctrl+Left
+Make Legato | Cmd+Shift+Alt+L
+Move Time Selection One Event Earlier | Left ; Ctrl+Left ; Alt+Left
+Move Time Selection One Event Later | Right ; Ctrl+Right ; Alt+Right
+Move Time Selection One Step Earlier | Left ; Ctrl+Left ; Alt+Left ; ...
+Move Time Selection One Step Later | Right ; Ctrl+Right ; Alt+Right ; ...
+Move Time Selection to First Item | Cmd+Left ; Home
+Move Time Selection to Last Item | Cmd+Right ; End
+Next history entry | Down
+Nudge Events Fine/Alternate Amount Backward | Shift+Left ; ...
+Nudge Events Fine/Alternate Amount Forward | Shift+Right ; ...
+Nudge Events One Step Backward | Left ; Alt+Left ; ...
+Nudge Events One Step Forward | Right ; Alt+Right ; ...
+Paste Time | Cmd+Shift+V
+Pencil tool | 3
+Pencil tool (in Curve Editor) | 2
+Pointer tool | 1
+Pointer tool (in Curve Editor) | 1
+Previous history entry | Up
+Pulse tool (in Curve Editor) | 4
+Quantize | Q
+Quantize Length | Cmd+Alt+L
+Quantize... | Alt+Q
+Ramp tool (in Curve Editor) | 5
+Remove Time | Shift+Backspace ; Shift+Delete
+Reset Fades | Cmd+Alt+F
+Saw tool (in Curve Editor) | 6
+Select End of Selection Range | Right
+Select Next Auto Complete Item | Down
+Select Next Track | Page Down
+Select Previous Auto Complete Item | Up
+Select Previous Track | Page Up
+Select Start of Selection Range | Left
+Set Object End | Shift+9
+Set Object Start | Shift+8
+Settings | Cmd+,
+Slide Content Left | Alt+Left
+Slide Content Right | Alt+Right
+Smaller Beat Grid | ,
+Smaller Beat Grid Subdivision | Alt+.
+Snap Relative to Original Event | Shift+.
+Snap to Beat Grid | Shift+,
+Snap to Other Events | Shift+/
+Split | Cmd+E
+Spray Can tool | 4
+Step Input tool | 8
+Step tool (in Curve Editor) | 3
+Time Selection tool | 2
+Time Snapping | S
+Transpose a Semitone Down | Alt+-
+Transpose a Semitone Up | Alt++
+Transpose an Octave Down | Shift+Alt+-
+Transpose an Octave Up | Shift+Alt++
+Triangle tool (in Curve Editor) | 7
+Wrap Related Automation as Clips | Cmd+G
+[Editing]
+Copy | Cmd+C ; Ctrl+Insert
+Cut | Cmd+X ; Shift+Delete
+Delete | Backspace ; Delete
+Duplicate | Cmd+D
+Duplicate as Alias | Cmd+Alt+D
+Flatten as Track Automation | Cmd+Shift+G
+Group | Cmd+G
+Paste | Cmd+V ; Shift+Insert
+Paste as Alias | Cmd+Alt+V
+Redo | Cmd+Y ; Cmd+Shift+Z
+Rename | Cmd+R
+Switch between Object and Time Selection | Ctrl+T
+Toggle Active/Mute State | Alt+A
+Toggle Hold | H
+Undo | Cmd+Z
+Ungroup | Cmd+Shift+G
+Wrap as Automation Clip | Cmd+G
+[Navigation]
+Collapse Item | Left
+Expand Item | Right
+Focus next field | Tab
+Focus panel above | Ctrl+Shift+Up
+Focus panel below | Ctrl+Shift+Down
+Focus panel to the left | Ctrl+Shift+Left
+Focus panel to the right | Ctrl+Shift+Right
+Focus previous field | Shift+Tab
+Focus widget above | Up
+Focus widget below | Down
+Focus widget to the left | Left
+Focus widget to the right | Right
+Open in Editor | Enter ; Shift+Enter
+Select Next Project | Ctrl+Tab
+Select Next Tab | Ctrl+Down ; Ctrl+Right
+Select Previous Project | Ctrl+Shift+Tab
+Select Previous Tab | Ctrl+Up ; Ctrl+Left
+Toggle children expanded state | Ctrl+Enter
+Toggle siblings expanded state | Shift+Enter
+[Selection]
+Deselect All | Cmd+Shift+A
+Extend selection range to first item | Cmd+Shift+Up ; Shift+Home ; Shift+Alt+Home
+Extend selection range to item above | Shift+Up
+Extend selection range to item below | Shift+Down
+Extend selection range to item to left | Shift+Left
+Extend selection range to item to right | Shift+Right
+Extend selection range to last item | Cmd+Shift+Down ; Shift+End ; Shift+Alt+End
+Extend Selection Range to next item | Shift+Down ; Shift+Right ; ...
+Extend Selection Range to Next Lane | Shift+Down ; Shift+Right
+Extend Selection Range to Previous Item | Shift+Up ; Shift+Left ; Ctrl+Shift+Up ; ...
+Extend Selection Range to Previous Lane | Shift+Up ; Shift+Left
+Extend selection to first item | Ctrl+Shift+Home
+Extend selection to item above | Ctrl+Shift+Up
+Extend selection to item below | Ctrl+Shift+Down
+Extend selection to item to left | Ctrl+Shift+Left
+Extend selection to item to right | Ctrl+Shift+Right
+Extend selection to last item | Ctrl+Shift+End
+Move Cursor to Next Lane | Ctrl+Down ; Ctrl+Right
+Move Cursor to Previous Lane | Ctrl+Up ; Ctrl+Left
+Move selection cursor down | Ctrl+Down
+Move selection cursor left | Ctrl+Left
+Move selection cursor right | Ctrl+Right
+Move selection cursor to first item | Cmd+Up ; Ctrl+Home
+Move selection cursor to last item | Cmd+Down ; Ctrl+End
+Move selection cursor to next item | Down ; Ctrl+Down ; Ctrl+Right ; ...
+Move selection cursor to previous item | Up ; Ctrl+Up ; Ctrl+Left ; Alt+Up ; ...
+Move selection cursor up | Ctrl+Up
+Select All | Cmd+A
+Select first item | Home
+Select item above | Up
+Select item below | Down
+Select Item in Next Lane | Down ; Right
+Select Item in Previous Lane | Up ; Left
+Select item to left | Left
+Select item to right | Right
+Select last item | End
+Select Next Item | Down ; Right ; Alt+Right
+Select Previous Item | Up ; Left ; Alt+Left
+Toggle selection of item at cursor | Ctrl+Space
+[Help]
+Show Item Help | F1
+[Window Management]
+Full screen | F11
+Maximize window | Ctrl+M
+Minimize window | Ctrl+Shift+M
+[Dialogs]
+Cancel Dialog | Escape
+No | N
+OK | Enter
+Yes | Y
+[Zooming]
+Zoom In Horizontally | Cmd++ ; Cmd+= ; Numpad +
+Zoom In Vertically | Cmd+Shift++ ; Cmd+Shift+= ; Shift+Numpad + ; ...
+Zoom Out Horizontally | Cmd+- ; Numpad -
+Zoom Out Vertically | Cmd+Shift+- ; Shift+Numpad -
+Zoom to Fit | Cmd+0
+Zoom to Fit Selection Or All | Z
+[Project]
+Activate Engine for Project | F12
+Add Audio Track | Cmd+Shift+T
+Add FX Track | Cmd+Alt+T
+Add Group Track | Cmd+Alt+G
+Add Instrument Track | Cmd+T
+Add Scene | Cmd+I
+Clear All VU Meter Clipping & Peaks | Alt+C
+Continue Playback or Stop | Shift+Space
+Export Audio... | Cmd+Shift+B
+Play from Start, or Stop Transport | Alt+Space
+Play or Stop Transport | Space
+Restore Automation Control | R
+Tap Tempo | Ctrl+Alt+Space
+Toggle Arranger Loop | Shift+L
+Toggle Global Automation Behavior | 0
+Toggle Metronome | C
+Toggle Record | F9
+Toggle Track Mute | Shift+M
+Toggle Track Solo / Cue | Shift+S
+View follows playhead | Shift+F
+[Clip Launcher]
+Add Scene from Playing Clips | Cmd+Shift+I
+[Panel Management]
+Auto Zoom Selected Track | Shift+Z
+Focus Track Header Area | T
+Focus/toggle Arranger Timeline Panel | O ; Alt+O
+Focus/toggle Clip Editor Panel | E ; Alt+E
+Focus/toggle Clip Launcher Panel | L ; Alt+L
+Focus/toggle Device Panel | D ; Alt+D
+Focus/toggle Inspector Panel | I ; Alt+I
+Focus/toggle Mixer Panel | M ; Alt+M
+Select Next Mode | Tab
+Select Next Sub-panel | `
+Select Previous Sub-panel | Shift+`
+Select Sub-panel 1 | F5
+Select Sub-panel 2 | F6
+Select Sub-panel 3 | F7
+Select Sub-panel 4 | F8
+Show Cue Markers | Shift+Alt+C
+Switch to Mode 1 | F1
+Switch to Mode 2 | F2
+Switch to Mode 3 | F3
+Switch to Mode 4 | F4
+Toggle Edit View | Shift+Tab
+Toggle Track-timeline vs. Clip-content Editing | Alt+T
+[Arranger]
+Jump to Next Cue Marker | Shift+Alt+.
+Jump to Previous Cue Marker | Shift+Alt+,
+Toggle Automation Lanes for Selected Tracks | Shift+A
+Toggle Automation Mode | A
+Toggle Flying Automation Lane | Shift+Alt+A
+[Mixer]
+Mixer Zoom In (All Tracks) | Cmd++ ; Cmd+= ; Numpad +
+Mixer Zoom Out (All Tracks) | Cmd+0 ; Cmd+- ; Numpad -
+[Detail Editor]
+Show next editor mode | F ; Alt+F
+Snap to Key | K
+Toggle Automation Lane | A
+Toggle Edit Audio Expression | X
+Toggle Edit Audio Gain | G
+Toggle Edit Audio Transpose | T
+Toggle Edit Note Expression | X
+Toggle Edit Note Gain | G
+Toggle Edit Note Transpose | P
+Toggle Note Expression Lane | V
+[Multisample]
+Nudge Down | Down
+Nudge Down (coarse) | Shift+Down
+Nudge Left | Left
+Nudge Left (coarse) | Shift+Left
+Nudge Right | Right
+Nudge Right (coarse) | Shift+Right
+Nudge Up | Up
+Nudge Up (coarse) | Shift+Up
+[Browser]
+Clear Focused Filter | X
+Focus Browser File List | Cmd+R ; Down ; Cmd+Down ; ...
+Focus Browser Search Field | S ; Cmd+Up ; Page Up ; ...
+Focus Category Or Creator Column | C
+Focus Device Column | D
+Focus File Kind Or Type Column | F
+Focus Filters | Cmd+Up ; Cmd+Down ; Left ; Cmd+Left ; ...
+Focus Location Column | L
+Focus Tags Column | T
+Focus Vendor Column | V
+Remove from all Collections | Alt+0 ; Alt+Numpad 0
+Select Everything | F1
+Select Next Filter Column | Cmd+Alt+Down ; Cmd+Alt+Right
+Select Next Palette Item | Cmd+Alt+Down ; Cmd+Alt+Right
+Select Prev Filter Column | Cmd+Alt+Up ; Cmd+Alt+Left
+Select Prev Palette Item | Cmd+Alt+Up ; Cmd+Alt+Left
+Show Presets for Device | Right
+Stop Showing Presets for Device | Left
+Toggle All Sources view | Cmd+0
+Toggle Favorite | 0 ; Numpad 0
+Toggle Preview Playback of Selected File | Right
+Toggle Show Favorites | *
+[Comping]
+Select Next Take | Up
+Select Previous Take | Down

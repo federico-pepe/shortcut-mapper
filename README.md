@@ -6,7 +6,7 @@ Every DAW has its own shortcuts. If you know Ableton Live well, switching to Log
 
 Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
 
-> **Status: beta (0.1.3-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Cubase 16, Fender Studio Pro 8 (formerly Studio One), FL Studio and Bitwig Studio are new and not tested in the real apps yet. Windows and Linux are planned but not built yet.
+> **Status: beta (0.1.3-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Cubase 16, Fender Studio Pro 8 (formerly Studio One), FL Studio and Bitwig Studio 6 are new, and nobody has worked with them for long yet. Windows and Linux are planned but not built yet.
 
 ## For testers: the app
 
@@ -130,7 +130,7 @@ Read the full guide: [Customizing your shortcuts](docs/customizing.md).
 
 ## How much is covered
 
-The tool knows **1673 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, the Pro Tools 2025.6 shortcuts guide, the default key commands in the Cubase Pro 16 manual, Fender's key sheet for Studio Pro 8, the shortcuts page of the FL Studio manual, and the keys named in the Bitwig Studio 5.3 guide. Where DAWs do the same or nearly the same thing, they share one action name. These matches were made by comparing names, and most were [not tried in the DAWs yet](docs/reviews/2026-12-23-action-matches.md). Where a DAW has no such function, it marks the action `unsupported`: the key does nothing, and the editor has a note under **Activity**.
+The tool knows **1737 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, the Pro Tools 2025.6 shortcuts guide, the default key commands in the Cubase Pro 16 manual, Fender's key sheet for Studio Pro 8, the shortcuts page of the FL Studio manual, and the default keyboard mappings of Bitwig Studio 6.1.10. Where DAWs do the same or nearly the same thing, they share one action name. These matches were made by comparing names, and most were [not tried in the DAWs yet](docs/reviews/2026-12-23-action-matches.md). Where a DAW has no such function, it marks the action `unsupported`: the key does nothing, and the editor has a note under **Activity**.
 
 Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live, about 220 in Logic, 110 in Pro Tools and 120 in FL Studio). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
 
@@ -145,7 +145,7 @@ Many keys do different jobs in different views or windows. The tool does not kno
 | Cubase | Pro 16 manual | Every default key command in Steinberg's Operation Manual, with the numeric keypad (Cubase uses it for Record, Cycle and the locators). You do not need a keypad to reach them with another DAW's keys. Not tested in the real app yet. |
 | Fender Studio Pro | 8 key sheet | Formerly PreSonus Studio One. Every key in Fender's Key Command Sheet with a clear Mac key, corrected with the online manual. Not tested in the real app yet. |
 | FL Studio | Online manual, December 2026 | Every key on the manual's shortcuts page with a clear Mac key. Keys of the Mixer, Channel Rack, Piano roll, Browser and Event Editor are stored but not used yet, unless the Playlist has the same function. If "Typing keyboard to piano keyboard" is on in FL Studio, single letters play notes. Not tested in the real app yet. |
-| Bitwig Studio | 5.3 guide | A small preset: the guide has no list of keys, so only the keys named in its text and in the release notes are there. Undo, Redo, Save, Save As, New, Open, Close, Settings and Quit have no official source and need a check. Not tested in the real app yet. |
+| Bitwig Studio | 6.1.10 | Every default key on the Shortcuts page of the installed app, except keys that only move a selection. The keys were read in the app, not pressed one by one. Version 5 has some other keys. |
 
 Some actions have no shortcut in a DAW. When you press such a key, the key is ignored and a note appears once under **Activity** in the editor. The exception is plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home and End) and the numeric keypad without a modifier: these are left alone by default, so the front DAW keeps its own use of them. You can change this per key in your user map (see [customizing](docs/customizing.md#keys-the-front-daw-cannot-handle)).
 
@@ -179,7 +179,7 @@ One test is marked *ignored*. It needs a real Accessibility permission. Run it b
 - macOS only.
 - View-specific keys (for example "only in Session View") are stored but not used yet. The tool cannot tell which view is open.
 - You cannot remove a Reaper default key with a keymap file. Delete it in Reaper's action list.
-- The bundle IDs of Logic Pro, Pro Tools (`com.avid.ProTools`), Cubase (`com.steinberg.cubase16`), Fender Studio Pro (`com.presonus.studioone2`), FL Studio (`com.image-line.flstudio`) and Bitwig Studio (`com.bitwig.studio`) are not checked against a real install.
+- The bundle IDs of Logic Pro, Pro Tools (`com.avid.ProTools`), Cubase (`com.steinberg.cubase16`), Fender Studio Pro (`com.presonus.studioone2`), and FL Studio (`com.image-line.flstudio`) are not checked against a real install.
 
 ## Privacy
 

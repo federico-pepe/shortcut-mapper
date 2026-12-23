@@ -11,16 +11,18 @@ Everything in this version that automatic tests cannot prove. Do these first.
 - [ ] With Reaper's keys and another DAW in front, Cmd+Tab and Cmd+Shift+Tab switch apps.
 - [ ] The DAWs in **Load Preset** and in the **Preset** menu are in alphabetical order: Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper.
 
-Fender Studio Pro, FL Studio and Bitwig Studio (their keys come from the manuals, and nothing is checked in the real apps). For each one that you have:
+Fender Studio Pro, FL Studio and Bitwig Studio (the keys of Studio Pro and FL Studio come from the manuals, and Bitwig's come from the app. No key was pressed in any of them). For each one that you have:
 
 - [ ] Run **Copy diagnostic info** while the DAW is in front. It must show `studio-pro`, `fl-studio` or `bitwig`. If it does not, write down the id you see (`mdls -name kMDItemCFBundleIdentifier -r "/Applications/<name>.app"` in Terminal).
 - [ ] With Live's keys: Space plays, Cmd+D duplicates, Cmd+Option+M shows the mixer, and Cmd+4 turns snap on and off.
-- [ ] With Live's keys: Cmd+S saves, Cmd+Z undoes three times in a row, and Cmd+Q quits. For Bitwig, also Cmd+Shift+Z, Cmd+Shift+S, Cmd+N, Cmd+O, Cmd+W and Cmd+comma. The manuals of Bitwig and FL Studio do not list all of these.
+- [ ] With Live's keys: Cmd+S saves, Cmd+Z undoes three times in a row, and Cmd+Q quits. The manual of FL Studio does not list Cmd+Q.
 - [ ] With the DAW's own keys and Live in front: play, duplicate and the mixer key work.
 - [ ] FL Studio: with "Typing keyboard to piano keyboard" on, write down which single-letter keys still work as shortcuts.
 - [ ] FL Studio: with Live's keys, Cmd+E slices the clip at the cursor. The app sends Enter of the keypad, because the manual says Insert.
-- [ ] Bitwig: write down the version (5 or 6). With Live's keys, Cmd+1 makes the grid narrower and Cmd+2 wider, and S solos the track (Bitwig 6 only).
-- [ ] Bitwig: send the list in Dashboard > Settings > Shortcuts (a screen recording is fine). The guide names only a few keys.
+- [ ] Bitwig 6: with Live's keys, Cmd+1 makes the grid narrower and Cmd+2 wider, S solos the track, O turns the metronome on and off, Cmd+U quantizes and F9 records.
+- [ ] Bitwig 6: with Live's keys, Cmd+Shift+T adds an instrument track, and Cmd+T an audio track (Bitwig has them the other way round).
+- [ ] Bitwig 6: with Live's keys, Cmd+E in the arranger splits, and Cmd and + zooms in. On a US layout Cmd and + can do nothing: write it down.
+- [ ] Bitwig 5, if you have it: write down which keys do something else.
 
 ## From 0.1.3-beta
 

@@ -91,9 +91,9 @@ A keypad key is not the same as the main key with that character: `num1` is not 
 
 ## Actions
 
-There are **1673 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
+There are **1737 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
 
-`arrangement` (3), `audio` (8), `audiofile` (41), `audiofiles` (15), `automation` (41), `browser` (32), `channel` (7), `clip` (145), `comping` (1), `cursor` (15), `dashboard` (16), `device` (6), `docker` (1), `edit` (138), `editor` (6), `environment` (22), `event` (18), `file` (37), `focus` (18), `grid` (9), `group` (12), `help` (7), `lane` (29), `library` (5), `loop` (19), `lyrics` (1), `marker` (63), `midi` (124), `mixer` (52), `mode` (2), `nudge` (9), `options` (8), `punch` (8), `quantize` (5), `region` (11), `sample` (4), `sampler` (19), `score` (46), `screenset` (27), `selection` (18), `sequencer` (146), `session` (32), `take` (17), `tempo` (20), `time` (10), `toolbar` (1), `track` (85), `transient` (3), `transport` (61), `value` (12), `view` (121), `warp` (6), `window` (111).
+`arrangement` (3), `audio` (11), `audiofile` (41), `audiofiles` (15), `automation` (48), `browser` (45), `channel` (7), `clip` (149), `comping` (1), `cursor` (15), `curve` (6), `dashboard` (16), `device` (6), `docker` (1), `edit` (141), `editor` (6), `environment` (22), `event` (18), `file` (38), `focus` (23), `grid` (12), `group` (12), `help` (7), `lane` (29), `library` (5), `loop` (19), `lyrics` (1), `marker` (63), `midi` (127), `mixer` (52), `mode` (2), `nudge` (9), `options` (8), `punch` (8), `quantize` (5), `region` (11), `sample` (4), `sampler` (19), `score` (46), `screenset` (27), `selection` (16), `sequencer` (146), `session` (32), `take` (17), `tempo` (20), `time` (10), `toolbar` (1), `track` (86), `transient` (3), `transport` (61), `value` (12), `view` (125), `warp` (6), `window` (124).
 
 Examples: `clip.split`, `transport.play_stop`, `track.new_audio`, `edit.undo`, `view.toggle_mixer`, `marker.go_to_one`, `session.launch_clip`.
 
