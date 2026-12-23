@@ -27,7 +27,7 @@ Use `--usermap FILE` to load a map from somewhere else. Set `SHORTCUT_MAPPER_HOM
 | Field | Needed | Meaning |
 | --- | --- | --- |
 | `name` | yes | A label for your map. |
-| `base` | yes | The DAW whose default keys you start from: `ableton-live`, `logic-pro`, `pro-tools` or `reaper`. Use `none` to start with no keys at all. |
+| `base` | yes | The DAW whose default keys you start from: `ableton-live`, `bitwig`, `cubase`, `fl-studio`, `logic-pro`, `pro-tools`, `reaper` or `studio-pro`. Use `none` to start with no keys at all. |
 | `overrides` | no | Actions you want on a different key. A value of `null` means the action has no key. |
 | `note` | no | Text for you. The tool ignores it. |
 
@@ -44,7 +44,7 @@ The shortcut the tool **sends** comes from the DAW that is in front. In Reaper t
 - Two actions cannot share one key. The tool stops with an error that names both actions. Live already uses many keys, so check the [coverage report](coverage.md) before you choose one. If your override hits a key Live uses for something else, you get this error and can pick another key.
 - You may **swap** two keys. For example, give `edit.undo` the key that `clip.split` had, and the other way round.
 - If the DAW in front already uses your key for the same action, the key passes straight through.
-- If the DAW in front has no shortcut for an action, the key is ignored and a notice appears once under **Activity** in the editor. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they pass through to the DAW unchanged. You can change this in your user map: see [Keys the front DAW cannot handle](#keys-the-front-daw-cannot-handle).
+- If the DAW in front has no shortcut for an action, the key is ignored and a notice appears once under **Activity** in the editor. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End), keypad keys without a modifier, and Cmd+Tab and Cmd+Shift+Tab are the exception: they pass through to the DAW unchanged. You can change this in your user map: see [Keys the front DAW cannot handle](#keys-the-front-daw-cannot-handle).
 
 ### Check your file
 
@@ -175,13 +175,13 @@ The editor applies every change at once. You do not need to restart the app.
 
 ## Your own Reaper keys
 
-Reaper has 57 functions in our list that have no key in its default keymap (for example "Toggle metronome"). Another DAW has a key for almost all of them. If you bound a key to such a function in Reaper yourself, the app reads it from `~/Library/Application Support/REAPER/reaper-kb.ini` and sends that key. The editor shows it as "(your own key in Reaper)". The file is only read on your Mac; nothing from it is logged or sent anywhere.
+Reaper has 57 functions in our list that have no key in its default keymap (for example "Toggle metronome"). Each of them has a key in at least one other DAW. If you bound a key to such a function in Reaper yourself, the app reads it from `~/Library/Application Support/REAPER/reaper-kb.ini` and sends that key. The editor shows it as "(your own key in Reaper)". The file is only read on your Mac; nothing from it is logged or sent anywhere.
 
 Only gaps are filled: a key you moved away from one of Reaper's own defaults is not used (Reaper's default key is still what the app sends), and scripts, custom actions and mouse or MIDI bindings are ignored. The app notices a changed file within a few seconds. To use another file, set `SHORTCUT_MAPPER_REAPER_KB` to its path.
 
 ## Keys the front DAW cannot handle
 
-Sometimes you press a key whose action the DAW in front does not have. By default the key is swallowed and a notice appears once under **Activity** in the editor. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they always pass through.
+Sometimes you press a key whose action the DAW in front does not have. By default the key is swallowed and a notice appears once under **Activity** in the editor. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End), keypad keys without a modifier, and Cmd+Tab and Cmd+Shift+Tab are the exception: they always pass through.
 
 Three optional settings in your user map change this:
 

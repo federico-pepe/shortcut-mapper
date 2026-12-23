@@ -4,12 +4,14 @@ For the person who builds the app and for testers. Tick each line. Write what yo
 
 Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases).
 
-## New in this version (not released yet)
+## New in this version (0.1.4-beta)
 
 Everything in this version that automatic tests cannot prove. Do these first.
 
 - [ ] With Reaper's keys and another DAW in front, Cmd+Tab and Cmd+Shift+Tab switch apps.
 - [ ] The DAWs in **Load Preset** and in the **Preset** menu are in alphabetical order: Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper.
+- [ ] Install this version over 0.1.3-beta. Your keys and saved presets are still there, and the keys work without allowing the permissions again.
+- [ ] **Send feedback**, then the form for something that does not work: the list of DAWs has all eight.
 
 Fender Studio Pro, FL Studio and Bitwig Studio (the keys of Studio Pro and FL Studio come from the manuals, and Bitwig's come from the app. In Bitwig 6 the owner tried the common keys with Live's keys on 2026-12-23, and they work). For each one that you have:
 
@@ -167,7 +169,7 @@ The roadmap asks for facts from more setups before the next phases. Each tester 
 
 | Question | Write down |
 | --- | --- |
-| Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". In Pro Tools, keys that the layout types with Shift (such as `Cmd+=`, the Mix window) say "unavailable" with the Italian layout, and work with the US layout. |
+| Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". In every DAW except Live, Reaper and Logic, keys that the layout types with Shift (such as `Cmd+=`, the Mix window) say "unavailable" with the Italian layout, and work with the US layout. |
 | DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version), Cubase (edition and version), Fender Studio Pro, FL Studio or Bitwig Studio (version). |
 | Mac | Apple Silicon or Intel, and the macOS version. |
 | Your main DAW and your start | Which DAW has your keys, and which DAW you work in most. |
