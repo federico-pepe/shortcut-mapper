@@ -5,14 +5,14 @@ Step B of `docs/superpowers/plans/2026-12-22-more-daw-presets.md`. It makes `dat
 ## Source
 
 - Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), chapter "Key Commands", section "Default Key Commands", pages 1510 to 1523. The owner downloaded the PDF from steinberg.help on 2026-12-23.
-- The section has 25 categories and 249 rows. 211 have a key on the main keyboard, 37 have only numeric keypad keys, and one uses the Insert key, which Mac keyboards do not have.
+- The section has 25 categories. The table has 257 rows (a range such as "Set Marker 3 to 9" is one row per number). 211 have a key on the main keyboard and 44 have only numeric keypad keys. Two are left out: one uses the Insert key, which Mac keyboards do not have, and the key text of the other is not clear.
 - `Ctrl/Cmd` is Command on a Mac and `Alt/Opt` is Option. `Return` is the main key and `Enter` is the keypad key.
 - Cubase is not installed on the Mac where this was built. No key is checked in the app.
 - The app id `com.steinberg.cubase16` follows the pattern of versions 11 and 13, which appear in reports from real installs. It is not checked.
 
 ## Decisions
 
-- Keypad keys are left out, because the app cannot send them. So Record, Cycle and Go to Project Start are unavailable in Cubase.
+- The first version left the keypad keys out. They were added later the same day, together with keypad support in the app: Record, Cycle, Go to Project Start, the locators, cycle markers, workspaces and MediaBay. The tables below show the first version.
 - `shift_fallback` is `false`, as for Pro Tools. In Cubase, Shift and a number go to a marker, so an added Shift could start another function.
 - Two keys for one function: the first one is used, except for Delete, where Backspace is used because it is the main delete key of a Mac.
 - No Cubase key is limited to one window. The manual does not say where a key works.

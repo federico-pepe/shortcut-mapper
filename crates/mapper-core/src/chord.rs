@@ -45,8 +45,6 @@ pub enum ChordError {
 
 impl Chord {
     /// An unmodified navigation key: Tab, Enter, Escape, the arrows, Page Up/Down, Home or End.
-    /// When the front DAW has no action for such a key, the key is left alone instead of swallowed,
-    /// so a Live-only function never takes basic navigation away from another DAW.
     pub fn is_plain_navigation(&self) -> bool {
         self.mods == Mods::NONE
             && matches!(
@@ -63,6 +61,13 @@ impl Chord {
                     | Key::Home
                     | Key::End
             )
+    }
+
+    /// When the front DAW has no action for this key, is the key left alone instead of swallowed? True for plain
+    /// navigation keys, so a Live-only function never takes basic navigation away from another DAW, and for
+    /// unmodified keypad keys, so that typing numbers on the keypad keeps working.
+    pub fn stays_with_the_daw(&self) -> bool {
+        self.is_plain_navigation() || (self.mods == Mods::NONE && self.key.is_keypad())
     }
 
     pub fn parse(s: &str) -> Result<Chord, ChordError> {
@@ -145,6 +150,15 @@ mod tests {
     fn display_uses_canonical_modifier_order() {
         let c = Chord { key: Key::KeyS, mods: Mods::SHIFT | Mods::CMD | Mods::ALT | Mods::CTRL };
         assert_eq!(c.to_string(), "cmd+ctrl+alt+shift+s");
+    }
+
+    #[test]
+    fn a_plain_keypad_key_is_left_alone_but_not_with_a_modifier() {
+        assert!(Chord::parse("num1").unwrap().stays_with_the_daw());
+        assert!(Chord::parse("numdecimal").unwrap().stays_with_the_daw());
+        assert!(Chord::parse("tab").unwrap().stays_with_the_daw());
+        assert!(!Chord::parse("cmd+num1").unwrap().stays_with_the_daw());
+        assert!(!Chord::parse("1").unwrap().stays_with_the_daw());
     }
 
     #[test]

@@ -112,7 +112,7 @@ If the key listener fails soon after it starts although both permissions are gra
 
 ## Data and checks
 
-- `data/actions.json`: the list of action names (1363).
+- `data/actions.json`: the list of action names (1396).
 - `data/renamed_actions.json`: old action names and what replaced them. `replace_old_names` (in `actions.rs`) applies it when a user map is loaded or edited, so an old map keeps working.
 - `data/sources/`: the five source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list, Apple's Logic Pro key-command tables, Avid's Pro Tools 2025.6 shortcuts guide, Steinberg's Cubase Pro 16 manual). Not used at run time.
 - `data/coverage/{live,reaper,logic,pro-tools}.json`: one decision per source row: the action it maps to, or why it was left out. See [coverage](coverage.md).

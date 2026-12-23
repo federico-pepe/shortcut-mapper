@@ -6815,6 +6815,171 @@
       "id": "view.zoom_to_event",
       "label": "Zoom to Event",
       "category": "view"
+    },
+    {
+      "id": "browser.toggle_attribute_inspector",
+      "label": "MediaBay: Open/Close Attribute Inspector",
+      "category": "browser"
+    },
+    {
+      "id": "browser.toggle_favorites",
+      "label": "MediaBay: Open/Close Favorites",
+      "category": "browser"
+    },
+    {
+      "id": "browser.toggle_file_browser",
+      "label": "MediaBay: Open/Close File Browser",
+      "category": "browser"
+    },
+    {
+      "id": "browser.toggle_filters",
+      "label": "MediaBay: Open/Close Filters",
+      "category": "browser"
+    },
+    {
+      "id": "browser.toggle_previewer",
+      "label": "MediaBay: Open/Close Previewer",
+      "category": "browser"
+    },
+    {
+      "id": "browser.toggle_preview_cycle",
+      "label": "MediaBay: Preview Cycle On/Off",
+      "category": "browser"
+    },
+    {
+      "id": "browser.preview_start",
+      "label": "MediaBay: Preview Start",
+      "category": "browser"
+    },
+    {
+      "id": "browser.preview_stop",
+      "label": "MediaBay: Preview Stop",
+      "category": "browser"
+    },
+    {
+      "id": "cursor.nudge_left",
+      "label": "Nudge Cursor Left",
+      "category": "cursor"
+    },
+    {
+      "id": "cursor.nudge_right",
+      "label": "Nudge Cursor Right",
+      "category": "cursor"
+    },
+    {
+      "id": "marker.recall_cycle_one",
+      "label": "Recall Cycle Marker 1",
+      "category": "marker"
+    },
+    {
+      "id": "marker.recall_cycle_two",
+      "label": "Recall Cycle Marker 2",
+      "category": "marker"
+    },
+    {
+      "id": "marker.recall_cycle_three",
+      "label": "Recall Cycle Marker 3",
+      "category": "marker"
+    },
+    {
+      "id": "marker.recall_cycle_four",
+      "label": "Recall Cycle Marker 4",
+      "category": "marker"
+    },
+    {
+      "id": "marker.recall_cycle_five",
+      "label": "Recall Cycle Marker 5",
+      "category": "marker"
+    },
+    {
+      "id": "marker.recall_cycle_six",
+      "label": "Recall Cycle Marker 6",
+      "category": "marker"
+    },
+    {
+      "id": "marker.recall_cycle_seven",
+      "label": "Recall Cycle Marker 7",
+      "category": "marker"
+    },
+    {
+      "id": "marker.recall_cycle_eight",
+      "label": "Recall Cycle Marker 8",
+      "category": "marker"
+    },
+    {
+      "id": "marker.recall_cycle_nine",
+      "label": "Recall Cycle Marker 9",
+      "category": "marker"
+    },
+    {
+      "id": "transport.start",
+      "label": "Start (does not stop)",
+      "category": "transport"
+    },
+    {
+      "id": "transport.stop",
+      "label": "Stop",
+      "category": "transport"
+    },
+    {
+      "id": "window.new_workspace",
+      "label": "New Workspace",
+      "category": "window"
+    },
+    {
+      "id": "window.no_workspace",
+      "label": "No Workspace",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_one",
+      "label": "Workspace 1",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_two",
+      "label": "Workspace 2",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_three",
+      "label": "Workspace 3",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_four",
+      "label": "Workspace 4",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_five",
+      "label": "Workspace 5",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_six",
+      "label": "Workspace 6",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_seven",
+      "label": "Workspace 7",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_eight",
+      "label": "Workspace 8",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_nine",
+      "label": "Workspace 9",
+      "category": "window"
+    },
+    {
+      "id": "window.workspace_x",
+      "label": "Workspace X",
+      "category": "window"
     }
   ]
 }

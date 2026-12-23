@@ -835,64 +835,80 @@
    "page": "Media",
    "function": "Open/Close Attribute Inspector",
    "mac_text": "Ctrl- Alt/Opt- Num 6",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "ctrl+alt+num6"
+   ]
   },
   {
    "key": "Media|Open/Close Favorites",
    "page": "Media",
    "function": "Open/Close Favorites",
    "mac_text": "Ctrl- Alt/Opt- Num 8",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "ctrl+alt+num8"
+   ]
   },
   {
    "key": "Media|Open/Close File Browser",
    "page": "Media",
    "function": "Open/Close File Browser",
    "mac_text": "Ctrl- Alt/Opt- Num 4",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "ctrl+alt+num4"
+   ]
   },
   {
    "key": "Media|Open/Close Filters",
    "page": "Media",
    "function": "Open/Close Filters",
    "mac_text": "Ctrl- Alt/Opt- Num 5",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "ctrl+alt+num5"
+   ]
   },
   {
    "key": "Media|Open/Close Previewer",
    "page": "Media",
    "function": "Open/Close Previewer",
    "mac_text": "Ctrl- Alt/Opt- Num 2",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "ctrl+alt+num2"
+   ]
   },
   {
    "key": "Media|Preview Cycle On/Off",
    "page": "Media",
    "function": "Preview Cycle On/Off",
    "mac_text": "Shift- Num /",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+numdivide"
+   ]
   },
   {
    "key": "Media|Preview Start",
    "page": "Media",
    "function": "Preview Start",
    "mac_text": "Shift- Enter",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+numenter"
+   ]
   },
   {
    "key": "Media|Preview Stop",
    "page": "Media",
    "function": "Preview Stop",
    "mac_text": "Shift- Num 0",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num0"
+   ]
   },
   {
    "key": "Media|Search MediaBay",
@@ -1579,8 +1595,10 @@
    "page": "Transport",
    "function": "Cycle",
    "mac_text": "Num /",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "numdivide"
+   ]
   },
   {
    "key": "Transport|Enter Left Locator",
@@ -1657,48 +1675,60 @@
    "page": "Transport",
    "function": "Fast Forward",
    "mac_text": "Shift- Num +",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+numplus"
+   ]
   },
   {
    "key": "Transport|Fast Rewind",
    "page": "Transport",
    "function": "Fast Rewind",
    "mac_text": "Shift- Num -",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+numminus"
+   ]
   },
   {
    "key": "Transport|Forward",
    "page": "Transport",
    "function": "Forward",
    "mac_text": "Num +",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "numplus"
+   ]
   },
   {
    "key": "Transport|Go to Left Locator",
    "page": "Transport",
    "function": "Go to Left Locator",
    "mac_text": "Num 1",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "num1"
+   ]
   },
   {
    "key": "Transport|Go to Project Start",
    "page": "Transport",
    "function": "Go to Project Start",
    "mac_text": "Num . or Num , or Num ;",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "numdecimal"
+   ]
   },
   {
    "key": "Transport|Go to Right Locator",
    "page": "Transport",
    "function": "Go to Right Locator",
    "mac_text": "Num 2",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "num2"
+   ]
   },
   {
    "key": "Transport|Locate Next Event",
@@ -1805,7 +1835,7 @@
    "page": "Transport",
    "function": "MIDI Retrospective Record: Insert from All MIDI Inputs",
    "mac_text": "Shift- Num -- *",
-   "kind": "keypad",
+   "kind": "other",
    "chords": []
   },
   {
@@ -1813,16 +1843,20 @@
    "page": "Transport",
    "function": "Nudge Cursor Left",
    "mac_text": "Ctrl/Cmd- Num -",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "cmd+numminus"
+   ]
   },
   {
    "key": "Transport|Nudge Cursor Right",
    "page": "Transport",
    "function": "Nudge Cursor Right",
    "mac_text": "Ctrl/Cmd- Num +",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "cmd+numplus"
+   ]
   },
   {
    "key": "Transport|Play Selection Range",
@@ -1849,96 +1883,120 @@
    "page": "Transport",
    "function": "Recall Cycle Marker 1",
    "mac_text": "Shift- Num 1",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num1"
+   ]
   },
   {
    "key": "Transport|Recall Cycle Marker 2",
    "page": "Transport",
    "function": "Recall Cycle Marker 2",
    "mac_text": "Shift- Num 2",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num2"
+   ]
   },
   {
    "key": "Transport|Recall Cycle Marker 3",
    "page": "Transport",
    "function": "Recall Cycle Marker 3",
    "mac_text": "Shift- Num 3",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num3"
+   ]
   },
   {
    "key": "Transport|Recall Cycle Marker 4",
    "page": "Transport",
    "function": "Recall Cycle Marker 4",
    "mac_text": "Shift- Num 4",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num4"
+   ]
   },
   {
    "key": "Transport|Recall Cycle Marker 5",
    "page": "Transport",
    "function": "Recall Cycle Marker 5",
    "mac_text": "Shift- Num 5",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num5"
+   ]
   },
   {
    "key": "Transport|Recall Cycle Marker 6",
    "page": "Transport",
    "function": "Recall Cycle Marker 6",
    "mac_text": "Shift- Num 6",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num6"
+   ]
   },
   {
    "key": "Transport|Recall Cycle Marker 7",
    "page": "Transport",
    "function": "Recall Cycle Marker 7",
    "mac_text": "Shift- Num 7",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num7"
+   ]
   },
   {
    "key": "Transport|Recall Cycle Marker 8",
    "page": "Transport",
    "function": "Recall Cycle Marker 8",
    "mac_text": "Shift- Num 8",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num8"
+   ]
   },
   {
    "key": "Transport|Recall Cycle Marker 9",
    "page": "Transport",
    "function": "Recall Cycle Marker 9",
    "mac_text": "Shift- Num 9",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "shift+num9"
+   ]
   },
   {
    "key": "Transport|Record",
    "page": "Transport",
    "function": "Record",
    "mac_text": "Num *",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "nummultiply"
+   ]
   },
   {
    "key": "Transport|Rewind",
    "page": "Transport",
    "function": "Rewind",
    "mac_text": "Num -",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "numminus"
+   ]
   },
   {
    "key": "Transport|Set Left Locator to Project Cursor Position",
    "page": "Transport",
    "function": "Set Left Locator to Project Cursor Position",
    "mac_text": "Ctrl/Cmd- Num 1",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "cmd+num1"
+   ]
   },
   {
    "key": "Transport|Set Marker 1",
@@ -1967,7 +2025,8 @@
    "mac_text": "Ctrl/Cmd- Num 3 or Ctrl/Cmd- 3",
    "kind": "keys",
    "chords": [
-    "cmd+3"
+    "cmd+3",
+    "cmd+num3"
    ]
   },
   {
@@ -1977,7 +2036,8 @@
    "mac_text": "Ctrl/Cmd- Num 4 or Ctrl/Cmd- 4",
    "kind": "keys",
    "chords": [
-    "cmd+4"
+    "cmd+4",
+    "cmd+num4"
    ]
   },
   {
@@ -1987,7 +2047,8 @@
    "mac_text": "Ctrl/Cmd- Num 5 or Ctrl/Cmd- 5",
    "kind": "keys",
    "chords": [
-    "cmd+5"
+    "cmd+5",
+    "cmd+num5"
    ]
   },
   {
@@ -1997,7 +2058,8 @@
    "mac_text": "Ctrl/Cmd- Num 6 or Ctrl/Cmd- 6",
    "kind": "keys",
    "chords": [
-    "cmd+6"
+    "cmd+6",
+    "cmd+num6"
    ]
   },
   {
@@ -2007,7 +2069,8 @@
    "mac_text": "Ctrl/Cmd- Num 7 or Ctrl/Cmd- 7",
    "kind": "keys",
    "chords": [
-    "cmd+7"
+    "cmd+7",
+    "cmd+num7"
    ]
   },
   {
@@ -2017,7 +2080,8 @@
    "mac_text": "Ctrl/Cmd- Num 8 or Ctrl/Cmd- 8",
    "kind": "keys",
    "chords": [
-    "cmd+8"
+    "cmd+8",
+    "cmd+num8"
    ]
   },
   {
@@ -2027,7 +2091,8 @@
    "mac_text": "Ctrl/Cmd- Num 9 or Ctrl/Cmd- 9",
    "kind": "keys",
    "chords": [
-    "cmd+9"
+    "cmd+9",
+    "cmd+num9"
    ]
   },
   {
@@ -2035,16 +2100,20 @@
    "page": "Transport",
    "function": "Set Right Locator to Project Cursor Position",
    "mac_text": "Ctrl/Cmd- Num 2",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "cmd+num2"
+   ]
   },
   {
    "key": "Transport|Start",
    "page": "Transport",
    "function": "Start",
    "mac_text": "Enter",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "numenter"
+   ]
   },
   {
    "key": "Transport|Start/Stop",
@@ -2061,8 +2130,10 @@
    "page": "Transport",
    "function": "Stop",
    "mac_text": "Num 0",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "num0"
+   ]
   },
   {
    "key": "Transport|To Marker 1",
@@ -2091,7 +2162,8 @@
    "mac_text": "Num 3 or Shift- 3",
    "kind": "keys",
    "chords": [
-    "shift+3"
+    "shift+3",
+    "num3"
    ]
   },
   {
@@ -2101,7 +2173,8 @@
    "mac_text": "Num 4 or Shift- 4",
    "kind": "keys",
    "chords": [
-    "shift+4"
+    "shift+4",
+    "num4"
    ]
   },
   {
@@ -2111,7 +2184,8 @@
    "mac_text": "Num 5 or Shift- 5",
    "kind": "keys",
    "chords": [
-    "shift+5"
+    "shift+5",
+    "num5"
    ]
   },
   {
@@ -2121,7 +2195,8 @@
    "mac_text": "Num 6 or Shift- 6",
    "kind": "keys",
    "chords": [
-    "shift+6"
+    "shift+6",
+    "num6"
    ]
   },
   {
@@ -2131,7 +2206,8 @@
    "mac_text": "Num 7 or Shift- 7",
    "kind": "keys",
    "chords": [
-    "shift+7"
+    "shift+7",
+    "num7"
    ]
   },
   {
@@ -2141,7 +2217,8 @@
    "mac_text": "Num 8 or Shift- 8",
    "kind": "keys",
    "chords": [
-    "shift+8"
+    "shift+8",
+    "num8"
    ]
   },
   {
@@ -2151,7 +2228,8 @@
    "mac_text": "Num 9 or Shift- 9",
    "kind": "keys",
    "chords": [
-    "shift+9"
+    "shift+9",
+    "num9"
    ]
   },
   {
@@ -2273,16 +2351,20 @@
    "page": "Workspaces",
    "function": "New",
    "mac_text": "Ctrl/Cmd- Num 0",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "cmd+num0"
+   ]
   },
   {
    "key": "Workspaces|No Workspace",
    "page": "Workspaces",
    "function": "No Workspace",
    "mac_text": "Alt/Opt- Num 0",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "alt+num0"
+   ]
   },
   {
    "key": "Workspaces|Update Workspace",
@@ -2295,20 +2377,104 @@
    ]
   },
   {
-   "key": "Workspaces|Workspace 1-9",
+   "key": "Workspaces|Workspace 1",
    "page": "Workspaces",
-   "function": "Workspace 1-9",
-   "mac_text": "Alt/Opt- Num 1- Num 9",
-   "kind": "keypad",
-   "chords": []
+   "function": "Workspace 1",
+   "mac_text": "Alt/Opt- Num 1",
+   "kind": "keys",
+   "chords": [
+    "alt+num1"
+   ]
+  },
+  {
+   "key": "Workspaces|Workspace 2",
+   "page": "Workspaces",
+   "function": "Workspace 2",
+   "mac_text": "Alt/Opt- Num 2",
+   "kind": "keys",
+   "chords": [
+    "alt+num2"
+   ]
+  },
+  {
+   "key": "Workspaces|Workspace 3",
+   "page": "Workspaces",
+   "function": "Workspace 3",
+   "mac_text": "Alt/Opt- Num 3",
+   "kind": "keys",
+   "chords": [
+    "alt+num3"
+   ]
+  },
+  {
+   "key": "Workspaces|Workspace 4",
+   "page": "Workspaces",
+   "function": "Workspace 4",
+   "mac_text": "Alt/Opt- Num 4",
+   "kind": "keys",
+   "chords": [
+    "alt+num4"
+   ]
+  },
+  {
+   "key": "Workspaces|Workspace 5",
+   "page": "Workspaces",
+   "function": "Workspace 5",
+   "mac_text": "Alt/Opt- Num 5",
+   "kind": "keys",
+   "chords": [
+    "alt+num5"
+   ]
+  },
+  {
+   "key": "Workspaces|Workspace 6",
+   "page": "Workspaces",
+   "function": "Workspace 6",
+   "mac_text": "Alt/Opt- Num 6",
+   "kind": "keys",
+   "chords": [
+    "alt+num6"
+   ]
+  },
+  {
+   "key": "Workspaces|Workspace 7",
+   "page": "Workspaces",
+   "function": "Workspace 7",
+   "mac_text": "Alt/Opt- Num 7",
+   "kind": "keys",
+   "chords": [
+    "alt+num7"
+   ]
+  },
+  {
+   "key": "Workspaces|Workspace 8",
+   "page": "Workspaces",
+   "function": "Workspace 8",
+   "mac_text": "Alt/Opt- Num 8",
+   "kind": "keys",
+   "chords": [
+    "alt+num8"
+   ]
+  },
+  {
+   "key": "Workspaces|Workspace 9",
+   "page": "Workspaces",
+   "function": "Workspace 9",
+   "mac_text": "Alt/Opt- Num 9",
+   "kind": "keys",
+   "chords": [
+    "alt+num9"
+   ]
   },
   {
    "key": "Workspaces|Workspace X",
    "page": "Workspaces",
    "function": "Workspace X",
    "mac_text": "Ctrl/Cmd- Alt/Opt- Num 0",
-   "kind": "keypad",
-   "chords": []
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+num0"
+   ]
   },
   {
    "key": "Zoom|Zoom Full",

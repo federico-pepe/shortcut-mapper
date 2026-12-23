@@ -462,6 +462,14 @@
       "note": "43.22 Browser|Preview Selected File; also right",
       "context": "browser"
     },
+    "browser.preview_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "browser.preview_stop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "browser.reset_colors": {
       "keys": "0",
       "note": "43.22 Browser|Reset Assigned Color(s) for Selected Browser Item(s)",
@@ -475,6 +483,30 @@
       "keys": "cmd+shift+f",
       "note": "43.22 Browser|Show Similar Files Using Similarity Search",
       "context": "browser"
+    },
+    "browser.toggle_attribute_inspector": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "browser.toggle_favorites": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "browser.toggle_file_browser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "browser.toggle_filters": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "browser.toggle_preview_cycle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "browser.toggle_previewer": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "channel.copy_setting": {
       "unsupported": true,
@@ -1066,6 +1098,14 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "cursor.move_to_previous_zero_crossing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "cursor.nudge_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "cursor.nudge_right": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -2454,6 +2494,42 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "marker.list_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "marker.recall_cycle_two": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -4641,6 +4717,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "transport.start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "transport.stop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "transport.toggle_autopunch": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -5258,6 +5342,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "window.new_workspace": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.no_workspace": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "window.open_audio_connections": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -5523,6 +5615,46 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "window.update_workspace": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "window.workspace_x": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },

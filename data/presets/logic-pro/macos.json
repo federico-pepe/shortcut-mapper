@@ -501,6 +501,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "browser.preview_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.preview_stop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
     "browser.reset_colors": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -510,6 +518,30 @@
       "note": "Global Commands|Search in Browser"
     },
     "browser.show_similar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.toggle_attribute_inspector": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.toggle_favorites": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.toggle_file_browser": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.toggle_filters": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.toggle_preview_cycle": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.toggle_previewer": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
@@ -1104,6 +1136,14 @@
       "note": "Global Commands|Rewind by Transient"
     },
     "cursor.move_to_previous_zero_crossing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "cursor.nudge_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "cursor.nudge_right": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
@@ -2524,6 +2564,42 @@
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "marker.list_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "marker.recall_cycle_two": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
@@ -4795,6 +4871,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "transport.start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "transport.stop": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
     "transport.toggle_autopunch": {
       "keys": "ctrl+alt+cmd+p",
       "note": "Global Commands|Toggle Autopunch Mode"
@@ -5406,6 +5490,14 @@
       "keys": "cmd+m",
       "note": "Global Commands|Minimize Window"
     },
+    "window.new_workspace": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.no_workspace": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
     "window.open_audio_connections": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -5671,6 +5763,46 @@
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "window.update_workspace": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_two": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "window.workspace_x": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },

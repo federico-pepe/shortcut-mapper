@@ -37,7 +37,12 @@ pub fn build_event(
     let event = CGEvent::new_keyboard_event(source, keycode, is_down).map_err(|_| unavailable())?;
     // A character typed with Shift on this layout (Italian `=`) needs Shift added to the chord.
     let mods = if needs_shift { chord.mods | Mods::SHIFT } else { chord.mods };
-    event.set_flags(CGEventFlags::from_bits_retain(flags_from_mods(mods)));
+    let mut flags = CGEventFlags::from_bits_retain(flags_from_mods(mods));
+    if chord.key.is_keypad() {
+        // A real keypad key carries this flag, and apps can use it to tell keypad 1 from the 1 above the letters.
+        flags |= CGEventFlags::CGEventFlagNumericPad;
+    }
+    event.set_flags(flags);
     event.set_integer_value_field(EventField::EVENT_SOURCE_USER_DATA, EVENT_TAG);
     event.set_integer_value_field(EventField::KEYBOARD_EVENT_AUTOREPEAT, is_repeat as i64);
     Ok(event)
@@ -73,6 +78,18 @@ mod tests {
         let first = build_event(chord, true, false, &layout_from(US), true).unwrap();
         assert_eq!(rep.get_integer_value_field(EventField::KEYBOARD_EVENT_AUTOREPEAT), 1);
         assert_eq!(first.get_integer_value_field(EventField::KEYBOARD_EVENT_AUTOREPEAT), 0);
+    }
+
+    #[test]
+    fn keypad_events_say_that_they_come_from_the_keypad() {
+        let flags = |c: &str| {
+            let e = build_event(Chord::parse(c).unwrap(), true, false, &layout_from(US), false).unwrap();
+            (e.get_integer_value_field(EventField::KEYBOARD_EVENT_KEYCODE), e.get_flags())
+        };
+        let (code, f) = flags("cmd+num1");
+        assert_eq!(code, 0x53);
+        assert!(f.contains(CGEventFlags::CGEventFlagNumericPad | CGEventFlags::CGEventFlagCommand));
+        assert!(!flags("cmd+1").1.contains(CGEventFlags::CGEventFlagNumericPad));
     }
 
     fn italian() -> Layout {

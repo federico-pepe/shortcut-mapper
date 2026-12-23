@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 328 passed, 1 ignored
+cargo test --workspace          # all tests; expect 334 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -39,9 +39,9 @@ Data lives in `data/` (actions, presets, sources, coverage decisions, export tab
 ## Rules you must not break
 
 1. **Never edit a built-in preset to hold a user's choice.** User changes live in the user map. Built-ins stay as the DAW ships them.
-2. **Printable keys are characters.** `z`, `minus`, `plus`. Non-printing keys (space, enter, tab, backspace, delete, escape, home, arrows, F1–F20) are physical. Only the macOS layer turns names into key codes, through the active layout.
+2. **Printable keys are characters.** `z`, `minus`, `plus`. Non-printing keys (space, enter, tab, backspace, delete, escape, home, arrows, F1–F20, the numeric keypad) are physical. A keypad key has its own name (`num1` is not `1`). Only the macOS layer turns names into key codes, through the active layout.
 3. **The tool must never see its own keys.** Every key we send is tagged (`EVENT_SOURCE_USER_DATA = 0x5348_4D50`). The engine ignores tagged events.
-4. **Do not touch a key outside a supported DAW, in a text field, or while paused.** Pass it through. The same goes for plain navigation keys (`Chord::is_plain_navigation`) whose action the front DAW does not have, unless the user map says otherwise (`on_unavailable`, `pass_keys`, `swallow_keys`).
+4. **Do not touch a key outside a supported DAW, in a text field, or while paused.** Pass it through. The same goes for plain navigation keys and unmodified keypad keys (`Chord::stays_with_the_daw`) whose action the front DAW does not have, unless the user map says otherwise (`on_unavailable`, `pass_keys`, `swallow_keys`).
 5. **Do not do slow work inside the event tap.** Asking Accessibility about focus happens only for mapped key-downs. Menu fallbacks run on a worker thread. A slow tap makes macOS turn it off.
 6. **Keyboard layout (TIS) calls run on the main thread only.** `layout_provider::install_layout_tracking()` is called once, from `main`.
 7. **Check shortcuts against the real DAW.** Do not write a preset value from memory. Use the official docs or read it from the installed app, and say which in the preset's `note`.
@@ -117,6 +117,6 @@ The plan for what comes next, including the beta app and the next DAWs (Cubase, 
 - Only keys you bound in Reaper to functions with no default key are read from `reaper-kb.ini` (`docs/customizing.md`); keys you moved over a default are not.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open. The same holds for the DAW in front: a native key with a `context` counts as unavailable, because in another window it can do something else (Live's `0` mutes a track or a clip).
 - Pro Tools is checked in Pro Tools First only for the keys in its menus (48 of 56 match). The rest comes from Avid's guide, and the full Pro Tools id is unchecked.
-- Cubase is not checked in the real app: its keys come from the Cubase Pro 16 manual and its app id is a guess from older versions. Its keypad keys (Record, Cycle) are left out, because the app does not send keypad keys.
+- Cubase is not checked in the real app: its keys come from the Cubase Pro 16 manual and its app id is a guess from older versions.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.

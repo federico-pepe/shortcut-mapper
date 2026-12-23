@@ -8,7 +8,7 @@ This page lists the source of every shortcut table in `data/`, so a reader can c
 | Reaper 7.86 | The action list of an installed copy (Reaper 7.86, macOS), read with `tools/reaper/dump_actions.lua`. Not copied from a document. | 2026-12-18 | `sources/reaper-7-86-main.json` (4,389 rows) |
 | Logic Pro | Apple, Logic Pro User Guide, key command tables (https://support.apple.com/en-gb/guide/logicpro) | 2026-12-18 | `sources/logic-pro-mac.json` (847 rows) |
 | Pro Tools 2025.6 | Avid, Pro Tools Shortcuts Guide 2025.6, Mac column (PDF from Avid's website). Checked against the older shortcuts guide (2018) inside the Pro Tools First app: 320 of 322 comparable rows match. | 2026-12-22 | `sources/pro-tools-2025.6-mac.json` (605 rows) |
-| Cubase Pro 16 | Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), "Default Key Commands", pages 1510 to 1523 (PDF from https://www.steinberg.help). The Zoom table was compared with the web version of the manual. | 2026-12-23 | `sources/cubase-16-mac.json` (249 rows) |
+| Cubase Pro 16 | Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), "Default Key Commands", pages 1510 to 1523 (PDF from https://www.steinberg.help). The Zoom table was compared with the web version of the manual. | 2026-12-23 | `sources/cubase-16-mac.json` (257 rows) |
 
 ## What we made ourselves
 

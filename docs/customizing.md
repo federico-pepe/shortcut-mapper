@@ -77,6 +77,7 @@ Case does not matter.
 | Punctuation | `minus` `plus` `equal` `comma` `period` `slash` `backslash` `semicolon` `quote` `backquote` `bracketleft` `bracketright` |
 | Other keys | `space` `enter` `tab` `backspace` `delete` `escape` `home` `end` `pageup` `pagedown` `insert` `left` `right` `up` `down` |
 | Function keys | `f1` to `f20` |
+| Numeric keypad | `num0` to `num9` `nummultiply` `numdivide` `numplus` `numminus` `numdecimal` `numenter` `numequal` |
 
 ### Letters and punctuation are characters
 
@@ -84,13 +85,15 @@ Case does not matter.
 
 If a character cannot be typed on your layout (even with Shift), the action is reported as unavailable. Run `mapper-cli layout` to see what your layout can type.
 
-Space, enter, tab, backspace, delete, escape, home, end, page up, page down, insert, the arrows and the function keys are physical keys. They do not change with the layout.
+Space, enter, tab, backspace, delete, escape, home, end, page up, page down, insert, the arrows, the function keys and the numeric keypad are physical keys. They do not change with the layout.
+
+A keypad key is not the same as the main key with that character: `num1` is not `1`. Cubase uses the keypad for Record, Cycle and the locators. The Reaper keymap export leaves keypad keys out and says so.
 
 ## Actions
 
-There are **1363 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
+There are **1396 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
 
-`arrangement` (3), `audio` (7), `audiofile` (41), `audiofiles` (15), `automation` (33), `browser` (12), `channel` (7), `clip` (122), `comping` (1), `cursor` (12), `dashboard` (16), `device` (6), `docker` (1), `edit` (104), `editor` (6), `environment` (22), `event` (11), `file` (24), `focus` (16), `grid` (7), `group` (11), `help` (4), `lane` (29), `library` (5), `loop` (15), `marker` (52), `midi` (51), `mixer` (20), `mode` (2), `nudge` (9), `options` (8), `punch` (4), `quantize` (5), `region` (11), `sample` (4), `sampler` (19), `score` (46), `screenset` (27), `selection` (4), `sequencer` (86), `session` (32), `take` (17), `tempo` (17), `time` (9), `toolbar` (1), `track` (82), `transient` (3), `transport` (46), `value` (12), `view` (97), `warp` (6), `window` (71).
+`arrangement` (3), `audio` (8), `audiofile` (41), `audiofiles` (15), `automation` (36), `browser` (20), `channel` (7), `clip` (128), `comping` (1), `cursor` (14), `dashboard` (16), `device` (6), `docker` (1), `edit` (122), `editor` (6), `environment` (22), `event` (11), `file` (24), `focus` (18), `grid` (7), `group` (11), `help` (4), `lane` (29), `library` (5), `loop` (19), `marker` (61), `midi` (62), `mixer` (22), `mode` (2), `nudge` (9), `options` (8), `punch` (8), `quantize` (5), `region` (11), `sample` (4), `sampler` (19), `score` (46), `screenset` (27), `selection` (12), `sequencer` (86), `session` (32), `take` (17), `tempo` (20), `time` (9), `toolbar` (1), `track` (85), `transient` (3), `transport` (52), `value` (12), `view` (110), `warp` (6), `window` (93).
 
 Examples: `clip.split`, `transport.play_stop`, `track.new_audio`, `edit.undo`, `view.toggle_mixer`, `marker.go_to_one`, `session.launch_clip`.
 

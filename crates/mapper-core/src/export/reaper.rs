@@ -55,9 +55,13 @@ impl ReaperCommands {
     }
 }
 
-/// `(modifier bits, key code)` exactly as written on a `KEY` line.
-pub fn reaper_key(chord: Chord) -> (u32, u32) {
+/// `(modifier bits, key code)` exactly as written on a `KEY` line. `None` for a keypad key: how REAPER writes those
+/// is not verified, and with a modifier some codes would be the same as another key's (keypad 0 and backquote).
+pub fn reaper_key(chord: Chord) -> Option<(u32, u32)> {
     use crate::key::Key::*;
+    if chord.key.is_keypad() {
+        return None;
+    }
     let mut m = 0;
     if chord.mods.contains(Mods::SHIFT) { m |= 4; }
     if chord.mods.contains(Mods::CMD) { m |= 8; }
@@ -105,7 +109,7 @@ pub fn reaper_key(chord: Chord) -> (u32, u32) {
     // Verified in REAPER: a Shift chord only matches when bit 1 is set (REAPER wrote 13, not 12, for a
     // hand-added Cmd+Shift+E). Opt and Ctrl change the typed character too, so they get it as well.
     let changes_character = chord.mods.contains(Mods::SHIFT) || chord.mods.contains(Mods::ALT) || chord.mods.contains(Mods::CTRL);
-    (m | (virtual_key || changes_character) as u32, code)
+    Some((m | (virtual_key || changes_character) as u32, code))
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -130,7 +134,10 @@ pub fn export_reaper(profile: &Profile, commands: &ReaperCommands) -> Export {
             skipped.insert(action.clone(), "no REAPER command id for this action".to_string());
             continue;
         };
-        let (m, code) = reaper_key(*chord);
+        let Some((m, code)) = reaper_key(*chord) else {
+            skipped.insert(action.clone(), "keypad keys cannot be exported yet".to_string());
+            continue;
+        };
         lines.insert((id, m, code));
     }
 
@@ -200,14 +207,16 @@ mod tests {
             ("insert", 1, 63277),
             ("delete", 1, 63278),
         ] {
-            assert_eq!(reaper_key(chord(c)), (m, code), "{c}");
+            assert_eq!(reaper_key(chord(c)), Some((m, code)), "{c}");
         }
     }
 
     #[test]
-    fn every_key_has_an_encoding() {
+    fn every_key_but_the_keypad_has_an_encoding() {
         for &key in crate::key::Key::ALL {
-            let (m, code) = reaper_key(Chord { key, mods: crate::chord::Mods::NONE });
+            let encoded = reaper_key(Chord { key, mods: crate::chord::Mods::NONE });
+            assert_eq!(encoded.is_none(), key.is_keypad(), "{key:?}");
+            let Some((m, code)) = encoded else { continue };
             assert!(code > 0 && m <= 1, "{key:?}");
         }
     }
@@ -256,6 +265,13 @@ mod tests {
             let e = export_reaper(&profile(um), &ReaperCommands::bundled());
             assert!(!e.text.lines().any(|l| l.ends_with(" 0 0")), "{}", e.text);
         }
+    }
+
+    #[test]
+    fn a_keypad_key_is_skipped_and_reported() {
+        let e = export_reaper(&profile(r#"{"clip.split":"num5"}"#), &ReaperCommands::bundled());
+        let reason = e.skipped.iter().find(|(a, _)| *a == ActionId::new("clip.split")).map(|(_, r)| r.as_str());
+        assert_eq!(reason, Some("keypad keys cannot be exported yet"));
     }
 
     #[test]

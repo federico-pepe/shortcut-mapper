@@ -16,7 +16,7 @@ fn code_table() -> &'static HashMap<u32, (Key, bool)> {
     TABLE.get_or_init(|| {
         let mut t = HashMap::new();
         for &key in Key::ALL {
-            let (m, code) = reaper_key(Chord { key, mods: Mods::NONE });
+            let Some((m, code)) = reaper_key(Chord { key, mods: Mods::NONE }) else { continue };
             t.insert(code, (key, m & 1 == 1));
         }
         t
@@ -114,7 +114,7 @@ mod tests {
                 if bits & 4 != 0 { mods = mods | Mods::ALT; }
                 if bits & 8 != 0 { mods = mods | Mods::SHIFT; }
                 let c = Chord { key, mods };
-                let (m, code) = reaper_key(c);
+                let Some((m, code)) = reaper_key(c) else { continue }; // keypad keys are not read or written
                 let parsed = parse_keymap(&format!("KEY {m} {code} 1234 0\n"));
                 assert_eq!(parsed.get(&1234), Some(&c), "{c}");
                 checked += 1;

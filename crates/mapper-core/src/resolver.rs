@@ -56,12 +56,12 @@ pub struct Resolver {
 }
 
 /// For a key whose action the front DAW lacks: should the key reach the DAW instead of being swallowed?
-/// Order: `swallow_keys`, then `pass_keys`, then `on_unavailable`, then plain navigation keys.
+/// Order: `swallow_keys`, then `pass_keys`, then `on_unavailable`, then plain navigation and keypad keys.
 fn passes_when_unavailable(profile: &Profile, chord: &Chord) -> bool {
     if profile.swallow_keys.contains(chord) {
         return false;
     }
-    profile.pass_keys.contains(chord) || profile.on_unavailable == OnUnavailable::Pass || chord.is_plain_navigation()
+    profile.pass_keys.contains(chord) || profile.on_unavailable == OnUnavailable::Pass || chord.stays_with_the_daw()
 }
 
 impl Resolver {
