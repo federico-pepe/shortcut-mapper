@@ -26,8 +26,13 @@ fn file_stamp(path: &std::path::Path) -> Option<(std::time::SystemTime, u64)> {
 }
 
 /// How each DAW is called in the menu and on the page.
-const DAW_NAMES: [(&str, &str); 4] =
-    [("ableton-live", "Ableton Live"), ("logic-pro", "Logic Pro"), ("pro-tools", "Pro Tools"), ("reaper", "Reaper")];
+const DAW_NAMES: [(&str, &str); 5] = [
+    ("ableton-live", "Ableton Live"),
+    ("cubase", "Cubase"),
+    ("logic-pro", "Logic Pro"),
+    ("pro-tools", "Pro Tools"),
+    ("reaper", "Reaper"),
+];
 
 /// The display name of a DAW id (the id itself when it has none).
 pub fn daw_name(id: &str) -> &str {
@@ -597,7 +602,7 @@ mod tests {
     #[test]
     fn setup_apply_rejects_an_unknown_daw() {
         let mut f = fixture("baddaw", (true, true));
-        let r = call(&mut f, json!({"cmd":"setup_apply","main_daw":"cubase","start":{"type":"mine"}}));
+        let r = call(&mut f, json!({"cmd":"setup_apply","main_daw":"not-a-daw","start":{"type":"mine"}}));
         assert_eq!(r["ok"], false);
         assert!(!f.dir.join("usermap.json").exists());
     }
@@ -1122,7 +1127,7 @@ mod tests {
         assert_eq!(checked(&f), None, "no user map yet");
         setup(&mut f);
         let labels: Vec<String> = f.core.preset_menu().daws.into_iter().map(|c| c.label).collect();
-        assert_eq!(labels, ["Ableton Live", "Logic Pro", "Pro Tools", "Reaper", "Empty (no keys)"]);
+        assert_eq!(labels, ["Ableton Live", "Cubase", "Logic Pro", "Pro Tools", "Reaper", "Empty (no keys)"]);
         assert_eq!(checked(&f).as_deref(), Some("Ableton Live"));
         edit_split(&mut f);
         assert_eq!(checked(&f), None, "changed keys are no longer Live's own");

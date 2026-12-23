@@ -13,6 +13,15 @@ Everything in this version that automatic tests cannot prove. Do these first.
 - [ ] The menu bar item **Preset** lists your presets, then each DAW and "Empty (no keys)". Choose Reaper, then Ableton Live: the keys change at once in the DAW, and the check mark is on the right line. Choose the line that has the check mark: it stays checked.
 - [ ] Change a key with no saved preset active, then choose a DAW in the **Preset** menu. The editor opens and asks first. **Cancel** keeps your keys.
 
+Cubase 16 (its keys come from the manual, and nothing is checked in the real app):
+
+- [ ] Run **Copy diagnostic info** while Cubase is in front. It must show the front DAW as `cubase`. If it does not, write down the id you see (`mdls -name kMDItemCFBundleIdentifier -r "/Applications/Cubase 16.app"` in Terminal).
+- [ ] With Live's keys: Space plays, Cmd+E splits at the cursor, S solos the track, Cmd+4 turns snap on and off, and Cmd+Option+M shows the MixConsole.
+- [ ] With Live's keys: F9 (record) and Cmd+L (loop) do nothing, and **Activity** has a note.
+- [ ] With Cubase's keys and another DAW in front: Option+X splits, C turns the metronome on and off, and H and G zoom.
+- [ ] Press the number keys 1 to 9 and Shift+1 to Shift+9 with Cubase's keys, on your keyboard layout. Write down the layout if a key does nothing.
+- [ ] In Cubase, write down which keys the menu shows for Settings, Hide Cubase and Minimize. The manual does not list them.
+
 ## From 0.1.2-beta
 
 Also not tested by everyone yet. The full list of joined shortcuts is in [the review](reviews/2026-12-23-action-matches.md).
@@ -71,7 +80,7 @@ Keys and presets:
 - [ ] **Load Preset** drop-down: pick Reaper. The keys you press are now Reaper's own. Change one key: the label becomes "My preset (based on Reaper)".
 - [ ] With changes made, pick a DAW in **Load Preset**: the page asks first, then reloads that DAW's original keys. `usermap.backup.json` in the config folder holds your old keys.
 - [ ] "Hide actions this DAW doesn't have" removes the rows that say "not available" (also when searching).
-- [ ] The drop-down "Show Reaper / Live / Logic Pro / Pro Tools" changes the text under each action (the key that DAW receives, or "not available").
+- [ ] The drop-down "Show Reaper / Live / Logic Pro / Pro Tools / Cubase" changes the text under each action (the key that DAW receives, or "not available").
 - [ ] Pressing Cmd+W, Cmd+Q or Cmd+C while recording a key: write down what happened (the window may not receive these).
 - [ ] Copy text, then paste it with Cmd+V in the search box. Cmd+A, Cmd+C and Cmd+X work there too. The menu bar shows an **Edit** menu while the window is in front.
 
@@ -136,7 +145,7 @@ The roadmap asks for facts from more setups before the next phases. Each tester 
 | Question | Write down |
 | --- | --- |
 | Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". In Pro Tools, keys that the layout types with Shift (such as `Cmd+=`, the Mix window) say "unavailable" with the Italian layout, and work with the US layout. |
-| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version). |
+| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version), Cubase (edition and version). |
 | Mac | Apple Silicon or Intel, and the macOS version. |
 | Your main DAW and your start | Which DAW has your keys, and which DAW you work in most. |
 | Days used | How many days, and about how many hours a day. |

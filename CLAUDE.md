@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 325 passed, 1 ignored
+cargo test --workspace          # all tests; expect 328 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -50,7 +50,7 @@ Data lives in `data/` (actions, presets, sources, coverage decisions, export tab
 
 ## Changing shortcut data
 
-The presets for Live, Reaper, Logic and Pro Tools are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
+The presets for Live, Reaper, Logic, Pro Tools and Cubase are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
 
 1. A source row is a Live manual row (`data/sources/live-12-mac.json`), a Reaper action (`data/sources/reaper-7-86-main.json`) or a Logic key-command row (`data/sources/logic-pro-mac.json`).
 2. Record a decision for it: `python3 -I tools/coverage/decide.py live|reaper|logic < lines.txt`. Line format is in the script's docstring (`row => action [also=..] [use=N] [cmd=N] [ctx=view] [alias]` or `row => x reason`).
@@ -99,8 +99,8 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 ## Things that are easy to get wrong
 
 - **Reaper keymap lines.** Any chord with Shift, Opt or Ctrl needs bit 1 set (`KEY 13 69 …`, not `KEY 12 69 …`). Reaper shows both the same way, but only one works. A keymap file cannot unbind a Reaper default. See `docs/reaper-export.md`.
-- **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit. `=` also needs Shift there, and the Shift fallback would send Cmd+Shift+0. Pro Tools reads that as a different shortcut (tested with Pro Tools First: it opened a project). So a preset can set `shift_fallback: false` (Pro Tools does, through `shift_fallback` in `data/coverage/daws.json`), and the key reports "unavailable". With the US or British layout it works. Design: `docs/superpowers/specs/2026-12-22-key-matching-design.md`.
-- **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper` and `com.avid.ProToolsFirst` are checked on a real install. `com.apple.logic10` and `com.avid.ProTools` (the full Pro Tools) are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
+- **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit. `=` also needs Shift there, and the Shift fallback would send Cmd+Shift+0. Pro Tools reads that as a different shortcut (tested with Pro Tools First: it opened a project). So a preset can set `shift_fallback: false` (Pro Tools and Cubase do, through `shift_fallback` in `data/coverage/daws.json`), and the key reports "unavailable". With the US or British layout it works. Design: `docs/superpowers/specs/2026-12-22-key-matching-design.md`.
+- **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper` and `com.avid.ProToolsFirst` are checked on a real install. `com.apple.logic10`, `com.avid.ProTools` (the full Pro Tools) and `com.steinberg.cubase16` are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
 - **Tests that touch the config folder** must set `SHORTCUT_MAPPER_HOME` to a temp folder.
 - **`cargo test` takes one name filter.** Run a whole crate instead of two filters.
 - **BSD `sed`** on macOS needs `sed -i ''`.
@@ -117,5 +117,6 @@ The plan for what comes next, including the beta app and the next DAWs (Cubase, 
 - Only keys you bound in Reaper to functions with no default key are read from `reaper-kb.ini` (`docs/customizing.md`); keys you moved over a default are not.
 - Context-scoped bindings do nothing yet (the engine always passes no context). About 70 Live keys are scoped, so those functions are unreachable until the tool can tell which Live view is open. The same holds for the DAW in front: a native key with a `context` counts as unavailable, because in another window it can do something else (Live's `0` mutes a track or a clip).
 - Pro Tools is checked in Pro Tools First only for the keys in its menus (48 of 56 match). The rest comes from Avid's guide, and the full Pro Tools id is unchecked.
+- Cubase is not checked in the real app: its keys come from the Cubase Pro 16 manual and its app id is a guess from older versions. Its keypad keys (Record, Cycle) are left out, because the app does not send keypad keys.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.

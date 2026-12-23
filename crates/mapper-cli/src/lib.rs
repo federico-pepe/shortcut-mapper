@@ -30,8 +30,9 @@ pub const PLATFORM: &str = if cfg!(target_os = "macos") {
     "linux"
 };
 
-const BUNDLED_PRESETS: [&str; 4] = [
+const BUNDLED_PRESETS: [&str; 5] = [
     include_str!("../../../data/presets/ableton-live/macos.json"),
+    include_str!("../../../data/presets/cubase/macos.json"),
     include_str!("../../../data/presets/logic-pro/macos.json"),
     include_str!("../../../data/presets/pro-tools/macos.json"),
     include_str!("../../../data/presets/reaper/macos.json"),
@@ -226,11 +227,12 @@ mod tests {
     }
 
     #[test]
-    fn only_pro_tools_turns_the_shift_fallback_off() {
+    fn pro_tools_and_cubase_turn_the_shift_fallback_off() {
         let presets = load_presets(None, &ActionVocab::bundled()).unwrap();
         let off = mapper_platform::engine::no_shift_fallback(&presets);
-        // Tested 2026-12-22 on the Italian layout: Pro Tools reads Cmd+Shift+0 as another shortcut.
-        assert_eq!(off, std::collections::HashSet::from(["pro-tools".to_string()]));
+        // Tested 2026-12-22 on the Italian layout: Pro Tools reads Cmd+Shift+0 as another shortcut. Cubase is not
+        // tested, but it has other functions on Shift and a number (Shift+1 to 9 go to a marker).
+        assert_eq!(off, std::collections::HashSet::from(["cubase".to_string(), "pro-tools".to_string()]));
     }
 
     #[test]

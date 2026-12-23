@@ -12,7 +12,7 @@ fn presets() -> (Preset, Preset) {
     (all[0].clone(), all[1].clone())
 }
 
-/// Live, Reaper, Logic Pro, Pro Tools (in that order).
+/// Live, Reaper, Logic Pro, Pro Tools, Cubase (in that order).
 fn all_presets() -> Vec<Preset> {
     let v = ActionVocab::bundled();
     [
@@ -20,6 +20,7 @@ fn all_presets() -> Vec<Preset> {
         include_str!("../../../data/presets/reaper/macos.json"),
         include_str!("../../../data/presets/logic-pro/macos.json"),
         include_str!("../../../data/presets/pro-tools/macos.json"),
+        include_str!("../../../data/presets/cubase/macos.json"),
     ]
     .iter()
     .map(|j| Preset::load(j, &v).unwrap())
@@ -292,5 +293,38 @@ fn cmd_q_quits_every_daw_whatever_the_base() {
             assert_eq!(out, Outcome::PassThrough, "{} keys in {}", from.daw, to.daw);
         }
         assert!(matches!(from.actions[&ActionId::new("file.quit_app")], Binding::Keys { .. }), "{}", from.daw);
+    }
+}
+
+/// Keys from Steinberg's Cubase Pro 16 manual, against the other DAWs in both directions.
+#[test]
+fn cubase_keys_reach_the_other_daws_and_back() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("cubase", "alt+x", "ableton-live", "cmd+e"),        // split at cursor
+        ("ableton-live", "cmd+e", "cubase", "alt+x"),
+        ("cubase", "j", "logic-pro", "cmd+g"),               // snap
+        ("logic-pro", "k", "cubase", "c"),                   // metronome
+        ("reaper", "3", "cubase", "shift+3"),                // go to marker 3
+        ("cubase", "f3", "pro-tools", "cmd+equal"),          // mixer
+        ("ableton-live", "cmd+plus", "cubase", "h"),         // zoom in
+        ("logic-pro", "ctrl+alt+cmd+d", "cubase", "cmd+shift+d"), // track alternative / track version
+    ] {
+        let mut r = resolver_for(get(from), get(to));
+        match press_in(&mut r, to, chord(key)) {
+            Outcome::Emit(c) => assert_eq!(c, chord(want), "{from} {key} in {to}"),
+            other => panic!("{from} {key} in {to}: {other:?}"),
+        }
+    }
+}
+
+/// Cubase has Record, Cycle and Go to Project Start only on the numeric keypad, which the app does not send.
+#[test]
+fn cubase_keypad_functions_are_unavailable_and_never_send_a_wrong_key() {
+    let all = all_presets();
+    for (daw, key, action) in [(0, "f9", "transport.record"), (0, "cmd+l", "transport.loop_toggle"), (2, "r", "transport.record")] {
+        let mut r = resolver_for(&all[daw], &all[4]);
+        assert_eq!(press_in(&mut r, "cubase", chord(key)), Outcome::Unavailable(ActionId::new(action)), "{key}");
     }
 }

@@ -6355,6 +6355,466 @@
       "id": "track.new_group_track",
       "label": "Group Tracks (new group track, stack or folder)",
       "category": "track"
+    },
+    {
+      "id": "clip.fit_fades_to_range",
+      "label": "Adjust Fades to Range",
+      "category": "clip"
+    },
+    {
+      "id": "audio.auto_grid",
+      "label": "Auto-Grid",
+      "category": "audio"
+    },
+    {
+      "id": "window.open_automation_panel",
+      "label": "Open Automation Panel",
+      "category": "window"
+    },
+    {
+      "id": "automation.toggle_read_all",
+      "label": "Read Automation for All Tracks On/Off",
+      "category": "automation"
+    },
+    {
+      "id": "automation.toggle_write_all",
+      "label": "Write Automation for All Tracks On/Off",
+      "category": "automation"
+    },
+    {
+      "id": "window.toggle_chord_pads",
+      "label": "Show/Hide Chord Pads",
+      "category": "window"
+    },
+    {
+      "id": "window.open_audio_connections",
+      "label": "Audio Connections",
+      "category": "window"
+    },
+    {
+      "id": "window.open_audio_performance",
+      "label": "Audio Performance Monitor",
+      "category": "window"
+    },
+    {
+      "id": "view.toggle_mixer_in_project_window",
+      "label": "MixConsole in Project Window",
+      "category": "view"
+    },
+    {
+      "id": "window.open_instruments",
+      "label": "VST Instruments",
+      "category": "window"
+    },
+    {
+      "id": "window.open_offline_processing",
+      "label": "Direct Offline Processing",
+      "category": "window"
+    },
+    {
+      "id": "edit.toggle_focused_object",
+      "label": "Activate/Deactivate Focused Object",
+      "category": "edit"
+    },
+    {
+      "id": "tempo.enter_tempo",
+      "label": "Enter Tempo",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.enter_time_signature",
+      "label": "Enter Time Signature",
+      "category": "tempo"
+    },
+    {
+      "id": "edit.expand_reduce",
+      "label": "Expand/Reduce",
+      "category": "edit"
+    },
+    {
+      "id": "track.toggle_group_editing",
+      "label": "Group Editing on Selected Tracks On/Off",
+      "category": "track"
+    },
+    {
+      "id": "edit.invert",
+      "label": "Invert (Edit menu)",
+      "category": "edit"
+    },
+    {
+      "id": "selection.left_side_to_cursor",
+      "label": "Left Selection Side to Cursor",
+      "category": "selection"
+    },
+    {
+      "id": "clip.lock",
+      "label": "Lock Events",
+      "category": "clip"
+    },
+    {
+      "id": "clip.mute",
+      "label": "Mute Events",
+      "category": "clip"
+    },
+    {
+      "id": "edit.open_selected",
+      "label": "Open (selected item)",
+      "category": "edit"
+    },
+    {
+      "id": "edit.paste_relative_to_cursor",
+      "label": "Paste Relative to Cursor",
+      "category": "edit"
+    },
+    {
+      "id": "edit.paste_at_origin",
+      "label": "Paste at Origin",
+      "category": "edit"
+    },
+    {
+      "id": "edit.primary_parameter_decrease",
+      "label": "Primary Parameter: Decrease",
+      "category": "edit"
+    },
+    {
+      "id": "edit.primary_parameter_increase",
+      "label": "Primary Parameter: Increase",
+      "category": "edit"
+    },
+    {
+      "id": "selection.right_side_to_cursor",
+      "label": "Right Selection Side to Cursor",
+      "category": "selection"
+    },
+    {
+      "id": "edit.secondary_parameter_decrease",
+      "label": "Secondary Parameter: Decrease",
+      "category": "edit"
+    },
+    {
+      "id": "edit.secondary_parameter_increase",
+      "label": "Secondary Parameter: Increase",
+      "category": "edit"
+    },
+    {
+      "id": "clip.unlock",
+      "label": "Unlock Events",
+      "category": "clip"
+    },
+    {
+      "id": "clip.unmute",
+      "label": "Unmute Events",
+      "category": "clip"
+    },
+    {
+      "id": "automation.toggle_write_selected",
+      "label": "Write Automation on Selected Tracks",
+      "category": "automation"
+    },
+    {
+      "id": "focus.confirm_control",
+      "label": "Focus: Confirm",
+      "category": "focus"
+    },
+    {
+      "id": "focus.edit_control",
+      "label": "Focus: Edit",
+      "category": "focus"
+    },
+    {
+      "id": "midi.toggle_controller_lanes",
+      "label": "Show/Hide Controller Lanes",
+      "category": "midi"
+    },
+    {
+      "id": "mixer.redo_step",
+      "label": "Redo MixConsole Step",
+      "category": "mixer"
+    },
+    {
+      "id": "mixer.undo_step",
+      "label": "Undo MixConsole Step",
+      "category": "mixer"
+    },
+    {
+      "id": "track.go_to_last",
+      "label": "Select Bottom Track",
+      "category": "track"
+    },
+    {
+      "id": "edit.toggle_selection",
+      "label": "Toggle Selection",
+      "category": "edit"
+    },
+    {
+      "id": "track.go_to_first",
+      "label": "Select Top Track",
+      "category": "track"
+    },
+    {
+      "id": "selection.nudge_bottom_down",
+      "label": "Nudge Bottom Down",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_bottom_up",
+      "label": "Nudge Bottom Up",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_start_left",
+      "label": "Nudge Start Left",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_start_right",
+      "label": "Nudge Start Right",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_top_down",
+      "label": "Nudge Top Down",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_top_up",
+      "label": "Nudge Top Up",
+      "category": "selection"
+    },
+    {
+      "id": "window.open_project_colors",
+      "label": "Project Colors",
+      "category": "window"
+    },
+    {
+      "id": "window.open_pool",
+      "label": "Open Pool",
+      "category": "window"
+    },
+    {
+      "id": "window.open_tempo_editor",
+      "label": "Open Tempo Track Editor",
+      "category": "window"
+    },
+    {
+      "id": "clip.set_color",
+      "label": "Set Track/Event Color",
+      "category": "clip"
+    },
+    {
+      "id": "tempo.tap_tempo",
+      "label": "Tap Tempo",
+      "category": "tempo"
+    },
+    {
+      "id": "midi.insert_length_whole",
+      "label": "Insert Length 1/1",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_one_twenty_eighth",
+      "label": "Insert Length 1/128",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_sixteenth",
+      "label": "Insert Length 1/16",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_half",
+      "label": "Insert Length 1/2",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_thirty_second",
+      "label": "Insert Length 1/32",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_quarter",
+      "label": "Insert Length 1/4",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_sixty_fourth",
+      "label": "Insert Length 1/64",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_eighth",
+      "label": "Insert Length 1/8",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_toggle_dotted",
+      "label": "Insert Length: Toggle Dotted",
+      "category": "midi"
+    },
+    {
+      "id": "midi.insert_length_toggle_triplet",
+      "label": "Insert Length: Toggle Triplet",
+      "category": "midi"
+    },
+    {
+      "id": "edit.toggle_combined_selection_tools",
+      "label": "Combine Selection Tools On/Off",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_drumstick",
+      "label": "Drumstick Tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_erase",
+      "label": "Erase Tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_glue",
+      "label": "Glue Tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_mute",
+      "label": "Mute Tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_play",
+      "label": "Play Tool",
+      "category": "edit"
+    },
+    {
+      "id": "edit.tool_split",
+      "label": "Split Tool",
+      "category": "edit"
+    },
+    {
+      "id": "transport.toggle_external_sync",
+      "label": "Activate External Sync",
+      "category": "transport"
+    },
+    {
+      "id": "punch.toggle_in",
+      "label": "Activate Punch In",
+      "category": "punch"
+    },
+    {
+      "id": "punch.toggle_out",
+      "label": "Activate Punch Out",
+      "category": "punch"
+    },
+    {
+      "id": "loop.enter_left_locator",
+      "label": "Enter Left Locator",
+      "category": "loop"
+    },
+    {
+      "id": "loop.enter_duration",
+      "label": "Enter Locator Range Duration",
+      "category": "loop"
+    },
+    {
+      "id": "punch.enter_in_position",
+      "label": "Enter Punch In Position",
+      "category": "punch"
+    },
+    {
+      "id": "punch.enter_out_position",
+      "label": "Enter Punch Out Position",
+      "category": "punch"
+    },
+    {
+      "id": "loop.enter_right_locator",
+      "label": "Enter Right Locator",
+      "category": "loop"
+    },
+    {
+      "id": "view.exchange_time_formats",
+      "label": "Exchange Time Formats",
+      "category": "view"
+    },
+    {
+      "id": "loop.set_from_selection",
+      "label": "Locators to Selection",
+      "category": "loop"
+    },
+    {
+      "id": "transport.loop_selection",
+      "label": "Loop Selection",
+      "category": "transport"
+    },
+    {
+      "id": "transport.loop_selection_solo",
+      "label": "Loop Selection Solo",
+      "category": "transport"
+    },
+    {
+      "id": "transport.play_selection_solo",
+      "label": "Play Selection Solo",
+      "category": "transport"
+    },
+    {
+      "id": "view.next_zone_page",
+      "label": "Show Next Page (zones)",
+      "category": "view"
+    },
+    {
+      "id": "view.next_zone_tab",
+      "label": "Show Next Tab (zones)",
+      "category": "view"
+    },
+    {
+      "id": "view.previous_zone_page",
+      "label": "Show Previous Page (zones)",
+      "category": "view"
+    },
+    {
+      "id": "view.previous_zone_tab",
+      "label": "Show Previous Tab (zones)",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_channel_section",
+      "label": "Show/Hide Channel (left zone)",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_info_line",
+      "label": "Show/Hide Info Line",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_left_zone",
+      "label": "Show/Hide Left Zone",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_lower_zone",
+      "label": "Show/Hide Lower Zone",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_right_zone",
+      "label": "Show/Hide Right Zone",
+      "category": "view"
+    },
+    {
+      "id": "window.update_workspace",
+      "label": "Update Workspace",
+      "category": "window"
+    },
+    {
+      "id": "view.zoom_tracks_exclusive",
+      "label": "Zoom Tracks Exclusive",
+      "category": "view"
+    },
+    {
+      "id": "view.zoom_to_event",
+      "label": "Zoom to Event",
+      "category": "view"
     }
   ]
 }

@@ -1,0 +1,684 @@
+{
+ "decisions": {
+  "Add Track|Add Track": {
+   "action": "track.new"
+  },
+  "Audio|Adjust Fades to Range": {
+   "action": "clip.fit_fades_to_range"
+  },
+  "Audio|Auto-Grid": {
+   "action": "audio.auto_grid"
+  },
+  "Audio|Crossfade": {
+   "action": "clip.create_fade"
+  },
+  "Automation|Open Panel": {
+   "action": "window.open_automation_panel",
+   "label": "Open Automation Panel"
+  },
+  "Automation|Read Automation for All Tracks On/Off": {
+   "action": "automation.toggle_read_all",
+   "doubt": "Logic's automation.all_read sets all tracks to Read; this one turns Read on and off"
+  },
+  "Automation|Write Automation for All Tracks On/Off": {
+   "action": "automation.toggle_write_all"
+  },
+  "Chords|Show/Hide Chord Pads": {
+   "action": "window.toggle_chord_pads"
+  },
+  "Devices (Studio)|Audio Connections": {
+   "action": "window.open_audio_connections"
+  },
+  "Devices (Studio)|Audio Performance Monitor": {
+   "action": "window.open_audio_performance"
+  },
+  "Devices (Studio)|MixConsole": {
+   "action": "view.toggle_mixer"
+  },
+  "Devices (Studio)|MixConsole in Project Window": {
+   "action": "view.toggle_mixer_in_project_window"
+  },
+  "Devices (Studio)|On-Screen Keyboard": {
+   "action": "window.show_virtual_keyboard"
+  },
+  "Devices (Studio)|VST Instruments": {
+   "action": "window.open_instruments",
+   "label": "VST Instruments"
+  },
+  "Devices (Studio)|Video Player": {
+   "action": "window.toggle_video"
+  },
+  "Direct Offline Processing|Direct Offline Processing": {
+   "action": "window.open_offline_processing"
+  },
+  "Editors|Edit In-Place": {
+   "action": "clip.open_inline_editors"
+  },
+  "Editors|Open Score Editor": {
+   "action": "window.open_score_editor"
+  },
+  "Editors|Open/Close Editor": {
+   "action": "window.toggle_editor"
+  },
+  "Edit|Activate/Deactivate Focused Object": {
+   "action": "edit.toggle_focused_object"
+  },
+  "Edit|Auto-Scroll On/Off": {
+   "action": "view.toggle_follow"
+  },
+  "Edit|Copy": {
+   "action": "edit.copy"
+  },
+  "Edit|Cut": {
+   "action": "edit.cut"
+  },
+  "Edit|Cut Time": {
+   "action": "edit.cut_in_time_selection"
+  },
+  "Edit|Delete": {
+   "action": "clip.delete",
+   "use": 1
+  },
+  "Edit|Delete Time": {
+   "action": "time.delete"
+  },
+  "Edit|Duplicate": {
+   "action": "clip.duplicate"
+  },
+  "Edit|Enter Tempo": {
+   "action": "tempo.enter_tempo"
+  },
+  "Edit|Enter Time Signature": {
+   "action": "tempo.enter_time_signature",
+   "doubt": "Reaper and Logic (tempo.insert_change_marker) insert a change at the cursor; this one opens the entry field"
+  },
+  "Edit|Expand/Reduce": {
+   "action": "edit.expand_reduce"
+  },
+  "Edit|Find Track/Channel": {
+   "action": "track.search_and_select"
+  },
+  "Edit|Group": {
+   "action": "clip.group"
+  },
+  "Edit|Group Editing on Selected Tracks On/Off": {
+   "action": "track.toggle_group_editing",
+   "doubt": "similar to group.toggle_enabled, but it works on folder tracks"
+  },
+  "Edit|Insert Silence": {
+   "action": "time.insert_silence"
+  },
+  "Edit|Invert": {
+   "action": "edit.invert",
+   "label": "Invert (Edit menu)",
+   "doubt": "the manual lists it next to Invert Selection and does not say what it inverts"
+  },
+  "Edit|Invert Selection": {
+   "action": "edit.invert_selection"
+  },
+  "Edit|Left Selection Side to Cursor": {
+   "action": "selection.left_side_to_cursor"
+  },
+  "Edit|Lock": {
+   "action": "clip.lock",
+   "label": "Lock Events",
+   "doubt": "Pro Tools has one key that locks and unlocks (clip.toggle_lock)"
+  },
+  "Edit|Move Event Start/Range Start to Cursor": {
+   "action": "clip.move_to_playhead"
+  },
+  "Edit|Move Events to Front": {
+   "action": "clip.bring_to_front"
+  },
+  "Edit|Mute": {
+   "action": "track.mute"
+  },
+  "Edit|Mute Events": {
+   "action": "clip.mute",
+   "label": "Mute Events"
+  },
+  "Edit|Mute/Unmute Objects": {
+   "action": "clip.toggle_mute"
+  },
+  "Edit|Open": {
+   "action": "edit.open_selected",
+   "label": "Open (selected item)"
+  },
+  "Edit|Paste": {
+   "action": "edit.paste"
+  },
+  "Edit|Paste Relative to Cursor": {
+   "action": "edit.paste_relative_to_cursor"
+  },
+  "Edit|Paste Time": {
+   "action": "clip.insert_time_and_paste"
+  },
+  "Edit|Paste at Origin": {
+   "action": "edit.paste_at_origin"
+  },
+  "Edit|Primary Parameter: Decrease": {
+   "action": "edit.primary_parameter_decrease"
+  },
+  "Edit|Primary Parameter: Increase": {
+   "action": "edit.primary_parameter_increase"
+  },
+  "Edit|Record Enable": {
+   "action": "track.arm"
+  },
+  "Edit|Redo": {
+   "action": "edit.redo"
+  },
+  "Edit|Rename First Selected Track": {
+   "action": "edit.rename"
+  },
+  "Edit|Rename Selected Events": {
+   "action": "clip.rename"
+  },
+  "Edit|Repeat": {
+   "action": "clip.repeat"
+  },
+  "Edit|Right Selection Side to Cursor": {
+   "action": "selection.right_side_to_cursor"
+  },
+  "Edit|Secondary Parameter: Decrease": {
+   "action": "edit.secondary_parameter_decrease"
+  },
+  "Edit|Secondary Parameter: Increase": {
+   "action": "edit.secondary_parameter_increase"
+  },
+  "Edit|Select All": {
+   "action": "edit.select_all"
+  },
+  "Edit|Select None": {
+   "action": "edit.deselect_all"
+  },
+  "Edit|Snap On/Off": {
+   "action": "grid.toggle_snap"
+  },
+  "Edit|Solo": {
+   "action": "track.solo"
+  },
+  "Edit|Split At Cursor": {
+   "action": "clip.split"
+  },
+  "Edit|Split Range": {
+   "action": "clip.split_at_time_selection"
+  },
+  "Edit|Stationary Cursor": {
+   "action": "view.toggle_scroll_in_play"
+  },
+  "Edit|Undo": {
+   "action": "edit.undo"
+  },
+  "Edit|Ungroup": {
+   "action": "clip.ungroup"
+  },
+  "Edit|Unlock": {
+   "action": "clip.unlock",
+   "label": "Unlock Events",
+   "doubt": "see clip.lock"
+  },
+  "Edit|Unmute Events": {
+   "action": "clip.unmute",
+   "label": "Unmute Events"
+  },
+  "Edit|Write": {
+   "action": "automation.toggle_write_selected",
+   "label": "Write Automation on Selected Tracks"
+  },
+  "File|Close": {
+   "action": "window.close_window"
+  },
+  "File|New": {
+   "action": "file.new"
+  },
+  "File|Open": {
+   "action": "file.open"
+  },
+  "File|Quit": {
+   "action": "file.quit_app"
+  },
+  "File|Save": {
+   "action": "file.save"
+  },
+  "File|Save As": {
+   "action": "file.save_as"
+  },
+  "File|Save New Version": {
+   "action": "file.save_new_version"
+  },
+  "Focus|Confirm": {
+   "action": "focus.confirm_control",
+   "label": "Focus: Confirm"
+  },
+  "Focus|Edit": {
+   "action": "focus.edit_control",
+   "label": "Focus: Edit"
+  },
+  "Focus|Next": {
+   "action": "focus.next_control",
+   "label": "Focus: Next"
+  },
+  "Focus|Previous": {
+   "action": "focus.previous_control",
+   "label": "Focus: Previous"
+  },
+  "MIDI|Show/Hide Controller Lanes": {
+   "action": "midi.toggle_controller_lanes"
+  },
+  "Marker|Add Position Marker on Active Track": {
+   "excluded": "the Insert key is not on Mac keyboards"
+  },
+  "Media|Open MediaBay": {
+   "action": "view.toggle_browser"
+  },
+  "Media|Search MediaBay": {
+   "action": "browser.search"
+  },
+  "MixConsole History|Redo MixConsole Step": {
+   "action": "mixer.redo_step"
+  },
+  "MixConsole History|Undo MixConsole Step": {
+   "action": "mixer.undo_step"
+  },
+  "Navigate|Add Down": {
+   "action": "track.extend_to_next"
+  },
+  "Navigate|Add Left": {
+   "action": "edit.extend_selection_previous"
+  },
+  "Navigate|Add Right": {
+   "action": "edit.extend_selection_next"
+  },
+  "Navigate|Add Up": {
+   "action": "track.extend_to_previous"
+  },
+  "Navigate|Bottom": {
+   "action": "track.go_to_last",
+   "label": "Select Bottom Track"
+  },
+  "Navigate|Down": {
+   "action": "track.go_to_next"
+  },
+  "Navigate|Left": {
+   "action": "edit.select_previous"
+  },
+  "Navigate|Page Down": {
+   "action": "editor.scroll_down"
+  },
+  "Navigate|Page Up": {
+   "action": "editor.scroll_up"
+  },
+  "Navigate|Right": {
+   "action": "edit.select_next"
+  },
+  "Navigate|Toggle Selection": {
+   "action": "edit.toggle_selection",
+   "doubt": "macOS uses Cmd+Space for Spotlight by default"
+  },
+  "Navigate|Top": {
+   "action": "track.go_to_first",
+   "label": "Select Top Track"
+  },
+  "Navigate|Up": {
+   "action": "track.go_to_previous"
+  },
+  "Nudge|Left": {
+   "action": "selection.nudge_left"
+  },
+  "Nudge|Nudge Bottom Down": {
+   "action": "selection.nudge_bottom_down"
+  },
+  "Nudge|Nudge Bottom Up": {
+   "action": "selection.nudge_bottom_up"
+  },
+  "Nudge|Nudge End Left": {
+   "action": "selection.nudge_length_left"
+  },
+  "Nudge|Nudge End Right": {
+   "action": "selection.nudge_length_right"
+  },
+  "Nudge|Nudge Start Left": {
+   "action": "selection.nudge_start_left"
+  },
+  "Nudge|Nudge Start Right": {
+   "action": "selection.nudge_start_right"
+  },
+  "Nudge|Nudge Top Down": {
+   "action": "selection.nudge_top_down"
+  },
+  "Nudge|Nudge Top Up": {
+   "action": "selection.nudge_top_up"
+  },
+  "Nudge|Right": {
+   "action": "selection.nudge_right"
+  },
+  "Project|Colors": {
+   "action": "window.open_project_colors",
+   "label": "Project Colors",
+   "doubt": "may be the same as window.toggle_colors (Logic)"
+  },
+  "Project|Open Markers": {
+   "action": "window.show_marker_manager"
+  },
+  "Project|Open Pool": {
+   "action": "window.open_pool"
+  },
+  "Project|Open Tempo Track Editor": {
+   "action": "window.open_tempo_editor",
+   "doubt": "Reaper and Logic show the tempo in the project window (view.toggle_tempo_envelope)"
+  },
+  "Project|Remove Selected Tracks": {
+   "action": "track.delete"
+  },
+  "Project|Set Track/Event Color": {
+   "action": "clip.set_color",
+   "label": "Set Track/Event Color",
+   "doubt": "may be the same as window.toggle_colors (Logic)"
+  },
+  "Project|Setup": {
+   "action": "file.project_settings"
+  },
+  "Project|Tap Tempo": {
+   "action": "tempo.tap_tempo"
+  },
+  "Quantize|Quantize": {
+   "action": "clip.quantize"
+  },
+  "Set Insert Length|1/1": {
+   "action": "midi.insert_length_whole",
+   "label": "Insert Length 1/1"
+  },
+  "Set Insert Length|1/128": {
+   "action": "midi.insert_length_one_twenty_eighth",
+   "label": "Insert Length 1/128"
+  },
+  "Set Insert Length|1/16": {
+   "action": "midi.insert_length_sixteenth",
+   "label": "Insert Length 1/16"
+  },
+  "Set Insert Length|1/2": {
+   "action": "midi.insert_length_half",
+   "label": "Insert Length 1/2"
+  },
+  "Set Insert Length|1/32": {
+   "action": "midi.insert_length_thirty_second",
+   "label": "Insert Length 1/32"
+  },
+  "Set Insert Length|1/4": {
+   "action": "midi.insert_length_quarter",
+   "label": "Insert Length 1/4"
+  },
+  "Set Insert Length|1/64": {
+   "action": "midi.insert_length_sixty_fourth",
+   "label": "Insert Length 1/64"
+  },
+  "Set Insert Length|1/8": {
+   "action": "midi.insert_length_eighth",
+   "label": "Insert Length 1/8"
+  },
+  "Set Insert Length|Toggle Dotted": {
+   "action": "midi.insert_length_toggle_dotted",
+   "label": "Insert Length: Toggle Dotted"
+  },
+  "Set Insert Length|Toggle Triplet": {
+   "action": "midi.insert_length_toggle_triplet",
+   "label": "Insert Length: Toggle Triplet"
+  },
+  "Tool|Combine Selection Tools On/Off": {
+   "action": "edit.toggle_combined_selection_tools"
+  },
+  "Tool|Draw Tool": {
+   "action": "edit.toggle_draw_mode"
+  },
+  "Tool|Drumstick Tool": {
+   "action": "edit.tool_drumstick"
+  },
+  "Tool|Erase Tool": {
+   "action": "edit.tool_erase"
+  },
+  "Tool|Glue Tool": {
+   "action": "edit.tool_glue"
+  },
+  "Tool|Mute Tool": {
+   "action": "edit.tool_mute"
+  },
+  "Tool|Next Tool": {
+   "action": "edit.next_tool"
+  },
+  "Tool|Object Selection Tool": {
+   "action": "edit.tool_grabber"
+  },
+  "Tool|Play Tool": {
+   "action": "edit.tool_play"
+  },
+  "Tool|Previous Tool": {
+   "action": "edit.previous_tool"
+  },
+  "Tool|Range Selection Tool": {
+   "action": "edit.tool_selector"
+  },
+  "Tool|Split Tool": {
+   "action": "edit.tool_split"
+  },
+  "Tool|Zoom Tool": {
+   "action": "edit.tool_zoomer"
+  },
+  "Track Versions|Duplicate Version": {
+   "action": "track.duplicate_alternative"
+  },
+  "Track Versions|New Version": {
+   "action": "track.new_alternative"
+  },
+  "Track Versions|Next Version": {
+   "action": "track.activate_next_alternative"
+  },
+  "Track Versions|Previous Version": {
+   "action": "track.activate_previous_alternative"
+  },
+  "Transport|Activate External Sync": {
+   "action": "transport.toggle_external_sync"
+  },
+  "Transport|Activate Metronome": {
+   "action": "transport.metronome_toggle"
+  },
+  "Transport|Activate Punch In": {
+   "action": "punch.toggle_in"
+  },
+  "Transport|Activate Punch Out": {
+   "action": "punch.toggle_out"
+  },
+  "Transport|Enter Left Locator": {
+   "action": "loop.enter_left_locator"
+  },
+  "Transport|Enter Locator Range Duration": {
+   "action": "loop.enter_duration"
+  },
+  "Transport|Enter Project Cursor Position": {
+   "action": "view.jump_to_time"
+  },
+  "Transport|Enter Punch In Position": {
+   "action": "punch.enter_in_position"
+  },
+  "Transport|Enter Punch Out Position": {
+   "action": "punch.enter_out_position"
+  },
+  "Transport|Enter Right Locator": {
+   "action": "loop.enter_right_locator"
+  },
+  "Transport|Exchange Time Formats": {
+   "action": "view.exchange_time_formats"
+  },
+  "Transport|Locate Next Event": {
+   "action": "cursor.move_to_next_clip_boundary"
+  },
+  "Transport|Locate Next Hitpoint": {
+   "action": "cursor.move_to_next_transient"
+  },
+  "Transport|Locate Next Marker": {
+   "action": "marker.go_to_next"
+  },
+  "Transport|Locate Previous Event": {
+   "action": "cursor.move_to_previous_clip_boundary"
+  },
+  "Transport|Locate Previous Hitpoint": {
+   "action": "cursor.move_to_previous_transient"
+  },
+  "Transport|Locate Previous Marker": {
+   "action": "marker.go_to_previous"
+  },
+  "Transport|Locate Selection Start": {
+   "action": "cursor.go_to_selection_start"
+  },
+  "Transport|Locators to Selection": {
+   "action": "loop.set_from_selection",
+   "doubt": "Logic's loop.set_from_selection_and_enable also turns the cycle on"
+  },
+  "Transport|Loop Selection": {
+   "action": "transport.loop_selection"
+  },
+  "Transport|Loop Selection Solo": {
+   "action": "transport.loop_selection_solo"
+  },
+  "Transport|Play Selection Range": {
+   "action": "transport.play_from_selection"
+  },
+  "Transport|Play Selection Solo": {
+   "action": "transport.play_selection_solo"
+  },
+  "Transport|Set Marker 1": {
+   "action": "marker.add_one"
+  },
+  "Transport|Set Marker 2": {
+   "action": "marker.add_two"
+  },
+  "Transport|Set Marker 3": {
+   "action": "marker.add_three"
+  },
+  "Transport|Set Marker 4": {
+   "action": "marker.add_four"
+  },
+  "Transport|Set Marker 5": {
+   "action": "marker.add_five"
+  },
+  "Transport|Set Marker 6": {
+   "action": "marker.add_six"
+  },
+  "Transport|Set Marker 7": {
+   "action": "marker.add_seven"
+  },
+  "Transport|Set Marker 8": {
+   "action": "marker.add_eight"
+  },
+  "Transport|Set Marker 9": {
+   "action": "marker.add_nine"
+  },
+  "Transport|Start/Stop": {
+   "action": "transport.play_stop"
+  },
+  "Transport|To Marker 1": {
+   "action": "marker.go_to_one"
+  },
+  "Transport|To Marker 2": {
+   "action": "marker.go_to_two"
+  },
+  "Transport|To Marker 3": {
+   "action": "marker.go_to_three"
+  },
+  "Transport|To Marker 4": {
+   "action": "marker.go_to_four"
+  },
+  "Transport|To Marker 5": {
+   "action": "marker.go_to_five"
+  },
+  "Transport|To Marker 6": {
+   "action": "marker.go_to_six"
+  },
+  "Transport|To Marker 7": {
+   "action": "marker.go_to_seven"
+  },
+  "Transport|To Marker 8": {
+   "action": "marker.go_to_eight"
+  },
+  "Transport|To Marker 9": {
+   "action": "marker.go_to_nine"
+  },
+  "Window Zones|Show Next Page": {
+   "action": "view.next_zone_page",
+   "label": "Show Next Page (zones)"
+  },
+  "Window Zones|Show Next Tab": {
+   "action": "view.next_zone_tab",
+   "label": "Show Next Tab (zones)"
+  },
+  "Window Zones|Show Previous Page": {
+   "action": "view.previous_zone_page",
+   "label": "Show Previous Page (zones)"
+  },
+  "Window Zones|Show Previous Tab": {
+   "action": "view.previous_zone_tab",
+   "label": "Show Previous Tab (zones)"
+  },
+  "Window Zones|Show/Hide Channel": {
+   "action": "view.toggle_channel_section",
+   "label": "Show/Hide Channel (left zone)"
+  },
+  "Window Zones|Show/Hide Info Line": {
+   "action": "view.toggle_info_line"
+  },
+  "Window Zones|Show/Hide Left Zone": {
+   "action": "view.toggle_left_zone"
+  },
+  "Window Zones|Show/Hide Lower Zone": {
+   "action": "view.toggle_lower_zone"
+  },
+  "Window Zones|Show/Hide Overview": {
+   "action": "view.toggle_overview"
+  },
+  "Window Zones|Show/Hide Right Zone": {
+   "action": "view.toggle_right_zone"
+  },
+  "Window Zones|Show/Hide Transport Zone": {
+   "action": "view.toggle_transport"
+  },
+  "Workspaces|Update Workspace": {
+   "action": "window.update_workspace"
+  },
+  "Zoom|Zoom Full": {
+   "action": "view.zoom_out_project"
+  },
+  "Zoom|Zoom In": {
+   "action": "view.zoom_in"
+  },
+  "Zoom|Zoom In On Waveform Vertically": {
+   "action": "view.peaks_zoom_in"
+  },
+  "Zoom|Zoom In Tracks": {
+   "action": "view.track_height_increase"
+  },
+  "Zoom|Zoom In Vertically": {
+   "action": "view.zoom_in_vertical"
+  },
+  "Zoom|Zoom Out": {
+   "action": "view.zoom_out"
+  },
+  "Zoom|Zoom Out Of Waveform Vertically": {
+   "action": "view.peaks_zoom_out"
+  },
+  "Zoom|Zoom Out Tracks": {
+   "action": "view.track_height_decrease"
+  },
+  "Zoom|Zoom Out Vertically": {
+   "action": "view.zoom_out_vertical"
+  },
+  "Zoom|Zoom Tracks Exclusive": {
+   "action": "view.zoom_tracks_exclusive"
+  },
+  "Zoom|Zoom to Event": {
+   "action": "view.zoom_to_event"
+  },
+  "Zoom|Zoom to Selection": {
+   "action": "view.zoom_time_selection"
+  }
+ }
+}

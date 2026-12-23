@@ -130,7 +130,7 @@ Read the full guide: [Customizing your shortcuts](docs/customizing.md).
 
 ## How much is covered
 
-The tool knows **1271 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, and the Pro Tools 2025.6 shortcuts guide. Where DAWs do the same or nearly the same thing, they share one action name. These matches were made by comparing names, and most were [not tried in the DAWs yet](docs/reviews/2026-12-23-action-matches.md). Where a DAW has no such function, it marks the action `unsupported`: the key does nothing, and the editor has a note under **Activity**.
+The tool knows **1363 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, the Pro Tools 2025.6 shortcuts guide, and the default key commands in the Cubase Pro 16 manual. Where DAWs do the same or nearly the same thing, they share one action name. These matches were made by comparing names, and most were [not tried in the DAWs yet](docs/reviews/2026-12-23-action-matches.md). Where a DAW has no such function, it marks the action `unsupported`: the key does nothing, and the editor has a note under **Activity**.
 
 Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live, about 220 in Logic and 110 in Pro Tools). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
 
@@ -142,6 +142,7 @@ Many keys do different jobs in different views or windows. The tool does not kno
 | Reaper | 7.86 | Every default shortcut in the Main section, read from the installed app. Can also be exported as a keymap file. |
 | Logic Pro | 13 docs | Every key command in Apple's key-command tables (numeric-keypad keys and the Step Input Keyboard are left out). Not tested in the real app: there is no Logic install here. |
 | Pro Tools | 2025.6 guide | Every key in Avid's Pro Tools Shortcuts Guide for the Mac, except the mouse actions, the numeric keypad and the single-key "Commands Keyboard Focus" mode. Works with Pro Tools and Pro Tools First. Menu keys checked in Pro Tools First 21.6 (see below). The rest is not tested in the real app. The app ids are `com.avid.ProTools` (not checked) and `com.avid.ProToolsFirst` (checked). Of the 56 menu items with a key in Pro Tools First, 48 match the preset. The other 8 are macOS keys (Quit, Close Window), numeric keypad keys that the menu shows as plain digits (Window menu, Elastic and MIDI Real-Time Properties) and one key that only needs a different spelling in the check. Pro Tools First has fewer functions than the full version, so some keys may not exist there. |
+| Cubase | Pro 16 manual | Every default key command in Steinberg's Operation Manual, except the numeric keypad. Record, Cycle and Go to Project Start have only keypad keys in Cubase, so other DAWs' keys for them do nothing there. Not in a release yet, and not tested in the real app. |
 
 Some actions have no shortcut in a DAW. When you press such a key, the key is ignored and a note appears once under **Activity** in the editor. The exception is plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home and End): these are left alone by default, so the front DAW keeps its own use of them. You can change this per key in your user map (see [customizing](docs/customizing.md#keys-the-front-daw-cannot-handle)).
 
@@ -149,7 +150,7 @@ Some actions have no shortcut in a DAW. When you press such a key, the key is ig
 
 Key names are **characters**, not key positions. So `minus` means "the key that types `-` on your keyboard". The tool reads your active layout and follows it when you switch layouts. It is tested on *Italian – Pro*.
 
-One limit: characters that need the Option key (for example `[` on the Italian layout) cannot be sent. The tool tells you once and ignores the key. The same happens in Pro Tools for keys that the layout types only with Shift (for example `Cmd+=` on the Italian layout): Pro Tools reads the added Shift as another shortcut, so the tool sends nothing. Those keys cannot be pressed by hand on that layout either.
+One limit: characters that need the Option key (for example `[` on the Italian layout) cannot be sent. The tool tells you once and ignores the key. The same happens in Pro Tools and Cubase for keys that the layout types only with Shift (for example `Cmd+=` on the Italian layout): Pro Tools reads the added Shift as another shortcut, and Cubase probably does too, so the tool sends nothing. Those keys cannot be pressed by hand on that layout either.
 
 ## More documentation
 
@@ -175,7 +176,7 @@ One test is marked *ignored*. It needs a real Accessibility permission. Run it b
 - macOS only.
 - View-specific keys (for example "only in Session View") are stored but not used yet. The tool cannot tell which view is open.
 - You cannot remove a Reaper default key with a keymap file. Delete it in Reaper's action list.
-- The Logic Pro bundle ID and the Pro Tools bundle ID (`com.avid.ProTools`) are not checked against a real install.
+- The bundle IDs of Logic Pro, Pro Tools (`com.avid.ProTools`) and Cubase (`com.steinberg.cubase16`) are not checked against a real install.
 
 ## Privacy
 
@@ -190,4 +191,4 @@ The app has to see your key presses, so here is exactly what it does with them.
 
 ## License
 
-The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro, Pro Tools) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation. Names and trademarks belong to their owners, and this project is not affiliated with them. Where each table comes from is in [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md), and the notice is in [`NOTICE`](NOTICE).
+The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro, Pro Tools, Cubase) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation. Names and trademarks belong to their owners, and this project is not affiliated with them. Where each table comes from is in [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md), and the notice is in [`NOTICE`](NOTICE).
