@@ -27,7 +27,7 @@ Use `--usermap FILE` to load a map from somewhere else. Set `SHORTCUT_MAPPER_HOM
 | Field | Needed | Meaning |
 | --- | --- | --- |
 | `name` | yes | A label for your map. |
-| `base` | yes | The DAW whose default keys you start from: `ableton-live`, `logic-pro` or `reaper`. Use `none` to start with no keys at all. |
+| `base` | yes | The DAW whose default keys you start from: `ableton-live`, `logic-pro`, `pro-tools` or `reaper`. Use `none` to start with no keys at all. |
 | `overrides` | no | Actions you want on a different key. A value of `null` means the action has no key. |
 | `note` | no | Text for you. The tool ignores it. |
 
@@ -88,11 +88,13 @@ Space, enter, tab, backspace, delete, escape, home, end, page up, page down, ins
 
 ## Actions
 
-There are **1352 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
+There are **1271 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
 
-`arrangement` (3), `audio` (7), `audiofile` (41), `audiofiles` (15), `automation` (26), `browser` (12), `channel` (7), `clip` (96), `comping` (1), `cursor` (10), `device` (6), `docker` (1), `edit` (49), `editor` (6), `environment` (22), `event` (7), `file` (21), `focus` (16), `grid` (7), `group` (11), `help` (4), `lane` (7), `library` (5), `loop` (18), `marker` (34), `midi` (32), `mixer` (21), `mode` (3), `nudge` (9), `options` (9), `punch` (4), `quantize` (5), `region` (11), `sample` (4), `sampler` (19), `score` (46), `screenset` (30), `selection` (4), `sequencer` (86), `session` (35), `take` (20), `tempo` (18), `time` (12), `toolbar` (1), `track` (63), `transient` (3), `transport` (26), `value` (12), `view` (88), `warp` (6), `window` (63).
+`arrangement` (3), `audio` (7), `audiofile` (41), `audiofiles` (15), `automation` (33), `browser` (12), `channel` (7), `clip` (122), `comping` (1), `cursor` (12), `dashboard` (16), `device` (6), `docker` (1), `edit` (104), `editor` (6), `environment` (22), `event` (11), `file` (24), `focus` (16), `grid` (7), `group` (11), `help` (4), `lane` (29), `library` (5), `loop` (15), `marker` (52), `midi` (51), `mixer` (20), `mode` (2), `nudge` (9), `options` (8), `punch` (4), `quantize` (5), `region` (11), `sample` (4), `sampler` (19), `score` (46), `screenset` (27), `selection` (4), `sequencer` (86), `session` (32), `take` (17), `tempo` (17), `time` (9), `toolbar` (1), `track` (82), `transient` (3), `transport` (46), `value` (12), `view` (97), `warp` (6), `window` (71).
 
 Examples: `clip.split`, `transport.play_stop`, `track.new_audio`, `edit.undo`, `view.toggle_mixer`, `marker.go_to_one`, `session.launch_clip`.
+
+A newer version of the app can replace an action name, for example when two actions become one. A map with an old name still works. The app writes the new name the next time you change a key. The old names are in `data/renamed_actions.json`. If your map had a key for both of the joined actions, the key under the current name stays.
 
 Each action has a label in `data/actions.json`. The [coverage report](coverage.md) lists which actions exist in only one DAW and which have a key in both.
 
@@ -170,7 +172,7 @@ The editor applies every change at once. You do not need to restart the app.
 
 ## Your own Reaper keys
 
-Reaper has about 18 functions that Live and Logic put on a key but that have no key in Reaper's default keymap (for example "Toggle metronome"). If you bound a key to such a function in Reaper yourself, the app reads it from `~/Library/Application Support/REAPER/reaper-kb.ini` and sends that key. The editor shows it as "(your own key in Reaper)". The file is only read on your Mac; nothing from it is logged or sent anywhere.
+Reaper has 57 functions in our list that have no key in its default keymap (for example "Toggle metronome"). Another DAW has a key for almost all of them. If you bound a key to such a function in Reaper yourself, the app reads it from `~/Library/Application Support/REAPER/reaper-kb.ini` and sends that key. The editor shows it as "(your own key in Reaper)". The file is only read on your Mac; nothing from it is logged or sent anywhere.
 
 Only gaps are filled: a key you moved away from one of Reaper's own defaults is not used (Reaper's default key is still what the app sends), and scripts, custom actions and mouse or MIDI bindings are ignored. The app notices a changed file within a few seconds. To use another file, set `SHORTCUT_MAPPER_REAPER_KB` to its path.
 

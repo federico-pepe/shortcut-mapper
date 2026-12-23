@@ -98,9 +98,8 @@ def main():
         ensure_action(action, d.get("label") or label_from(row["name"]))
         reaper["actions"][action] = {"keys": chord, "note": note}
         live["actions"].setdefault(action, {"unsupported": True, "note": "not decided yet"})
-        if table["actions"].get(action, row["id"]) != row["id"]:
-            raise SystemExit(f"export table has {action} = {table['actions'][action]}, decision says {row['id']}")
-        table["actions"][action] = row["id"]
+        # The export may use a better command than the one that has the default key.
+        table["actions"][action] = d.get("reaper_command", row["id"])
 
     reaper_names = {str(r["id"]): r["name"] for r in src_r.values()}
 

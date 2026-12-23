@@ -4,6 +4,35 @@ For the person who builds the app and for testers. Tick each line. Write what yo
 
 Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases).
 
+## New in this version (0.1.2-beta)
+
+Everything in this version that automatic tests cannot prove. Do these first. The full list of joined shortcuts is in [the review](reviews/2026-12-23-action-matches.md).
+
+Shortcuts from one DAW to another (choose the first DAW's keys in **Load Preset**, then press the key with the second DAW in front):
+
+- [ ] Live to Reaper: make a time selection over some items, then press Cmd+J. The items become one item. Without a time selection nothing happens.
+- [ ] Live to Reaper: make a time selection where two items meet, then press Cmd+Option+F. Reaper makes a crossfade.
+- [ ] Live to Reaper: Z zooms to the time selection, and W shows the whole project.
+- [ ] Live to Pro Tools: Cmd+Shift+R opens Bounce Mix.
+- [ ] Live to Logic: Cmd+Option+3 shows and hides the Piano Roll. Cmd+Shift+R opens Bounce.
+- [ ] Logic to Pro Tools: Cmd+Shift+G opens Move to New Folder. Ctrl+Cmd+G opens New Group (the mix group).
+- [ ] Pro Tools to Live: Cmd+G does nothing and shows a note. It must not group tracks.
+- [ ] Use your own usual keys in a second DAW for an hour. Write down each key that does something you did not expect.
+
+Reaper commands with no default key:
+
+- [ ] In Reaper, give "Item: Heal splits in items" a key. With Pro Tools keys, Cmd+H does it. The editor shows "(your own key in Reaper)".
+- [ ] Export a Reaper keymap (`mapper-cli export reaper`) and import it. With Live's keys, Cmd+J joins the selected items without a time selection. Quit the menu bar app for this test.
+
+Keys and presets:
+
+- [ ] On a US layout, with Live's keys and another DAW in front, Cmd and + zooms in.
+- [ ] Hold a remapped key for which the app adds Shift on your layout, bring Pro Tools to the front, then release the key. Nothing stays held.
+- [ ] With Logic's keys and Live in front, press M. Nothing happens and a note appears. (Before, the app sent `0`, which can turn off a clip.) The editor shows "only in" for this key.
+- [ ] Rename a saved preset from "studio" to "Studio". It is still in the list with its keys.
+- [ ] Load a DAW's keys, so that no saved preset is active. Change **Settings** > "Let the DAW in front handle the key", then switch to a saved preset. The editor asks first.
+- [ ] Install this version over 0.1.1-beta. Your keys and saved presets are still there.
+
 ## Install
 
 - [ ] Download the `.zip`, open it, move **DAW Shortcuts Mapper** to Applications.

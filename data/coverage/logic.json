@@ -278,7 +278,7 @@
    "action": "marker.go_to_next_set_locators"
   },
   "Global Commands|Go to Position": {
-   "action": "transport.go_to_position"
+   "action": "view.jump_to_time"
   },
   "Global Commands|Go to Previous Marker and Set Locators": {
    "action": "marker.go_to_previous_set_locators"
@@ -312,10 +312,10 @@
    "action": "window.minimize_window"
   },
   "Global Commands|Move Locators Backwards by Cycle Length / Loop Backwards by Loop Length": {
-   "action": "loop.move_backward_by_length"
+   "action": "loop.move_down"
   },
   "Global Commands|Move Locators Forward by Cycle Length / Loop Forward by Loop Length": {
-   "action": "loop.move_forward_by_length"
+   "action": "loop.move_up"
   },
   "Global Commands|Mute Off for All": {
    "action": "track.unmute_all"
@@ -366,7 +366,7 @@
    "action": "window.open_piano_roll"
   },
   "Global Commands|Open Project Audio": {
-   "action": "window.open_project_audio"
+   "action": "window.show_project_bay"
   },
   "Global Commands|Open Score Editor": {
    "action": "window.open_score_editor"
@@ -420,19 +420,19 @@
    "action": "file.quit_app"
   },
   "Global Commands|Recall Screenset 1": {
-   "action": "screenset.recall_one"
+   "action": "screenset.load_window_set_one"
   },
   "Global Commands|Recall Screenset 1x": {
    "action": "screenset.recall_eleven"
   },
   "Global Commands|Recall Screenset 2": {
-   "action": "screenset.recall_two"
+   "action": "screenset.load_window_set_two"
   },
   "Global Commands|Recall Screenset 2x": {
    "action": "screenset.recall_twelve"
   },
   "Global Commands|Recall Screenset 3": {
-   "action": "screenset.recall_three"
+   "action": "screenset.load_window_set_three"
   },
   "Global Commands|Recall Screenset 3x": {
    "action": "screenset.recall_thirteen"
@@ -600,7 +600,7 @@
    "action": "view.toggle_mixer"
   },
   "Global Commands|Show/Hide Piano Roll": {
-   "action": "window.toggle_piano_roll"
+   "action": "view.toggle_clip_view"
   },
   "Global Commands|Show/Hide Play Surface": {
    "action": "window.toggle_play_surface"
@@ -705,7 +705,7 @@
    "action": "window.zoom_window"
   },
   "Global Control Surfaces Commands|Learn new Controller Assignment": {
-   "action": "mode.learn_controller"
+   "action": "mode.toggle_midi_map"
   },
   "Global Control Surfaces Commands|Open Controller Assignments": {
    "action": "window.open_controller_assignments"
@@ -741,7 +741,7 @@
    "context": "live_loops_grid"
   },
   "Live Loops Grid|Enable Performance Recording On/Off": {
-   "action": "session.toggle_performance_recording"
+   "action": "transport.record_session"
   },
   "Live Loops Grid|Extend Cell, or Track Selection Down": {
    "action": "session.extend_selection_down",
@@ -767,7 +767,7 @@
    "context": "live_loops_grid"
   },
   "Live Loops Grid|Select Next Scene": {
-   "action": "session.select_next_scene",
+   "action": "session.scene_down",
    "context": "live_loops_grid"
   },
   "Live Loops Grid|Select Next Upper Cell, or Previous Track": {
@@ -779,7 +779,7 @@
    "context": "live_loops_grid"
   },
   "Live Loops Grid|Select Previous Scene": {
-   "action": "session.select_previous_scene",
+   "action": "session.scene_up",
    "context": "live_loops_grid"
   },
   "Live Loops Grid|Toggle Grid Horizontal Zoom": {
@@ -960,16 +960,17 @@
    "action": "track.create_folder_stack"
   },
   "Main Window Tracks|Create Summing Stack": {
-   "action": "track.create_summing_stack"
+   "action": "track.new_group_track",
+   "label": "Group Tracks (new group track, stack or folder)"
   },
   "Main Window Tracks|Create Track Stack": {
    "action": "track.create_stack"
   },
   "Main Window Tracks|Crop Regions/Cells outside Locators/Playable Range or Marquee Selection": {
-   "action": "clip.crop_to_locators"
+   "action": "clip.crop"
   },
   "Main Window Tracks|Cut Section Between Locators (Global)": {
-   "action": "time.cut_section"
+   "action": "time.delete"
   },
   "Main Window Tracks|Cut Sections of Selected Arrangement Markers": {
    "action": "arrangement.cut_sections"
@@ -1005,7 +1006,7 @@
    "action": "track.extend_to_previous"
   },
   "Main Window Tracks|Flatten Stack": {
-   "action": "track.flatten_stack"
+   "action": "track.ungroup"
   },
   "Main Window Tracks|Flatten Take Folder/Cell": {
    "action": "take.flatten"
@@ -1017,7 +1018,7 @@
    "action": "track.toggle_hide"
   },
   "Main Window Tracks|Hide/Show Track Automation": {
-   "action": "automation.toggle_show",
+   "action": "automation.toggle_mode",
    "alias": true
   },
   "Main Window Tracks|Individual Track Zoom In": {
@@ -1036,7 +1037,7 @@
    "action": "time.insert_section"
   },
   "Main Window Tracks|Insert Silence Between Locators (Global)": {
-   "action": "time.insert_silence_between_locators"
+   "action": "time.insert_silence"
   },
   "Main Window Tracks|Join Regions per Tracks / Fill Cell": {
    "action": "clip.join_per_track"
@@ -1077,13 +1078,13 @@
    "action": "track.new_alternative"
   },
   "Main Window Tracks|Normalize Region/Cell Gain": {
-   "action": "clip.normalize_gain"
+   "action": "clip.normalize_each"
   },
   "Main Window Tracks|Pack Take Folder": {
    "action": "take.pack_folder"
   },
   "Main Window Tracks|Remove Overlaps": {
-   "action": "clip.remove_overlaps",
+   "action": "clip.trim_behind",
    "context": "main_window_tracks"
   },
   "Main Window Tracks|Rename Regions/Cells/Scenes": {
@@ -1141,7 +1142,7 @@
    "action": "window.toggle_note_pad"
   },
   "Main Window Tracks|Show/Hide Output Track": {
-   "action": "view.toggle_output_track"
+   "action": "view.toggle_master_track"
   },
   "Main Window Tracks|Show/Hide Project Files": {
    "action": "window.toggle_project_files"
@@ -1150,7 +1151,7 @@
    "action": "window.toggle_toolbar"
   },
   "Main Window Tracks|Switch between Live Loops Grid and Tracks View": {
-   "action": "view.switch_live_loops_tracks"
+   "action": "view.toggle_session_arrangement"
   },
   "Main Window Tracks|Time Stretch Region Length to Locators": {
    "action": "clip.time_stretch_to_locators"
@@ -1196,7 +1197,7 @@
    "action": "clip.trim_to_fill_locators"
   },
   "Main Window Tracks|Un/disclose Take Folder": {
-   "action": "take.toggle_folder"
+   "action": "comping.show_take_lanes"
   },
   "Main Window Tracks|Unhide All Tracks": {
    "action": "track.unhide_all"
@@ -1217,7 +1218,7 @@
    "action": "file.render"
   },
   "Main Windows Tracks and Various Editors|Close Track Stack": {
-   "action": "track.close_stack"
+   "action": "track.hide_grouped"
   },
   "Main Windows Tracks and Various Editors|Convert to MIDI Region/Cell": {
    "action": "clip.convert_to_midi"
@@ -1226,7 +1227,7 @@
    "action": "tempo.create_key_signature_change"
   },
   "Main Windows Tracks and Various Editors|Create Time Signature Change": {
-   "action": "tempo.create_time_signature_change"
+   "action": "tempo.insert_change_marker"
   },
   "Main Windows Tracks and Various Editors|Delete Duplicated MIDI Events": {
    "action": "midi.delete_duplicates"
@@ -1304,7 +1305,7 @@
    "action": "selection.nudge_right"
   },
   "Main Windows Tracks and Various Editors|Open Track Stack": {
-   "action": "track.open_stack"
+   "action": "track.show_grouped"
   },
   "Main Windows Tracks and Various Editors|Paste Replace": {
    "action": "edit.paste_replace"
@@ -1379,7 +1380,7 @@
    "action": "clip.set_start_to_playhead"
   },
   "Main Windows Tracks and Various Editors|Show/Hide Automation": {
-   "action": "automation.toggle_show"
+   "action": "automation.toggle_mode"
   },
   "Main Windows Tracks and Various Editors|Shuffle Left": {
    "action": "clip.shuffle_left"
@@ -1431,7 +1432,7 @@
    "context": "mixer"
   },
   "Mixer|Create New Auxiliary Channel Strip": {
-   "action": "mixer.new_auxiliary",
+   "action": "track.new_return",
    "context": "mixer"
   },
   "Mixer|Create Tracks for Selected Channel Strips": {
@@ -2422,7 +2423,7 @@
    "excluded": "Tool Menu: these letters act only while the Tool menu (opened with T) is open, like the Step Input Keyboard; plain, they would hijack typing in other DAWs"
   },
   "Various Windows|Catch Playhead Position": {
-   "action": "view.toggle_catch_playhead"
+   "action": "view.toggle_follow"
   },
   "Various Windows|Copy": {
    "action": "edit.copy"
@@ -2450,22 +2451,22 @@
    "action": "edit.invert_selection"
   },
   "Various Windows|Navigation: Back": {
-   "action": "view.navigation_back"
+   "action": "view.zoom_back"
   },
   "Various Windows|Navigation: Forward": {
    "action": "view.navigation_forward"
   },
   "Various Windows|Page Down": {
-   "action": "view.page_down"
+   "action": "editor.scroll_down"
   },
   "Various Windows|Page Left": {
-   "action": "view.page_left"
+   "action": "editor.scroll_left"
   },
   "Various Windows|Page Right": {
-   "action": "view.page_right"
+   "action": "editor.scroll_right"
   },
   "Various Windows|Page Up": {
-   "action": "view.page_up"
+   "action": "editor.scroll_up"
   },
   "Various Windows|Paste": {
    "action": "edit.paste"
@@ -2495,7 +2496,7 @@
    "action": "view.save_zoom_three"
   },
   "Various Windows|Search and Add Plug-in": {
-   "action": "window.search_add_plugin"
+   "action": "window.show_fx_browser"
   },
   "Various Windows|Select All": {
    "action": "edit.select_all"
@@ -2588,7 +2589,7 @@
    "action": "view.toggle_movie_track"
   },
   "Views Showing Time Ruler|Show/Hide Tempo Track": {
-   "action": "view.toggle_tempo_track"
+   "action": "view.toggle_tempo_envelope"
   },
   "Views Showing Time Ruler|Transpose Chords +1 Semitone": {
    "action": "edit.transpose_chords_up"

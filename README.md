@@ -6,7 +6,7 @@ Every DAW has its own shortcuts. If you know Ableton Live well, switching to Log
 
 Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
 
-> **Status: beta (0.1.1-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Windows and Linux are planned but not built yet.
+> **Status: beta (0.1.2-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Windows and Linux are planned but not built yet.
 
 ## For testers: the app
 
@@ -130,7 +130,7 @@ Read the full guide: [Customizing your shortcuts](docs/customizing.md).
 
 ## How much is covered
 
-The tool knows **1352 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, and the Pro Tools 2025.6 shortcuts guide. Where DAWs do the same thing, they share one action name. Where a DAW has no such function, it marks the action `unsupported`: you see a notice once and the key does nothing.
+The tool knows **1271 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, and the Pro Tools 2025.6 shortcuts guide. Where DAWs do the same or nearly the same thing, they share one action name. These matches were made by comparing names, and most were [not tried in the DAWs yet](docs/reviews/2026-12-23-action-matches.md). Where a DAW has no such function, it marks the action `unsupported`: you see a notice once and the key does nothing.
 
 Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live, about 220 in Logic and 110 in Pro Tools). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
 
@@ -153,6 +153,7 @@ One limit: characters that need the Option key (for example `[` on the Italian l
 
 ## More documentation
 
+- [Changelog](CHANGELOG.md): the main changes in each version.
 - [Customizing your shortcuts](docs/customizing.md): the file formats and all key and action names.
 - [How it works](docs/architecture.md): the parts of the code and the rules behind them.
 - [Reaper export](docs/reaper-export.md): how the keymap file works, and what we learned about Reaper.

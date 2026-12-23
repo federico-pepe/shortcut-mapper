@@ -250,3 +250,33 @@ fn lives_mixer_key_sends_pro_tools_mix_window_key() {
     let mut r = resolver_for(&all[0], &all[3]);
     assert_eq!(press_in(&mut r, "pro-tools", chord("cmd+alt+m")), Outcome::Emit(chord("cmd+equal")));
 }
+
+/// One accepted match per group of functions; the whole list is in docs/reviews/2026-12-23-action-matches.md.
+#[test]
+fn reviewed_matches_send_the_other_daws_key() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("ableton-live", "cmd+shift+r", "pro-tools", "cmd+alt+b"), // render / bounce mix
+        ("ableton-live", "z", "reaper", "cmd+pageup"),             // zoom to selection
+        ("logic-pro", "p", "ableton-live", "cmd+alt+3"),           // piano roll / clip view
+        ("reaper", "x", "pro-tools", "cmd+f"),                     // crossfade / fades
+        ("pro-tools", "cmd+g", "logic-pro", "ctrl+cmd+g"),         // mix group
+        ("pro-tools", "cmd+alt+shift+n", "logic-pro", "shift+cmd+g"), // folder / track stack
+    ] {
+        let mut r = resolver_for(get(from), get(to));
+        match press_in(&mut r, to, chord(key)) {
+            Outcome::Emit(c) => assert_eq!(c, chord(want), "{from} {key} in {to}"),
+            other => panic!("{from} {key} in {to}: {other:?}"),
+        }
+    }
+}
+
+#[test]
+fn a_pro_tools_mix_group_is_not_a_live_group_track() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    let mut r = resolver_for(get("pro-tools"), get("ableton-live"));
+    let out = press_in(&mut r, "ableton-live", chord("cmd+g"));
+    assert!(!matches!(out, Outcome::Emit(_) | Outcome::PassThrough), "{out:?}");
+}

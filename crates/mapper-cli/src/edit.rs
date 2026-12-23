@@ -1,7 +1,7 @@
 //! Pure edits of a user map's JSON, validated the same way the engine builds profiles.
 
 use crate::load_presets;
-use mapper_core::actions::{ActionId, ActionVocab};
+use mapper_core::actions::{replace_old_names, ActionId, ActionVocab};
 use mapper_core::chord::Chord;
 use mapper_core::preset::{Preset, NONE_BASE};
 use mapper_core::usermap::{Profile, ProfileError, UserMap};
@@ -95,7 +95,12 @@ pub fn apply_edit(
     vocab: &ActionVocab,
 ) -> Result<String, EditError> {
     let mut value: Value = serde_json::from_str(usermap_json).map_err(|e| EditError::Invalid(e.to_string()))?;
-    let map = value.as_object_mut().ok_or_else(|| EditError::Invalid("a user map must be a JSON object".into()))?;
+    if !value.is_object() {
+        return Err(EditError::Invalid("a user map must be a JSON object".into()));
+    }
+    // Before anything else: an old name can depend on the base, and the edit may change the base.
+    replace_old_names(&mut value);
+    let map = value.as_object_mut().expect("checked above");
     // (the action being changed, whether a conflicting action may lose its key)
     let mut acting: Option<(&str, bool)> = None;
     match edit {
@@ -204,6 +209,19 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    #[test]
+    fn an_edit_replaces_old_action_names_so_no_action_is_in_the_file_twice() {
+        let v = vocab();
+        let old = r#"{"name":"m","base":"pro-tools","overrides":{"track.group":"ctrl+k","file.bounce_mix":"ctrl+j"}}"#;
+        let edit = Edit::Remove { action: "file.render".into() };
+        let out: Value = serde_json::from_str(&apply_edit(old, &edit, &bundled_presets(&v), &v).unwrap()).unwrap();
+        assert_eq!(out["overrides"], serde_json::json!({"group.create": "ctrl+k", "file.render": null}));
+        // Changing the base must not change what an old name meant.
+        let edit = Edit::SetBase { base: "ableton-live".into() };
+        let out: Value = serde_json::from_str(&apply_edit(old, &edit, &bundled_presets(&v), &v).unwrap()).unwrap();
+        assert_eq!(out["overrides"]["group.create"], "ctrl+k");
     }
 
     #[test]

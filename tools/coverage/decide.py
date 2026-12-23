@@ -6,6 +6,8 @@ Each line:   <source key> => <action id> [also=a,b] [use=N] [cmd=N] [ctx=view] [
        or:   <source key> => x <reason>
 For Reaper the source key is the command id. For Live it is "<section>|<function>"; for Logic "<page>|<function>";
 for Pro Tools "<section>|<function>" (a repeated one ends in " (2)").
+cmd=N names the Reaper command for the export table. On a Reaper row it replaces the row's own command there:
+clip.consolidate has the key of 42432 (needs a time selection), but the export binds 41588 (works without one).
 Put doubt=... LAST: it takes the rest of the line.
 Re-recording a key replaces its earlier decision.
 """

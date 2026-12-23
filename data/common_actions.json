@@ -34,7 +34,7 @@
     "track.arm",
     "track.delete",
     "track.duplicate",
-    "track.group",
+    "track.new_group_track",
     "view.zoom_in",
     "view.zoom_out",
     "view.toggle_mixer",

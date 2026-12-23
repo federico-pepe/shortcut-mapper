@@ -1,8 +1,9 @@
 //! The canonical, DAW-agnostic action vocabulary.
 
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 
 const ACTIONS_SCHEMA: &str = include_str!("../../../schemas/actions.schema.json");
+const RENAMED: &str = include_str!("../../../data/renamed_actions.json");
 pub const BUNDLED_VOCAB: &str = include_str!("../../../data/actions.json");
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Deserialize, serde::Serialize)]
@@ -36,6 +37,39 @@ pub enum VocabError {
     Schema { path: String, message: String },
     #[error("duplicate action id `{0}`")]
     Duplicate(ActionId),
+}
+
+/// What replaced an old action name. See the `_about` text in `data/renamed_actions.json`.
+#[derive(Debug, Clone, serde::Deserialize)]
+struct Renamed {
+    to: String,
+    #[serde(default)]
+    to_for_base: BTreeMap<String, String>,
+    keys_in: Vec<String>,
+}
+
+/// Replace old action names in the `overrides` of a user map's JSON. When two names become one action, the
+/// current name wins, but a key always wins over a removed key (`null`).
+pub fn replace_old_names(usermap: &mut serde_json::Value) {
+    #[derive(serde::Deserialize)]
+    struct File {
+        renamed: BTreeMap<String, Renamed>,
+    }
+    static FILE: std::sync::LazyLock<File> =
+        std::sync::LazyLock::new(|| serde_json::from_str(RENAMED).expect("bundled renamed_actions.json is valid"));
+    let base = usermap["base"].as_str().unwrap_or_default().to_string();
+    let Some(overrides) = usermap.get_mut("overrides").and_then(|o| o.as_object_mut()) else { return };
+    for (old, new) in &FILE.renamed {
+        let Some(value) = overrides.remove(old) else { continue };
+        // The old name had no key in this DAW, so there was nothing to remove. The merged action may have one.
+        if value.is_null() && !new.keys_in.contains(&base) {
+            continue;
+        }
+        let to = new.to_for_base.get(&base).unwrap_or(&new.to);
+        if overrides.get(to).is_none_or(|current| current.is_null()) {
+            overrides.insert(to.clone(), value);
+        }
+    }
 }
 
 #[derive(Debug, Clone)]

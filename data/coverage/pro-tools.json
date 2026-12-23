@@ -102,7 +102,7 @@
    "action": "automation.special_paste"
   },
   "Automation|Thin Automation": {
-   "action": "automation.thin"
+   "action": "automation.delete_redundant_points"
   },
   "Automation|Toggle Track View on all tracks": {
    "action": "track.toggle_view_on_all_tracks"
@@ -187,7 +187,7 @@
    "context": "clip_list"
   },
   "Clip List|Export Clip Definition": {
-   "action": "clip.list_export_definition",
+   "action": "audiofiles.export_region_info",
    "context": "clip_list"
   },
   "Clip List|Export Clips as Files": {
@@ -207,7 +207,7 @@
    "context": "clip_list"
   },
   "Clip List|Select Unused Clips": {
-   "action": "clip.list_select_unused",
+   "action": "audiofiles.select_unused",
    "context": "clip_list"
   },
   "Clip List|Show/Hide Auto-Created Clip": {
@@ -464,7 +464,7 @@
    "action": "edit.move_edit_up"
   },
   "Edit Menu|Selection > Play Edit Selection": {
-   "action": "transport.play_edit_selection",
+   "action": "transport.play_from_selection",
    "alias": true
   },
   "Edit Menu|Selection > Play Timeline Selection (in Dynamic Transport Mode or when Link Timeline and Edit Selection is disabled)": {
@@ -483,11 +483,11 @@
    "action": "edit.shift_selection"
   },
   "Edit Menu|Snap to Next": {
-   "action": "clip.snap_to_next",
+   "action": "clip.shuffle_right",
    "alias": true
   },
   "Edit Menu|Snap to Previous": {
-   "action": "clip.snap_to_previous",
+   "action": "clip.shuffle_left",
    "alias": true
   },
   "Edit Menu|Space Clips": {
@@ -500,10 +500,10 @@
    "action": "edit.tce_edit_to_timeline_selection"
   },
   "Edit Menu|Trim Clip End to Insertion": {
-   "action": "clip.trim_end_to_insertion"
+   "action": "clip.set_end_to_playhead"
   },
   "Edit Menu|Trim Clip Start to Insertion": {
-   "action": "clip.trim_start_to_insertion"
+   "action": "clip.set_start_to_playhead"
   },
   "Edit Menu|Trim Clip to File Boundaries": {
    "action": "clip.trim_to_file_boundaries"
@@ -515,7 +515,7 @@
    "action": "clip.trim_to_file_start"
   },
   "Edit Menu|Trim Clip to Selection": {
-   "action": "clip.trim_to_selection"
+   "action": "clip.crop"
   },
   "Edit Menu|Undo": {
    "action": "edit.undo"
@@ -543,7 +543,7 @@
    "action": "edit.mode_grid"
   },
   "Edit Modes and Edit Tools|Pencil tool": {
-   "action": "edit.tool_pencil"
+   "action": "edit.toggle_draw_mode"
   },
   "Edit Modes and Edit Tools|Scrubber tool": {
    "action": "edit.tool_scrubber"
@@ -594,10 +594,10 @@
    "action": "edit.extend_selection_to_session_end"
   },
   "Edit Selection, Definition, and Navigation|Extend selection to include next Clip": {
-   "action": "edit.extend_selection_to_include_next_clip"
+   "action": "edit.extend_selection_next"
   },
   "Edit Selection, Definition, and Navigation|Extend selection to include previous Clip": {
-   "action": "edit.extend_selection_to_include_previous_clip"
+   "action": "edit.extend_selection_previous"
   },
   "Edit Selection, Definition, and Navigation|Extend selection to next Clip-boundary": {
    "action": "edit.extend_selection_to_next_clip_boundary"
@@ -726,10 +726,10 @@
    "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
   },
   "Editing, Nudging, and Trimming|Snap Clip to Next": {
-   "action": "clip.snap_to_next"
+   "action": "clip.shuffle_right"
   },
   "Editing, Nudging, and Trimming|Snap Clip to Previous": {
-   "action": "clip.snap_to_previous"
+   "action": "clip.shuffle_left"
   },
   "Editing, Nudging, and Trimming|Trim left edge of Clip to right/left by Nudge value": {
    "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
@@ -738,7 +738,7 @@
    "excluded": "plus and minus are the numeric keypad keys in this table (the guide says so before it)"
   },
   "Elastic Audio|Delete all Warp markers in a selection": {
-   "action": "warp.delete_all_in_selection",
+   "action": "warp.delete_marker",
    "context": "elastic_audio"
   },
   "Event Menu|All MIDI Notes Off": {
@@ -749,14 +749,14 @@
    "context": "event_operations_window"
   },
   "Event Menu|Identify Beat": {
-   "action": "event.identify_beat"
+   "action": "time.create_measure_from_selection"
   },
   "Event Menu|Quantize (in Event Operations window)": {
    "action": "event.quantize",
    "context": "event_operations_window"
   },
   "Event Menu|Retrospective Record": {
-   "action": "transport.retrospective_record"
+   "action": "transport.flashback_capture"
   },
   "Event Menu|Select/Split Notes (in Event Operations window)": {
    "action": "event.select_split_notes",
@@ -779,7 +779,7 @@
    "action": "clip.fade_to_start"
   },
   "File Menu|Bounce Mix": {
-   "action": "file.bounce_mix"
+   "action": "file.render"
   },
   "File Menu|Close session": {
    "action": "file.close_project"
@@ -794,7 +794,7 @@
    "action": "file.import_session_data"
   },
   "File Menu|Import Video": {
-   "action": "file.import_video"
+   "action": "window.open_movie"
   },
   "File Menu|New Session": {
    "action": "file.new"
@@ -1030,11 +1030,11 @@
    "action": "transport.toggle_insertion_follows_playback"
   },
   "Mix Groups List and Edit Groups List|New Group": {
-   "action": "track.group",
+   "action": "group.create",
    "alias": true
   },
   "Mix Groups List and Edit Groups List|Suspend All Groups": {
-   "action": "group.suspend_all"
+   "action": "group.toggle_enabled"
   },
   "Options Menu|Auto-Spot Clips": {
    "excluded": "the guide gives the same key (Command+P) to Print Score in the File menu. Check in the app."
@@ -1074,7 +1074,7 @@
    "alias": true
   },
   "Options Menu|QuickPunch": {
-   "action": "transport.toggle_quick_punch",
+   "action": "transport.toggle_autopunch",
    "alias": true
   },
   "Options Menu|TrackPunch": {
@@ -1108,7 +1108,7 @@
    "label": "Pause (pre-prime deck for instant playback and record)"
   },
   "Playback|Play Edit selection": {
-   "action": "transport.play_edit_selection"
+   "action": "transport.play_from_selection"
   },
   "Playback|Start/stop playback": {
    "action": "transport.play_stop"
@@ -1174,7 +1174,7 @@
    "action": "transport.toggle_loop_record"
   },
   "Recording|QuickPunch toggle": {
-   "action": "transport.toggle_quick_punch"
+   "action": "transport.toggle_autopunch"
   },
   "Recording|Set the Pre-Roll or Post-Roll from the current Edit insertion point": {
    "action": "transport.set_pre_post_roll_from_insertion"
@@ -1324,7 +1324,7 @@
    "action": "view.clear_clip_indicators"
   },
   "Track Menu|Commit Track": {
-   "action": "track.commit"
+   "action": "track.bounce_in_place"
   },
   "Track Menu|Designate as Target Playlist": {
    "action": "lane.set_target_playlist",
@@ -1334,10 +1334,11 @@
    "action": "track.duplicate"
   },
   "Track Menu|Group Tracks": {
-   "action": "track.group"
+   "action": "group.create"
   },
   "Track Menu|Move to New Folder": {
-   "action": "track.move_to_new_folder"
+   "action": "track.new_group_track",
+   "label": "Group Tracks (new group track, stack or folder)"
   },
   "Track Menu|New Track": {
    "action": "track.new"
@@ -1367,14 +1368,14 @@
    "action": "view.toggle_track_transcription_lane"
   },
   "View Menu|Show/Hide Universe display": {
-   "action": "view.toggle_universe_display"
+   "action": "view.toggle_overview"
   },
   "View Menu|Show/Hide docked Clip Effects": {
    "action": "view.toggle_clip_effects_display",
    "alias": true
   },
   "View Menu|Show/Hide docked MIDI Editor": {
-   "action": "view.toggle_docked_midi_editor"
+   "action": "view.toggle_clip_view"
   },
   "View Menu|Show/Hide docked Melodyne Editor": {
    "action": "view.toggle_docked_melodyne_editor"
@@ -1392,17 +1393,17 @@
    "action": "window.toggle_score_editor"
   },
   "Window Menu|Open Docked MIDI Editor": {
-   "action": "view.toggle_docked_midi_editor",
+   "action": "view.toggle_clip_view",
    "alias": true
   },
   "Window Menu|Open new Workspace (Soundbase)": {
    "action": "window.open_workspace_soundbase"
   },
   "Window Menu|Open new Workspace (default)": {
-   "action": "window.open_workspace"
+   "action": "view.toggle_browser"
   },
   "Window Menu|Open/Close MIDI Editor": {
-   "action": "window.toggle_midi_editor"
+   "action": "window.open_piano_roll"
   },
   "Window Menu|Open/Close MIDI Event List window": {
    "action": "window.open_event_list"
