@@ -2,7 +2,7 @@
 
 The main changes in each version. The [release notes](docs/releases) have the details.
 
-## Not released yet
+## 0.1.3-beta (2026-12-23)
 
 - New: Cubase 16.
 - New: keys on the numeric keypad.
