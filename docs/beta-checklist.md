@@ -12,6 +12,9 @@ Everything in this version that automatic tests cannot prove. Do these first.
 - [ ] Press a key whose action the DAW in front does not have. Nothing appears in the menu bar. The note is in the editor under **Activity**.
 - [ ] The menu bar item **Preset** lists your presets, then each DAW and "Empty (no keys)". Choose Reaper, then Ableton Live: the keys change at once in the DAW, and the check mark is on the right line. Choose the line that has the check mark: it stays checked.
 - [ ] Change a key with no saved preset active, then choose a DAW in the **Preset** menu. The editor opens and asks first, in a light red box over the full width. **Cancel** keeps your keys.
+- [ ] In the editor, **Shortcuts** is on the left, and **Activity** and **Settings** are on the right. **Load Preset** is on its own line, also when a saved preset is active and **Rename** and **Delete** show next to it. Make the window narrow and wide: nothing overlaps.
+- [ ] **Activity** uses the full width of the window.
+- [ ] **Settings** shows an About section above the version. **Author on GitHub**, **Source code** and **Licenses** open the right pages.
 
 Cubase 16 (its keys come from the manual, and nothing is checked in the real app):
 
@@ -75,7 +78,7 @@ Keys and presets:
 - [ ] Search finds an action by name ("split"), by group ("transport") and by key ("cmd+z").
 - [ ] **Change** on "Split" then pressing a new key (for example Ctrl+Option+Shift+K) shows the new key at once.
 - [ ] Press a key in your DAW: the new key works there without restarting the app.
-- [ ] Pressing a key that another action uses shows which action, and **Use it here and remove it from…** works.
+- [ ] Pressing a key that another action uses shows which action, and **Use it here and remove it from previous mapping** works.
 - [ ] **Reset** brings back the DAW's key. **Remove** leaves the action with no key.
 - [ ] The tabs have icons, and the window follows macOS light and dark mode (switch it in System Settings > Appearance while the window is open).
 - [ ] Action ids such as `transport.play_stop` are hidden. **Settings > Advanced mode** shows them again, and the choice stays after restarting the app.

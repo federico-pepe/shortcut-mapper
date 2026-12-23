@@ -283,7 +283,7 @@ mod mac {
                 let reply = core.lock().expect("app core lock").handle(request);
                 // A setup or a permission change may have made the engine startable.
                 let _ = proxy.send_event(UserEvent::MaybeStartEngine);
-                // The page asks for a link to be opened; only the two known links ever come back.
+                // The page asks for a link to be opened; only the known links in `app.rs` ever come back.
                 if v["cmd"] == "open_url" {
                     if let Some(url) = serde_json::from_str::<serde_json::Value>(&reply).ok().and_then(|r| r["url"].as_str().map(String::from)) {
                         let _ = std::process::Command::new("open").arg(url).spawn();
