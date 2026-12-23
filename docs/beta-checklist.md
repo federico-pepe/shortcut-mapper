@@ -8,7 +8,7 @@ Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from 
 
 Everything in this version that automatic tests cannot prove. Do these first.
 
-- [ ] With an older build installed, the menu bar icon gets a dot in its corner about five seconds after launch. No text appears in the menu bar. In the menu, "Update available: v…" opens the Releases page. Look at the icon with a light and a dark menu bar.
+- [ ] With an older build installed, the menu bar icon gets a dot in its corner about five seconds after launch. No text appears in the menu bar. In the menu, "Update available: v…" is orange and opens the Releases page. Look at the icon with a light and a dark menu bar.
 - [ ] Press a key whose action the DAW in front does not have. Nothing appears in the menu bar. The note is in the editor under **Activity**.
 - [ ] The menu bar item **Preset** lists your presets, then each DAW and "Empty (no keys)". Choose Reaper, then Ableton Live: the keys change at once in the DAW, and the check mark is on the right line. Choose the line that has the check mark: it stays checked.
 - [ ] Change a key with no saved preset active, then choose a DAW in the **Preset** menu. The editor opens and asks first. **Cancel** keeps your keys.

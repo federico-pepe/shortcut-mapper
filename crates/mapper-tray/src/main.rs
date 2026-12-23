@@ -603,7 +603,9 @@ mod mac {
                     activity.push(if on { "Paused by `mapper-cli pause`." } else { "Resumed by `mapper-cli resume`." });
                 }
                 Event::UserEvent(UserEvent::UpdateFound(tag)) => {
-                    update_item.set_text(format!("Update available: {tag}"));
+                    let text = format!("Update available: {tag}");
+                    update_item.set_text(&text);
+                    update_item.set_attributed_title(Some(&mapper_macos::menu_title::orange(&text)));
                     activity.push(&format!("A newer release is available: {tag}. Choose \"Update available\" in the menu to open the download page."));
                     let _ = tray.set_icon_templated(Some(icon(true)));
                     let _ = tray.set_tooltip(Some(format!("DAW Shortcuts Mapper: {tag} is available")));

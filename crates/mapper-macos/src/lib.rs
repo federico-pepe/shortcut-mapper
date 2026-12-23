@@ -10,6 +10,7 @@ pub mod keymap;
 pub mod layout;
 pub mod layout_provider;
 pub mod menu;
+pub mod menu_title;
 pub mod platform;
 pub mod permissions;
 

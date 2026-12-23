@@ -105,6 +105,7 @@ If the key listener fails soon after it starts although both permissions are gra
 | `active_app.rs` | The front app's bundle ID. |
 | `focus.rs` | Is a text field focused? (Accessibility, with a short time-out.) |
 | `menu.rs` | Click a menu item by path (Accessibility). Runs on a worker thread. |
+| `menu_title.rs` | Orange text for a line of our own menu ("Update available"). |
 | `ax.rs` | The shared Accessibility calls. |
 | `permissions.rs` | Checks Accessibility and Input Monitoring. |
 | `platform.rs` | Joins them into one `MacPlatform`. |
