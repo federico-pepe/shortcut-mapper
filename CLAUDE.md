@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 312 passed, 1 ignored
+cargo test --workspace          # all tests; expect 321 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -57,6 +57,8 @@ The presets for Live, Reaper, Logic and Pro Tools are **generated** from decisio
 4. Run `python3 -I tools/coverage/report.py` to refresh `docs/coverage.md`.
 5. Run `cargo test --workspace`. The coverage tests check that every row is decided, that presets match the sources, and that no two actions share a key and view.
 
+If you merge or rename an action, add the old name to `data/renamed_actions.json` (its `_about` text explains the fields), because saved user maps still contain it. Never use an old name for a new action. The reviewed matches between DAWs are in `docs/reviews/2026-12-23-action-matches.md`. They were matched by name, not tried in the DAWs.
+
 Rules for matching are in `docs/coverage.md`. The short version: same function means one action ID, even across Live views; when two functions share a key, the older or first-in-manual one keeps the global key and the other gets a `context`; a doubt is a separate ID plus a `doubt` note.
 
 To rebuild a source table, see `tools/README.md`.
@@ -72,7 +74,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 - The app is called "DAW Shortcuts Mapper" (with the s). The bundle id `io.github.federico-pepe.daw-shortcut-mapper` and the executable name `daw-shortcut-mapper` keep the old spelling on purpose and must not change: macOS ties the permissions to the id.
 - Icons live in `assets/icons/` (`app-icon-1024.png` becomes `AppIcon.icns` in `tools/app/bundle.sh`; `menu-bar-template.png`, 44x44 black on transparent, is compiled into the tray). The designer's Pixelmator sources (`*.pxd`) are git-ignored on purpose: never commit them.
 - The repo is MIT licensed (`LICENSE`, holder `federico-pepe`).
-- Release: bump the version in `crates/mapper-tray/Cargo.toml` (now `0.1.1-beta`), tag `vX.Y.Z[-beta]` (the tag must equal `v` plus that version: the workflow checks) and push the tag (only when the user asks). The `release.yml` workflow tests, builds, checks the signature and publishes a pre-release; release notes come from `docs/releases/<tag>.md` if it exists. Run it by hand (Actions > Release > Run workflow) to build without publishing. Both workflows cache the cargo registry and `target/` with `actions/cache` (keyed on `Cargo.lock`; the test and release workflows keep separate caches). Walk `docs/beta-checklist.md` before a release.
+- Release: bump the version in `crates/mapper-tray/Cargo.toml` (now `0.1.2-beta`), tag `vX.Y.Z[-beta]` (the tag must equal `v` plus that version: the workflow checks) and push the tag (only when the user asks). The `release.yml` workflow tests, builds, checks the signature and publishes a pre-release; release notes come from `docs/releases/<tag>.md` if it exists. In the same pull request as the bump, add the version to `CHANGELOG.md` (a few short lines, no details), update the version in `README.md`, and put everything that needs a test by hand in `docs/beta-checklist.md` under "New in this version" (move the lines of the last version to the section where they belong). Run it by hand (Actions > Release > Run workflow) to build without publishing. Both workflows cache the cargo registry and `target/` with `actions/cache` (keyed on `Cargo.lock`; the test and release workflows keep separate caches). Walk `docs/beta-checklist.md` before a release.
 
 ## Git and GitHub
 

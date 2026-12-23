@@ -1627,7 +1627,7 @@ dependencies = [
 
 [[package]]
 name = "mapper-tray"
-version = "0.1.1-beta"
+version = "0.1.2-beta"
 dependencies = [
  "mapper-cli",
  "mapper-core",

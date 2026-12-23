@@ -25,7 +25,7 @@ Decisions behind this order:
 
 ### Phase 0: beta feedback and fixes
 
-Ongoing. Tag `v0.1.0-beta` is published (`docs/releases/v0.1.0-beta.md`). Invite 3 to 5 Ableton colleagues first, then other musicians. Read the GitHub issues (two forms exist: something does not work, an idea). Walk `docs/beta-checklist.md` on every release. Fix what testers find before starting a new phase, unless it is small.
+Ongoing. `CHANGELOG.md` lists what each version brought. Invite 3 to 5 Ableton colleagues first, then other musicians. Read the GitHub issues (two forms exist: something does not work, an idea). Walk `docs/beta-checklist.md` on every release. Fix what testers find before starting a new phase, unless it is small.
 
 ### Phase 1: stability and wider testing
 
@@ -37,6 +37,7 @@ Wider testing, so the next phases rest on facts:
 - Keyboard layouts: US, UK, German, French, Italian (Italian is known to have limits: `[`, `]` and backquote).
 - DAW versions: Live 12 and any Live 11 users, Reaper 7 and 6.
 - Apple Silicon and Intel, and the macOS versions testers run.
+- The shortcuts that were joined on 2026-12-23 (`docs/reviews/2026-12-23-action-matches.md`). They were matched by name. Split an action again if a tester finds that two functions are too different.
 - Check Logic in the real app when someone with Logic joins the beta (no install here). Keys come from Apple's guide. Also check the bundle id `com.apple.logic10`.
 
 Code and CI items are done (stuck keys, pause file, reload order, autorelease pool, start check: `tools/app/smoke.sh`). What is left is testing with people: the lines are in `docs/beta-checklist.md` ("Stuck keys" and "Wider testing"). Done when: no known way leaves a key stuck (still to check on a real Mac, and Ctrl-C in `mapper-cli run`), and two or more testers on each of the main layouts have used the app for a week without a key problem.
@@ -51,7 +52,7 @@ Launch at login and the Edit menu (Cmd+V in the search box) are done: a `Launch 
 
 ### Phase 3: more DAW presets (macOS)
 
-Order (owner, 2026-12-22): Pro Tools (done, pull request 23), Cubase then Nuendo, Studio One, FL Studio, Bitwig, Reason (source: https://docs.reasonstudios.com/reason13/key-commands). Then DAWs that testers ask for: GarageBand, Digital Performer, Ardour, Samplitude. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
+Order (owner, 2026-12-22): Pro Tools (done, pull request 23), Cubase then Nuendo, Studio One, FL Studio, Bitwig, Reason (source: https://docs.reasonstudios.com/reason13/key-commands). Then DAWs that testers ask for: GarageBand, Digital Performer, Ardour, Samplitude. The actions of the first four DAWs are matched with each other (2026-12-23). For a new DAW, `tools/coverage/suggest.py --draft` writes the first decisions, and a person checks each one. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
 
 Platform decision (owner, 2026-12-22; `docs/superpowers/specs/2026-12-22-platform-presets-design.md`):
 - One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), with shared action ids. Linux may extend the Windows file.
@@ -111,7 +112,7 @@ Only if people ask. X11 first (global key grab and a way to send keys), packaged
 
 ## Known limits that need a design before work
 
-- **Shift fallback in Pro Tools** (done on branch `shift-fallback-off`, design in `docs/superpowers/specs/2026-12-22-key-matching-design.md`). Pro Tools matches the typed character, so a key that a layout types only with Shift (Cmd+= on Italian – Pro) cannot be sent, and cannot be pressed by hand either. The preset sets `shift_fallback: false` and the key reports "unavailable". Open: check each new DAW for the same problem, and German and French layouts.
+- **Shift fallback in Pro Tools** (done in pull request 24, design in `docs/superpowers/specs/2026-12-22-key-matching-design.md`). Pro Tools matches the typed character, so a key that a layout types only with Shift (Cmd+= on Italian – Pro) cannot be sent, and cannot be pressed by hand either. The preset sets `shift_fallback: false` and the key reports "unavailable". Open: check each new DAW for the same problem, and German and French layouts.
 
 - **Window-scoped keys do nothing.** About 70 Live and about 220 Logic keys share a key with another function and are stored with a `context`, but the engine does not know which view or window is open. The owner said detection is probably not possible; phase 4 of the plan is a time-boxed experiment to find out.
 - **Your own keys in Live and Logic** are not read (Reaper's are: `docs/customizing.md`). Keys you moved over a Reaper default are not used either.
@@ -123,14 +124,21 @@ Only if people ask. X11 first (global key grab and a way to send keys), packaged
 From the Live and Reaper review:
 - Pair labels follow the key order, so a few may be swapped: `midi.select_next_note_same_key`, `loop.shorten`.
 - Rows marked `alias` that are not really the same function: Live "Solo Selected Chain", "Stop Playback at End of Selection", "Jump to the Current Scene from the Last Track".
-- Missing `cmd=` Reaper commands: Live "Reverse Audio Clip Selection" (41051), "Insert MIDI clip" (40214), "Move Insert Marker to Playhead" (40434).
+- Reaper commands: Live's "Move Insert Marker to Playhead" has none yet (40434 fits). "Reverse Audio Clip Selection" uses 40270, which makes a new take. 41051 (Toggle take reverse) may be closer to Live.
 - `legacy30.rs` ignores `context`; `coverage.rs` re-implements `sync.py`'s Reaper chord parser.
 
 From the Logic review:
-- No `cmd=` Reaper commands on Logic rows, so Logic-only functions that Reaper offers (for example go to loop start) are unsupported in the Reaper export.
 - `edit.rename` and `selection.nudge_left/right` are reused for Logic rows that differ a little; they have no doubt note.
 - Page names `Tables. Various Editors` and `Tool Menu default` keep Apple's prefix or suffix (changing them changes row keys).
 - Confusing names: the groups `audiofile` and `audiofiles`; `screenset.recall_eleven` to `nineteen` are Apple's "1x" to "9x".
-- `logic_keypad_and_typing_rows_are_never_mapped` has a vacuous Step Input check; no test pins a Live-to-Logic key or a Logic `cmd=` row.
+- `logic_keypad_and_typing_rows_are_never_mapped` has a vacuous Step Input check; no test pins a Logic `cmd=` row.
 - `sync.py` writes its files before it exits non-zero on a conflict.
 - `mapper-cli list-actions | head` panics on a closed pipe.
+
+From the full code review (2026-12-23), not fixed yet:
+- Editor: recording a key goes on after you change the tab or choose **Rename**. Keys that make an accent with Option cannot be recorded, and a keypad digit is saved as a normal digit.
+- Presets: a file with a name the app does not accept (for example "Mine (1).json") is listed as usable. The tray check mark can be on the wrong preset.
+- Pause: the pause file stays when you resume from the menu.
+- Focus: when the text-field check takes longer than 50 ms, the app acts as if there is no text field.
+- Launch at login keeps the old path when you move the app.
+- Tools: `sync.py` does not update the label of an action that exists, and `report.py` does not escape `|`. A compiled Python file (`tools/protools/__pycache__`) is in the repo. CI does not run clippy.
