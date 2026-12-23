@@ -501,3 +501,24 @@ fn every_registry_row_that_needs_a_decision_has_one() {
         assert!(missing.is_empty(), "{id}: {} undecided rows, first: {:?}", missing.len(), &missing[..missing.len().min(8)]);
     }
 }
+
+#[test]
+fn renamed_actions_point_from_unused_names_to_real_actions() {
+    let vocab = ActionVocab::bundled();
+    let doc = read("data/renamed_actions.json");
+    for (old, r) in doc["renamed"].as_object().unwrap() {
+        assert!(!vocab.contains(&ActionId::new(old)), "{old} is still an action");
+        let targets = std::iter::once(&r["to"]).chain(r["to_for_base"].as_object().into_iter().flat_map(|m| m.values()));
+        for to in targets {
+            assert!(vocab.contains(&ActionId::new(to.as_str().unwrap())), "{old} -> unknown action {to}");
+        }
+    }
+}
+
+#[test]
+fn extra_reaper_commands_are_in_the_export_table() {
+    let table = read("data/export/reaper_actions.json");
+    for (action, cmd) in read("data/coverage/reaper_extra_commands.json")["commands"].as_object().unwrap() {
+        assert_eq!(&table["actions"][action], cmd, "{action}");
+    }
+}

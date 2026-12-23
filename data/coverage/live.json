@@ -87,10 +87,10 @@
    "context": "sample_editor"
   },
   "43.11 Clip View Sample Editor|Fit Content to View Height": {
-   "action": "view.fit_content_height"
+   "action": "view.fit_tracks_to_window"
   },
   "43.11 Clip View Sample Editor|Fit Content to View Width": {
-   "action": "view.fit_content_width"
+   "action": "view.zoom_out_project"
   },
   "43.11 Clip View Sample Editor|Insert Transient": {
    "action": "transient.insert"
@@ -136,7 +136,7 @@
    "action": "view.zoom_back"
   },
   "43.11 Clip View Sample Editor|Zoom to Clip Selection": {
-   "action": "view.zoom_to_clip_selection"
+   "action": "view.zoom_time_selection"
   },
   "43.12 Clip View MIDI Note Editor|Adjust Note Selection Chance": {
    "action": "midi.chance_up",
@@ -181,11 +181,11 @@
    "excluded": "mouse drag"
   },
   "43.12 Clip View MIDI Note Editor|Fit Content to View Height": {
-   "action": "view.fit_content_height",
+   "action": "view.fit_tracks_to_window",
    "alias": true
   },
   "43.12 Clip View MIDI Note Editor|Fit Content to View Width": {
-   "action": "view.fit_content_width",
+   "action": "view.zoom_out_project",
    "alias": true
   },
   "43.12 Clip View MIDI Note Editor|Fit Notes to Time Range": {
@@ -199,7 +199,7 @@
    "action": "midi.highlight_scale"
   },
   "43.12 Clip View MIDI Note Editor|Invert Note Selection": {
-   "action": "midi.invert_selection"
+   "action": "edit.invert_selection"
   },
   "43.12 Clip View MIDI Note Editor|Join Notes": {
    "action": "midi.join_notes",
@@ -296,7 +296,7 @@
    "alias": true
   },
   "43.12 Clip View MIDI Note Editor|Zoom to Clip Selection": {
-   "action": "view.zoom_to_clip_selection",
+   "action": "view.zoom_time_selection",
    "alias": true
   },
   "43.13 Grid Snapping and Drawing|Bypass Snapping While Dragging": {
@@ -514,11 +514,11 @@
    "context": "arrangement"
   },
   "43.16 Arrangement View|Optimize Arrangement Height": {
-   "action": "view.fit_content_height",
+   "action": "view.fit_tracks_to_window",
    "alias": true
   },
   "43.16 Arrangement View|Optimize Arrangement Width": {
-   "action": "view.fit_content_width",
+   "action": "view.zoom_out_project",
    "alias": true
   },
   "43.16 Arrangement View|Paste Time": {
@@ -541,7 +541,7 @@
    "alias": true
   },
   "43.16 Arrangement View|Select Loop Brace Contents": {
-   "action": "loop.select_material",
+   "action": "edit.select_inside_locators",
    "alias": true
   },
   "43.16 Arrangement View|Select Time Within Clip": {
@@ -567,7 +567,7 @@
    "alias": true
   },
   "43.16 Arrangement View|Zoom to Arrangement Time Selection": {
-   "action": "view.zoom_to_clip_selection",
+   "action": "view.zoom_time_selection",
    "alias": true
   },
   "43.17 Comping|Add Selected Take Lane Area to Main Track Lane": {
@@ -594,8 +594,7 @@
    "context": "comping"
   },
   "43.17 Comping|Show Take Lanes": {
-   "action": "comping.show_take_lanes",
-   "doubt": "per-track take lanes; Reaper's Show all takes is a global option, so kept apart"
+   "action": "comping.show_take_lanes"
   },
   "43.18 Bounce to Audio|Bounce to New Track": {
    "action": "track.bounce_to_new_track",
@@ -638,8 +637,9 @@
    "alias": true
   },
   "43.19 Commands for Tracks|Group Selected Tracks": {
-   "action": "track.group",
-   "context": "tracks"
+   "action": "track.new_group_track",
+   "context": "tracks",
+   "label": "Group Tracks (new group track, stack or folder)"
   },
   "43.19 Commands for Tracks|Hide Grouped Tracks": {
    "action": "track.hide_grouped"
@@ -1063,7 +1063,7 @@
    "doubt": "pair order follows the manual's key order"
   },
   "43.8 Loop Brace and Start/End Markers|Select Material in Loop": {
-   "action": "loop.select_material"
+   "action": "edit.select_inside_locators"
   },
   "43.8 Loop Brace and Start/End Markers|Set End Marker": {
    "action": "arrangement.set_end_marker"

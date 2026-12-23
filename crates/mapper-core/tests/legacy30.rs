@@ -23,7 +23,8 @@ const LEGACY: [(&str, &str, &str); 30] = [
     ("clip.split", "cmd+e", "s"),
     ("clip.duplicate", "cmd+d", "cmd+d"),
     ("clip.delete", "backspace", "backspace"),
-    ("clip.consolidate", "cmd+j", "unsupported"),
+    // Reviewed match (2026-12-23, B1): Reaper's "Glue items within time selection" has a default key.
+    ("clip.consolidate", "cmd+j", "cmd+shift+g"),
     ("clip.quantize", "cmd+u", "unsupported"),
     ("edit.undo", "cmd+z", "cmd+z"),
     ("edit.redo", "cmd+shift+z", "cmd+shift+z"),

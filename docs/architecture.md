@@ -111,9 +111,10 @@ If the key listener fails soon after it starts although both permissions are gra
 
 ## Data and checks
 
-- `data/actions.json`: the list of action names (1352).
-- `data/sources/`: the three source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list, Apple's Logic Pro key-command tables). Not used at run time.
-- `data/coverage/{live,reaper,logic}.json`: one decision per source row: the action it maps to, or why it was left out. See [coverage](coverage.md).
+- `data/actions.json`: the list of action names (1271).
+- `data/renamed_actions.json`: old action names and what replaced them. `replace_old_names` (in `actions.rs`) applies it when a user map is loaded or edited, so an old map keeps working.
+- `data/sources/`: the four source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list, Apple's Logic Pro key-command tables, Avid's Pro Tools 2025.6 shortcuts guide). Not used at run time.
+- `data/coverage/{live,reaper,logic,pro-tools}.json`: one decision per source row: the action it maps to, or why it was left out. See [coverage](coverage.md).
 - `data/presets/<daw>/<platform>.json`: one file per DAW and platform. Compiled into the program, and can be replaced with `--presets DIR`.
 - `schemas/*.schema.json`: JSON Schemas for the action list, presets and user maps. Files are checked on load.
 - `data/export/reaper_actions.json`: Reaper command IDs for the [export](reaper-export.md).
@@ -130,10 +131,11 @@ If the key listener fails soon after it starts although both permissions are gra
 
 ## Adding a new DAW
 
-1. Add `data/presets/<daw>/macos.json`. Get every shortcut from the real app or its official manual. Record the source in `note`. Find the bundle ID from the installed app.
-2. Add it to the preset list in `crates/mapper-cli/src/lib.rs`.
-3. Add it to the bundled-presets test in `crates/mapper-core/tests/bundled_presets.rs`.
-4. Run `cargo test --workspace`.
+1. Make a source table in `data/sources/` from the real app or its official manual, and add the DAW to `data/coverage/daws.json`. Find the bundle ID from the installed app.
+2. Record a decision for every row and run `sync.py --final`, which writes `data/presets/<daw>/macos.json` (see `CLAUDE.md`, "Changing shortcut data"). `tools/coverage/suggest.py --draft` writes a first set of decisions to review.
+3. Add the preset to the preset list in `crates/mapper-cli/src/lib.rs`.
+4. Add it to the bundled-presets test in `crates/mapper-core/tests/bundled_presets.rs`.
+5. Run `cargo test --workspace`.
 
 ## Adding a new OS
 

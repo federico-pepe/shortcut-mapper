@@ -62,9 +62,10 @@ impl UserMap {
             #[serde(default)]
             swallow_keys: Vec<String>,
         }
-        let value: serde_json::Value = serde_json::from_str(json)?;
+        let mut value: serde_json::Value = serde_json::from_str(json)?;
         crate::schema::validate(USERMAP_SCHEMA, &value)
             .map_err(|v| UserMapError::Schema { path: v.path, message: v.message })?;
+        crate::actions::replace_old_names(&mut value);
         let raw: Raw = serde_json::from_value(value)?;
         let mut overrides = BTreeMap::new();
         let mut unbound = BTreeSet::new();
@@ -199,6 +200,40 @@ mod tests {
 
     fn load(extra: &str) -> Result<UserMap, UserMapError> {
         UserMap::load(&format!(r#"{{"name":"m","base":"ableton-live"{extra}}}"#), &vocab())
+    }
+
+    fn old_names(base: &str, overrides: &str) -> UserMap {
+        UserMap::load(&format!(r#"{{"name":"m","base":"{base}","overrides":{overrides}}}"#), &vocab()).unwrap()
+    }
+
+    #[test]
+    fn an_old_action_name_loads_as_the_current_one() {
+        let um = old_names("ableton-live", r#"{"file.bounce_mix":"ctrl+k"}"#);
+        assert_eq!(um.overrides, BTreeMap::from([(ActionId::new("file.render"), Chord::parse("ctrl+k").unwrap())]));
+    }
+
+    #[test]
+    fn an_old_name_with_two_meanings_follows_the_base() {
+        let id = |base| old_names(base, r#"{"track.group":"ctrl+k"}"#).overrides.into_keys().next().unwrap().0;
+        assert_eq!(id("pro-tools"), "group.create");
+        assert_eq!(id("ableton-live"), "track.new_group_track");
+    }
+
+    #[test]
+    fn a_key_removed_under_an_old_name_stays_removed_only_where_it_had_one() {
+        // Only Pro Tools had a key for the old name, so only there did the removal do anything.
+        let old = r#"{"file.bounce_mix":null}"#;
+        assert!(old_names("pro-tools", old).unbound.contains(&ActionId::new("file.render")));
+        assert!(old_names("ableton-live", old).unbound.is_empty());
+    }
+
+    #[test]
+    fn the_current_name_wins_over_an_old_one_but_a_key_wins_over_no_key() {
+        let both = old_names("ableton-live", r#"{"file.bounce_mix":"ctrl+k","file.render":"ctrl+j"}"#);
+        assert_eq!(both.overrides[&ActionId::new("file.render")], Chord::parse("ctrl+j").unwrap());
+        let removed = old_names("ableton-live", r#"{"file.bounce_mix":"ctrl+k","file.render":null}"#);
+        assert_eq!(removed.overrides[&ActionId::new("file.render")], Chord::parse("ctrl+k").unwrap());
+        assert!(removed.unbound.is_empty());
     }
 
     #[test]

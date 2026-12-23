@@ -247,11 +247,6 @@
       "category": "view"
     },
     {
-      "id": "window.show_navigator",
-      "label": "Show navigator window",
-      "category": "window"
-    },
-    {
       "id": "window.show_fx_browser",
       "label": "Show FX browser window",
       "category": "window"
@@ -394,16 +389,6 @@
     {
       "id": "time.clear_selection",
       "label": "Remove (unselect) time selection and loop points",
-      "category": "time"
-    },
-    {
-      "id": "time.nudge_left",
-      "label": "Nudge left",
-      "category": "time"
-    },
-    {
-      "id": "time.nudge_right",
-      "label": "Nudge right",
       "category": "time"
     },
     {
@@ -637,16 +622,6 @@
       "category": "clip"
     },
     {
-      "id": "take.delete_active",
-      "label": "Delete active take from items (prompt to confirm)",
-      "category": "take"
-    },
-    {
-      "id": "take.crop_to_active",
-      "label": "Crop to active take in items",
-      "category": "take"
-    },
-    {
       "id": "clip.toggle_mute",
       "label": "Toggle items/tracks mute (depending on focus)",
       "category": "clip"
@@ -659,16 +634,6 @@
     {
       "id": "clip.split_at_play_cursor",
       "label": "Split items at play cursor (select right)",
-      "category": "clip"
-    },
-    {
-      "id": "clip.pitch_up_semitone",
-      "label": "Pitch item up one semitone",
-      "category": "clip"
-    },
-    {
-      "id": "clip.pitch_down_semitone",
-      "label": "Pitch item down one semitone",
       "category": "clip"
     },
     {
@@ -689,16 +654,6 @@
     {
       "id": "clip.cut_selected_area",
       "label": "Cut selected area of items",
-      "category": "clip"
-    },
-    {
-      "id": "clip.move_cursor_to_left_edge",
-      "label": "Move cursor left to edge of item",
-      "category": "clip"
-    },
-    {
-      "id": "clip.move_cursor_to_right_edge",
-      "label": "Move cursor right to edge of item",
       "category": "clip"
     },
     {
@@ -747,11 +702,6 @@
       "category": "clip"
     },
     {
-      "id": "clip.crossfade_in_time_selection",
-      "label": "Crossfade items within time selection",
-      "category": "clip"
-    },
-    {
       "id": "clip.trim_behind",
       "label": "Remove content (trim) behind items",
       "category": "clip"
@@ -784,16 +734,6 @@
     {
       "id": "clip.insert_time_and_paste",
       "label": "Insert time on tracks and paste items",
-      "category": "clip"
-    },
-    {
-      "id": "clip.add_stretch_marker",
-      "label": "Add stretch marker at cursor",
-      "category": "clip"
-    },
-    {
-      "id": "clip.glue_in_time_selection",
-      "label": "Glue items within time selection",
       "category": "clip"
     },
     {
@@ -877,16 +817,6 @@
       "category": "transport"
     },
     {
-      "id": "transport.rewind_bit",
-      "label": "Rewind a little bit",
-      "category": "transport"
-    },
-    {
-      "id": "transport.fast_forward_bit",
-      "label": "Fast forward a little bit",
-      "category": "transport"
-    },
-    {
       "id": "track.nudge_volume_up",
       "label": "Nudge track volume up",
       "category": "track"
@@ -967,11 +897,6 @@
       "category": "track"
     },
     {
-      "id": "options.show_all_takes",
-      "label": "Show all takes (when room)",
-      "category": "options"
-    },
-    {
       "id": "clip.dynamic_split",
       "label": "Dynamic split items...",
       "category": "clip"
@@ -994,11 +919,6 @@
     {
       "id": "file.new_tab",
       "label": "New project tab",
-      "category": "file"
-    },
-    {
-      "id": "file.close_tab",
-      "label": "Close current project tab",
       "category": "file"
     },
     {
@@ -1257,16 +1177,6 @@
       "category": "warp"
     },
     {
-      "id": "view.fit_content_height",
-      "label": "Fit Content to View Height",
-      "category": "view"
-    },
-    {
-      "id": "view.fit_content_width",
-      "label": "Fit Content to View Width",
-      "category": "view"
-    },
-    {
       "id": "transient.insert",
       "label": "Insert Transient",
       "category": "transient"
@@ -1317,11 +1227,6 @@
       "category": "view"
     },
     {
-      "id": "view.zoom_to_clip_selection",
-      "label": "Zoom to Clip Selection",
-      "category": "view"
-    },
-    {
       "id": "midi.chance_up",
       "label": "Adjust Note Selection Chance",
       "category": "midi"
@@ -1369,11 +1274,6 @@
     {
       "id": "midi.highlight_scale",
       "label": "Highlight Scale",
-      "category": "midi"
-    },
-    {
-      "id": "midi.invert_selection",
-      "label": "Invert Note Selection",
       "category": "midi"
     },
     {
@@ -1579,11 +1479,6 @@
     {
       "id": "loop.nudge_left",
       "label": "Nudge Loop Brace Left/Right (nudge_left)",
-      "category": "loop"
-    },
-    {
-      "id": "loop.select_material",
-      "label": "Select Material in Loop",
       "category": "loop"
     },
     {
@@ -1859,11 +1754,6 @@
     {
       "id": "track.freeze",
       "label": "Freeze/Unfreeze Tracks",
-      "category": "track"
-    },
-    {
-      "id": "track.group",
-      "label": "Group Selected Tracks",
       "category": "track"
     },
     {
@@ -2157,11 +2047,6 @@
       "category": "marker"
     },
     {
-      "id": "transport.go_to_position",
-      "label": "Go to Position",
-      "category": "transport"
-    },
-    {
       "id": "marker.go_to_previous_set_locators",
       "label": "Go to Previous Marker and Set Locators",
       "category": "marker"
@@ -2195,16 +2080,6 @@
       "id": "window.minimize_window",
       "label": "Minimize Window",
       "category": "window"
-    },
-    {
-      "id": "loop.move_backward_by_length",
-      "label": "Move Locators Backwards by Cycle Length / Loop Backwards by Loop Length",
-      "category": "loop"
-    },
-    {
-      "id": "loop.move_forward_by_length",
-      "label": "Move Locators Forward by Cycle Length / Loop Forward by Loop Length",
-      "category": "loop"
     },
     {
       "id": "track.unmute_all",
@@ -2277,11 +2152,6 @@
       "category": "window"
     },
     {
-      "id": "window.open_project_audio",
-      "label": "Open Project Audio",
-      "category": "window"
-    },
-    {
       "id": "window.open_score_editor",
       "label": "Open Score Editor",
       "category": "window"
@@ -2342,28 +2212,13 @@
       "category": "file"
     },
     {
-      "id": "screenset.recall_one",
-      "label": "Recall Screenset 1",
-      "category": "screenset"
-    },
-    {
       "id": "screenset.recall_eleven",
       "label": "Recall Screenset 1x",
       "category": "screenset"
     },
     {
-      "id": "screenset.recall_two",
-      "label": "Recall Screenset 2",
-      "category": "screenset"
-    },
-    {
       "id": "screenset.recall_twelve",
       "label": "Recall Screenset 2x",
-      "category": "screenset"
-    },
-    {
-      "id": "screenset.recall_three",
-      "label": "Recall Screenset 3",
       "category": "screenset"
     },
     {
@@ -2592,11 +2447,6 @@
       "category": "window"
     },
     {
-      "id": "window.toggle_piano_roll",
-      "label": "Show/Hide Piano Roll",
-      "category": "window"
-    },
-    {
       "id": "window.toggle_play_surface",
       "label": "Show/Hide Play Surface",
       "category": "window"
@@ -2747,19 +2597,9 @@
       "category": "window"
     },
     {
-      "id": "mode.learn_controller",
-      "label": "Learn new Controller Assignment",
-      "category": "mode"
-    },
-    {
       "id": "window.open_controller_assignments",
       "label": "Open Controller Assignments",
       "category": "window"
-    },
-    {
-      "id": "view.toggle_catch_playhead",
-      "label": "Catch Playhead Position",
-      "category": "view"
     },
     {
       "id": "value.last_clicked_down_one",
@@ -2792,33 +2632,8 @@
       "category": "edit"
     },
     {
-      "id": "view.navigation_back",
-      "label": "Navigation: Back",
-      "category": "view"
-    },
-    {
       "id": "view.navigation_forward",
       "label": "Navigation: Forward",
-      "category": "view"
-    },
-    {
-      "id": "view.page_down",
-      "label": "Page Down",
-      "category": "view"
-    },
-    {
-      "id": "view.page_left",
-      "label": "Page Left",
-      "category": "view"
-    },
-    {
-      "id": "view.page_right",
-      "label": "Page Right",
-      "category": "view"
-    },
-    {
-      "id": "view.page_up",
-      "label": "Page Up",
       "category": "view"
     },
     {
@@ -2855,11 +2670,6 @@
       "id": "view.save_zoom_three",
       "label": "Save as Zoom 3",
       "category": "view"
-    },
-    {
-      "id": "window.search_add_plugin",
-      "label": "Search and Add Plug-in",
-      "category": "window"
     },
     {
       "id": "edit.next_tool",
@@ -2942,11 +2752,6 @@
       "category": "session"
     },
     {
-      "id": "session.toggle_performance_recording",
-      "label": "Enable Performance Recording On/Off",
-      "category": "session"
-    },
-    {
       "id": "session.extend_selection_down",
       "label": "Extend Cell, or Track Selection Down",
       "category": "session"
@@ -2967,18 +2772,8 @@
       "category": "session"
     },
     {
-      "id": "session.select_next_scene",
-      "label": "Select Next Scene",
-      "category": "session"
-    },
-    {
       "id": "session.select_playing_cells",
       "label": "Select Playing Cells",
-      "category": "session"
-    },
-    {
-      "id": "session.select_previous_scene",
-      "label": "Select Previous Scene",
       "category": "session"
     },
     {
@@ -3127,24 +2922,9 @@
       "category": "track"
     },
     {
-      "id": "track.create_summing_stack",
-      "label": "Create Summing Stack",
-      "category": "track"
-    },
-    {
       "id": "track.create_stack",
       "label": "Create Track Stack",
       "category": "track"
-    },
-    {
-      "id": "clip.crop_to_locators",
-      "label": "Crop Regions/Cells outside Locators/Playable Range or Marquee Selection",
-      "category": "clip"
-    },
-    {
-      "id": "time.cut_section",
-      "label": "Cut Section Between Locators (Global)",
-      "category": "time"
     },
     {
       "id": "arrangement.cut_sections",
@@ -3192,11 +2972,6 @@
       "category": "track"
     },
     {
-      "id": "track.flatten_stack",
-      "label": "Flatten Stack",
-      "category": "track"
-    },
-    {
       "id": "take.flatten",
       "label": "Flatten Take Folder/Cell",
       "category": "take"
@@ -3224,11 +2999,6 @@
     {
       "id": "time.insert_section",
       "label": "Insert Section at Playhead (Global)",
-      "category": "time"
-    },
-    {
-      "id": "time.insert_silence_between_locators",
-      "label": "Insert Silence Between Locators (Global)",
       "category": "time"
     },
     {
@@ -3292,19 +3062,9 @@
       "category": "track"
     },
     {
-      "id": "clip.normalize_gain",
-      "label": "Normalize Region/Cell Gain",
-      "category": "clip"
-    },
-    {
       "id": "take.pack_folder",
       "label": "Pack Take Folder",
       "category": "take"
-    },
-    {
-      "id": "clip.remove_overlaps",
-      "label": "Remove Overlaps",
-      "category": "clip"
     },
     {
       "id": "clip.rename",
@@ -3377,11 +3137,6 @@
       "category": "window"
     },
     {
-      "id": "view.toggle_output_track",
-      "label": "Show/Hide Output Track",
-      "category": "view"
-    },
-    {
       "id": "window.toggle_project_files",
       "label": "Show/Hide Project Files",
       "category": "window"
@@ -3390,11 +3145,6 @@
       "id": "window.toggle_toolbar",
       "label": "Show/Hide Toolbar",
       "category": "window"
-    },
-    {
-      "id": "view.switch_live_loops_tracks",
-      "label": "Switch between Live Loops Grid and Tracks View",
-      "category": "view"
     },
     {
       "id": "clip.time_stretch_to_locators",
@@ -3462,11 +3212,6 @@
       "category": "clip"
     },
     {
-      "id": "take.toggle_folder",
-      "label": "Un/disclose Take Folder",
-      "category": "take"
-    },
-    {
       "id": "track.unhide_all",
       "label": "Unhide All Tracks",
       "category": "track"
@@ -3482,11 +3227,6 @@
       "category": "take"
     },
     {
-      "id": "track.close_stack",
-      "label": "Close Track Stack",
-      "category": "track"
-    },
-    {
       "id": "clip.convert_to_midi",
       "label": "Convert to MIDI Region/Cell",
       "category": "clip"
@@ -3494,11 +3234,6 @@
     {
       "id": "tempo.create_key_signature_change",
       "label": "Create Key Signature Change",
-      "category": "tempo"
-    },
-    {
-      "id": "tempo.create_time_signature_change",
-      "label": "Create Time Signature Change",
       "category": "tempo"
     },
     {
@@ -3585,11 +3320,6 @@
       "id": "selection.nudge_length_right",
       "label": "Nudge Region/Event/Marquee Length Right by Nudge Value",
       "category": "selection"
-    },
-    {
-      "id": "track.open_stack",
-      "label": "Open Track Stack",
-      "category": "track"
     },
     {
       "id": "edit.paste_replace",
@@ -3702,11 +3432,6 @@
       "category": "clip"
     },
     {
-      "id": "automation.toggle_show",
-      "label": "Show/Hide Automation",
-      "category": "automation"
-    },
-    {
       "id": "clip.shuffle_left",
       "label": "Shuffle Left",
       "category": "clip"
@@ -3769,11 +3494,6 @@
     {
       "id": "mixer.configure_components",
       "label": "Configure Channel Strip Components",
-      "category": "mixer"
-    },
-    {
-      "id": "mixer.new_auxiliary",
-      "label": "Create New Auxiliary Channel Strip",
       "category": "mixer"
     },
     {
@@ -3964,11 +3684,6 @@
     {
       "id": "view.toggle_movie_track",
       "label": "Show/Hide Movie Track",
-      "category": "view"
-    },
-    {
-      "id": "view.toggle_tempo_track",
-      "label": "Show/Hide Tempo Track",
       "category": "view"
     },
     {
@@ -5427,11 +5142,6 @@
       "category": "automation"
     },
     {
-      "id": "automation.thin",
-      "label": "Thin Automation",
-      "category": "automation"
-    },
-    {
       "id": "track.toggle_view_on_all_tracks",
       "label": "Toggle Track View on all tracks",
       "category": "track"
@@ -5547,11 +5257,6 @@
       "category": "clip"
     },
     {
-      "id": "clip.list_export_definition",
-      "label": "Export Clip Definition",
-      "category": "clip"
-    },
-    {
       "id": "clip.list_export_as_files",
       "label": "Export Clips as Files",
       "category": "clip"
@@ -5564,11 +5269,6 @@
     {
       "id": "clip.list_select_all",
       "label": "Select All Clips in Clip List",
-      "category": "clip"
-    },
-    {
-      "id": "clip.list_select_unused",
-      "label": "Select Unused Clips",
       "category": "clip"
     },
     {
@@ -5842,16 +5542,6 @@
       "category": "edit"
     },
     {
-      "id": "clip.trim_end_to_insertion",
-      "label": "Trim Clip End to Insertion",
-      "category": "clip"
-    },
-    {
-      "id": "clip.trim_start_to_insertion",
-      "label": "Trim Clip Start to Insertion",
-      "category": "clip"
-    },
-    {
       "id": "clip.trim_to_file_boundaries",
       "label": "Trim Clip to File Boundaries",
       "category": "clip"
@@ -5867,11 +5557,6 @@
       "category": "clip"
     },
     {
-      "id": "clip.trim_to_selection",
-      "label": "Trim Clip to Selection",
-      "category": "clip"
-    },
-    {
       "id": "edit.snap_to_grid_temporary",
       "label": "Enable Snap To Grid while in another Edit mode",
       "category": "edit"
@@ -5884,11 +5569,6 @@
     {
       "id": "edit.mode_grid",
       "label": "Grid mode",
-      "category": "edit"
-    },
-    {
-      "id": "edit.tool_pencil",
-      "label": "Pencil tool",
       "category": "edit"
     },
     {
@@ -5972,16 +5652,6 @@
       "category": "edit"
     },
     {
-      "id": "edit.extend_selection_to_include_next_clip",
-      "label": "Extend selection to include next Clip",
-      "category": "edit"
-    },
-    {
-      "id": "edit.extend_selection_to_include_previous_clip",
-      "label": "Extend selection to include previous Clip",
-      "category": "edit"
-    },
-    {
       "id": "edit.extend_selection_to_next_clip_boundary",
       "label": "Extend selection to next Clip-boundary",
       "category": "edit"
@@ -6052,39 +5722,14 @@
       "category": "edit"
     },
     {
-      "id": "clip.snap_to_next",
-      "label": "Snap Clip to Next",
-      "category": "clip"
-    },
-    {
-      "id": "clip.snap_to_previous",
-      "label": "Snap Clip to Previous",
-      "category": "clip"
-    },
-    {
-      "id": "warp.delete_all_in_selection",
-      "label": "Delete all Warp markers in a selection",
-      "category": "warp"
-    },
-    {
       "id": "event.change_duration",
       "label": "Change Duration (in Event Operations window)",
-      "category": "event"
-    },
-    {
-      "id": "event.identify_beat",
-      "label": "Identify Beat",
       "category": "event"
     },
     {
       "id": "event.quantize",
       "label": "Quantize (in Event Operations window)",
       "category": "event"
-    },
-    {
-      "id": "transport.retrospective_record",
-      "label": "Retrospective Record",
-      "category": "transport"
     },
     {
       "id": "event.select_split_notes",
@@ -6107,18 +5752,8 @@
       "category": "clip"
     },
     {
-      "id": "file.bounce_mix",
-      "label": "Bounce Mix",
-      "category": "file"
-    },
-    {
       "id": "file.import_session_data",
       "label": "Import Session Data",
-      "category": "file"
-    },
-    {
-      "id": "file.import_video",
-      "label": "Import Video",
       "category": "file"
     },
     {
@@ -6357,11 +5992,6 @@
       "category": "transport"
     },
     {
-      "id": "group.suspend_all",
-      "label": "Suspend All Groups",
-      "category": "group"
-    },
-    {
       "id": "view.cycle_video_track_online",
       "label": "Cycle Video Track Online through all shown video tracks (Pro Tools Ultimate only)",
       "category": "view"
@@ -6394,11 +6024,6 @@
     {
       "id": "transport.pause_pre_prime",
       "label": "Pause (pre-prime deck for instant playback and record)",
-      "category": "transport"
-    },
-    {
-      "id": "transport.play_edit_selection",
-      "label": "Play Edit selection",
       "category": "transport"
     },
     {
@@ -6479,11 +6104,6 @@
     {
       "id": "transport.toggle_loop_record",
       "label": "Loop Record toggle",
-      "category": "transport"
-    },
-    {
-      "id": "transport.toggle_quick_punch",
-      "label": "QuickPunch toggle",
       "category": "transport"
     },
     {
@@ -6617,16 +6237,6 @@
       "category": "view"
     },
     {
-      "id": "track.commit",
-      "label": "Commit Track",
-      "category": "track"
-    },
-    {
-      "id": "track.move_to_new_folder",
-      "label": "Move to New Folder",
-      "category": "track"
-    },
-    {
       "id": "track.save_preset",
       "label": "Save Track Preset",
       "category": "track"
@@ -6639,16 +6249,6 @@
     {
       "id": "view.toggle_track_transcription_lane",
       "label": "Show/Hide Track Transcription Lane",
-      "category": "view"
-    },
-    {
-      "id": "view.toggle_universe_display",
-      "label": "Show/Hide Universe display",
-      "category": "view"
-    },
-    {
-      "id": "view.toggle_docked_midi_editor",
-      "label": "Show/Hide docked MIDI Editor",
       "category": "view"
     },
     {
@@ -6669,16 +6269,6 @@
     {
       "id": "window.open_workspace_soundbase",
       "label": "Open new Workspace (Soundbase)",
-      "category": "window"
-    },
-    {
-      "id": "window.open_workspace",
-      "label": "Open new Workspace (default)",
-      "category": "window"
-    },
-    {
-      "id": "window.toggle_midi_editor",
-      "label": "Open/Close MIDI Editor",
       "category": "window"
     },
     {
@@ -6760,6 +6350,11 @@
       "id": "view.zoom_in_horizontally_on_selection",
       "label": "Zoom in horizontally on a selection without affecting vertical zoom or scrolling",
       "category": "view"
+    },
+    {
+      "id": "track.new_group_track",
+      "label": "Group Tracks (new group track, stack or folder)",
+      "category": "track"
     }
   ]
 }

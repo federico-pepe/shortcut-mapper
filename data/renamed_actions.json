@@ -1,0 +1,501 @@
+{
+ "_about": "Action names that were replaced, so that an old user map still loads. `to` is the current name. `to_for_base` is for a name that meant another function in one DAW. `keys_in` lists the DAWs that had a key for the old name: a removed key (null) is only carried over for a map based on one of them. Never use an old name for a new action.",
+ "renamed": {
+  "automation.thin": {
+   "to": "automation.delete_redundant_points",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "automation.toggle_show": {
+   "to": "automation.toggle_mode",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "clip.add_stretch_marker": {
+   "to": "warp.insert_marker",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "clip.crop_to_locators": {
+   "to": "clip.crop",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "clip.crossfade_in_time_selection": {
+   "to": "clip.create_fade",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "clip.glue_in_time_selection": {
+   "to": "clip.consolidate",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "clip.list_export_definition": {
+   "to": "audiofiles.export_region_info",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "clip.list_select_unused": {
+   "to": "audiofiles.select_unused",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "clip.move_cursor_to_left_edge": {
+   "to": "cursor.move_to_previous_clip_boundary",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "clip.move_cursor_to_right_edge": {
+   "to": "cursor.move_to_next_clip_boundary",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "clip.normalize_gain": {
+   "to": "clip.normalize_each",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "clip.pitch_down_semitone": {
+   "to": "edit.transpose_down_semitone",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "clip.pitch_up_semitone": {
+   "to": "edit.transpose_up_semitone",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "clip.remove_overlaps": {
+   "to": "clip.trim_behind",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "clip.snap_to_next": {
+   "to": "clip.shuffle_right",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "clip.snap_to_previous": {
+   "to": "clip.shuffle_left",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "clip.trim_end_to_insertion": {
+   "to": "clip.set_end_to_playhead",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "clip.trim_start_to_insertion": {
+   "to": "clip.set_start_to_playhead",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "clip.trim_to_selection": {
+   "to": "clip.crop",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "edit.extend_selection_to_include_next_clip": {
+   "to": "edit.extend_selection_next",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "edit.extend_selection_to_include_previous_clip": {
+   "to": "edit.extend_selection_previous",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "edit.tool_pencil": {
+   "to": "edit.toggle_draw_mode",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "event.identify_beat": {
+   "to": "time.create_measure_from_selection",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "file.bounce_mix": {
+   "to": "file.render",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "file.close_tab": {
+   "to": "file.close_project",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "file.import_video": {
+   "to": "window.open_movie",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "group.suspend_all": {
+   "to": "group.toggle_enabled",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "loop.move_backward_by_length": {
+   "to": "loop.move_down",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "loop.move_forward_by_length": {
+   "to": "loop.move_up",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "loop.select_material": {
+   "to": "edit.select_inside_locators",
+   "keys_in": [
+    "ableton-live"
+   ]
+  },
+  "midi.invert_selection": {
+   "to": "edit.invert_selection",
+   "keys_in": [
+    "ableton-live"
+   ]
+  },
+  "mixer.new_auxiliary": {
+   "to": "track.new_return",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "mode.learn_controller": {
+   "to": "mode.toggle_midi_map",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "options.show_all_takes": {
+   "to": "comping.show_take_lanes",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "screenset.recall_one": {
+   "to": "screenset.load_window_set_one",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "screenset.recall_three": {
+   "to": "screenset.load_window_set_three",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "screenset.recall_two": {
+   "to": "screenset.load_window_set_two",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "session.select_next_scene": {
+   "to": "session.scene_down",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "session.select_previous_scene": {
+   "to": "session.scene_up",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "session.toggle_performance_recording": {
+   "to": "transport.record_session",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "take.crop_to_active": {
+   "to": "take.flatten",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "take.delete_active": {
+   "to": "take.delete_comp",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "take.toggle_folder": {
+   "to": "comping.show_take_lanes",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "tempo.create_time_signature_change": {
+   "to": "tempo.insert_change_marker",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "time.cut_section": {
+   "to": "time.delete",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "time.insert_silence_between_locators": {
+   "to": "time.insert_silence",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "time.nudge_left": {
+   "to": "selection.nudge_left",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "time.nudge_right": {
+   "to": "selection.nudge_right",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "track.close_stack": {
+   "to": "track.hide_grouped",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "track.commit": {
+   "to": "track.bounce_in_place",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "track.create_summing_stack": {
+   "to": "track.new_group_track",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "track.flatten_stack": {
+   "to": "track.ungroup",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "track.group": {
+   "to": "track.new_group_track",
+   "keys_in": [
+    "ableton-live",
+    "pro-tools"
+   ],
+   "to_for_base": {
+    "pro-tools": "group.create"
+   }
+  },
+  "track.move_to_new_folder": {
+   "to": "track.new_group_track",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "track.open_stack": {
+   "to": "track.show_grouped",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "transport.fast_forward_bit": {
+   "to": "transport.forward_hold",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "transport.go_to_position": {
+   "to": "view.jump_to_time",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "transport.play_edit_selection": {
+   "to": "transport.play_from_selection",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "transport.retrospective_record": {
+   "to": "transport.flashback_capture",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "transport.rewind_bit": {
+   "to": "transport.rewind_hold",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "transport.toggle_quick_punch": {
+   "to": "transport.toggle_autopunch",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "view.fit_content_height": {
+   "to": "view.fit_tracks_to_window",
+   "keys_in": [
+    "ableton-live"
+   ]
+  },
+  "view.fit_content_width": {
+   "to": "view.zoom_out_project",
+   "keys_in": [
+    "ableton-live"
+   ]
+  },
+  "view.navigation_back": {
+   "to": "view.zoom_back",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.page_down": {
+   "to": "editor.scroll_down",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.page_left": {
+   "to": "editor.scroll_left",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.page_right": {
+   "to": "editor.scroll_right",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.page_up": {
+   "to": "editor.scroll_up",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.switch_live_loops_tracks": {
+   "to": "view.toggle_session_arrangement",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.toggle_catch_playhead": {
+   "to": "view.toggle_follow",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.toggle_docked_midi_editor": {
+   "to": "view.toggle_clip_view",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "view.toggle_output_track": {
+   "to": "view.toggle_master_track",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.toggle_tempo_track": {
+   "to": "view.toggle_tempo_envelope",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "view.toggle_universe_display": {
+   "to": "view.toggle_overview",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "view.zoom_to_clip_selection": {
+   "to": "view.zoom_time_selection",
+   "keys_in": [
+    "ableton-live"
+   ]
+  },
+  "warp.delete_all_in_selection": {
+   "to": "warp.delete_marker",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "window.open_project_audio": {
+   "to": "window.show_project_bay",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "window.open_workspace": {
+   "to": "view.toggle_browser",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "window.search_add_plugin": {
+   "to": "window.show_fx_browser",
+   "keys_in": [
+    "logic-pro"
+   ]
+  },
+  "window.show_navigator": {
+   "to": "view.toggle_overview",
+   "keys_in": [
+    "reaper"
+   ]
+  },
+  "window.toggle_midi_editor": {
+   "to": "window.open_piano_roll",
+   "keys_in": [
+    "pro-tools"
+   ]
+  },
+  "window.toggle_piano_roll": {
+   "to": "view.toggle_clip_view",
+   "keys_in": [
+    "logic-pro"
+   ]
+  }
+ }
+}

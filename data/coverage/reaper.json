@@ -136,10 +136,10 @@
    "excluded": "shifted symbol (>); depends on the keyboard layout"
   },
   "40039": {
-   "action": "time.nudge_left"
+   "action": "selection.nudge_left"
   },
   "40040": {
-   "action": "time.nudge_right"
+   "action": "selection.nudge_right"
   },
   "40041": {
    "action": "options.toggle_auto_crossfade"
@@ -183,10 +183,10 @@
    "action": "view.toggle_mixer"
   },
   "40084": {
-   "action": "transport.rewind_bit"
+   "action": "transport.rewind_hold"
   },
   "40085": {
-   "action": "transport.fast_forward_bit"
+   "action": "transport.forward_hold"
   },
   "40102": {
    "action": "time.select_left"
@@ -251,10 +251,10 @@
    "excluded": "numpad key; not supported"
   },
   "40130": {
-   "action": "take.delete_active"
+   "action": "take.delete_comp"
   },
   "40131": {
-   "action": "take.crop_to_active"
+   "action": "take.flatten"
   },
   "40138": {
    "action": "view.scroll_up"
@@ -339,10 +339,10 @@
    "action": "clip.split_at_play_cursor"
   },
   "40204": {
-   "action": "clip.pitch_up_semitone"
+   "action": "edit.transpose_up_semitone"
   },
   "40205": {
-   "action": "clip.pitch_down_semitone"
+   "action": "edit.transpose_down_semitone"
   },
   "40206": {
    "action": "clip.pitch_up_cent"
@@ -384,7 +384,7 @@
    "action": "view.toggle_transport"
   },
   "40268": {
-   "action": "window.show_navigator"
+   "action": "view.toggle_overview"
   },
   "40271": {
    "action": "window.show_fx_browser"
@@ -421,10 +421,10 @@
    "action": "transport.play_skip_time_selection"
   },
   "40318": {
-   "action": "clip.move_cursor_to_left_edge"
+   "action": "cursor.move_to_previous_clip_boundary"
   },
   "40319": {
-   "action": "clip.move_cursor_to_right_edge"
+   "action": "cursor.move_to_next_clip_boundary"
   },
   "40320": {
    "excluded": "shifted symbol (<); depends on the keyboard layout"
@@ -478,7 +478,7 @@
    "action": "window.show_screensets"
   },
   "40435": {
-   "action": "options.show_all_takes"
+   "action": "comping.show_take_lanes"
   },
   "40444": {
    "action": "screenset.load_track_view_one"
@@ -608,13 +608,13 @@
    "action": "file.new_tab"
   },
   "40860": {
-   "action": "file.close_tab"
+   "action": "file.close_project"
   },
   "40906": {
    "action": "window.show_track_manager"
   },
   "40916": {
-   "action": "clip.crossfade_in_time_selection"
+   "action": "clip.create_fade"
   },
   "40930": {
    "action": "clip.trim_behind"
@@ -701,7 +701,7 @@
    "action": "region.go_to_ten"
   },
   "41842": {
-   "action": "clip.add_stretch_marker"
+   "action": "warp.insert_marker"
   },
   "41895": {
    "action": "file.save_new_version"
@@ -710,8 +710,8 @@
    "action": "edit.paste"
   },
   "42432": {
-   "action": "clip.glue_in_time_selection",
-   "doubt": "Glue within time selection; kept apart from clip.consolidate"
+   "action": "clip.consolidate",
+   "reaper_command": 41588
   },
   "42611": {
    "action": "take.switch_to_next"
