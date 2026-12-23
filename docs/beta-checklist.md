@@ -4,14 +4,14 @@ For the person who builds the app and for testers. Tick each line. Write what yo
 
 Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases).
 
-## New in this version (not released yet)
+## New in this version (0.1.3-beta)
 
 Everything in this version that automatic tests cannot prove. Do these first.
 
 - [ ] With an older build installed, the menu bar icon gets a dot in its corner about five seconds after launch. No text appears in the menu bar. In the menu, "Update available: v…" is orange and opens the Releases page. Look at the icon with a light and a dark menu bar.
 - [ ] Press a key whose action the DAW in front does not have. Nothing appears in the menu bar. The note is in the editor under **Activity**.
 - [ ] The menu bar item **Preset** lists your presets, then each DAW and "Empty (no keys)". Choose Reaper, then Ableton Live: the keys change at once in the DAW, and the check mark is on the right line. Choose the line that has the check mark: it stays checked.
-- [ ] Change a key with no saved preset active, then choose a DAW in the **Preset** menu. The editor opens and asks first. **Cancel** keeps your keys.
+- [ ] Change a key with no saved preset active, then choose a DAW in the **Preset** menu. The editor opens and asks first, in a light red box over the full width. **Cancel** keeps your keys.
 
 Cubase 16 (its keys come from the manual, and nothing is checked in the real app):
 

@@ -2,12 +2,13 @@
 
 The main changes in each version. The [release notes](docs/releases) have the details.
 
-## Not released yet
+## 0.1.3-beta (2026-12-23)
 
 - New: Cubase 16.
 - New: keys on the numeric keypad.
 - New: load any DAW's keys from the **Preset** menu in the menu bar.
 - Changed: the menu bar shows a dot on the icon when an update is available, and no more messages.
+- Changed: questions before your keys are replaced or deleted are easier to see.
 
 ## 0.1.2-beta (2026-12-23)
 

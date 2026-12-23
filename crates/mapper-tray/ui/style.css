@@ -1,5 +1,5 @@
-:root { color-scheme: light dark; --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --accent:#0a60ff; --chip:#f0f0f3; --warn:#b25e00; --bad:#c62828; }
-@media (prefers-color-scheme: dark) { :root { --bg:#1e1e20; --fg:#f5f5f7; --muted:#9a9aa0; --line:#3a3a3e; --accent:#4d8dff; --chip:#2c2c30; --warn:#ffb454; --bad:#ff6b6b; } }
+:root { color-scheme: light dark; --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --accent:#0a60ff; --chip:#f0f0f3; --warn:#b25e00; --bad:#c62828; --danger-bg:#fde8e8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1e1e20; --fg:#f5f5f7; --muted:#9a9aa0; --line:#3a3a3e; --accent:#4d8dff; --chip:#2c2c30; --warn:#ffb454; --bad:#ff6b6b; --danger-bg:#4a2326; } }
 * { box-sizing: border-box; }
 body { margin:0; font:14px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; background:var(--bg); color:var(--fg); }
 h1 { font-size:22px; margin:0 0 8px; } h2 { font-size:16px; margin:20px 0 6px; }
@@ -19,7 +19,7 @@ input[type=search], input[type=text], select { font:inherit; padding:6px 8px; bo
 .check { display:flex; align-items:center; gap:4px; font-size:13px; }
 .notice { flex-basis:100%; }
 .notice:empty { display:none; }
-.notice .panel { margin:6px 0 0; }
+.notice .panel { margin:6px 0 0; max-width:none; }
 .bar input[type=search] { flex:1; min-width:180px; }
 .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
 .list { padding:0 16px 40px; }
@@ -33,4 +33,5 @@ input[type=search], input[type=text], select { font:inherit; padding:6px 8px; bo
 .btns { display:flex; gap:4px; }
 .panel { padding:16px; max-width:560px; }
 .dialog { margin:8px 0; padding:10px 12px; border:1px solid var(--warn); border-radius:8px; }
+.danger { background:var(--danger-bg); border-color:var(--bad); }
 pre { white-space:pre-wrap; background:var(--chip); padding:10px; border-radius:8px; font-size:12px; }

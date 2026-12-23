@@ -6,7 +6,7 @@ Every DAW has its own shortcuts. If you know Ableton Live well, switching to Log
 
 Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
 
-> **Status: beta (0.1.2-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Windows and Linux are planned but not built yet.
+> **Status: beta (0.1.3-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Cubase 16 is new and not tested in the real app yet. Windows and Linux are planned but not built yet.
 
 ## For testers: the app
 
@@ -142,7 +142,7 @@ Many keys do different jobs in different views or windows. The tool does not kno
 | Reaper | 7.86 | Every default shortcut in the Main section, read from the installed app. Can also be exported as a keymap file. |
 | Logic Pro | 13 docs | Every key command in Apple's key-command tables (numeric-keypad keys and the Step Input Keyboard are left out). Not tested in the real app: there is no Logic install here. |
 | Pro Tools | 2025.6 guide | Every key in Avid's Pro Tools Shortcuts Guide for the Mac, except the mouse actions, the numeric keypad and the single-key "Commands Keyboard Focus" mode. Works with Pro Tools and Pro Tools First. Menu keys checked in Pro Tools First 21.6 (see below). The rest is not tested in the real app. The app ids are `com.avid.ProTools` (not checked) and `com.avid.ProToolsFirst` (checked). Of the 56 menu items with a key in Pro Tools First, 48 match the preset. The other 8 are macOS keys (Quit, Close Window), numeric keypad keys that the menu shows as plain digits (Window menu, Elastic and MIDI Real-Time Properties) and one key that only needs a different spelling in the check. Pro Tools First has fewer functions than the full version, so some keys may not exist there. |
-| Cubase | Pro 16 manual | Every default key command in Steinberg's Operation Manual, with the numeric keypad (Cubase uses it for Record, Cycle and the locators). You do not need a keypad to reach them with another DAW's keys. Not in a release yet, and not tested in the real app. |
+| Cubase | Pro 16 manual | Every default key command in Steinberg's Operation Manual, with the numeric keypad (Cubase uses it for Record, Cycle and the locators). You do not need a keypad to reach them with another DAW's keys. Not tested in the real app yet. |
 
 Some actions have no shortcut in a DAW. When you press such a key, the key is ignored and a note appears once under **Activity** in the editor. The exception is plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home and End) and the numeric keypad without a modifier: these are left alone by default, so the front DAW keeps its own use of them. You can change this per key in your user map (see [customizing](docs/customizing.md#keys-the-front-daw-cannot-handle)).
 
