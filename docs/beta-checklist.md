@@ -4,9 +4,18 @@ For the person who builds the app and for testers. Tick each line. Write what yo
 
 Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases).
 
-## New in this version (0.1.2-beta)
+## New in this version (not released yet)
 
-Everything in this version that automatic tests cannot prove. Do these first. The full list of joined shortcuts is in [the review](reviews/2026-12-23-action-matches.md).
+Everything in this version that automatic tests cannot prove. Do these first.
+
+- [ ] With an older build installed, the menu bar icon gets a dot in its corner about five seconds after launch. No text appears in the menu bar. In the menu, "Update available: v…" opens the Releases page. Look at the icon with a light and a dark menu bar.
+- [ ] Press a key whose action the DAW in front does not have. Nothing appears in the menu bar. The note is in the editor under **Activity**.
+- [ ] The menu bar item **Preset** lists your presets, then each DAW and "Empty (no keys)". Choose Reaper, then Ableton Live: the keys change at once in the DAW, and the check mark is on the right line. Choose the line that has the check mark: it stays checked.
+- [ ] Change a key with no saved preset active, then choose a DAW in the **Preset** menu. The editor opens and asks first. **Cancel** keeps your keys.
+
+## From 0.1.2-beta
+
+Also not tested by everyone yet. The full list of joined shortcuts is in [the review](reviews/2026-12-23-action-matches.md).
 
 Shortcuts from one DAW to another (choose the first DAW's keys in **Load Preset**, then press the key with the second DAW in front):
 
@@ -16,7 +25,7 @@ Shortcuts from one DAW to another (choose the first DAW's keys in **Load Preset*
 - [ ] Live to Pro Tools: Cmd+Shift+R opens Bounce Mix.
 - [ ] Live to Logic: Cmd+Option+3 shows and hides the Piano Roll. Cmd+Shift+R opens Bounce.
 - [ ] Logic to Pro Tools: Cmd+Shift+G opens Move to New Folder. Ctrl+Cmd+G opens New Group (the mix group).
-- [ ] Pro Tools to Live: Cmd+G does nothing and shows a note. It must not group tracks.
+- [ ] Pro Tools to Live: Cmd+G does nothing, and **Activity** has a note. It must not group tracks.
 - [ ] With Live's keys and Pro Tools in front, Cmd+Q quits Pro Tools.
 - [ ] Use your own usual keys in a second DAW for an hour. Write down each key that does something you did not expect.
 
@@ -29,7 +38,7 @@ Keys and presets:
 
 - [ ] On a US layout, with Live's keys and another DAW in front, Cmd and + zooms in.
 - [ ] Hold a remapped key for which the app adds Shift on your layout, bring Pro Tools to the front, then release the key. Nothing stays held.
-- [ ] With Logic's keys and Live in front, press M. Nothing happens and a note appears. (Before, the app sent `0`, which can turn off a clip.) The editor shows "only in" for this key.
+- [ ] With Logic's keys and Live in front, press M. Nothing happens, and **Activity** has a note. (Before, the app sent `0`, which can turn off a clip.) The editor shows "only in" for this key.
 - [ ] Rename a saved preset from "studio" to "Studio". It is still in the list with its keys.
 - [ ] Load a DAW's keys, so that no saved preset is active. Change **Settings** > "Let the DAW in front handle the key", then switch to a saved preset. The editor asks first.
 - [ ] Install this version over 0.1.1-beta. Your keys and saved presets are still there.
@@ -79,12 +88,12 @@ Keys and presets:
 
 ## Menu and notices
 
-- [ ] Press a key whose action the DAW in front does not have: the key does nothing and a short note appears next to the menu bar icon for about ten seconds. The same note is in the editor under **Activity**, with the date and time. **Clear all** empties the list and the log file.
+- [ ] Press a key whose action the DAW in front does not have: the key does nothing. A note is in the editor under **Activity**, with the date and time. **Clear all** empties the list and the log file.
 - [ ] Tab, Enter, Esc and the arrow keys still work in the DAW in front.
 - [ ] **Settings** > "Let the DAW in front handle the key" makes those keys reach the DAW.
 - [ ] **Copy diagnostic info** puts text on the clipboard. It has the version, macOS version and permissions, and no list of your keys.
 - [ ] **Send feedback** and **Check for updates** open the right GitHub pages.
-- [ ] About five seconds after launch the app looks for a newer release. With the newest version installed, nothing changes in the menu. (To see the message, install an older build: the menu item then reads "Update available: v…" and opens the Releases page.) Turn off **Look for updates at launch**, restart: no check is made.
+- [ ] About five seconds after launch the app looks for a newer release. With the newest version installed, nothing changes in the menu. (To see the update icon, install an older build.) Turn off **Look for updates at launch**, restart: no check is made.
 - [ ] Choose **Launch at login**: it gets a check mark. Log out and in: the app starts by itself. Choose it again: the check mark goes, and the app does not start at the next login. (The app writes `~/Library/LaunchAgents/io.github.federico-pepe.daw-shortcut-mapper.plist`.)
 - [ ] **Paused** stops the remapping, and **Enabled** turns it back on.
 - [ ] In Terminal, run `mapper-cli pause`. Within a second the **Paused** item gets a check mark and the remapping stops. `mapper-cli resume` undoes it. Both lines appear under **Activity**. (You need the command line tool: `cargo run -p mapper-cli -- pause` works from a checkout.)
@@ -102,7 +111,7 @@ The app sends keys to your DAW. If a key stays down, the DAW acts as if you hold
 ## Your own Reaper keys
 
 - [ ] In Reaper, bind a key to a function that has no default key (for example "Options: Toggle metronome"). Within a few seconds the editor shows that function with "(your own key in Reaper)" when you choose Show Reaper.
-- [ ] With Live's keys, pressing Live's key for that function in Reaper now does it. Before, the key did nothing and a note appeared.
+- [ ] With Live's keys, pressing Live's key for that function in Reaper now does it. Before, the key did nothing.
 - [ ] A key you moved from one of Reaper's own defaults is NOT used (the editor keeps Reaper's default).
 
 ## Feedback

@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 322 passed, 1 ignored
+cargo test --workspace          # all tests; expect 324 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -71,6 +71,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 - A user-map edit must go through `mapper_cli::edit` (it validates with `Profile::build` and saves atomically), then `AppCore` sends the new profiles to the engine (`AppCore::commit_usermap`: build the profiles, then save, then send, so a failure leaves the file and the engine as they were). Do not write `usermap.json` any other way while the app runs.
 - Saved presets are named copies of the user map in `keymaps/<name>.json` (`mapper-cli/src/presets.rs`). `usermap.json` is always the active map. The setting `active_preset` in `settings.json` says which saved preset it belongs to. While one is active, `AppCore::commit_with` writes every change to both files. Do not write a preset file any other way.
 - The only network use is the update check (`mapper-cli/src/update.rs`): one `curl` to the GitHub releases list at launch, on by default, off with the `check_updates` setting. Keep it that way: no other request, no data sent. If you add one, change the README privacy section.
+- The menu bar shows the icon and nothing else (owner, 2026-12-23): no notices, no errors. Notices go to Activity. When something that the user chose fails, open the window. A new DAW needs a display name in `DAW_NAMES` (`app.rs`).
 - The app is called "DAW Shortcuts Mapper" (with the s). The bundle id `io.github.federico-pepe.daw-shortcut-mapper` and the executable name `daw-shortcut-mapper` keep the old spelling on purpose and must not change: macOS ties the permissions to the id.
 - Icons live in `assets/icons/` (`app-icon-1024.png` becomes `AppIcon.icns` in `tools/app/bundle.sh`; `menu-bar-template.png`, 44x44 black on transparent, is compiled into the tray). The designer's Pixelmator sources (`*.pxd`) are git-ignored on purpose: never commit them.
 - The repo is MIT licensed (`LICENSE`, holder `federico-pepe`).

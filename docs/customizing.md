@@ -44,7 +44,7 @@ The shortcut the tool **sends** comes from the DAW that is in front. In Reaper t
 - Two actions cannot share one key. The tool stops with an error that names both actions. Live already uses many keys, so check the [coverage report](coverage.md) before you choose one. If your override hits a key Live uses for something else, you get this error and can pick another key.
 - You may **swap** two keys. For example, give `edit.undo` the key that `clip.split` had, and the other way round.
 - If the DAW in front already uses your key for the same action, the key passes straight through.
-- If the DAW in front has no shortcut for an action, you see a notice once and the key is ignored. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they pass through to the DAW unchanged. You can change this in your user map: see [Keys the front DAW cannot handle](#keys-the-front-daw-cannot-handle).
+- If the DAW in front has no shortcut for an action, the key is ignored and a notice appears once under **Activity** in the editor. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they pass through to the DAW unchanged. You can change this in your user map: see [Keys the front DAW cannot handle](#keys-the-front-daw-cannot-handle).
 
 ### Check your file
 
@@ -178,7 +178,7 @@ Only gaps are filled: a key you moved away from one of Reaper's own defaults is 
 
 ## Keys the front DAW cannot handle
 
-Sometimes you press a key whose action the DAW in front does not have. By default the key is swallowed and you see a notice once. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they always pass through.
+Sometimes you press a key whose action the DAW in front does not have. By default the key is swallowed and a notice appears once under **Activity** in the editor. Plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home, End) are the exception: they always pass through.
 
 Three optional settings in your user map change this:
 
@@ -200,7 +200,7 @@ The order is: `swallow_keys`, then `pass_keys`, then `on_unavailable`, then the 
 
 ## Saved presets and sharing
 
-Your changes can be kept under a name, so you can try a different set of keys and go back. In **Edit shortcuts…**, open **Load Preset** and choose "Save current keys as…". Type a name (letters, digits, spaces, `-` and `_`, up to 60 characters) and save. The preset now shows in the list, and in the **Preset** item of the menu bar menu, where you can switch with one click.
+Your changes can be kept under a name, so you can try a different set of keys and go back. In **Edit shortcuts…**, open **Load Preset** and choose "Save current keys as…". Type a name (letters, digits, spaces, `-` and `_`, up to 60 characters) and save. The preset now shows in the list, and in the **Preset** item of the menu bar menu, where you can switch with one click. That menu also lists the keys of each DAW and an empty set. If you have changes that no preset holds, the editor opens and asks first.
 
 While a saved preset is active, every change you make is also written to its file, so the preset always holds your latest keys. **Rename** and **Delete** appear next to the drop-down while one is active. Deleting a preset does not change your keys. Loading a DAW's own keys, or finishing the setup again, leaves no preset active, so it never changes a saved one.
 

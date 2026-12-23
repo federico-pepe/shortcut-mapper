@@ -46,7 +46,7 @@ Code and CI items are done (stuck keys, pause file, reload order, autorelease po
 
 Share and import: done as saved presets (`docs/superpowers/specs/2026-12-21-saved-presets-design.md`). A tester saves keys under a name, switches from **Load Preset** or the **Preset** menu, and shares a preset by copying its file into the other Mac's `keymaps` folder. Still to check with testers: whether copying files is easy enough, or whether an export or import button is wanted.
 
-Updates (decided 2026-12-21 by the owner): five seconds after the app starts, it uses `curl` to ask GitHub for the list of releases. If a newer release exists, the menu item reads "Update available: <tag>" and opens the Releases page. The app does not download or install anything. The check is on by default, and the menu item **Look for updates at launch** turns it off. This is the app's only network use; the README privacy section says so. An update framework (Sparkle) stays out: it needs our own signing keys and a hosted feed. Since builds signed with our certificate keep their permissions, an update does not cost a re-grant.
+Updates (decided 2026-12-21 by the owner): five seconds after the app starts, it uses `curl` to ask GitHub for the list of releases. If a newer release exists, the menu bar icon gets a dot, and the menu item reads "Update available: <tag>" and opens the Releases page. The app does not download or install anything. The check is on by default, and the menu item **Look for updates at launch** turns it off. This is the app's only network use; the README privacy section says so. An update framework (Sparkle) stays out: it needs our own signing keys and a hosted feed. Since builds signed with our certificate keep their permissions, an update does not cost a re-grant.
 
 Launch at login and the Edit menu (Cmd+V in the search box) are done: a `Launch at login` item in the tray menu (a LaunchAgent file, `mapper-cli/src/launch.rs`) and a standard Edit menu while the window is in front.
 
@@ -138,7 +138,7 @@ From the Logic review:
 
 From the full code review (2026-12-23), not fixed yet:
 - Editor: recording a key goes on after you change the tab or choose **Rename**. Keys that make an accent with Option cannot be recorded, and a keypad digit is saved as a normal digit.
-- Presets: a file with a name the app does not accept (for example "Mine (1).json") is listed as usable. The tray check mark can be on the wrong preset.
+- Presets: a file with a name the app does not accept (for example "Mine (1).json") is listed as usable.
 - Pause: the pause file stays when you resume from the menu.
 - Focus: when the text-field check takes longer than 50 ms, the app acts as if there is no text field.
 - Launch at login keeps the old path when you move the app.

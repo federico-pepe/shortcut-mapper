@@ -69,7 +69,6 @@ pub fn changed_value<T: PartialEq + Clone>(last: &mut T, now: T) -> Option<T> {
     Some(now)
 }
 
-/// How long the menu bar item shows the last notice.
 /// The menu bar icon: a 44x44 (22 points at 2x) black-on-transparent PNG, which macOS tints as a template.
 const MENUBAR_PNG: &[u8] = include_bytes!("../../../assets/icons/menu-bar-template.png");
 
@@ -85,20 +84,21 @@ pub fn menubar_rgba() -> Option<(Vec<u8>, u32, u32)> {
     Some((buf, info.width, info.height))
 }
 
-pub const NOTICE_SECONDS: u64 = 10;
-const TITLE_CHARS: usize = 48;
-
-/// The text next to the menu bar icon: the last notice for ten seconds, shortened to fit, then nothing.
-pub fn menu_title(last: Option<(std::time::Instant, &str)>, now: std::time::Instant) -> Option<String> {
-    let (at, text) = last?;
-    if now.saturating_duration_since(at) >= std::time::Duration::from_secs(NOTICE_SECONDS) {
-        return None;
+/// The icon for "a newer version is available": the normal one with a dot in the top right corner and a thin
+/// gap around it. It stays a template image, so it has no colour of its own.
+pub fn with_update_dot((mut rgba, w, h): (Vec<u8>, u32, u32)) -> (Vec<u8>, u32, u32) {
+    const RADIUS: f32 = 5.0;
+    const GAP: f32 = 1.5;
+    let (cx, cy) = (w as f32 - 6.5, 6.0);
+    for (i, px) in rgba.chunks_mut(4).enumerate() {
+        let (x, y) = ((i as u32 % w) as f32, (i as u32 / w) as f32);
+        let distance = ((x - cx).powi(2) + (y - cy).powi(2)).sqrt();
+        // How much of this pixel lies inside a circle of radius `r` (soft edge, one pixel wide).
+        let inside = |r: f32| (r + 0.5 - distance).clamp(0.0, 1.0);
+        let old = px[3] as f32 * (1.0 - inside(RADIUS + GAP));
+        px.copy_from_slice(&[0, 0, 0, old.max(255.0 * inside(RADIUS)).round() as u8]);
     }
-    if text.chars().count() <= TITLE_CHARS {
-        return Some(text.to_string());
-    }
-    let short: String = text.chars().take(TITLE_CHARS - 1).collect();
-    Some(format!("{short}…"))
+    (rgba, w, h)
 }
 
 /// The window's page: the HTML with the stylesheet and script inlined.
@@ -113,26 +113,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn notice_shows_for_ten_seconds_then_clears() {
-        use std::time::{Duration, Instant};
-        let t0 = Instant::now();
-        assert_eq!(menu_title(None, t0), None);
-        assert_eq!(menu_title(Some((t0, "no binding")), t0 + Duration::from_secs(1)), Some("no binding".into()));
-        assert!(menu_title(Some((t0, "no binding")), t0 + Duration::from_secs(9)).is_some());
-        assert_eq!(menu_title(Some((t0, "no binding")), t0 + Duration::from_secs(10)), None);
-        assert_eq!(menu_title(Some((t0, "no binding")), t0 + Duration::from_secs(60)), None);
-    }
-
-    #[test]
-    fn a_long_notice_is_shortened_to_fit_the_menu_bar() {
-        let t0 = std::time::Instant::now();
-        let long = "x".repeat(200);
-        let title = menu_title(Some((t0, &long)), t0).unwrap();
-        assert!(title.chars().count() <= 48, "got {} chars", title.chars().count());
-        assert!(title.ends_with('…'));
-    }
-
-    #[test]
     fn the_menu_bar_icon_is_a_black_template_image() {
         let (rgba, w, h) = menubar_rgba().expect("the bundled icon decodes");
         assert_eq!((w, h), (44, 44), "22 points at 2x");
@@ -140,6 +120,18 @@ mod tests {
         let visible: Vec<&[u8]> = rgba.chunks(4).filter(|p| p[3] > 0).collect();
         assert!(visible.len() > 50, "the glyph is not empty");
         assert!(visible.iter().all(|p| p[..3] == [0, 0, 0]), "template images are black; macOS tints them");
+    }
+
+    #[test]
+    fn the_update_icon_is_the_normal_icon_with_a_dot() {
+        let (plain, w, h) = menubar_rgba().unwrap();
+        let (update, w2, h2) = with_update_dot((plain.clone(), w, h));
+        assert_eq!((w, h, plain.len()), (w2, h2, update.len()));
+        let alpha = |px: &[u8], x: u32, y: u32| px[((y * w + x) * 4 + 3) as usize];
+        assert_eq!(alpha(&update, w - 8, 7), 255, "the dot is in the top right corner");
+        assert!(update.chunks(4).all(|p| p[..3] == [0, 0, 0]), "still a template image");
+        let same_left_half = (0..h).all(|y| (0..w / 2).all(|x| alpha(&plain, x, y) == alpha(&update, x, y)));
+        assert!(same_left_half, "the rest of the icon does not move");
     }
 
     #[test]
@@ -220,14 +212,13 @@ mod tests {
 mod mac {
     use super::TrayState;
     use mapper_cli::activity::ActivityLog;
-    use mapper_cli::app::AppCore;
+    use mapper_cli::app::{preset_request, AppCore, PresetMenu};
     use mapper_cli::setup::setup_needed;
     use mapper_cli::{config_dir, load_all, pause_file};
     use mapper_macos::hook::MacHook;
     use mapper_macos::layout::SharedLayout;
     use mapper_macos::permissions::check_permissions;
     use mapper_macos::platform::MacPlatform;
-    use super::{menu_title, NOTICE_SECONDS};
     use mapper_platform::engine::Engine;
     use mapper_platform::traits::{HookDecision, InputHook};
     use std::sync::atomic::AtomicBool;
@@ -246,7 +237,7 @@ mod mac {
         Fatal(String),
         /// A script to run in the page (the reply to one of its requests).
         Eval(String),
-        /// The engine said something the tester should know (shown in the menu bar for a while).
+        /// The engine said something for the Activity list.
         Notice(String),
         /// The pause file appeared (true) or went away (false).
         PauseFile(bool),
@@ -353,8 +344,9 @@ mod mac {
     }
 
     /// The menu bar icon (a template image: macOS tints it for light and dark menu bars).
-    fn icon() -> Icon {
-        if let Some((rgba, w, h)) = super::menubar_rgba() {
+    fn icon(update_available: bool) -> Icon {
+        if let Some(plain) = super::menubar_rgba() {
+            let (rgba, w, h) = if update_available { super::with_update_dot(plain) } else { plain };
             if let Ok(icon) = Icon::from_rgba(rgba, w, h) {
                 return icon;
             }
@@ -497,7 +489,7 @@ mod mac {
         .expect("menu builds");
         let tray = TrayIconBuilder::new()
             .with_menu(Box::new(menu))
-            .with_icon_templated(icon())
+            .with_icon_templated(icon(false))
             .with_tooltip("DAW Shortcuts Mapper")
             .build()
             .expect("tray icon builds (must run on the main thread)");
@@ -535,24 +527,29 @@ mod mac {
                 }
             });
         }
-        // The Preset submenu: one check item per saved preset, rebuilt when the list or the active one changes.
+        // The Preset submenu: the saved presets, then each DAW's keys. Rebuilt when the list or the check mark changes.
         let mut preset_items: Vec<(CheckMenuItem, String)> = Vec::new();
-        let mut last_presets: (Vec<String>, Option<String>) = core.lock().expect("app core lock").preset_names();
-        let rebuild_presets = |menu: &Submenu, items: &mut Vec<(CheckMenuItem, String)>, now: &(Vec<String>, Option<String>)| {
+        // What the submenu shows now; none makes the next check rebuild it.
+        let mut last_presets: Option<PresetMenu> = None;
+        let rebuild_presets = |menu: &Submenu, items: &mut Vec<(CheckMenuItem, String)>, now: &PresetMenu| {
             while menu.remove_at(0).is_some() {}
             items.clear();
-            if now.0.is_empty() {
-                let _ = menu.append(&MenuItem::new("No saved presets", false, None));
-            }
-            for name in &now.0 {
-                let item = CheckMenuItem::new(name, true, now.1.as_deref() == Some(name.as_str()), None);
-                let _ = menu.append(&item);
-                items.push((item, name.clone()));
+            for (title, choices) in [("My presets", &now.saved), ("DAW keys", &now.daws)] {
+                if choices.is_empty() {
+                    continue;
+                }
+                if !items.is_empty() {
+                    let _ = menu.append(&PredefinedMenuItem::separator());
+                }
+                let _ = menu.append(&MenuItem::new(title, false, None));
+                for choice in choices {
+                    let item = CheckMenuItem::new(&choice.label, true, choice.checked, None);
+                    let _ = menu.append(&item);
+                    items.push((item, choice.value.clone()));
+                }
             }
         };
-        rebuild_presets(&preset_menu, &mut preset_items, &last_presets);
-        let mut last_notice: Option<(Instant, String)> = None;
-        let mut shown_title: Option<String> = None;
+        let _ = proxy.send_event(UserEvent::PresetsCheck);
         // At launch: start the engine if everything is in place, and open the setup page if not.
         let _ = proxy.send_event(UserEvent::MaybeStartEngine);
         {
@@ -585,7 +582,6 @@ mod mac {
                     engine_thread = None;
                     gate.stopped(engine_prerequisites_met(), engine_started.elapsed());
                     activity.push(&format!("The key listener stopped: {msg}"));
-                    last_notice = Some((Instant::now(), "Key listener stopped: see Activity".to_string()));
                     // The old engine took its channel with it: make a new one so a later start works,
                     // and tell the page, which shows the reason with a Restart button.
                     let (tx, rx) = std::sync::mpsc::channel();
@@ -599,10 +595,7 @@ mod mac {
                     // An open window keeps its old state: make it ask again so the banner shows.
                     let _ = proxy.send_event(UserEvent::Eval("window.__refresh && window.__refresh()".to_string()));
                 }
-                Event::UserEvent(UserEvent::Notice(msg)) => {
-                    activity.push(&msg);
-                    last_notice = Some((Instant::now(), msg));
-                }
+                Event::UserEvent(UserEvent::Notice(msg)) => activity.push(&msg),
                 Event::UserEvent(UserEvent::PauseFile(on)) => {
                     paused_item.set_checked(on);
                     state.paused = on;
@@ -612,11 +605,12 @@ mod mac {
                 Event::UserEvent(UserEvent::UpdateFound(tag)) => {
                     update_item.set_text(format!("Update available: {tag}"));
                     activity.push(&format!("A newer release is available: {tag}. Choose \"Update available\" in the menu to open the download page."));
-                    last_notice = Some((Instant::now(), format!("Update available: {tag}")));
+                    let _ = tray.set_icon_templated(Some(icon(true)));
+                    let _ = tray.set_tooltip(Some(format!("DAW Shortcuts Mapper: {tag} is available")));
                 }
                 Event::UserEvent(UserEvent::PresetsCheck) => {
-                    let now = core.lock().expect("app core lock").preset_names();
-                    if let Some(now) = super::changed_value(&mut last_presets, now) {
+                    let now = core.lock().expect("app core lock").preset_menu();
+                    if let Some(Some(now)) = super::changed_value(&mut last_presets, Some(now)) {
                         rebuild_presets(&preset_menu, &mut preset_items, &now);
                     }
                 }
@@ -676,8 +670,9 @@ mod mac {
                                 let text = format!("Could not load your shortcuts: {e:#}");
                                 if last_load_error.as_deref() != Some(text.as_str()) {
                                     activity.push(&text);
-                                    last_notice = Some((Instant::now(), "Your shortcuts file has a problem: see Activity".to_string()));
                                     last_load_error = Some(text);
+                                    open_window(&mut ui, target, &core, &layout, &proxy);
+                                    let _ = proxy.send_event(UserEvent::Eval("window.__activity && window.__activity()".to_string()));
                                 }
                             }
                         }
@@ -707,24 +702,24 @@ mod mac {
                             }
                         }
                         *control_flow = ControlFlow::Exit;
-                    } else if let Some((_, name)) = preset_items.iter().find(|(item, _)| e.id == *item.id()) {
-                        let request = serde_json::json!({"cmd": "switch_preset", "name": name}).to_string();
+                    } else if let Some((item, value)) = preset_items.iter().find(|(item, _)| e.id == *item.id()) {
+                        let label = item.text();
+                        let request = preset_request(value).to_string();
                         let reply: serde_json::Value =
                             serde_json::from_str(&core.lock().expect("app core lock").handle(&request)).unwrap_or_default();
-                        if reply["ok"] != true {
-                            let why = if reply["needs_discard"] == true {
-                                "your current keys are not saved as a preset: open the editor and save them first".to_string()
-                            } else {
-                                reply["error"].as_str().unwrap_or("unknown error").to_string()
-                            };
-                            activity.push(&format!("Could not switch to the preset \"{name}\": {why}."));
-                            last_notice = Some((Instant::now(), "Could not switch preset: see Activity".to_string()));
+                        let script = if reply["ok"] == true {
+                            activity.push(&format!("Switched to the keys of \"{label}\"."));
+                            "window.__refresh && window.__refresh()".to_string() // an open window shows the new keys
                         } else {
-                            activity.push(&format!("Switched to the preset \"{name}\"."));
-                        }
-                        // The check marks follow the real state, and an open window shows the new keys.
+                            // The window makes the same choice again: it asks before unsaved changes are replaced,
+                            // or shows why the choice failed.
+                            open_window(&mut ui, target, &core, &layout, &proxy);
+                            format!("window.__choose && window.__choose({})", serde_json::json!(value))
+                        };
+                        let _ = proxy.send_event(UserEvent::Eval(script));
+                        // macOS flipped the check mark of the clicked item: rebuild the menu from the real state.
+                        last_presets = None;
                         let _ = proxy.send_event(UserEvent::PresetsCheck);
-                        let _ = proxy.send_event(UserEvent::Eval("window.__refresh && window.__refresh()".to_string()));
                     } else if e.id == check_updates_item.id() {
                         let request = serde_json::json!({"cmd": "set_setting", "key": "check_updates", "value": check_updates_item.is_checked()});
                         core.lock().expect("app core lock").handle(&request.to_string());
@@ -742,7 +737,8 @@ mod mac {
                             Err(e) => {
                                 login_item.set_checked(!want);
                                 activity.push(&format!("Could not change Launch at login: {e}."));
-                                last_notice = Some((Instant::now(), "Could not change Launch at login: see Activity".to_string()));
+                                open_window(&mut ui, target, &core, &layout, &proxy);
+                                let _ = proxy.send_event(UserEvent::Eval("window.__activity && window.__activity()".to_string()));
                             }
                         }
                     } else if e.id == open_item.id() {
@@ -764,19 +760,6 @@ mod mac {
                     }
                 }
                 _ => {}
-            }
-            // The menu bar item shows the last notice for ten seconds.
-            let now = Instant::now();
-            let title = menu_title(last_notice.as_ref().map(|(t, m)| (*t, m.as_str())), now);
-            if title != shown_title {
-                tray.set_title(title.as_deref());
-                shown_title = title;
-            }
-            if let Some((t, _)) = &last_notice {
-                let end = *t + std::time::Duration::from_secs(NOTICE_SECONDS);
-                if now < end && *control_flow != ControlFlow::Exit {
-                    *control_flow = ControlFlow::WaitUntil(end);
-                }
             }
         });
     }
