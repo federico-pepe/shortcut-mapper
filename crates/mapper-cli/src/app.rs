@@ -9,7 +9,7 @@ use crate::webkey::{chord_from_web, WebKey};
 use crate::{build_profiles, load_presets, read_local_keys, LocalKeys};
 use mapper_core::actions::{ActionId, ActionVocab};
 use mapper_core::key::Key;
-use mapper_core::preset::Preset;
+use mapper_core::preset::{Preset, NONE_BASE};
 use mapper_core::usermap::{OnUnavailable, Profile, UserMap};
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -23,6 +23,43 @@ pub const RELEASES_URL: &str = "https://github.com/federico-pepe/shortcut-mapper
 fn file_stamp(path: &std::path::Path) -> Option<(std::time::SystemTime, u64)> {
     let m = std::fs::metadata(path).ok()?;
     Some((m.modified().ok()?, m.len()))
+}
+
+/// How each DAW is called in the menu and on the page.
+const DAW_NAMES: [(&str, &str); 4] =
+    [("ableton-live", "Ableton Live"), ("logic-pro", "Logic Pro"), ("pro-tools", "Pro Tools"), ("reaper", "Reaper")];
+
+/// The display name of a DAW id (the id itself when it has none).
+pub fn daw_name(id: &str) -> &str {
+    DAW_NAMES.iter().find(|(d, _)| *d == id).map_or(id, |(_, name)| name)
+}
+
+/// What a `PresetChoice` value starts with when it is a saved preset; other values are a DAW id or `none`.
+/// The page uses the same values in its "Load Preset" list.
+const SAVED_PREFIX: &str = "preset:";
+
+/// One line of the tray's Preset menu.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PresetChoice {
+    pub label: String,
+    pub value: String,
+    pub checked: bool,
+}
+
+/// The tray's Preset menu: the saved presets that can be used, then each DAW's own keys and an empty set.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PresetMenu {
+    pub saved: Vec<PresetChoice>,
+    pub daws: Vec<PresetChoice>,
+}
+
+/// The request that loads the keys a `PresetChoice` stands for. It is refused with `needs_discard` when unsaved
+/// changes would be lost.
+pub fn preset_request(value: &str) -> Value {
+    match value.strip_prefix(SAVED_PREFIX) {
+        Some(name) => json!({"cmd": "switch_preset", "name": name}),
+        None => json!({"cmd": "load_preset", "base": value}),
+    }
 }
 
 pub struct AppCore {
@@ -183,10 +220,24 @@ impl AppCore {
         presets::read(&self.config_dir, &name).ok().map(|_| name)
     }
 
-    /// Names of the saved presets (usable or not) and the active one, for the tray's submenu.
-    pub fn preset_names(&self) -> (Vec<String>, Option<String>) {
-        let names = presets::list(&self.config_dir, &self.vocab).into_iter().filter(|p| p.problem.is_none()).map(|p| p.name).collect();
-        (names, self.active_preset())
+    /// What the tray's Preset menu shows. Nothing is checked while there are changes that no preset holds.
+    pub fn preset_menu(&self) -> PresetMenu {
+        let active = self.active_preset();
+        let saved = presets::list(&self.config_dir, &self.vocab)
+            .into_iter()
+            .filter(|p| p.problem.is_none())
+            .map(|p| PresetChoice { checked: active.as_ref() == Some(&p.name), value: format!("{SAVED_PREFIX}{}", p.name), label: p.name })
+            .collect();
+        let base = match self.read_usermap() {
+            Ok(json) if active.is_none() && !self.has_unsaved_changes(&json) => {
+                UserMap::load(&json, &self.vocab).ok().map(|um| um.base)
+            }
+            _ => None,
+        };
+        let daw = |id: &str, label: &str| PresetChoice { label: label.into(), value: id.into(), checked: base.as_deref() == Some(id) };
+        let mut daws: Vec<PresetChoice> = self.daw_ids().iter().map(|id| daw(id, daw_name(id))).collect();
+        daws.push(daw(NONE_BASE, "Empty (no keys)"));
+        PresetMenu { saved, daws }
     }
 
     /// `commit_usermap`, saying which saved preset (if any) the map belongs to: that preset's file gets the
@@ -303,6 +354,7 @@ impl AppCore {
                     "advanced": self.advanced(),
                     "check_updates": self.check_updates(),
                     "daws": self.daw_ids(),
+                    "daw_names": DAW_NAMES.iter().map(|(id, name)| (id.to_string(), json!(name))).collect::<serde_json::Map<_, _>>(),
                     "engine_error": self.engine_error,
                     "version": self.version,
                 }))
@@ -397,8 +449,12 @@ impl AppCore {
                 let old = self.read_usermap().map_err(fail)?;
                 let new = apply_edit(&old, &Edit::LoadPreset { base: base.to_string() }, &self.presets, &self.vocab)
                     .map_err(|e| fail(e.to_string()))?;
-                // Keys held by a saved preset are already kept; only unsaved changes need a backup.
+                // Keys held by a saved preset are already kept; only unsaved changes need a question and a backup.
                 if self.active_preset().is_none() && self.has_unsaved_changes(&old) {
+                    if req["discard"] != Value::Bool(true) {
+                        return Err(json!({"ok": false, "needs_discard": true,
+                            "error": "your current keys are not saved as a preset; they would be replaced"}));
+                    }
                     self.write_backup(&old).map_err(fail)?;
                 }
                 self.replace_map(&new, None).map_err(fail)?;
@@ -771,6 +827,9 @@ mod tests {
         let before = std::fs::read_to_string(f.dir.join("usermap.json")).unwrap();
         while f.rx.try_recv().is_ok() {}
         let r = call(&mut f, json!({"cmd":"load_preset","base":"reaper"}));
+        assert_eq!((r["ok"].clone(), r["needs_discard"].clone()), (json!(false), json!(true)), "it asks first");
+        assert_eq!(std::fs::read_to_string(f.dir.join("usermap.json")).unwrap(), before);
+        let r = call(&mut f, json!({"cmd":"load_preset","base":"reaper","discard":true}));
         assert_eq!(r["ok"], true);
         assert_eq!(std::fs::read_to_string(f.dir.join("usermap.backup.json")).unwrap(), before);
         let now = std::fs::read_to_string(f.dir.join("usermap.json")).unwrap();
@@ -1045,7 +1104,60 @@ mod tests {
         assert!(list.iter().any(|p| p["name"] == "Junk" && !p["problem"].is_null()));
         assert_eq!(call(&mut f, json!({"cmd":"switch_preset","name":"Junk"}))["ok"], false);
         assert_eq!(call(&mut f, json!({"cmd":"switch_preset","name":"Friend","discard":true}))["ok"], true);
-        assert_eq!(f.core.preset_names(), (vec!["Friend".to_string()], Some("Friend".to_string())));
+        let menu = f.core.preset_menu();
+        assert_eq!(menu.saved, [PresetChoice { label: "Friend".into(), value: "preset:Friend".into(), checked: true }]);
+    }
+
+    /// The label of the checked item, in the whole Preset menu (never more than one).
+    fn checked(f: &Fixture) -> Option<String> {
+        let menu = f.core.preset_menu();
+        let on: Vec<String> = menu.saved.into_iter().chain(menu.daws).filter(|c| c.checked).map(|c| c.label).collect();
+        assert!(on.len() <= 1, "{on:?}");
+        on.into_iter().next()
+    }
+
+    #[test]
+    fn the_preset_menu_lists_every_daw_and_checks_the_keys_in_use() {
+        let mut f = fixture("menu", (true, true));
+        assert_eq!(checked(&f), None, "no user map yet");
+        setup(&mut f);
+        let labels: Vec<String> = f.core.preset_menu().daws.into_iter().map(|c| c.label).collect();
+        assert_eq!(labels, ["Ableton Live", "Logic Pro", "Pro Tools", "Reaper", "Empty (no keys)"]);
+        assert_eq!(checked(&f).as_deref(), Some("Ableton Live"));
+        edit_split(&mut f);
+        assert_eq!(checked(&f), None, "changed keys are no longer Live's own");
+        call(&mut f, json!({"cmd":"save_preset","name":"A"}));
+        assert_eq!(checked(&f).as_deref(), Some("A"));
+        assert_eq!(call(&mut f, preset_request("pro-tools"))["ok"], true);
+        assert_eq!(checked(&f).as_deref(), Some("Pro Tools"));
+        assert_eq!(call(&mut f, preset_request("none"))["ok"], true);
+        assert_eq!(checked(&f).as_deref(), Some("Empty (no keys)"));
+        assert_eq!(call(&mut f, preset_request("preset:A"))["ok"], true);
+        assert_eq!(checked(&f).as_deref(), Some("A"));
+    }
+
+    #[test]
+    fn a_choice_in_the_preset_menu_never_drops_unsaved_changes() {
+        let mut f = fixture("menu-unsaved", (true, true));
+        setup(&mut f);
+        edit_split(&mut f);
+        let before = read_file(&f, "usermap.json");
+        for choice in f.core.preset_menu().daws {
+            let r = call(&mut f, preset_request(&choice.value));
+            assert_eq!(r["needs_discard"], true, "{}: {r}", choice.label);
+        }
+        assert_eq!(read_file(&f, "usermap.json"), before);
+    }
+
+    #[test]
+    fn every_daw_has_a_display_name_and_the_page_gets_it() {
+        let mut f = fixture("names", (true, true));
+        let s = call(&mut f, json!({"cmd":"state"}));
+        for daw in s["daws"].as_array().unwrap() {
+            let id = daw.as_str().unwrap();
+            assert_ne!(daw_name(id), id, "add {id} to DAW_NAMES");
+            assert_eq!(s["daw_names"][id], daw_name(id));
+        }
     }
 
     #[test]

@@ -1,7 +1,6 @@
 // The page holds no rules: it shows what Rust sends and sends back what the tester does.
 "use strict";
-const NAMES = { "ableton-live": "Ableton Live", "reaper": "Reaper", "logic-pro": "Logic Pro", "pro-tools": "Pro Tools", "none": "nothing" };
-const dawName = (id) => NAMES[id] || id;
+const dawName = (id) => (id === "none" ? "nothing" : (state && state.daw_names[id]) || id);
 
 let nextId = 1;
 const pending = new Map();
@@ -131,7 +130,7 @@ async function finishSetup(force) {
   show(el("div", { class: "page" },
     el("h1", {}, "You're set"),
     el("p", {}, "The app lives in the menu bar. Press your keys in your DAW as usual."),
-    el("p", { class: "muted" }, "If a key's function does not exist in the DAW in front, the key is ignored and a note appears in the menu bar (arrows, Tab, Enter and Esc are left alone). You can change this under Settings."),
+    el("p", { class: "muted" }, "If a key's function does not exist in the DAW in front, the key is ignored and the Activity tab shows a note (arrows, Tab, Enter and Esc are left alone). You can change this under Settings."),
     el("div", { class: "actions" }, el("button", { class: "primary", onclick: refresh }, "Open the shortcut editor"))));
 }
 
@@ -220,7 +219,7 @@ function renderNotice() {
   if (askLoad) {
     const what = askLoad.type === "preset" ? `your preset "${askLoad.id}"`
       : askLoad.id === "none" ? "an empty set" : `${dawName(askLoad.id)}'s own keys`;
-    const go = () => (askLoad.type === "preset" ? switchPreset(askLoad.id, true) : loadPreset(askLoad.id));
+    const go = () => (askLoad.type === "preset" ? switchPreset(askLoad.id, true) : loadPreset(askLoad.id, true));
     parts.push(el("div", { class: "dialog panel" },
       el("div", {}, `Replace your changes with ${what}? Your current shortcuts are saved to usermap.backup.json in the config folder.`),
       el("div", { class: "btns", style: "margin-top:8px" },
@@ -281,8 +280,7 @@ function chooseKeys(value) {
   conflict = null; message = null; recording = null;
   if (value === "__save__") { presetPanel = "save"; return renderEditor(); }
   if (value.startsWith(PRESET)) return switchPreset(value.slice(PRESET.length), false);
-  if (state.customized) { askLoad = { type: "daw", id: value }; return renderEditor(); }   // asks first: the changes would be replaced
-  loadPreset(value);
+  loadPreset(value, false);
 }
 // The core decides whether unsaved changes would be lost: it answers `needs_discard` and the page asks.
 async function switchPreset(name, discard) {
@@ -308,10 +306,11 @@ async function deletePreset() {
   if (!r.ok) message = r.error;
   await refresh();
 }
-async function loadPreset(base) {
+async function loadPreset(base, discard) {
   askLoad = null; presetPanel = null; message = null;
-  const r = await call({ cmd: "load_preset", base });
-  if (!r.ok) message = r.error;
+  const r = await call({ cmd: "load_preset", base, discard });
+  if (!r.ok && r.needs_discard) askLoad = { type: "daw", id: base };
+  else if (!r.ok) message = r.error;
   await refresh();
 }
 
@@ -359,7 +358,7 @@ async function renderActivity(body) {
 
 function renderSettings(body) {
   const sel = el("select", { onchange: async (e) => { await call({ cmd: "edit", edit: { type: "set_on_unavailable", value: e.target.value } }); refresh(); } },
-    el("option", { value: "swallow", selected: state.on_unavailable === "swallow" }, "Ignore the key and tell me (default)"),
+    el("option", { value: "swallow", selected: state.on_unavailable === "swallow" }, "Ignore the key (default)"),
     el("option", { value: "pass", selected: state.on_unavailable === "pass" }, "Let the DAW in front handle the key"));
   const copyBtn = el("button", { onclick: async () => {
     const r = await call({ cmd: "copy_diagnostics" });   // the app copies it; the page may not touch the clipboard
@@ -381,4 +380,7 @@ function renderSettings(body) {
 }
 
 window.__refresh = refresh;
+// The menu bar has no room for questions and errors, so the app opens this window for them.
+window.__choose = async (value) => { view = "shortcuts"; await refresh(); if (!state.setup_step) chooseKeys(value); };
+window.__activity = () => { view = "activity"; refresh(); };
 refresh();
