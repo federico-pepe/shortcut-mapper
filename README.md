@@ -192,3 +192,5 @@ The app has to see your key presses, so here is exactly what it does with them.
 ## License
 
 The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro, Pro Tools, Cubase) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation. Names and trademarks belong to their owners, and this project is not affiliated with them. Where each table comes from is in [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md), and the notice is in [`NOTICE`](NOTICE).
+
+The icons in the app window come from [Bootstrap Icons](https://icons.getbootstrap.com), Copyright (c) 2019-2024 The Bootstrap Authors, under the MIT License. The full license text is in [`NOTICE`](NOTICE).

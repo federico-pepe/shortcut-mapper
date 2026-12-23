@@ -19,6 +19,9 @@ use std::sync::{Arc, Mutex};
 
 pub const FEEDBACK_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/issues/new/choose";
 pub const RELEASES_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/releases";
+const AUTHOR_URL: &str = "https://github.com/federico-pepe";
+const SOURCE_URL: &str = "https://github.com/federico-pepe/shortcut-mapper";
+const LICENSES_URL: &str = "https://github.com/federico-pepe/shortcut-mapper/blob/main/NOTICE";
 
 fn file_stamp(path: &std::path::Path) -> Option<(std::time::SystemTime, u64)> {
     let m = std::fs::metadata(path).ok()?;
@@ -529,6 +532,9 @@ impl AppCore {
             "open_url" => match req["which"].as_str() {
                 Some("feedback") => Ok(json!({"url": FEEDBACK_URL})),
                 Some("releases") => Ok(json!({"url": RELEASES_URL})),
+                Some("author") => Ok(json!({"url": AUTHOR_URL})),
+                Some("source") => Ok(json!({"url": SOURCE_URL})),
+                Some("licenses") => Ok(json!({"url": LICENSES_URL})),
                 _ => Err(fail("unknown link".into())),
             },
             other => Err(fail(format!("unknown command `{other}`"))),
@@ -782,10 +788,14 @@ mod tests {
     }
 
     #[test]
-    fn open_url_only_knows_feedback_and_releases() {
+    fn open_url_only_knows_its_own_links() {
         let mut f = fixture("url", (true, true));
         assert_eq!(call(&mut f, json!({"cmd":"open_url","which":"feedback"}))["url"], FEEDBACK_URL);
         assert_eq!(call(&mut f, json!({"cmd":"open_url","which":"releases"}))["url"], RELEASES_URL);
+        for which in ["author", "source", "licenses"] {
+            let url = call(&mut f, json!({"cmd":"open_url","which":which}))["url"].as_str().unwrap_or_default().to_string();
+            assert!(url.starts_with("https://github.com/federico-pepe"), "{which}: {url}");
+        }
         assert_eq!(call(&mut f, json!({"cmd":"open_url","which":"https://evil.example"}))["ok"], false);
     }
 

@@ -22,22 +22,32 @@ function el(tag, attrs, ...kids) {
   for (const kid of kids.flat()) e.append(kid instanceof Node ? kid : document.createTextNode(kid ?? ""));
   return e;
 }
-// Small line icons (16x16, drawn in the text colour) so they follow light and dark mode. Built with
-// createElementNS: no HTML strings.
+// Icons from Bootstrap Icons 1.13.2 (keyboard, list-task, gear), Copyright (c) 2019-2024 The Bootstrap Authors,
+// MIT License: the full text is in NOTICE. Each entry is a path, and `true` when it uses the even-odd fill rule.
+// They are drawn in the text colour, so they follow light and dark mode. No HTML strings.
 const ICONS = {
-  shortcuts: [["rect", { x: 1.5, y: 3.5, width: 13, height: 9, rx: 2 }], ["path", { d: "M4.5 6.5h.01M7.5 6.5h.01M10.5 6.5h.01M5 9.5h6" }]],
-  activity: [["polyline", { points: "1.5 8 4.5 8 6.5 3.5 9.5 12.5 11.5 8 14.5 8" }]],
-  settings: [["path", { d: "M2 4.5h12M2 8h12M2 11.5h12" }], ["circle", { cx: 5, cy: 4.5, r: 1.6, fill: "var(--bg)" }],
-    ["circle", { cx: 10.5, cy: 8, r: 1.6, fill: "var(--bg)" }], ["circle", { cx: 6.5, cy: 11.5, r: 1.6, fill: "var(--bg)" }]],
+  shortcuts: [
+    ["M14 5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM2 4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"],
+    ["M13 10.25a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm0-2a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm-5 0A.25.25 0 0 1 8.25 8h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 8 8.75zm2 0a.25.25 0 0 1 .25-.25h1.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-1.5a.25.25 0 0 1-.25-.25zm1 2a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm-5-2A.25.25 0 0 1 6.25 8h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 6 8.75zm-2 0A.25.25 0 0 1 4.25 8h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 4 8.75zm-2 0A.25.25 0 0 1 2.25 8h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 2 8.75zm11-2a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm-2 0a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm-2 0A.25.25 0 0 1 9.25 6h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 9 6.75zm-2 0A.25.25 0 0 1 7.25 6h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 7 6.75zm-2 0A.25.25 0 0 1 5.25 6h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 5 6.75zm-3 0A.25.25 0 0 1 2.25 6h1.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-1.5A.25.25 0 0 1 2 6.75zm0 4a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm2 0a.25.25 0 0 1 .25-.25h5.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-5.5a.25.25 0 0 1-.25-.25z"],
+  ],
+  activity: [
+    ["M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1z", true],
+    ["M5 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M5.5 7a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 4a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1z"],
+    ["M1.5 7a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5zM2 7h1v1H2zm0 3.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm1 .5H2v1h1z", true],
+  ],
+  settings: [
+    ["M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"],
+    ["M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"],
+  ],
 };
 function icon(name) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
-  for (const [k, v] of Object.entries({ viewBox: "0 0 16 16", width: 16, height: 16, fill: "none", stroke: "currentColor",
-    "stroke-width": 1.5, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", class: "icon" })) svg.setAttribute(k, v);
-  for (const [tag, attrs] of ICONS[name]) {
-    const part = document.createElementNS(ns, tag);
-    for (const [k, v] of Object.entries(attrs)) part.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ viewBox: "0 0 16 16", width: 16, height: 16, fill: "currentColor", "aria-hidden": "true", class: "icon" })) svg.setAttribute(k, v);
+  for (const [d, evenOdd] of ICONS[name]) {
+    const part = document.createElementNS(ns, "path");
+    part.setAttribute("d", d);
+    if (evenOdd) part.setAttribute("fill-rule", "evenodd");
     svg.append(part);
   }
   return svg;
@@ -148,7 +158,7 @@ function nativeText(n) {
 async function renderEditor() {
   daw = daw || state.main_daw || state.daws[0];
   const tabs = el("div", { class: "tabs btns" }, ["shortcuts", "activity", "settings"].map((t) =>
-    el("button", { class: view === t ? "on" : "", onclick: () => { view = t; renderEditor(); } }, icon(t), t[0].toUpperCase() + t.slice(1))));
+    el("button", { class: `tab-${t}` + (view === t ? " on" : ""), onclick: () => { view = t; renderEditor(); } }, icon(t), t[0].toUpperCase() + t.slice(1))));
   const bar = el("div", { class: "bar" }, tabs);
   const notice = el("div", { id: "notice", class: "notice" });
   bar.append(notice);
@@ -166,7 +176,8 @@ async function renderEditor() {
     const presetButtons = state.active_preset ? [
       el("button", { onclick: () => { presetPanel = "rename"; renderEditor(); } }, "Rename"),
       el("button", { onclick: () => { presetPanel = "delete"; renderEditor(); } }, "Delete")] : [];
-    bar.append(search, el("span", { class: "muted" }, "Load Preset:"), keysSel, ...presetButtons, sel, hide);
+    bar.append(el("div", { class: "line" }, search, sel, hide),
+      el("div", { class: "line" }, el("label", { class: "muted", for: "keys" }, "Load Preset:"), keysSel, ...presetButtons));
   }
   const body = el("div", { id: "body" });
   show(bar, body);
@@ -350,7 +361,7 @@ window.addEventListener("keydown", async (e) => {
 
 async function renderActivity(body) {
   const r = await call({ cmd: "activity" });
-  body.replaceChildren(el("div", { class: "panel" },
+  body.replaceChildren(el("div", { class: "panel wide" },
     el("h2", {}, "Recent notices"),
     r.entries.length ? el("pre", {}, r.entries.join("\n")) : el("p", { class: "muted" }, "Nothing yet."),
     r.entries.length ? el("button", { onclick: async () => { await call({ cmd: "activity_clear" }); renderEditor(); } }, "Clear all") : ""));
@@ -367,7 +378,7 @@ function renderSettings(body) {
   const open = (which) => async () => { await call({ cmd: "open_url", which }); };
   body.replaceChildren(el("div", { class: "panel" },
     el("h2", {}, "When the DAW in front has no such function"), sel,
-    el("p", { class: "muted" }, "Tab, Enter, Esc, the arrows, Page Up/Down, Home and End always reach the DAW."),
+    el("p", { class: "muted" }, "Tab, Enter, Esc, the arrows, Page Up/Down, Home, End and the numeric keypad reach the DAW in both cases, when you press them without a modifier."),
     el("h2", {}, "Advanced mode"),
     el("label", { class: "check" },
       el("input", { type: "checkbox", checked: state.advanced === true, onchange: async (e) => {
@@ -376,6 +387,13 @@ function renderSettings(body) {
       } }), " Show technical details (action ids such as transport.play_stop)"),
     el("h2", {}, "Help"),
     el("div", { class: "btns" }, copyBtn, el("button", { onclick: open("feedback") }, "Send feedback"), el("button", { onclick: open("releases") }, "Check for updates")),
+    el("h2", {}, "About"),
+    el("p", {}, "DAW Shortcuts Mapper is made by federico-pepe. It is free and open source, under the MIT License."),
+    el("p", { class: "muted" }, "Icons in this window: Bootstrap Icons, by The Bootstrap Authors (MIT License)."),
+    el("div", { class: "btns" },
+      el("button", { onclick: open("author") }, "Author on GitHub"),
+      el("button", { onclick: open("source") }, "Source code"),
+      el("button", { onclick: open("licenses") }, "Licenses")),
     el("p", { class: "muted" }, `Version ${state.version}`)));
 }
 
