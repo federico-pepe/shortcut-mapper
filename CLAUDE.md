@@ -15,6 +15,7 @@ cargo test --workspace          # all tests; expect 325 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
+tools/check.sh                  # the check before a merge: all tests and the app start, on a fresh copy of the last commit
 tools/app/bundle.sh <folder>    # build the .app (universal, ad-hoc signed) and a zip
 tools/app/smoke.sh <binary>     # start the app with an empty config and check it stays up (CI and release run it)
 ```
@@ -83,6 +84,8 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 - Use only the personal account `federico-pepe`. Run `gh auth status` before any push. Never use the work account.
 - The git identity is set in this repo only. Do not change the global config.
 - Push only when the user asks.
+- Merge a pull request only when the user approves it and `tools/check.sh` passes for its last commit (it prints the commit). Do not wait for the GitHub tests (owner, 2026-12-23): often no Mac machine is free there. They still run on the pull request and on `main`. If a run fails because of our code, fix it before the next release. If it says "not acquired by Runner", no machine was free: run it again.
+- Before you push a release tag, make sure that the GitHub tests passed for that commit on `main`.
 - Commit messages: `type(scope): short summary`. Add the co-author line the harness gives you.
 
 ## How we work here
