@@ -4,9 +4,25 @@ For the person who builds the app and for testers. Tick each line. Write what yo
 
 Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases).
 
-## New in this version (0.1.3-beta)
+## New in this version (not released yet)
 
 Everything in this version that automatic tests cannot prove. Do these first.
+
+- [ ] With Reaper's keys and another DAW in front, Cmd+Tab and Cmd+Shift+Tab switch apps.
+- [ ] The DAWs in **Load Preset** and in the **Preset** menu are in alphabetical order: Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper.
+
+Fender Studio Pro, FL Studio and Bitwig Studio (their keys come from the manuals, and nothing is checked in the real apps). For each one that you have:
+
+- [ ] Run **Copy diagnostic info** while the DAW is in front. It must show `studio-pro`, `fl-studio` or `bitwig`. If it does not, write down the id you see (`mdls -name kMDItemCFBundleIdentifier -r "/Applications/<name>.app"` in Terminal).
+- [ ] With Live's keys: Space plays, Cmd+D duplicates, Cmd+Option+M shows the mixer, and Cmd+4 turns snap on and off.
+- [ ] With Live's keys: Cmd+S saves, Cmd+Z undoes three times in a row, and Cmd+Q quits. For Bitwig, also Cmd+Shift+Z, Cmd+Shift+S, Cmd+N, Cmd+O, Cmd+W and Cmd+comma. The manuals of Bitwig and FL Studio do not list all of these.
+- [ ] With the DAW's own keys and Live in front: play, duplicate and the mixer key work.
+- [ ] FL Studio: with "Typing keyboard to piano keyboard" on, write down which single-letter keys still work as shortcuts.
+- [ ] FL Studio: with Live's keys, Cmd+E slices the clip at the cursor. The app sends Enter of the keypad, because the manual says Insert.
+- [ ] Bitwig: write down the version (5 or 6). With Live's keys, Cmd+1 makes the grid narrower and Cmd+2 wider, and S solos the track (Bitwig 6 only).
+- [ ] Bitwig: send the list in Dashboard > Settings > Shortcuts (a screen recording is fine). The guide names only a few keys.
+
+## From 0.1.3-beta
 
 - [ ] With an older build installed, the menu bar icon gets a dot in its corner about five seconds after launch. No text appears in the menu bar. In the menu, "Update available: v…" is orange and opens the Releases page. Look at the icon with a light and a dark menu bar.
 - [ ] Press a key whose action the DAW in front does not have. Nothing appears in the menu bar. The note is in the editor under **Activity**.
@@ -85,7 +101,7 @@ Keys and presets:
 - [ ] **Load Preset** drop-down: pick Reaper. The keys you press are now Reaper's own. Change one key: the label becomes "My preset (based on Reaper)".
 - [ ] With changes made, pick a DAW in **Load Preset**: the page asks first, then reloads that DAW's original keys. `usermap.backup.json` in the config folder holds your old keys.
 - [ ] "Hide actions this DAW doesn't have" removes the rows that say "not available" (also when searching).
-- [ ] The drop-down "Show Reaper / Live / Logic Pro / Pro Tools / Cubase" changes the text under each action (the key that DAW receives, or "not available").
+- [ ] The drop-down "Show Reaper / Live / Logic Pro / Pro Tools / Cubase / Fender Studio Pro / FL Studio / Bitwig Studio" changes the text under each action (the key that DAW receives, or "not available").
 - [ ] Pressing Cmd+W, Cmd+Q or Cmd+C while recording a key: write down what happened (the window may not receive these).
 - [ ] Copy text, then paste it with Cmd+V in the search box. Cmd+A, Cmd+C and Cmd+X work there too. The menu bar shows an **Edit** menu while the window is in front.
 
@@ -150,7 +166,7 @@ The roadmap asks for facts from more setups before the next phases. Each tester 
 | Question | Write down |
 | --- | --- |
 | Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". In Pro Tools, keys that the layout types with Shift (such as `Cmd+=`, the Mix window) say "unavailable" with the Italian layout, and work with the US layout. |
-| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version), Cubase (edition and version). |
+| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version), Cubase (edition and version), Fender Studio Pro, FL Studio or Bitwig Studio (version). |
 | Mac | Apple Silicon or Intel, and the macOS version. |
 | Your main DAW and your start | Which DAW has your keys, and which DAW you work in most. |
 | Days used | How many days, and about how many hours a day. |
