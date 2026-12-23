@@ -5,6 +5,7 @@ use mapper_core::preset::{Fallback, Preset};
 use mapper_core::resolver::{Env, KeyInput, Outcome, Resolver};
 use mapper_core::usermap::Profile;
 use mapper_core::actions::ActionId;
+use mapper_core::key::Key;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
@@ -25,6 +26,9 @@ pub struct Engine<P> {
     /// The DAW most recently seen in front, for bug reports. Written only when it changes.
     last_daw: Arc<Mutex<Option<String>>>,
     seen_daw: Option<String>,
+    /// For each of the user's keys that is down: was Shift allowed when its native key went down? Repeats and
+    /// the key-up use the same answer, whatever DAW is in front by then, or the native key stays stuck.
+    shift_at_down: HashMap<Key, bool>,
 }
 
 /// Ids of the DAWs whose preset sets `shift_fallback` to false.
@@ -61,6 +65,7 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
             reload_rx,
             last_daw: Arc::new(Mutex::new(None)),
             seen_daw: None,
+            shift_at_down: HashMap::new(),
         }
     }
 
@@ -115,10 +120,11 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
     /// not reach us, so the DAW would see the key held down. Returns how many keys it released.
     pub fn release_held(&mut self) -> usize {
         let held = self.resolver.take_held();
-        let shift_fallback = self.shift_fallback_for(self.seen_daw.as_deref());
-        for chord in &held {
+        for (key, chord) in &held {
+            let shift_fallback = self.shift_at_down.get(key).copied().unwrap_or(true);
             let _ = self.platform.emit(*chord, false, false, shift_fallback);
         }
+        self.shift_at_down.clear();
         held.len()
     }
 
@@ -158,12 +164,21 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
                 // Tell the user once why their key does nothing, instead of failing silently.
                 let daw = env.daw.clone().unwrap_or_default();
                 if self.noticed.insert((daw.clone(), action.clone())) {
-                    (self.notice)(&format!("`{action}` has no binding in {daw}; its key does nothing there."));
+                    (self.notice)(&format!("`{action}` has no key in {daw} that works in every window; its key does nothing there."));
                 }
                 HookDecision::Suppress
             }
             Outcome::Emit(chord) => {
-                let shift_fallback = self.shift_fallback_for(env.daw.as_deref());
+                let now = self.shift_fallback_for(env.daw.as_deref());
+                let shift_fallback = match input.chord.map(|c| c.key) {
+                    Some(key) if !input.is_down => self.shift_at_down.remove(&key).unwrap_or(now),
+                    Some(key) if input.is_repeat => *self.shift_at_down.entry(key).or_insert(now),
+                    Some(key) => {
+                        self.shift_at_down.insert(key, now);
+                        now
+                    }
+                    None => now,
+                };
                 match self.platform.emit(chord, input.is_down, input.is_repeat, shift_fallback) {
                     Err(EmitError::KeyUnavailable(key)) => {
                         let daw = env.daw.clone().unwrap_or_default();
@@ -275,6 +290,46 @@ mod tests {
         let mut e = shifted_engine(REAPER_EQUAL);
         assert_eq!(e.handle(key("cmd+e", true)), HookDecision::Suppress);
         assert_eq!(e.platform().emitted(), vec![(chord("equal"), true)]);
+    }
+
+    /// Reaper adds Shift to `equal`; Logic (standing in for any strict DAW) does not.
+    fn engine_with_a_strict_second_daw() -> Engine<FakePlatform> {
+        let v = ActionVocab::bundled();
+        let live = Preset::load(LIVE, &v).unwrap();
+        let reaper = Preset::load(REAPER_EQUAL, &v).unwrap();
+        let strict = Preset::load(&REAPER_STRICT.replace(r#""reaper""#, r#""logic-pro""#).replace("com.cockos.reaper", "strict"), &v).unwrap();
+        let um = UserMap::load(r#"{"name":"m","base":"ableton-live"}"#, &v).unwrap();
+        let build = |p: &Preset| Profile::build(&um, &live, p.clone(), &v).unwrap();
+        let resolver = Resolver::new(HashMap::from([("reaper".into(), build(&reaper)), ("logic-pro".into(), build(&strict))]));
+        let all = [live.clone(), reaper, strict];
+        let e = Engine::new(resolver, FakePlatform::with_frontmost("com.cockos.reaper"), app_to_daw(&all), Arc::new(AtomicBool::new(false)))
+            .with_no_shift_fallback(no_shift_fallback(&all));
+        e.platform().needs_shift.lock().unwrap().insert(chord("equal").key);
+        e
+    }
+    fn bring_to_front(e: &Engine<FakePlatform>, app: &str) {
+        *e.platform().frontmost.lock().unwrap() = Some(crate::traits::AppId(app.into()));
+    }
+
+    #[test]
+    fn a_key_sent_with_shift_is_released_after_switching_to_a_daw_that_refuses_shift() {
+        let mut e = engine_with_a_strict_second_daw();
+        let seen = notices(&mut e);
+        e.handle(key("cmd+e", true));
+        bring_to_front(&e, "strict");
+        assert_eq!(e.handle(key("cmd+e", false)), HookDecision::Suppress);
+        assert_eq!(e.platform().emitted(), vec![(chord("equal"), true), (chord("equal"), false)]);
+        assert!(seen.lock().unwrap().is_empty(), "nothing was skipped, so nothing to report");
+    }
+
+    #[test]
+    fn release_held_releases_a_key_sent_with_shift_whatever_daw_is_in_front() {
+        let mut e = engine_with_a_strict_second_daw();
+        e.handle(key("cmd+e", true));
+        bring_to_front(&e, "strict");
+        e.handle(key("cmd+shift+q", true)); // the engine now knows the strict DAW is in front
+        e.release_held();
+        assert_eq!(e.platform().emitted(), vec![(chord("equal"), true), (chord("equal"), false)]);
     }
 
     #[test]

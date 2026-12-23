@@ -31,7 +31,8 @@ pub enum Outcome {
     PassThrough,
     /// Swallow the original event, emit nothing.
     Suppress,
-    /// Swallow the event because the target DAW has no binding for this action.
+    /// Swallow the event because the target DAW has no key for this action, or one that works in
+    /// a single window only.
     Unavailable(ActionId),
     /// Swallow the original event and emit this native chord (down or up, as the input).
     Emit(Chord),
@@ -66,11 +67,12 @@ impl Resolver {
         self.profiles = profiles;
     }
 
-    /// Take the native chords whose key-down we sent and whose key-up has not come yet. The
+    /// Take the native chords whose key-down we sent and whose key-up has not come yet, each with the
+    /// user's key that holds it. The
     /// caller must send their key-ups (the hook stopped, so the real key-ups will never reach us).
     /// All decisions are forgotten, so the next press starts fresh.
-    pub fn take_held(&mut self) -> Vec<Chord> {
-        self.suppressed.drain().filter_map(|(_, native)| native).collect()
+    pub fn take_held(&mut self) -> Vec<(Key, Chord)> {
+        self.suppressed.drain().filter_map(|(key, native)| native.map(|n| (key, n))).collect()
     }
 
     pub fn new(profiles: HashMap<String, Profile>) -> Resolver {
@@ -124,7 +126,11 @@ impl Resolver {
         match profile.preset.actions.get(action) {
             // The target DAW already uses this very key for the action: leave the event alone.
             Some(Binding::Keys { chord: native, .. }) if *native == chord => Outcome::PassThrough,
-            Some(Binding::Keys { chord: native, .. }) => {
+            // A native key that works in one window only is not sent when we do not know that window is in
+            // front: elsewhere the DAW may use the same key for something else (Live's `0`, `backspace`).
+            Some(Binding::Keys { chord: native, context: window })
+                if window.is_none() || *window == env.context =>
+            {
                 self.suppressed.insert(chord.key, Some(*native));
                 Outcome::Emit(*native)
             }
@@ -136,8 +142,8 @@ impl Resolver {
                     Outcome::RunFallback(f.clone())
                 }
             }
-            Some(Binding::Unsupported { .. }) | None if passes_when_unavailable(profile, &chord) => Outcome::PassThrough,
-            Some(Binding::Unsupported { .. }) | None => {
+            Some(Binding::Keys { .. } | Binding::Unsupported { .. }) | None if passes_when_unavailable(profile, &chord) => Outcome::PassThrough,
+            Some(Binding::Keys { .. } | Binding::Unsupported { .. }) | None => {
                 self.suppressed.insert(chord.key, None);
                 Outcome::Unavailable(action.clone())
             }
@@ -404,6 +410,23 @@ mod tests {
     }
 
     #[test]
+    fn a_target_key_that_works_in_one_window_only_is_not_sent_elsewhere() {
+        // `s` splits only in the arrangement there: anywhere else it may do something different.
+        let reaper = REAPER.replace(r#""clip.split":{"keys":"s"}"#, r#""clip.split":{"keys":"s","context":"arrangement"}"#);
+        let mut r = resolver_with(LIVE, &reaper);
+        assert_eq!(r.resolve(&down("cmd+d"), &env()), Outcome::Unavailable(ActionId::new("clip.split")));
+        assert_eq!(r.resolve(&up("cmd+d"), &env()), Outcome::Suppress);
+        let there = Env { context: Some("arrangement".into()), ..env() };
+        assert_eq!(r.resolve(&down("cmd+d"), &there), Outcome::Emit(chord("s")));
+    }
+
+    #[test]
+    fn a_window_scoped_target_key_that_is_the_pressed_key_is_left_alone() {
+        let reaper = REAPER.replace(r#""clip.split":{"keys":"s"}"#, r#""clip.split":{"keys":"cmd+d","context":"arrangement"}"#);
+        assert_eq!(resolver_with(LIVE, &reaper).resolve(&down("cmd+d"), &env()), Outcome::PassThrough);
+    }
+
+    #[test]
     fn stale_suppressed_entry_does_not_swallow_a_later_plain_key_up() {
         let mut r = resolver();
         // Hold cmd+d in Reaper; the key-up never reaches us (tap timed out, etc.).
@@ -434,7 +457,7 @@ mod tests {
     fn take_held_returns_native_keys_still_down_and_forgets_them() {
         let mut r = resolver();
         assert_eq!(r.resolve(&down("cmd+d"), &env()), Outcome::Emit(chord("s")));
-        assert_eq!(r.take_held(), vec![chord("s")]);
+        assert_eq!(r.take_held(), vec![(chord("cmd+d").key, chord("s"))]);
         assert!(r.take_held().is_empty(), "taken once");
         assert_eq!(r.resolve(&up("cmd+d"), &env()), Outcome::PassThrough, "the old decision is gone");
     }
