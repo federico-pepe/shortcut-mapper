@@ -44,7 +44,7 @@ fn press(r: &mut Resolver, chord: Chord) -> Outcome {
 
 fn press_in(r: &mut Resolver, daw: &str, chord: Chord) -> Outcome {
     let env = Env { daw: Some(daw.into()), ..Env::default() };
-    let down = KeyInput { chord: Some(chord), is_down: true, is_repeat: false, synthetic: false };
+    let down = KeyInput { chord: Some(chord), shifted: None, is_down: true, is_repeat: false, synthetic: false };
     let out = r.resolve(&down, &env);
     let up = KeyInput { is_down: false, ..down };
     r.resolve(&up, &env); // release, so the next press starts clean

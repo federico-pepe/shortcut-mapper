@@ -137,7 +137,11 @@ async function finishSetup(force) {
 
 // ---------- editor ----------
 function nativeText(n) {
-  if (n.kind === "key") return `${dawName(daw)}: ${n.key}${n.local ? " (your own key in " + dawName(daw) + ")" : ""}`;
+  if (n.kind === "key") {
+    const local = n.local ? ` (your own key in ${dawName(daw)})` : "";
+    const only = n.window ? ` (only in "${n.window}", so the app does not send it)` : "";
+    return `${dawName(daw)}: ${n.key}${local}${only}`;
+  }
   if (n.kind === "menu") return `${dawName(daw)}: menu ${n.path.join(" › ")}`;
   return `not available in ${dawName(daw)}`;
 }

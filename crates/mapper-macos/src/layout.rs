@@ -23,6 +23,8 @@ const PRINTABLE_CODES: std::ops::RangeInclusive<u16> = 0x00..=0x32;
 pub struct Layout {
     by_code: HashMap<u16, Key>,
     by_key: HashMap<Key, (u16, bool)>,
+    /// What a keycode types with Shift, when that is another key than without (`=` types `+`).
+    shifted_by_code: HashMap<u16, Key>,
 }
 
 impl Layout {
@@ -50,6 +52,9 @@ impl Layout {
             }
             if let Some(key) = char_for(code, true).and_then(key_for_char) {
                 layout.by_key.entry(key).or_insert((code, true));
+                if layout.by_code.get(&code) != Some(&key) {
+                    layout.shifted_by_code.insert(code, key);
+                }
             }
         }
         layout
@@ -71,6 +76,11 @@ impl Layout {
     /// The key a physical keycode types with no modifiers (non-printing keys are layout-free).
     pub fn key_for_keycode(&self, code: u16) -> Option<Key> {
         self.by_code.get(&code).copied()
+    }
+
+    /// The key whose character a keycode types with Shift, if that is another key than without Shift.
+    pub fn shifted_key_for_keycode(&self, code: u16) -> Option<Key> {
+        self.shifted_by_code.get(&code).copied()
     }
 
     /// `(keycode, needs_shift)` that produces `key`, or `None` if this layout cannot type it.

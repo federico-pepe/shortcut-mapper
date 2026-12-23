@@ -1,7 +1,7 @@
 //! Global key event tap.
 
 use crate::keymap::mods_from_flags;
-use crate::layout::SharedLayout;
+use crate::layout::{Layout, SharedLayout};
 use crate::permissions::{check_permissions, missing_message, PermissionStatus};
 use crate::EVENT_TAG;
 use core_foundation::mach_port::CFMachPortRef;
@@ -11,7 +11,7 @@ use core_graphics::event::{
     CGEventTap, CGEventTapLocation, CGEventTapOptions, CGEventTapPlacement, CGEventType, CallbackResult,
     EventField,
 };
-use mapper_core::chord::Chord;
+use mapper_core::chord::{Chord, Mods};
 use mapper_core::resolver::KeyInput;
 use mapper_platform::traits::{HookDecision, HookError, HookEvent, InputHook};
 use std::sync::{Arc, Mutex};
@@ -54,6 +54,18 @@ pub fn tap_failure(perms: PermissionStatus, tap_enabled: bool) -> Option<String>
         return Some("the event tap is disabled and could not be re-enabled".to_string());
     }
     None
+}
+
+/// Name a key event for the engine, or `None` for a key we have no name for.
+fn key_input(layout: &Layout, code: u16, flags: u64, is_down: bool, is_repeat: bool, synthetic: bool) -> Option<KeyInput> {
+    let mods = mods_from_flags(flags);
+    let chord = Chord { key: layout.key_for_keycode(code)?, mods };
+    // The Shift that types the character belongs to the character, so it is not a modifier of the chord.
+    let shifted = layout
+        .shifted_key_for_keycode(code)
+        .filter(|_| mods.contains(Mods::SHIFT))
+        .map(|key| Chord { key, mods: Mods(mods.0 & !Mods::SHIFT.0) });
+    Some(KeyInput { chord: Some(chord), shifted, is_down, is_repeat, synthetic })
 }
 
 pub struct MacHook {
@@ -107,14 +119,15 @@ impl InputHook for MacHook {
                     _ => return CallbackResult::Keep,
                 }
                 let code = event.get_integer_value_field(EventField::KEYBOARD_EVENT_KEYCODE) as u16;
-                let Some(key) = self.layout.snapshot().key_for_keycode(code) else {
+                let Some(input) = key_input(
+                    &self.layout.snapshot(),
+                    code,
+                    event.get_flags().bits(),
+                    matches!(etype, CGEventType::KeyDown),
+                    event.get_integer_value_field(EventField::KEYBOARD_EVENT_AUTOREPEAT) != 0,
+                    event.get_integer_value_field(EventField::EVENT_SOURCE_USER_DATA) == EVENT_TAG,
+                ) else {
                     return CallbackResult::Keep;
-                };
-                let input = KeyInput {
-                    chord: Some(Chord { key, mods: mods_from_flags(event.get_flags().bits()) }),
-                    is_down: matches!(etype, CGEventType::KeyDown),
-                    is_repeat: event.get_integer_value_field(EventField::KEYBOARD_EVENT_AUTOREPEAT) != 0,
-                    synthetic: event.get_integer_value_field(EventField::EVENT_SOURCE_USER_DATA) == EVENT_TAG,
                 };
                 match (handler.borrow_mut())(HookEvent::Key(input)) {
                     HookDecision::Pass => CallbackResult::Keep,
@@ -166,6 +179,24 @@ impl InputHook for MacHook {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Both names of a key press, as text.
+    fn names(layout: &Layout, code: u16, mods: &str) -> (String, Option<String>) {
+        let flags = crate::keymap::flags_from_mods(Chord::parse(&format!("{mods}+a")).unwrap().mods);
+        let i = key_input(layout, code, flags, true, false, false).unwrap();
+        (i.chord.unwrap().to_string(), i.shifted.map(|c| c.to_string()))
+    }
+
+    #[test]
+    fn a_press_with_shift_is_also_named_by_the_character_it_types() {
+        use crate::layout::fixtures::{italian_pro, layout_from, US};
+        let us = layout_from(US);
+        assert_eq!(names(&us, 0x18, "cmd+shift"), ("cmd+shift+equal".into(), Some("cmd+plus".into())));
+        assert_eq!(names(&us, 0x18, "cmd"), ("cmd+equal".into(), None), "no Shift, one name");
+        assert_eq!(names(&us, 0x01, "cmd+shift"), ("cmd+shift+s".into(), None), "a capital letter is the same key");
+        assert_eq!(names(&us, 0x12, "shift"), ("shift+1".into(), None), "`!` has no key name");
+        assert_eq!(names(&layout_from(&italian_pro()), 0x1D, "cmd+shift"), ("cmd+shift+0".into(), Some("cmd+equal".into())));
+    }
 
     fn perms(a: bool, i: bool) -> PermissionStatus {
         PermissionStatus { accessibility: a, input_monitoring: i }

@@ -145,10 +145,8 @@ impl<P: ActiveApp + Focus + Emitter + MenuInvoker> Engine<P> {
         }
         // Focus detection is a slow cross-process call made inside the system-wide tap, so
         // only ask when it can matter: a key-down for a key the user actually mapped.
-        let text_focus = match (&daw, &input.chord) {
-            (Some(daw), Some(chord)) if input.is_down && self.resolver.is_mapped(daw, chord, None) => {
-                self.platform.text_focused()
-            }
+        let text_focus = match &daw {
+            Some(daw) if input.is_down && self.resolver.is_mapped_input(daw, &input, None) => self.platform.text_focused(),
             _ => false,
         };
         let env = Env {
@@ -224,7 +222,7 @@ mod tests {
         Chord::parse(s).unwrap()
     }
     fn key(s: &str, is_down: bool) -> KeyInput {
-        KeyInput { chord: Some(chord(s)), is_down, is_repeat: false, synthetic: false }
+        KeyInput { chord: Some(chord(s)), shifted: None, is_down, is_repeat: false, synthetic: false }
     }
 
     fn engine(app: &str, live_json: &str, reaper_json: &str) -> (Engine<FakePlatform>, Arc<AtomicBool>) {
