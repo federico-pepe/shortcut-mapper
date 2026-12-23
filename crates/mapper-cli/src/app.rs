@@ -10,7 +10,7 @@ use crate::{build_profiles, load_presets, read_local_keys, LocalKeys};
 use mapper_core::actions::{ActionId, ActionVocab};
 use mapper_core::key::Key;
 use mapper_core::preset::Preset;
-use mapper_core::usermap::{Profile, UserMap};
+use mapper_core::usermap::{OnUnavailable, Profile, UserMap};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -213,13 +213,36 @@ impl AppCore {
         UserMap::load(usermap_json, &self.vocab).map(|um| !um.overrides.is_empty() || !um.unbound.is_empty()).unwrap_or(true)
     }
 
-    /// Keep the tester's own keys recoverable by hand before they are replaced: one backup, only when the
-    /// keys are not already held by a saved preset.
-    fn backup_unsaved(&self, old_json: &str) -> Result<(), String> {
-        if self.active_preset().is_none() && self.has_unsaved_changes(old_json) {
-            save_atomic(&self.config_dir.join("usermap.backup.json"), old_json).map_err(|e| format!("cannot save the backup: {e}"))?;
+    /// True when switching to a saved preset would lose something: the preset brings its own settings, so
+    /// they count here as well (loading a DAW's keys keeps them).
+    fn switch_loses_changes(&self, usermap_json: &str) -> bool {
+        let has_settings = |um: UserMap| {
+            um.on_unavailable != OnUnavailable::default() || !um.pass_keys.is_empty() || !um.swallow_keys.is_empty()
+        };
+        self.active_preset().is_none()
+            && (self.has_unsaved_changes(usermap_json) || UserMap::load(usermap_json, &self.vocab).map(has_settings).unwrap_or(true))
+    }
+
+    /// Keep a map that is about to be replaced recoverable by hand. There is one backup file, so call this
+    /// only when something would really be lost.
+    fn write_backup(&self, old_json: &str) -> Result<(), String> {
+        save_atomic(&self.config_dir.join("usermap.backup.json"), old_json).map_err(|e| format!("cannot save the backup: {e}"))
+    }
+
+    /// Put another map in place of the active one. While that happens no preset is active: if a step fails or
+    /// the app is killed, a later edit must not write the new map into the file of the preset that was active.
+    fn replace_map(&self, json: &str, preset: Option<&str>) -> Result<(), String> {
+        let before = self.active_preset();
+        self.write_setting("active_preset", Value::Null)?;
+        if let Err(e) = self.commit_with(json, preset) {
+            // Nothing was replaced, so the old preset still holds the active map.
+            let _ = self.write_setting("active_preset", json!(before));
+            return Err(e);
         }
-        Ok(())
+        match preset {
+            Some(name) => self.write_setting("active_preset", json!(name)),
+            None => Ok(()),
+        }
     }
 
     fn daw_ids(&self) -> Vec<String> {
@@ -258,8 +281,8 @@ impl AppCore {
                             Some(um.base)
                         },
                         match um.on_unavailable {
-                            mapper_core::usermap::OnUnavailable::Pass => "pass",
-                            mapper_core::usermap::OnUnavailable::Swallow => "swallow",
+                            OnUnavailable::Pass => "pass",
+                            OnUnavailable::Swallow => "swallow",
                         },
                     ),
                     None => (None, "swallow"),
@@ -348,8 +371,7 @@ impl AppCore {
                 }
                 let json = initial_usermap(main_daw, &start);
                 // The engine must never run a map that is not on disk, and the file must never hold a map the engine cannot build.
-                self.commit_with(&json, None).map_err(fail)?;
-                self.write_setting("active_preset", Value::Null).map_err(fail)?;
+                self.replace_map(&json, None).map_err(fail)?;
                 self.write_setting("main_daw", json!(main_daw)).map_err(fail)?;
                 Ok(json!({}))
             }
@@ -376,9 +398,10 @@ impl AppCore {
                 let new = apply_edit(&old, &Edit::LoadPreset { base: base.to_string() }, &self.presets, &self.vocab)
                     .map_err(|e| fail(e.to_string()))?;
                 // Keys held by a saved preset are already kept; only unsaved changes need a backup.
-                self.backup_unsaved(&old).map_err(fail)?;
-                self.commit_with(&new, None).map_err(fail)?;
-                self.write_setting("active_preset", Value::Null).map_err(fail)?;
+                if self.active_preset().is_none() && self.has_unsaved_changes(&old) {
+                    self.write_backup(&old).map_err(fail)?;
+                }
+                self.replace_map(&new, None).map_err(fail)?;
                 Ok(json!({}))
             }
             "save_preset" => {
@@ -397,16 +420,18 @@ impl AppCore {
                 let text = presets::read(&self.config_dir, name).map_err(fail)?;
                 let name = presets::valid_name(name).map_err(fail)?;
                 let old = self.read_usermap().map_err(fail)?;
-                if self.active_preset().is_none() && self.has_unsaved_changes(&old) && req["discard"] != Value::Bool(true) {
+                let loses_changes = self.switch_loses_changes(&old);
+                if loses_changes && req["discard"] != Value::Bool(true) {
                     return Err(json!({"ok": false, "needs_discard": true,
-                        "error": "your current keys are not saved as a preset; they would be replaced"}));
+                        "error": "your current keys and settings are not saved as a preset; they would be replaced"}));
                 }
                 // Build first: a preset that does not build changes nothing, not even the backup.
                 build_profiles(&text, &self.presets, &self.vocab, &self.local)
                     .map_err(|e| fail(format!("the preset \"{name}\" cannot be used: {e:#}")))?;
-                self.backup_unsaved(&old).map_err(fail)?;
-                self.commit_with(&text, Some(&name)).map_err(fail)?;
-                self.write_setting("active_preset", json!(name)).map_err(fail)?;
+                if loses_changes {
+                    self.write_backup(&old).map_err(fail)?;
+                }
+                self.replace_map(&text, Some(&name)).map_err(fail)?;
                 Ok(json!({}))
             }
             "rename_preset" => {
@@ -935,6 +960,60 @@ mod tests {
         let r = call(&mut f, json!({"cmd":"switch_preset","name":"A","discard":true}));
         assert_eq!(r["ok"], true, "{r}");
         assert!(read_file(&f, "usermap.backup.json").contains("ctrl+alt+shift+k"));
+    }
+
+    #[test]
+    fn switching_away_from_settings_no_preset_holds_asks_then_backs_up() {
+        for extra in [r#""on_unavailable":"pass""#, r#""pass_keys":["cmd+m"]"#, r#""swallow_keys":["tab"]"#] {
+            let mut f = fixture("preset-settings", (true, true));
+            setup(&mut f);
+            call(&mut f, json!({"cmd":"save_preset","name":"A"}));
+            call(&mut f, json!({"cmd":"load_preset","base":"reaper"}));
+            let map = format!(r#"{{"name":"m","base":"reaper",{extra}}}"#);
+            std::fs::write(f.dir.join("usermap.json"), &map).unwrap();
+            let r = call(&mut f, json!({"cmd":"switch_preset","name":"A"}));
+            assert_eq!(r["needs_discard"], true, "{extra}: {r}");
+            assert_eq!(read_file(&f, "usermap.json"), map);
+            assert_eq!(call(&mut f, json!({"cmd":"switch_preset","name":"A","discard":true}))["ok"], true);
+            assert_eq!(read_file(&f, "usermap.backup.json"), map);
+        }
+    }
+
+    #[test]
+    fn loading_daw_keys_keeps_the_settings_so_they_need_no_backup() {
+        // The backup is one file: writing it when nothing is lost would replace a backup that matters.
+        let mut f = fixture("load-settings", (true, true));
+        setup(&mut f);
+        call(&mut f, json!({"cmd":"edit","edit":{"type":"set_on_unavailable","value":"pass"}}));
+        assert_eq!(call(&mut f, json!({"cmd":"load_preset","base":"reaper"}))["ok"], true);
+        assert!(read_file(&f, "usermap.json").contains("pass"));
+        assert!(!f.dir.join("usermap.backup.json").exists());
+    }
+
+    /// While this folder exists, `settings.json` can be read but not saved (its temp file cannot be made).
+    fn block_settings(f: &Fixture) -> PathBuf {
+        let blocker = f.dir.join(".settings.json.tmp");
+        std::fs::create_dir(&blocker).unwrap();
+        blocker
+    }
+
+    #[test]
+    fn a_load_or_switch_that_stops_half_way_never_overwrites_a_saved_preset() {
+        for request in [json!({"cmd":"load_preset","base":"reaper"}), json!({"cmd":"switch_preset","name":"B"}),
+            json!({"cmd":"setup_apply","main_daw":"reaper","start":{"type":"mine"},"force":true})] {
+            let mut f = fixture("half-way", (true, true));
+            setup(&mut f);
+            edit_split(&mut f);
+            call(&mut f, json!({"cmd":"save_preset","name":"A"}));
+            std::fs::write(f.dir.join("keymaps/B.json"), r#"{"name":"B","base":"reaper"}"#).unwrap();
+            let blocker = block_settings(&f);
+            assert_eq!(call(&mut f, request.clone())["ok"], false, "{request}");
+            std::fs::remove_dir(blocker).unwrap();
+            let r = call(&mut f, json!({"cmd":"edit","edit":{"type":"set_key","action":"edit.undo","chord":"ctrl+alt+shift+u"}}));
+            assert_eq!(r["ok"], true, "{r}");
+            let a = read_file(&f, "keymaps/A.json");
+            assert!(a.contains("ableton-live") && a.contains("ctrl+alt+shift+k"), "{request} damaged preset A: {a}");
+        }
     }
 
     #[test]
