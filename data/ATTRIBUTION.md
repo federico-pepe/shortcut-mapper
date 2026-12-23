@@ -11,7 +11,7 @@ This page lists the source of every shortcut table in `data/`, so a reader can c
 | Cubase Pro 16 | Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), "Default Key Commands", pages 1510 to 1523 (PDF from https://www.steinberg.help). The Zoom table was compared with the web version of the manual. | 2026-12-23 | `sources/cubase-16-mac.json` (257 rows) |
 | Fender Studio Pro 8 | Fender, Studio Pro 8 Key Command Sheet (PDF from https://www.fmicassets.com), corrected with the online manual 8.2 (https://fenderstudiopromanual.fender.com) | 2026-12-23 | `sources/studio-pro-8-mac.json` (187 rows) |
 | FL Studio | Image-Line, FL Studio online manual, "Keyboard & Mouse Shortcuts" (https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) | 2026-12-23 | `sources/fl-studio-mac.json` (406 rows) |
-| Bitwig Studio 5.3 | Bitwig Studio User Guide 5.3 (PDF) and the release notes 2.3, 2.4, 5.2 and 6.0 (https://downloads.bitwig.com). Nine everyday keys come from public shortcut lists and not from Bitwig: see `extra_keys` in `coverage/daws.json`. | 2026-12-23 | `sources/bitwig-5-mac.json` (65 rows) |
+| Bitwig Studio 6.1.10 | The page Dashboard > Settings > Shortcuts of an installed copy (macOS), "Default keyboard mappings", read from the screen. Not copied from a document. | 2026-12-23 | `sources/bitwig-6-mac.json` (283 rows) |
 
 ## What we made ourselves
 
@@ -22,7 +22,7 @@ This page lists the source of every shortcut table in `data/`, so a reader can c
 
 ## What we did not check
 
-Logic Pro, Cubase, Fender Studio Pro, FL Studio and Bitwig Studio are not installed on the machine where this was built, so their keys come only from the documents above. The Pro Tools keys come from Avid's guide. We read the menu bar of Pro Tools First 21.6 through Accessibility (2026-12-22): 56 menu items have a key, and the preset matches 48. The 8 others are explained in the README. Keys outside the menus (editing, navigation) are not checked in the app. Live's keys come from the manual and were checked in the real app only for the actions we tried. Keys can change between versions of a program.
+Logic Pro, Cubase, Fender Studio Pro and FL Studio are not installed on the machine where this was built, so their keys come only from the documents above. The Pro Tools keys come from Avid's guide. We read the menu bar of Pro Tools First 21.6 through Accessibility (2026-12-22): 56 menu items have a key, and the preset matches 48. The 8 others are explained in the README. Keys outside the menus (editing, navigation) are not checked in the app. Live's keys come from the manual and were checked in the real app only for the actions we tried. Keys can change between versions of a program.
 
 ## Trademarks
 

@@ -1,237 +1,998 @@
 {
  "decisions": {
-  "Release Notes 2.3|Set loop region to selected region": {
-   "action": "loop.set_from_selection",
-   "doubt": "named in the 2.3 release notes"
+  "Arranger|Jump to Next Cue Marker": {
+   "action": "marker.go_to_next"
   },
-  "Release Notes 2.4|Unselect all": {
-   "excluded": "Esc must stay Esc in every DAW, because it also closes dialogs"
+  "Arranger|Jump to Previous Cue Marker": {
+   "action": "marker.go_to_previous"
   },
-  "Release Notes 5.2|Zoom track lanes in": {
-   "action": "view.zoom_in_vertical"
-  },
-  "Release Notes 5.2|Zoom track lanes out": {
-   "action": "view.zoom_out_vertical"
-  },
-  "Release Notes 6.0|Clear VU Meter Peaks & Clipping": {
-   "action": "mixer.clear_peaks",
-   "label": "Clear Meter Peaks",
-   "doubt": "new in Bitwig 6"
-  },
-  "Release Notes 6.0|Show or hide all automation of the track": {
+  "Arranger|Toggle Automation Lanes for Selected Tracks": {
    "action": "automation.toggle_track_lanes",
-   "label": "Show/Hide Track Automation",
-   "doubt": "new in Bitwig 6"
+   "label": "Show/Hide Track Automation"
   },
-  "Release Notes 6.0|Toggle Arranger Loop": {
-   "action": "transport.loop_toggle",
-   "doubt": "new in Bitwig 6"
+  "Arranger|Toggle Automation Mode": {
+   "action": "automation.toggle_mode"
   },
-  "Release Notes 6.0|Toggle Track Mute": {
-   "action": "track.mute",
-   "doubt": "new in Bitwig 6"
+  "Arranger|Toggle Flying Automation Lane": {
+   "action": "automation.toggle_flying_lane",
+   "label": "Toggle Flying Automation Lane"
   },
-  "Release Notes 6.0|Toggle Track Solo / Cue": {
-   "action": "track.solo",
-   "doubt": "new in Bitwig 6"
+  "Browser|Clear Focused Filter": {
+   "action": "browser.clear_filter",
+   "context": "browser",
+   "label": "Browser: Clear Focused Filter"
   },
-  "Release Notes 6.0|View follows playhead": {
-   "action": "view.toggle_follow",
-   "doubt": "new in Bitwig 6"
+  "Browser|Focus Browser File List": {
+   "action": "browser.focus_files",
+   "context": "browser",
+   "label": "Browser: File List"
   },
-  "User Guide p. 145|Consolidate": {
-   "action": "clip.consolidate"
+  "Browser|Focus Browser Search Field": {
+   "action": "browser.search",
+   "context": "browser"
   },
-  "User Guide p. 154|Switch between Object and Time Selection": {
-   "action": "edit.toggle_time_selection",
-   "label": "Switch Between Object and Time Selection",
-   "doubt": "the guide gives no Mac key of its own, so Control is read as Control"
+  "Browser|Focus Category Or Creator Column": {
+   "action": "browser.focus_category",
+   "context": "browser",
+   "label": "Browser: Category or Creator"
   },
-  "User Guide p. 155|Move clips left by a fine amount": {
-   "action": "selection.nudge_left_fine",
-   "label": "Nudge Selection Left (Fine)"
+  "Browser|Focus Device Column": {
+   "action": "browser.focus_device",
+   "context": "browser",
+   "label": "Browser: Device"
   },
-  "User Guide p. 155|Move clips left by the grid": {
-   "action": "selection.nudge_left"
+  "Browser|Focus File Kind Or Type Column": {
+   "action": "browser.focus_file_kind",
+   "context": "browser",
+   "label": "Browser: File Kind or Type"
   },
-  "User Guide p. 155|Move clips right by a fine amount": {
-   "action": "selection.nudge_right_fine",
-   "label": "Nudge Selection Right (Fine)"
+  "Browser|Focus Filters": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
   },
-  "User Guide p. 155|Move clips right by the grid": {
-   "action": "selection.nudge_right"
+  "Browser|Focus Location Column": {
+   "action": "browser.focus_location",
+   "context": "browser",
+   "label": "Browser: Location"
   },
-  "User Guide p. 156|Fade In to Here": {
-   "action": "clip.fade_in_to_cursor",
-   "label": "Fade In to Cursor"
+  "Browser|Focus Tags Column": {
+   "action": "browser.focus_tags",
+   "context": "browser",
+   "label": "Browser: Tags"
   },
-  "User Guide p. 156|Fade Out from Here": {
-   "action": "clip.fade_out_from_cursor",
-   "label": "Fade Out from Cursor"
+  "Browser|Focus Vendor Column": {
+   "action": "browser.focus_vendor",
+   "context": "browser",
+   "label": "Browser: Vendor"
   },
-  "User Guide p. 156|Set Object End": {
-   "action": "clip.set_end_to_playhead",
-   "doubt": "Bitwig uses the time selection and not the playhead"
+  "Browser|Remove from all Collections": {
+   "action": "browser.remove_from_collections",
+   "context": "browser",
+   "label": "Browser: Remove from All Collections"
   },
-  "User Guide p. 156|Set Object Start": {
-   "action": "clip.set_start_to_playhead",
-   "doubt": "Bitwig uses the time selection and not the playhead"
+  "Browser|Select Everything": {
+   "action": "browser.select_everything",
+   "context": "browser",
+   "label": "Browser: Everything"
   },
-  "User Guide p. 156|Split": {
-   "action": "clip.split"
+  "Browser|Select Next Filter Column": {
+   "action": "browser.next_filter",
+   "context": "browser",
+   "label": "Browser: Next Filter"
   },
-  "User Guide p. 157|First track": {
-   "action": "track.go_to_first"
+  "Browser|Select Next Palette Item": {
+   "action": "browser.next_filter",
+   "alias": true
   },
-  "User Guide p. 157|Last track": {
-   "action": "track.go_to_last"
+  "Browser|Select Prev Filter Column": {
+   "action": "browser.previous_filter",
+   "context": "browser",
+   "label": "Browser: Previous Filter"
   },
-  "User Guide p. 169|Play or stop": {
-   "action": "transport.play_stop"
+  "Browser|Select Prev Palette Item": {
+   "action": "browser.previous_filter",
+   "alias": true
   },
-  "User Guide p. 170|Play from the Global Playhead": {
-   "action": "transport.continue_play"
+  "Browser|Show Presets for Device": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
   },
-  "User Guide p. 170|Play from the beginning": {
-   "action": "transport.play_from_start",
-   "label": "Play from Start"
+  "Browser|Stop Showing Presets for Device": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
   },
-  "User Guide p. 298|Select All": {
-   "action": "edit.select_all"
-  },
-  "User Guide p. 353|Notes: select next": {
-   "action": "midi.select_next_note",
-   "context": "detail_editor"
-  },
-  "User Guide p. 353|Notes: select previous": {
-   "action": "midi.select_previous_note",
-   "context": "detail_editor"
-  },
-  "User Guide p. 354|Notes: gain down 1 dB": {
-   "action": "midi.gain_down_small",
-   "context": "detail_editor",
-   "label": "Editor: Gain -1 dB"
-  },
-  "User Guide p. 354|Notes: gain down 6 dB": {
-   "action": "midi.gain_down_large",
-   "context": "detail_editor",
-   "label": "Editor: Gain -6 dB"
-  },
-  "User Guide p. 354|Notes: gain up 1 dB": {
-   "action": "midi.gain_up_small",
-   "context": "detail_editor",
-   "label": "Editor: Gain +1 dB"
-  },
-  "User Guide p. 354|Notes: gain up 6 dB": {
-   "action": "midi.gain_up_large",
-   "context": "detail_editor",
-   "label": "Editor: Gain +6 dB"
-  },
-  "User Guide p. 354|Notes: transpose down an octave": {
-   "action": "edit.transpose_down_octave",
-   "context": "detail_editor"
-  },
-  "User Guide p. 354|Notes: transpose up an octave": {
-   "action": "edit.transpose_up_octave",
-   "context": "detail_editor"
-  },
-  "User Guide p. 466|Toggle Snap": {
-   "action": "grid.toggle_snap"
-  },
-  "User Guide p. 64|Automation Editor Panel": {
-   "action": "window.open_automation_panel",
-   "doubt": "in Bitwig 6 A turns the automation mode on and off"
-  },
-  "User Guide p. 64|Browser Panel": {
-   "action": "view.toggle_browser"
-  },
-  "User Guide p. 64|Detail Editor Panel": {
-   "action": "window.toggle_editor"
-  },
-  "User Guide p. 64|Device Panel": {
-   "action": "view.toggle_device_view"
-  },
-  "User Guide p. 64|Inspector Panel": {
-   "action": "view.toggle_inspector"
-  },
-  "User Guide p. 64|Mixer Panel": {
-   "action": "view.toggle_mixer"
-  },
-  "User Guide p. 80|Zoom in": {
-   "action": "view.zoom_in"
-  },
-  "User Guide p. 80|Zoom out": {
-   "action": "view.zoom_out"
-  },
-  "User Guide p. 81|Toggle adaptive beat grid": {
-   "action": "grid.toggle_fixed",
-   "doubt": "Slash is on the US layout; the guide gives Hyphen for a German keyboard"
-  },
-  "User Guide p. 82|Lower the grid resolution": {
-   "action": "grid.widen"
-  },
-  "User Guide p. 82|Next grid subdivision": {
-   "action": "grid.next_subdivision",
-   "label": "Next Grid Subdivision"
-  },
-  "User Guide p. 82|Previous grid subdivision": {
-   "action": "grid.previous_subdivision",
-   "label": "Previous Grid Subdivision"
-  },
-  "User Guide p. 82|Raise the grid resolution": {
-   "action": "grid.narrow"
-  },
-  "User Guide p. 84|Pointer tool": {
-   "action": "edit.tool_grabber"
-  },
-  "User Guide p. 85|Eraser tool": {
-   "action": "edit.tool_erase"
-  },
-  "User Guide p. 85|Knife tool": {
-   "action": "edit.tool_split"
-  },
-  "User Guide p. 85|Pen tool": {
-   "action": "edit.toggle_draw_mode"
-  },
-  "User Guide p. 85|Time Selection tool": {
-   "action": "edit.tool_selector"
-  },
-  "User Guide p. 88|Extend track selection down": {
-   "action": "track.extend_to_next"
-  },
-  "User Guide p. 88|Extend track selection up": {
-   "action": "track.extend_to_previous"
-  },
-  "User Guide p. 89|Copy": {
-   "action": "edit.copy"
-  },
-  "User Guide p. 89|Cut": {
-   "action": "edit.cut"
-  },
-  "User Guide p. 89|Delete": {
-   "action": "clip.delete"
-  },
-  "User Guide p. 89|Duplicate": {
-   "action": "clip.duplicate"
-  },
-  "User Guide p. 89|Group tracks": {
-   "action": "device.group",
-   "doubt": "Live has one Cmd+G for devices, tracks and clips, and its ID is device.group; clip.group stays without a key"
-  },
-  "User Guide p. 89|Paste": {
-   "action": "edit.paste"
-  },
-  "User Guide p. 89|Ungroup tracks": {
-   "action": "device.ungroup",
-   "doubt": "see Group tracks"
-  },
-  "User Guide p. 92|Activate/Deactivate Track": {
-   "excluded": "the guide gives Alt+A for the Automation Editor Panel too, so it is not clear what the key does"
-  },
-  "User Guide p. 97|Toggle the All Sources page": {
+  "Browser|Toggle All Sources view": {
    "action": "browser.toggle_all_sources",
    "context": "browser",
    "label": "Browser: All Sources Page"
+  },
+  "Browser|Toggle Favorite": {
+   "action": "browser.toggle_favorite",
+   "context": "browser",
+   "label": "Browser: Favorite"
+  },
+  "Browser|Toggle Preview Playback of Selected File": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Browser|Toggle Show Favorites": {
+   "excluded": "the tool has no name for the key *"
+  },
+  "Clip Launcher|Add Scene from Playing Clips": {
+   "action": "session.insert_captured_scene"
+  },
+  "Comping|Select Next Take": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Comping|Select Previous Take": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Detail Editor|Show next editor mode": {
+   "action": "midi.next_editor_mode",
+   "context": "detail_editor",
+   "label": "Editor: Next Mode"
+  },
+  "Detail Editor|Snap to Key": {
+   "action": "midi.toggle_snap_to_key",
+   "context": "detail_editor",
+   "label": "Editor: Snap to Key"
+  },
+  "Detail Editor|Toggle Automation Lane": {
+   "action": "midi.toggle_automation_lane",
+   "context": "detail_editor",
+   "label": "Editor: Automation Lane"
+  },
+  "Detail Editor|Toggle Edit Audio Expression": {
+   "action": "audio.toggle_expression",
+   "context": "audio_editor",
+   "label": "Audio Editor: Expression"
+  },
+  "Detail Editor|Toggle Edit Audio Gain": {
+   "action": "audio.toggle_gain",
+   "context": "audio_editor",
+   "label": "Audio Editor: Gain"
+  },
+  "Detail Editor|Toggle Edit Audio Transpose": {
+   "action": "audio.toggle_transpose",
+   "context": "audio_editor",
+   "label": "Audio Editor: Transpose"
+  },
+  "Detail Editor|Toggle Edit Note Expression": {
+   "action": "midi.toggle_note_expression",
+   "context": "detail_editor",
+   "label": "Editor: Note Expression"
+  },
+  "Detail Editor|Toggle Edit Note Gain": {
+   "action": "midi.toggle_note_gain",
+   "context": "detail_editor",
+   "label": "Editor: Note Gain"
+  },
+  "Detail Editor|Toggle Edit Note Transpose": {
+   "action": "midi.toggle_note_transpose",
+   "context": "detail_editor",
+   "label": "Editor: Note Transpose"
+  },
+  "Detail Editor|Toggle Note Expression Lane": {
+   "action": "midi.toggle_note_expression_lane",
+   "context": "detail_editor",
+   "label": "Editor: Note Expression Lane"
+  },
+  "Dialogs|Cancel Dialog": {
+   "action": "window.close_dialog"
+  },
+  "Dialogs|No": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Dialogs|OK": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Dialogs|Yes": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Editing|Copy": {
+   "action": "edit.copy"
+  },
+  "Editing|Cut": {
+   "action": "edit.cut"
+  },
+  "Editing|Delete": {
+   "action": "clip.delete"
+  },
+  "Editing|Duplicate": {
+   "action": "clip.duplicate"
+  },
+  "Editing|Duplicate as Alias": {
+   "action": "clip.duplicate_shared"
+  },
+  "Editing|Flatten as Track Automation": {
+   "action": "automation.flatten_as_track",
+   "context": "arranger_automation",
+   "label": "Flatten as Track Automation"
+  },
+  "Editing|Group": {
+   "action": "device.group",
+   "doubt": "Live has one Cmd+G for devices, tracks and clips, and its ID is device.group; clip.group stays without a key"
+  },
+  "Editing|Paste": {
+   "action": "edit.paste"
+  },
+  "Editing|Paste as Alias": {
+   "action": "edit.paste_as_alias",
+   "label": "Paste as Alias"
+  },
+  "Editing|Redo": {
+   "action": "edit.redo",
+   "use": 1
+  },
+  "Editing|Rename": {
+   "action": "edit.rename"
+  },
+  "Editing|Switch between Object and Time Selection": {
+   "action": "edit.toggle_time_selection",
+   "label": "Switch Between Object and Time Selection"
+  },
+  "Editing|Toggle Active/Mute State": {
+   "action": "clip.toggle_mute"
+  },
+  "Editing|Toggle Hold": {
+   "action": "automation.toggle_hold",
+   "context": "automation_points",
+   "label": "Toggle Hold of Automation Points"
+  },
+  "Editing|Undo": {
+   "action": "edit.undo"
+  },
+  "Editing|Ungroup": {
+   "action": "device.ungroup",
+   "doubt": "see Group"
+  },
+  "Editing|Wrap as Automation Clip": {
+   "action": "automation.wrap_as_clip",
+   "context": "arranger_automation",
+   "label": "Wrap as Automation Clip"
+  },
+  "File|Close": {
+   "action": "file.close_project"
+  },
+  "File|New From Template...": {
+   "action": "file.new_from_template",
+   "label": "New Project from Template"
+  },
+  "File|New Project": {
+   "action": "file.new"
+  },
+  "File|Open...": {
+   "action": "file.open"
+  },
+  "File|Quit": {
+   "action": "file.quit_app"
+  },
+  "File|Save": {
+   "action": "file.save"
+  },
+  "File|Save as...": {
+   "action": "file.save_as"
+  },
+  "General|Adaptive Beat Grid": {
+   "action": "grid.toggle_fixed"
+  },
+  "General|Add Automation Lane": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Adjust Value Down (fine)": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Adjust Value Step Down": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Adjust Value Step Up": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Adjust Value Up (fine)": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Audition tool": {
+   "action": "edit.tool_play",
+   "doubt": "matched by name with the Play tool of Cubase"
+  },
+  "General|Auto-Crossfade": {
+   "action": "clip.create_fade"
+  },
+  "General|Auto-Fade": {
+   "action": "clip.create_autofades"
+  },
+  "General|Bounce In Place (Post-Fader)": {
+   "action": "clip.bounce_in_place_post_fader",
+   "label": "Bounce in Place (Post-Fader)"
+  },
+  "General|Bounce In Place (Pre-FX)": {
+   "action": "clip.bounce_in_place"
+  },
+  "General|Bounce In Place (Pre-Fader)": {
+   "action": "clip.bounce_in_place_pre_fader",
+   "label": "Bounce in Place (Pre-Fader)"
+  },
+  "General|Commander...": {
+   "action": "window.open_commander",
+   "label": "Open Commander"
+  },
+  "General|Consolidate": {
+   "action": "clip.consolidate"
+  },
+  "General|Cut Time": {
+   "action": "edit.cut_in_time_selection",
+   "doubt": "the action of Live's Cut Time"
+  },
+  "General|Duplicate Time": {
+   "action": "clip.duplicate_selected_area",
+   "doubt": "the action of Live's Duplicate Time"
+  },
+  "General|Eraser tool": {
+   "action": "edit.tool_erase"
+  },
+  "General|Extend Time Selection Range to First Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Extend Time Selection Range to Last Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Extend Time Selection Range to Next Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Extend Time Selection Range to Next Step": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Extend Time Selection Range to Previous Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Extend Time Selection Range to Previous Step": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Fade In to Here": {
+   "action": "clip.fade_to_start",
+   "doubt": "Pro Tools calls it Fade to Start"
+  },
+  "General|Fade Out from Here": {
+   "action": "clip.fade_to_end",
+   "doubt": "Pro Tools calls it Fade to End"
+  },
+  "General|Focus/toggle Browser Panel": {
+   "action": "view.toggle_browser"
+  },
+  "General|Gain +1dB": {
+   "action": "clip.nudge_gain_up_fine"
+  },
+  "General|Gain +6dB": {
+   "action": "clip.nudge_gain_up"
+  },
+  "General|Gain -1dB": {
+   "action": "clip.nudge_gain_down_fine"
+  },
+  "General|Gain -6dB": {
+   "action": "clip.nudge_gain_down"
+  },
+  "General|Insert Silence": {
+   "action": "time.insert_silence"
+  },
+  "General|Insert from Library...": {
+   "action": "window.show_fx_browser",
+   "doubt": "it opens Bitwig's pop-up browser, not only effects"
+  },
+  "General|Knife tool": {
+   "action": "edit.tool_split"
+  },
+  "General|Larger Beat Grid": {
+   "action": "grid.narrow",
+   "doubt": "Bitwig calls a finer grid larger: the guide says that 8 becomes 16"
+  },
+  "General|Larger Beat Grid Subdivision": {
+   "action": "grid.previous_subdivision",
+   "label": "Previous Grid Subdivision",
+   "doubt": "named by the 5.3 guide"
+  },
+  "General|Launch": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Loop Selected Region": {
+   "action": "loop.set_from_selection"
+  },
+  "General|Make Events Fine/Alternate Amount Longer": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Make Events Fine/Alternate Amount Shorter": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Make Events One Step Longer": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Make Events One Step Shorter": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Make Legato": {
+   "action": "clip.make_legato",
+   "label": "Make Legato"
+  },
+  "General|Move Time Selection One Event Earlier": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Move Time Selection One Event Later": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Move Time Selection One Step Earlier": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Move Time Selection One Step Later": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Move Time Selection to First Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Move Time Selection to Last Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Next history entry": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Nudge Events Fine/Alternate Amount Backward": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Nudge Events Fine/Alternate Amount Forward": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Nudge Events One Step Backward": {
+   "action": "selection.nudge_left",
+   "use": 1
+  },
+  "General|Nudge Events One Step Forward": {
+   "action": "selection.nudge_right",
+   "use": 1
+  },
+  "General|Paste Time": {
+   "action": "clip.insert_time_and_paste",
+   "doubt": "the action of Live's Paste Time"
+  },
+  "General|Pencil tool": {
+   "action": "edit.toggle_draw_mode"
+  },
+  "General|Pencil tool (in Curve Editor)": {
+   "action": "curve.tool_pencil",
+   "context": "curve_editor",
+   "label": "Curve Editor: Pencil Tool"
+  },
+  "General|Pointer tool": {
+   "action": "edit.tool_grabber"
+  },
+  "General|Pointer tool (in Curve Editor)": {
+   "excluded": "the same tool as in the other editors"
+  },
+  "General|Previous history entry": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Pulse tool (in Curve Editor)": {
+   "action": "curve.tool_pulse",
+   "context": "curve_editor",
+   "label": "Curve Editor: Pulse Tool"
+  },
+  "General|Quantize": {
+   "action": "clip.quantize"
+  },
+  "General|Quantize Length": {
+   "action": "clip.quantize_length",
+   "label": "Quantize Length"
+  },
+  "General|Quantize...": {
+   "action": "clip.quantize_settings"
+  },
+  "General|Ramp tool (in Curve Editor)": {
+   "action": "curve.tool_ramp",
+   "context": "curve_editor",
+   "label": "Curve Editor: Ramp Tool"
+  },
+  "General|Remove Time": {
+   "action": "time.delete"
+  },
+  "General|Reset Fades": {
+   "action": "clip.delete_fades"
+  },
+  "General|Saw tool (in Curve Editor)": {
+   "action": "curve.tool_saw",
+   "context": "curve_editor",
+   "label": "Curve Editor: Saw Tool"
+  },
+  "General|Select End of Selection Range": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Select Next Auto Complete Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Select Next Track": {
+   "action": "track.go_to_next"
+  },
+  "General|Select Previous Auto Complete Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Select Previous Track": {
+   "action": "track.go_to_previous"
+  },
+  "General|Select Start of Selection Range": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "General|Set Object End": {
+   "action": "clip.set_end_to_playhead",
+   "doubt": "Bitwig uses the time selection and not the playhead"
+  },
+  "General|Set Object Start": {
+   "action": "clip.set_start_to_playhead",
+   "doubt": "Bitwig uses the time selection and not the playhead"
+  },
+  "General|Settings": {
+   "action": "options.show_preferences"
+  },
+  "General|Slide Content Left": {
+   "action": "clip.slide_content_left",
+   "context": "clip_content",
+   "label": "Slide Clip Content Left"
+  },
+  "General|Slide Content Right": {
+   "action": "clip.slide_content_right",
+   "context": "clip_content",
+   "label": "Slide Clip Content Right"
+  },
+  "General|Smaller Beat Grid": {
+   "action": "grid.widen",
+   "doubt": "Bitwig calls a coarser grid smaller"
+  },
+  "General|Smaller Beat Grid Subdivision": {
+   "action": "grid.next_subdivision",
+   "label": "Next Grid Subdivision",
+   "doubt": "named by the 5.3 guide"
+  },
+  "General|Snap Relative to Original Event": {
+   "action": "grid.toggle_snap_offset",
+   "label": "Snap Relative to Original Event"
+  },
+  "General|Snap to Beat Grid": {
+   "action": "grid.toggle_snap_to_grid",
+   "label": "Snap to Beat Grid"
+  },
+  "General|Snap to Other Events": {
+   "action": "grid.toggle_snap_to_events",
+   "label": "Snap to Other Events"
+  },
+  "General|Split": {
+   "action": "clip.split"
+  },
+  "General|Spray Can tool": {
+   "action": "edit.tool_spray",
+   "label": "Spray Can Tool"
+  },
+  "General|Step Input tool": {
+   "action": "edit.tool_step_input",
+   "label": "Step Input Tool"
+  },
+  "General|Step tool (in Curve Editor)": {
+   "action": "curve.tool_step",
+   "context": "curve_editor",
+   "label": "Curve Editor: Step Tool"
+  },
+  "General|Time Selection tool": {
+   "action": "edit.tool_selector"
+  },
+  "General|Time Snapping": {
+   "action": "grid.toggle_snap"
+  },
+  "General|Transpose a Semitone Down": {
+   "action": "edit.transpose_down_semitone"
+  },
+  "General|Transpose a Semitone Up": {
+   "action": "edit.transpose_up_semitone"
+  },
+  "General|Transpose an Octave Down": {
+   "action": "edit.transpose_down_octave"
+  },
+  "General|Transpose an Octave Up": {
+   "action": "edit.transpose_up_octave"
+  },
+  "General|Triangle tool (in Curve Editor)": {
+   "action": "curve.tool_triangle",
+   "context": "curve_editor",
+   "label": "Curve Editor: Triangle Tool"
+  },
+  "General|Wrap Related Automation as Clips": {
+   "action": "automation.wrap_related_as_clips",
+   "context": "arranger_clip",
+   "label": "Wrap Related Automation as Clips"
+  },
+  "Help|Show Item Help": {
+   "action": "help.context_help",
+   "context": "item_help"
+  },
+  "Mixer|Mixer Zoom In (All Tracks)": {
+   "action": "view.zoom_in",
+   "alias": true
+  },
+  "Mixer|Mixer Zoom Out (All Tracks)": {
+   "action": "view.zoom_out",
+   "alias": true
+  },
+  "Multisample|Nudge Down": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Multisample|Nudge Down (coarse)": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Multisample|Nudge Left": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Multisample|Nudge Left (coarse)": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Multisample|Nudge Right": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Multisample|Nudge Right (coarse)": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Multisample|Nudge Up": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Multisample|Nudge Up (coarse)": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Collapse Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Expand Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Focus next field": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Focus panel above": {
+   "action": "focus.panel_above",
+   "label": "Focus Panel Above"
+  },
+  "Navigation|Focus panel below": {
+   "action": "focus.panel_below",
+   "label": "Focus Panel Below"
+  },
+  "Navigation|Focus panel to the left": {
+   "action": "focus.panel_left",
+   "label": "Focus Panel to the Left"
+  },
+  "Navigation|Focus panel to the right": {
+   "action": "focus.panel_right",
+   "label": "Focus Panel to the Right"
+  },
+  "Navigation|Focus previous field": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Focus widget above": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Focus widget below": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Focus widget to the left": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Focus widget to the right": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Open in Editor": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Select Next Project": {
+   "action": "window.next_project",
+   "label": "Next Open Project"
+  },
+  "Navigation|Select Next Tab": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Select Previous Project": {
+   "action": "window.previous_project",
+   "label": "Previous Open Project"
+  },
+  "Navigation|Select Previous Tab": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Navigation|Toggle children expanded state": {
+   "excluded": "only in lists; Ctrl+Enter opens the Commander"
+  },
+  "Navigation|Toggle siblings expanded state": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Panel Management|Auto Zoom Selected Track": {
+   "action": "view.toggle_track_zoom",
+   "doubt": "matched by name with Logic's Individual Track Zoom"
+  },
+  "Panel Management|Focus Track Header Area": {
+   "action": "focus.track_headers",
+   "label": "Focus Track Headers"
+  },
+  "Panel Management|Focus/toggle Arranger Timeline Panel": {
+   "action": "view.toggle_arranger_panel",
+   "label": "Show/Hide Arranger Timeline"
+  },
+  "Panel Management|Focus/toggle Clip Editor Panel": {
+   "action": "view.toggle_clip_view"
+  },
+  "Panel Management|Focus/toggle Clip Launcher Panel": {
+   "action": "view.toggle_clip_launcher",
+   "label": "Show/Hide Clip Launcher"
+  },
+  "Panel Management|Focus/toggle Device Panel": {
+   "action": "view.toggle_device_view"
+  },
+  "Panel Management|Focus/toggle Inspector Panel": {
+   "action": "view.toggle_inspector"
+  },
+  "Panel Management|Focus/toggle Mixer Panel": {
+   "action": "view.toggle_mixer"
+  },
+  "Panel Management|Select Next Mode": {
+   "action": "window.cycle_views"
+  },
+  "Panel Management|Select Next Sub-panel": {
+   "action": "window.next_sub_panel",
+   "label": "Next Sub-panel"
+  },
+  "Panel Management|Select Previous Sub-panel": {
+   "action": "window.previous_sub_panel",
+   "label": "Previous Sub-panel"
+  },
+  "Panel Management|Select Sub-panel 1": {
+   "action": "window.sub_panel_one",
+   "label": "Sub-panel 1"
+  },
+  "Panel Management|Select Sub-panel 2": {
+   "action": "window.sub_panel_two",
+   "label": "Sub-panel 2"
+  },
+  "Panel Management|Select Sub-panel 3": {
+   "action": "window.sub_panel_three",
+   "label": "Sub-panel 3"
+  },
+  "Panel Management|Select Sub-panel 4": {
+   "action": "window.sub_panel_four",
+   "label": "Sub-panel 4"
+  },
+  "Panel Management|Show Cue Markers": {
+   "action": "view.toggle_marker_track"
+  },
+  "Panel Management|Switch to Mode 1": {
+   "action": "window.mode_one",
+   "label": "Window Mode 1"
+  },
+  "Panel Management|Switch to Mode 2": {
+   "action": "window.mode_two",
+   "label": "Window Mode 2"
+  },
+  "Panel Management|Switch to Mode 3": {
+   "action": "window.mode_three",
+   "label": "Window Mode 3"
+  },
+  "Panel Management|Switch to Mode 4": {
+   "action": "window.mode_four",
+   "label": "Window Mode 4"
+  },
+  "Panel Management|Toggle Edit View": {
+   "action": "view.toggle_edit_view",
+   "label": "Show/Hide Edit View"
+  },
+  "Panel Management|Toggle Track-timeline vs. Clip-content Editing": {
+   "action": "view.toggle_track_clip_editing",
+   "label": "Edit Track Timeline or Clip Content"
+  },
+  "Project|Activate Engine for Project": {
+   "action": "audio.toggle_engine",
+   "doubt": "the name says activate, not on and off"
+  },
+  "Project|Add Audio Track": {
+   "action": "track.new_audio"
+  },
+  "Project|Add FX Track": {
+   "action": "track.new_return"
+  },
+  "Project|Add Group Track": {
+   "action": "track.new_empty_group",
+   "label": "New Empty Group Track"
+  },
+  "Project|Add Instrument Track": {
+   "action": "track.new_midi"
+  },
+  "Project|Add Scene": {
+   "action": "session.insert_scene"
+  },
+  "Project|Clear All VU Meter Clipping & Peaks": {
+   "action": "mixer.clear_peaks",
+   "label": "Clear Meter Peaks"
+  },
+  "Project|Continue Playback or Stop": {
+   "action": "transport.continue_play"
+  },
+  "Project|Export Audio...": {
+   "action": "file.render"
+  },
+  "Project|Play from Start, or Stop Transport": {
+   "action": "transport.play_from_start",
+   "label": "Play from Start"
+  },
+  "Project|Play or Stop Transport": {
+   "action": "transport.play_stop"
+  },
+  "Project|Restore Automation Control": {
+   "action": "automation.restore_control",
+   "label": "Restore Automation Control"
+  },
+  "Project|Tap Tempo": {
+   "action": "tempo.tap_tempo"
+  },
+  "Project|Toggle Arranger Loop": {
+   "action": "transport.loop_toggle"
+  },
+  "Project|Toggle Global Automation Behavior": {
+   "action": "automation.toggle_global_behavior",
+   "label": "Toggle Global Automation Behavior"
+  },
+  "Project|Toggle Metronome": {
+   "action": "transport.metronome_toggle"
+  },
+  "Project|Toggle Record": {
+   "action": "transport.record"
+  },
+  "Project|Toggle Track Mute": {
+   "action": "track.mute"
+  },
+  "Project|Toggle Track Solo / Cue": {
+   "action": "track.solo"
+  },
+  "Project|View follows playhead": {
+   "action": "view.toggle_follow"
+  },
+  "Selection|Deselect All": {
+   "action": "edit.deselect_all"
+  },
+  "Selection|Extend Selection Range to Next Lane": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend Selection Range to Previous Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend Selection Range to Previous Lane": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend Selection Range to next item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection range to first item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection range to item above": {
+   "action": "track.extend_to_previous",
+   "doubt": "in the note editor it extends the selection of notes"
+  },
+  "Selection|Extend selection range to item below": {
+   "action": "track.extend_to_next",
+   "doubt": "in the note editor it extends the selection of notes"
+  },
+  "Selection|Extend selection range to item to left": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection range to item to right": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection range to last item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection to first item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection to item above": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection to item below": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection to item to left": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection to item to right": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Extend selection to last item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Move Cursor to Next Lane": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Move Cursor to Previous Lane": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Move selection cursor down": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Move selection cursor left": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Move selection cursor right": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Move selection cursor to first item": {
+   "action": "track.go_to_first",
+   "doubt": "the 5.3 guide calls it the first track"
+  },
+  "Selection|Move selection cursor to last item": {
+   "action": "track.go_to_last",
+   "doubt": "the 5.3 guide calls it the last track"
+  },
+  "Selection|Move selection cursor to next item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Move selection cursor to previous item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Move selection cursor up": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select All": {
+   "action": "edit.select_all"
+  },
+  "Selection|Select Item in Next Lane": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select Item in Previous Lane": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select Next Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select Previous Item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select first item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select item above": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select item below": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select item to left": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select item to right": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Select last item": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Selection|Toggle selection of item at cursor": {
+   "excluded": "a navigation key: what it does depends on the selection or the window in focus"
+  },
+  "Window Management|Full screen": {
+   "action": "view.toggle_fullscreen"
+  },
+  "Window Management|Maximize window": {
+   "action": "window.zoom_window"
+  },
+  "Window Management|Minimize window": {
+   "action": "window.minimize_window"
+  },
+  "Zooming|Zoom In Horizontally": {
+   "action": "view.zoom_in"
+  },
+  "Zooming|Zoom In Vertically": {
+   "action": "view.zoom_in_vertical"
+  },
+  "Zooming|Zoom Out Horizontally": {
+   "action": "view.zoom_out"
+  },
+  "Zooming|Zoom Out Vertically": {
+   "action": "view.zoom_out_vertical"
+  },
+  "Zooming|Zoom to Fit": {
+   "action": "view.zoom_out_project"
+  },
+  "Zooming|Zoom to Fit Selection Or All": {
+   "action": "view.zoom_time_selection"
   }
  }
 }

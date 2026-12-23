@@ -112,9 +112,9 @@ If the key listener fails soon after it starts although both permissions are gra
 
 ## Data and checks
 
-- `data/actions.json`: the list of action names (1673).
+- `data/actions.json`: the list of action names (1737).
 - `data/renamed_actions.json`: old action names and what replaced them. `replace_old_names` (in `actions.rs`) applies it when a user map is loaded or edited, so an old map keeps working.
-- `data/sources/`: the eight source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list, Apple's Logic Pro key-command tables, Avid's Pro Tools 2025.6 shortcuts guide, Steinberg's Cubase Pro 16 manual, Fender's Studio Pro 8 key sheet, the FL Studio online manual, the Bitwig Studio 5.3 guide). Not used at run time.
+- `data/sources/`: the eight source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list, Apple's Logic Pro key-command tables, Avid's Pro Tools 2025.6 shortcuts guide, Steinberg's Cubase Pro 16 manual, Fender's Studio Pro 8 key sheet, the FL Studio online manual, the Shortcuts page of Bitwig Studio 6.1.10). Not used at run time.
 - `data/coverage/{live,reaper,logic,pro-tools,cubase,studio-pro,fl-studio,bitwig}.json`: one decision per source row: the action it maps to, or why it was left out. See [coverage](coverage.md).
 - `data/presets/<daw>/<platform>.json`: one file per DAW and platform. Compiled into the program, and can be replaced with `--presets DIR`.
 - `schemas/*.schema.json`: JSON Schemas for the action list, presets and user maps. Files are checked on load.

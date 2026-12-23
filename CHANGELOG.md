@@ -4,7 +4,7 @@ The main changes in each version. The [release notes](docs/releases) have the de
 
 ## Not released yet
 
-- New: Fender Studio Pro 8 (formerly Studio One), FL Studio and Bitwig Studio.
+- New: Fender Studio Pro 8 (formerly Studio One), FL Studio and Bitwig Studio 6.
 - Fixed: with Reaper's keys, Cmd+Shift+Tab did not switch apps in other DAWs.
 
 ## 0.1.3-beta (2026-12-23)
