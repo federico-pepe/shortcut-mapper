@@ -78,7 +78,7 @@
     "window.minimize": {"keys": "cmd+h", "note": "macOS key: Hide Bitwig Studio. Read from the menu bar of Bitwig Studio 6.1.10 on 2026-12-23."}
    },
    "no_key_note": "no default keyboard shortcut for this in Bitwig Studio 6.1.10",
-   "note": "Source: the default keyboard mappings of Bitwig Studio 6.1.10 for macOS, read in the installed app (Dashboard > Settings > Shortcuts) on 2026-12-23. Generated from data/coverage/bitwig.json. The keys were read, not pressed. Version 5 differs, for example the Eraser is 4 there and 6 here. app_ids: com.bitwig.studio is checked on that install."
+   "note": "Source: the default keyboard mappings of Bitwig Studio 6.1.10 for macOS, read in the installed app (Dashboard > Settings > Shortcuts) on 2026-12-23. Generated from data/coverage/bitwig.json. The keys were read in the app. With Live's keys, the owner tried 14 of them in the app on 2026-12-23 and all worked. Version 5 differs, for example the Eraser is 4 there and 6 here. app_ids: com.bitwig.studio is checked on that install."
   }
  ]
 }

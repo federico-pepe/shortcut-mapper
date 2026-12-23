@@ -33,7 +33,9 @@ All three presets set `shift_fallback` to `false`, as Cubase does: we do not kno
 ## Bitwig Studio
 
 - The first preset came from the 5.3 guide, which names only a few keys, and nine everyday keys had no official source. Then the owner installed Bitwig Studio 6.1.10, and the preset was made again from its own Shortcuts page. The nine keys were right.
-- The page was read from the screen. Nothing was pressed or changed in Bitwig. `tools/bitwig/default-keys-6.1.10.txt` is the copy.
+- The page was read from the screen. Nothing was changed in Bitwig. `tools/bitwig/default-keys-6.1.10.txt` is the copy.
+- With Live's keys, the owner tried 14 of them in the app on 2026-12-23 and all worked. They are: metronome, record, split, duplicate, quantize, new audio and instrument track, both grid steps, solo, mixer, undo, save and quit.
+- Split needs a point in time. Click in the lower part of a clip, or press `2` and click, then press Cmd+E.
 - Bitwig gives one key to several functions and picks one by the panel in focus. The function of the arranger or the whole window keeps the key. The others have a `context`.
 - Keys that only move or extend a selection (arrows, Home, End, Enter, Tab) are left out, because their function depends on the selection.
 - A "larger" beat grid is a finer one: the 5.3 guide says that 8 becomes 16. So `.` is `grid.narrow`.

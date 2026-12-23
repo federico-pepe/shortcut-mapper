@@ -11,7 +11,7 @@ Everything in this version that automatic tests cannot prove. Do these first.
 - [ ] With Reaper's keys and another DAW in front, Cmd+Tab and Cmd+Shift+Tab switch apps.
 - [ ] The DAWs in **Load Preset** and in the **Preset** menu are in alphabetical order: Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper.
 
-Fender Studio Pro, FL Studio and Bitwig Studio (the keys of Studio Pro and FL Studio come from the manuals, and Bitwig's come from the app. No key was pressed in any of them). For each one that you have:
+Fender Studio Pro, FL Studio and Bitwig Studio (the keys of Studio Pro and FL Studio come from the manuals, and Bitwig's come from the app. In Bitwig 6 the owner tried the common keys with Live's keys on 2026-12-23, and they work). For each one that you have:
 
 - [ ] Run **Copy diagnostic info** while the DAW is in front. It must show `studio-pro`, `fl-studio` or `bitwig`. If it does not, write down the id you see (`mdls -name kMDItemCFBundleIdentifier -r "/Applications/<name>.app"` in Terminal).
 - [ ] With Live's keys: Space plays, Cmd+D duplicates, Cmd+Option+M shows the mixer, and Cmd+4 turns snap on and off.

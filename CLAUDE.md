@@ -119,6 +119,6 @@ The plan for what comes next, including the beta app and the next DAWs (Nuendo, 
 - Pro Tools is checked in Pro Tools First only for the keys in its menus (48 of 56 match). The rest comes from Avid's guide, and the full Pro Tools id is unchecked.
 - Cubase is not checked in the real app: its keys come from the Cubase Pro 16 manual and its app id is a guess from older versions.
 - Fender Studio Pro and FL Studio are not checked in the real apps: keys come from the manuals, app ids from public lists. FL Studio's Quit is in `extra_keys` without an official source (see its note).
-- Bitwig's keys were read from the Shortcuts page of 6.1.10 (`tools/bitwig/default-keys-6.1.10.txt`), not pressed. Version 5 differs.
+- Bitwig's keys were read from the Shortcuts page of 6.1.10 (`tools/bitwig/default-keys-6.1.10.txt`). With Live's keys, the owner tried 14 of them in the app on 2026-12-23 and all worked. Version 5 differs.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.
