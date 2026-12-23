@@ -280,3 +280,17 @@ fn a_pro_tools_mix_group_is_not_a_live_group_track() {
     let out = press_in(&mut r, "ableton-live", chord("cmd+g"));
     assert!(!matches!(out, Outcome::Emit(_) | Outcome::PassThrough), "{out:?}");
 }
+
+/// Cmd+Q is a macOS key, so a DAW's own shortcut guide may not list it. Without it in the preset the app would
+/// swallow the key and the DAW could not be quit from the keyboard.
+#[test]
+fn cmd_q_quits_every_daw_whatever_the_base() {
+    let all = all_presets();
+    for from in &all {
+        for to in &all {
+            let out = press_in(&mut resolver_for(from, to), &to.daw, chord("cmd+q"));
+            assert_eq!(out, Outcome::PassThrough, "{} keys in {}", from.daw, to.daw);
+        }
+        assert!(matches!(from.actions[&ActionId::new("file.quit_app")], Binding::Keys { .. }), "{}", from.daw);
+    }
+}

@@ -63,6 +63,7 @@ Pro Tools notes (2026-12-22):
 - Checked 2026-12-22 in Pro Tools First 21.6 by reading its menu bar: 48 of 56 menu keys match. The other 8 are macOS keys, numeric keypad keys and a spelling difference in the check. In the app, Command+Option+O is Convert Session (the guide says Open Dashboard), so that key differs by edition. The 2018 guide inside the app matches the 2025.6 table on 320 of 322 comparable rows. Keys outside the menus are not checked.
 - `com.avid.ProTools` (the full edition) is not checked on a real install. `com.avid.ProToolsFirst` is.
 - `Command+Option+L` and `Command+P` are left out because the guide gives each key to two functions. A tester with the full app can say which is right.
+- Close Window has a key in the Pro Tools First menu but not in the guide, so Logic's Cmd+W does nothing in Pro Tools. Read the key in the menu, then add it to `extra_keys` (`data/coverage/daws.json`).
 - Single-key "Commands Keyboard Focus" shortcuts are out of scope: the engine cannot know that mode is on.
 
 ### Idea for later: pick the DAW by hand
