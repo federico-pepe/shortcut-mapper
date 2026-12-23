@@ -411,6 +411,10 @@
       "keys": "alt+r",
       "note": "Automation|Read Automation for All Tracks On/Off; Logic's automation.all_read sets all tracks to Read; this one turns Read on and off"
     },
+    "automation.toggle_track_lanes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "automation.toggle_write_all": {
       "keys": "alt+w",
       "note": "Automation|Write Automation for All Tracks On/Off"
@@ -532,6 +536,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "browser.step_through_items_preview_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "browser.toggle_all_sources": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -744,6 +752,14 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "clip.edit_with_melodyne": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "clip.fade_in_to_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "clip.fade_out_from_cursor": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -1759,6 +1775,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "edit.toggle_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "edit.toggle_tool_mode_keyboard_lock": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -2268,6 +2288,14 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "grid.narrow": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "grid.next_subdivision": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "grid.previous_subdivision": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -2923,6 +2951,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "midi.gain_down_large": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "midi.gain_down_small": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "midi.gain_up_large": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "midi.gain_up_small": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "midi.generate_chord_progression": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
@@ -3324,6 +3368,10 @@
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "mixer.apply_default_configuration": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "mixer.clear_peaks": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -4107,6 +4155,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
+    "selection.nudge_left_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
     "selection.nudge_length_left": {
       "keys": "alt+shift+left",
       "note": "Nudge|Nudge End Left"
@@ -4120,6 +4172,10 @@
       "note": "Nudge|Right"
     },
     "selection.nudge_right_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
+    },
+    "selection.nudge_right_fine": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
@@ -5482,6 +5538,10 @@
     "transport.play_from_selection": {
       "keys": "alt+space",
       "note": "Transport|Play Selection Range"
+    },
+    "transport.play_from_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual"
     },
     "transport.play_half_speed": {
       "unsupported": true,

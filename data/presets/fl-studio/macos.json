@@ -411,6 +411,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
+    "automation.toggle_track_lanes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
     "automation.toggle_write_all": {
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
@@ -541,6 +545,10 @@
       "keys": "shift+up",
       "note": "Browser|Step through items with preview (up-arrow)",
       "context": "browser"
+    },
+    "browser.toggle_all_sources": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
     "browser.toggle_attribute_inspector": {
       "unsupported": true,
@@ -751,6 +759,14 @@
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
     "clip.edit_with_melodyne": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "clip.fade_in_to_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "clip.fade_out_from_cursor": {
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
@@ -1766,6 +1782,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
+    "edit.toggle_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
     "edit.toggle_tool_mode_keyboard_lock": {
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
@@ -2282,6 +2302,14 @@
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
     "grid.narrow": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "grid.next_subdivision": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "grid.previous_subdivision": {
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
@@ -2945,6 +2973,22 @@
       "note": "Piano roll|Flip separator (show/hide the Event Editor panel)",
       "context": "piano_roll"
     },
+    "midi.gain_down_large": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "midi.gain_down_small": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "midi.gain_up_large": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "midi.gain_up_small": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
     "midi.generate_chord_progression": {
       "keys": "alt+p",
       "note": "Piano roll|Generate chord progression",
@@ -3391,6 +3435,10 @@
       "context": "mixer"
     },
     "mixer.apply_default_configuration": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "mixer.clear_peaks": {
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
@@ -4186,6 +4234,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
+    "selection.nudge_left_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
     "selection.nudge_length_left": {
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
@@ -4199,6 +4251,10 @@
       "note": "Playlist|Move selection Left/Right (right-arrow); same function in another view: Piano roll|Move selection Left/Right (r-arrow) (Shift+L-Arrow/R-Arrow)"
     },
     "selection.nudge_right_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "selection.nudge_right_fine": {
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
@@ -5600,6 +5656,10 @@
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },
     "transport.play_from_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
+    },
+    "transport.play_from_start": {
       "unsupported": true,
       "note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual"
     },

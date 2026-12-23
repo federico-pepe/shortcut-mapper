@@ -457,6 +457,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "automation.toggle_track_lanes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
     "automation.toggle_write_all": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -578,6 +582,10 @@
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "browser.step_through_items_preview_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "browser.toggle_all_sources": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
@@ -790,6 +798,14 @@
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "clip.edit_with_melodyne": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.fade_in_to_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "clip.fade_out_from_cursor": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
@@ -1811,6 +1827,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "edit.toggle_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
     "edit.toggle_tool_mode_keyboard_lock": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -2344,6 +2364,14 @@
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "grid.narrow": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "grid.next_subdivision": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "grid.previous_subdivision": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
@@ -3011,6 +3039,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "midi.gain_down_large": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.gain_down_small": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.gain_up_large": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "midi.gain_up_small": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
     "midi.generate_chord_progression": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
@@ -3418,6 +3462,10 @@
     "mixer.apply_default_configuration": {
       "keys": "ctrl+shift+u",
       "note": "Mixer|Apply Channel Strip Configuration User Default"
+    },
+    "mixer.clear_peaks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "mixer.configure_components": {
       "keys": "alt+x",
@@ -4243,6 +4291,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
+    "selection.nudge_left_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
     "selection.nudge_length_left": {
       "keys": "alt+shift+left",
       "note": "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Length Left by Nudge Value"
@@ -4256,6 +4308,10 @@
       "note": "Main Windows Tracks and Various Editors|Nudge Region/Event/Marquee Position Right by Nudge Value"
     },
     "selection.nudge_right_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
+    },
+    "selection.nudge_right_fine": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
@@ -5698,6 +5754,10 @@
     "transport.play_from_selection": {
       "keys": "shift+space",
       "note": "Global Commands|Play from Selection"
+    },
+    "transport.play_from_start": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Apple's Logic Pro key-command tables"
     },
     "transport.play_half_speed": {
       "unsupported": true,

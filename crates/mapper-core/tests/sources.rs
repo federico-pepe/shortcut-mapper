@@ -174,6 +174,15 @@ fn fl_studio_source_is_well_formed() {
     assert_eq!(row("Playlist|Zoom at the mouse cursor position")["kind"], "mouse");
 }
 
+#[test]
+fn bitwig_source_is_well_formed() {
+    let rows = well_formed_rows("bitwig-5-mac.json", 60);
+    let row = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}")).clone();
+    assert_eq!(row("User Guide p. 156|Split")["chords"], serde_json::json!(["cmd+e"]), "the Mac key, not Ctrl+E");
+    assert_eq!(row("User Guide p. 88|Extend track selection down")["chords"], serde_json::json!(["shift+down"]));
+    assert_eq!(row("Release Notes 6.0|View follows playhead")["chords"], serde_json::json!(["shift+f"]));
+}
+
 /// What every source table made by a `make_source.py` must hold: unique rows with a key text and chords that parse.
 fn well_formed_rows(file: &str, at_least: usize) -> Vec<serde_json::Value> {
     let rows = load(file)["rows"].as_array().unwrap().clone();

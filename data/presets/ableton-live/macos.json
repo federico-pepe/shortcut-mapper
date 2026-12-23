@@ -412,6 +412,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "automation.toggle_track_lanes": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "automation.toggle_write_all": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -541,6 +545,10 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "browser.step_through_items_preview_up": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "browser.toggle_all_sources": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -753,6 +761,14 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "clip.edit_with_melodyne": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.fade_in_to_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "clip.fade_out_from_cursor": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -1772,6 +1788,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "edit.toggle_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "edit.toggle_tool_mode_keyboard_lock": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -2286,6 +2306,14 @@
     "grid.narrow": {
       "keys": "cmd+1",
       "note": "43.13 Grid Snapping and Drawing|Narrow Grid"
+    },
+    "grid.next_subdivision": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "grid.previous_subdivision": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "grid.show_settings": {
       "unsupported": true,
@@ -2941,6 +2969,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "midi.gain_down_large": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "midi.gain_down_small": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "midi.gain_up_large": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "midi.gain_up_small": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "midi.generate_chord_progression": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -3347,6 +3391,10 @@
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
     "mixer.apply_default_configuration": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "mixer.clear_peaks": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -4135,6 +4183,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
+    "selection.nudge_left_fine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
     "selection.nudge_length_left": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
@@ -4149,6 +4201,10 @@
       "context": "arrangement"
     },
     "selection.nudge_right_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "selection.nudge_right_fine": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },
@@ -5542,6 +5598,10 @@
       "note": "43.16 Arrangement View|Play from Insert Marker in Selected Clip; same function in another view: 43.20 Transport|Stop Playback at End of Selection (Option Space)"
     },
     "transport.play_from_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in the Live 12 manual"
+    },
+    "transport.play_from_start": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in the Live 12 manual"
     },

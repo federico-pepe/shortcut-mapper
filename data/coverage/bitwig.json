@@ -1,0 +1,237 @@
+{
+ "decisions": {
+  "Release Notes 2.3|Set loop region to selected region": {
+   "action": "loop.set_from_selection",
+   "doubt": "named in the 2.3 release notes"
+  },
+  "Release Notes 2.4|Unselect all": {
+   "excluded": "Esc must stay Esc in every DAW, because it also closes dialogs"
+  },
+  "Release Notes 5.2|Zoom track lanes in": {
+   "action": "view.zoom_in_vertical"
+  },
+  "Release Notes 5.2|Zoom track lanes out": {
+   "action": "view.zoom_out_vertical"
+  },
+  "Release Notes 6.0|Clear VU Meter Peaks & Clipping": {
+   "action": "mixer.clear_peaks",
+   "label": "Clear Meter Peaks",
+   "doubt": "new in Bitwig 6"
+  },
+  "Release Notes 6.0|Show or hide all automation of the track": {
+   "action": "automation.toggle_track_lanes",
+   "label": "Show/Hide Track Automation",
+   "doubt": "new in Bitwig 6"
+  },
+  "Release Notes 6.0|Toggle Arranger Loop": {
+   "action": "transport.loop_toggle",
+   "doubt": "new in Bitwig 6"
+  },
+  "Release Notes 6.0|Toggle Track Mute": {
+   "action": "track.mute",
+   "doubt": "new in Bitwig 6"
+  },
+  "Release Notes 6.0|Toggle Track Solo / Cue": {
+   "action": "track.solo",
+   "doubt": "new in Bitwig 6"
+  },
+  "Release Notes 6.0|View follows playhead": {
+   "action": "view.toggle_follow",
+   "doubt": "new in Bitwig 6"
+  },
+  "User Guide p. 145|Consolidate": {
+   "action": "clip.consolidate"
+  },
+  "User Guide p. 154|Switch between Object and Time Selection": {
+   "action": "edit.toggle_time_selection",
+   "label": "Switch Between Object and Time Selection",
+   "doubt": "the guide gives no Mac key of its own, so Control is read as Control"
+  },
+  "User Guide p. 155|Move clips left by a fine amount": {
+   "action": "selection.nudge_left_fine",
+   "label": "Nudge Selection Left (Fine)"
+  },
+  "User Guide p. 155|Move clips left by the grid": {
+   "action": "selection.nudge_left"
+  },
+  "User Guide p. 155|Move clips right by a fine amount": {
+   "action": "selection.nudge_right_fine",
+   "label": "Nudge Selection Right (Fine)"
+  },
+  "User Guide p. 155|Move clips right by the grid": {
+   "action": "selection.nudge_right"
+  },
+  "User Guide p. 156|Fade In to Here": {
+   "action": "clip.fade_in_to_cursor",
+   "label": "Fade In to Cursor"
+  },
+  "User Guide p. 156|Fade Out from Here": {
+   "action": "clip.fade_out_from_cursor",
+   "label": "Fade Out from Cursor"
+  },
+  "User Guide p. 156|Set Object End": {
+   "action": "clip.set_end_to_playhead",
+   "doubt": "Bitwig uses the time selection and not the playhead"
+  },
+  "User Guide p. 156|Set Object Start": {
+   "action": "clip.set_start_to_playhead",
+   "doubt": "Bitwig uses the time selection and not the playhead"
+  },
+  "User Guide p. 156|Split": {
+   "action": "clip.split"
+  },
+  "User Guide p. 157|First track": {
+   "action": "track.go_to_first"
+  },
+  "User Guide p. 157|Last track": {
+   "action": "track.go_to_last"
+  },
+  "User Guide p. 169|Play or stop": {
+   "action": "transport.play_stop"
+  },
+  "User Guide p. 170|Play from the Global Playhead": {
+   "action": "transport.continue_play"
+  },
+  "User Guide p. 170|Play from the beginning": {
+   "action": "transport.play_from_start",
+   "label": "Play from Start"
+  },
+  "User Guide p. 298|Select All": {
+   "action": "edit.select_all"
+  },
+  "User Guide p. 353|Notes: select next": {
+   "action": "midi.select_next_note",
+   "context": "detail_editor"
+  },
+  "User Guide p. 353|Notes: select previous": {
+   "action": "midi.select_previous_note",
+   "context": "detail_editor"
+  },
+  "User Guide p. 354|Notes: gain down 1 dB": {
+   "action": "midi.gain_down_small",
+   "context": "detail_editor",
+   "label": "Editor: Gain -1 dB"
+  },
+  "User Guide p. 354|Notes: gain down 6 dB": {
+   "action": "midi.gain_down_large",
+   "context": "detail_editor",
+   "label": "Editor: Gain -6 dB"
+  },
+  "User Guide p. 354|Notes: gain up 1 dB": {
+   "action": "midi.gain_up_small",
+   "context": "detail_editor",
+   "label": "Editor: Gain +1 dB"
+  },
+  "User Guide p. 354|Notes: gain up 6 dB": {
+   "action": "midi.gain_up_large",
+   "context": "detail_editor",
+   "label": "Editor: Gain +6 dB"
+  },
+  "User Guide p. 354|Notes: transpose down an octave": {
+   "action": "edit.transpose_down_octave",
+   "context": "detail_editor"
+  },
+  "User Guide p. 354|Notes: transpose up an octave": {
+   "action": "edit.transpose_up_octave",
+   "context": "detail_editor"
+  },
+  "User Guide p. 466|Toggle Snap": {
+   "action": "grid.toggle_snap"
+  },
+  "User Guide p. 64|Automation Editor Panel": {
+   "action": "window.open_automation_panel",
+   "doubt": "in Bitwig 6 A turns the automation mode on and off"
+  },
+  "User Guide p. 64|Browser Panel": {
+   "action": "view.toggle_browser"
+  },
+  "User Guide p. 64|Detail Editor Panel": {
+   "action": "window.toggle_editor"
+  },
+  "User Guide p. 64|Device Panel": {
+   "action": "view.toggle_device_view"
+  },
+  "User Guide p. 64|Inspector Panel": {
+   "action": "view.toggle_inspector"
+  },
+  "User Guide p. 64|Mixer Panel": {
+   "action": "view.toggle_mixer"
+  },
+  "User Guide p. 80|Zoom in": {
+   "action": "view.zoom_in"
+  },
+  "User Guide p. 80|Zoom out": {
+   "action": "view.zoom_out"
+  },
+  "User Guide p. 81|Toggle adaptive beat grid": {
+   "action": "grid.toggle_fixed",
+   "doubt": "Slash is on the US layout; the guide gives Hyphen for a German keyboard"
+  },
+  "User Guide p. 82|Lower the grid resolution": {
+   "action": "grid.widen"
+  },
+  "User Guide p. 82|Next grid subdivision": {
+   "action": "grid.next_subdivision",
+   "label": "Next Grid Subdivision"
+  },
+  "User Guide p. 82|Previous grid subdivision": {
+   "action": "grid.previous_subdivision",
+   "label": "Previous Grid Subdivision"
+  },
+  "User Guide p. 82|Raise the grid resolution": {
+   "action": "grid.narrow"
+  },
+  "User Guide p. 84|Pointer tool": {
+   "action": "edit.tool_grabber"
+  },
+  "User Guide p. 85|Eraser tool": {
+   "action": "edit.tool_erase"
+  },
+  "User Guide p. 85|Knife tool": {
+   "action": "edit.tool_split"
+  },
+  "User Guide p. 85|Pen tool": {
+   "action": "edit.toggle_draw_mode"
+  },
+  "User Guide p. 85|Time Selection tool": {
+   "action": "edit.tool_selector"
+  },
+  "User Guide p. 88|Extend track selection down": {
+   "action": "track.extend_to_next"
+  },
+  "User Guide p. 88|Extend track selection up": {
+   "action": "track.extend_to_previous"
+  },
+  "User Guide p. 89|Copy": {
+   "action": "edit.copy"
+  },
+  "User Guide p. 89|Cut": {
+   "action": "edit.cut"
+  },
+  "User Guide p. 89|Delete": {
+   "action": "clip.delete"
+  },
+  "User Guide p. 89|Duplicate": {
+   "action": "clip.duplicate"
+  },
+  "User Guide p. 89|Group tracks": {
+   "action": "device.group",
+   "doubt": "Live has one Cmd+G for devices, tracks and clips, and its ID is device.group; clip.group stays without a key"
+  },
+  "User Guide p. 89|Paste": {
+   "action": "edit.paste"
+  },
+  "User Guide p. 89|Ungroup tracks": {
+   "action": "device.ungroup",
+   "doubt": "see Group tracks"
+  },
+  "User Guide p. 92|Activate/Deactivate Track": {
+   "excluded": "the guide gives Alt+A for the Automation Editor Panel too, so it is not clear what the key does"
+  },
+  "User Guide p. 97|Toggle the All Sources page": {
+   "action": "browser.toggle_all_sources",
+   "context": "browser",
+   "label": "Browser: All Sources Page"
+  }
+ }
+}

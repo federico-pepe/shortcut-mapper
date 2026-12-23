@@ -8290,6 +8290,81 @@
       "id": "window.toggle_playlist",
       "label": "Toggle Playlist",
       "category": "window"
+    },
+    {
+      "id": "mixer.clear_peaks",
+      "label": "Clear Meter Peaks",
+      "category": "mixer"
+    },
+    {
+      "id": "automation.toggle_track_lanes",
+      "label": "Show/Hide Track Automation",
+      "category": "automation"
+    },
+    {
+      "id": "edit.toggle_time_selection",
+      "label": "Switch Between Object and Time Selection",
+      "category": "edit"
+    },
+    {
+      "id": "selection.nudge_left_fine",
+      "label": "Nudge Selection Left (Fine)",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_right_fine",
+      "label": "Nudge Selection Right (Fine)",
+      "category": "selection"
+    },
+    {
+      "id": "clip.fade_in_to_cursor",
+      "label": "Fade In to Cursor",
+      "category": "clip"
+    },
+    {
+      "id": "clip.fade_out_from_cursor",
+      "label": "Fade Out from Cursor",
+      "category": "clip"
+    },
+    {
+      "id": "transport.play_from_start",
+      "label": "Play from Start",
+      "category": "transport"
+    },
+    {
+      "id": "midi.gain_down_small",
+      "label": "Editor: Gain -1 dB",
+      "category": "midi"
+    },
+    {
+      "id": "midi.gain_down_large",
+      "label": "Editor: Gain -6 dB",
+      "category": "midi"
+    },
+    {
+      "id": "midi.gain_up_small",
+      "label": "Editor: Gain +1 dB",
+      "category": "midi"
+    },
+    {
+      "id": "midi.gain_up_large",
+      "label": "Editor: Gain +6 dB",
+      "category": "midi"
+    },
+    {
+      "id": "grid.next_subdivision",
+      "label": "Next Grid Subdivision",
+      "category": "grid"
+    },
+    {
+      "id": "grid.previous_subdivision",
+      "label": "Previous Grid Subdivision",
+      "category": "grid"
+    },
+    {
+      "id": "browser.toggle_all_sources",
+      "label": "Browser: All Sources Page",
+      "category": "browser"
     }
   ]
 }

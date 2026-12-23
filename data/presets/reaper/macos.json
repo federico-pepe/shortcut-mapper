@@ -412,6 +412,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "automation.toggle_track_lanes": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "automation.toggle_write_all": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -533,6 +537,10 @@
       "note": "no equivalent in Reaper"
     },
     "browser.step_through_items_preview_up": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.toggle_all_sources": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -745,6 +753,14 @@
       "note": "Edit: Dynamic split items... (40760)"
     },
     "clip.edit_with_melodyne": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.fade_in_to_cursor": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.fade_out_from_cursor": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -1760,6 +1776,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "edit.toggle_time_selection": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "edit.toggle_tool_mode_keyboard_lock": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -2269,6 +2289,14 @@
       "note": "no equivalent in Reaper"
     },
     "grid.narrow": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "grid.next_subdivision": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "grid.previous_subdivision": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -2924,6 +2952,22 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "midi.gain_down_large": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.gain_down_small": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.gain_up_large": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "midi.gain_up_small": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "midi.generate_chord_progression": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -3325,6 +3369,10 @@
       "note": "no equivalent in Reaper"
     },
     "mixer.apply_default_configuration": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "mixer.clear_peaks": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -4108,6 +4156,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "selection.nudge_left_fine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "selection.nudge_length_left": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -4121,6 +4173,10 @@
       "note": "Time selection: Nudge right (40040)"
     },
     "selection.nudge_right_bar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "selection.nudge_right_fine": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -5481,6 +5537,10 @@
       "note": "no equivalent in Reaper"
     },
     "transport.play_from_selection": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "transport.play_from_start": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
