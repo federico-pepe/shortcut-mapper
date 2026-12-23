@@ -142,4 +142,4 @@ From the full code review (2026-12-23), not fixed yet:
 - Pause: the pause file stays when you resume from the menu.
 - Focus: when the text-field check takes longer than 50 ms, the app acts as if there is no text field.
 - Launch at login keeps the old path when you move the app.
-- Tools: `sync.py` does not update the label of an action that exists, and `report.py` does not escape `|`. A compiled Python file (`tools/protools/__pycache__`) is in the repo. CI does not run clippy.
+- Tools: `sync.py` does not update the label of an action that exists, and `report.py` does not escape `|`. CI does not run clippy.
