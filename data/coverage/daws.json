@@ -31,6 +31,62 @@
    "decide_kinds": ["keys", "other"],
    "no_key_note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual",
    "note": "Source: Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), Default Key Commands, pages 1510 to 1523. Generated from data/coverage/cubase.json. Keys come from the manual and are not checked in the real app. app_ids: com.steinberg.cubase16 is not checked on a real install. It follows the pattern of older versions (com.steinberg.cubase11 and com.steinberg.cubase13 in reports from real installs)."
+  },
+  {
+   "id": "studio-pro",
+   "name": "Fender Studio Pro",
+   "source": "data/sources/studio-pro-8-mac.json",
+   "decisions": "data/coverage/studio-pro.json",
+   "preset": "data/presets/studio-pro/macos.json",
+   "version": "8",
+   "platform": "macos",
+   "app_ids": ["com.presonus.studioone2"],
+   "shift_fallback": false,
+   "decide_kinds": ["keys", "other"],
+   "no_key_note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read",
+   "note": "Source: Fender, Fender Studio Pro 8 Key Shortcuts (PDF of 2026-01-06) and pages of the online manual for version 8.2. Generated from data/coverage/studio-pro.json. The sheet shows Windows keys: Ctrl is Command and Alt is Option on a Mac, as the sheet says. Keys are not checked in the real app. app_ids: com.presonus.studioone2 is the id that doesitarm.com lists for Studio One 6.0.1, the older name of this app. It is not checked for Studio Pro 8."
+  },
+  {
+   "id": "fl-studio",
+   "name": "FL Studio",
+   "source": "data/sources/fl-studio-mac.json",
+   "decisions": "data/coverage/fl-studio.json",
+   "preset": "data/presets/fl-studio/macos.json",
+   "version": "online manual, read 2026-12-23",
+   "platform": "macos",
+   "app_ids": ["com.image-line.flstudio"],
+   "shift_fallback": false,
+   "decide_kinds": ["keys", "other"],
+   "extra_keys": {
+    "file.quit_app": {"keys": "cmd+q", "note": "macOS key for Quit. The page gives Alt/Opt+F4 only, but moves its own Ctrl+Q function to Cmd+Opt+Q on a Mac. Not seen in the app yet."}
+   },
+   "no_key_note": "no keyboard shortcut for this on the shortcuts page of the FL Studio manual",
+   "note": "Source: Image-Line, FL Studio online manual, Keyboard & Mouse Shortcuts, Mac keys. Generated from data/coverage/fl-studio.json. Keys are not checked in the real app. Keys of the Mixer, Channel Rack, Piano roll, Browser and Event Editor are limited to that window, unless the Playlist has the same function. When 'Typing keyboard to piano keyboard' is on in FL Studio, single letters play notes. app_ids: com.image-line.flstudio comes from two app lists on the web and is not checked on a real install."
+  },
+  {
+   "id": "bitwig",
+   "name": "Bitwig Studio",
+   "source": "data/sources/bitwig-5-mac.json",
+   "decisions": "data/coverage/bitwig.json",
+   "preset": "data/presets/bitwig/macos.json",
+   "version": "5.3",
+   "platform": "macos",
+   "app_ids": ["com.bitwig.studio"],
+   "shift_fallback": false,
+   "decide_kinds": ["keys", "other"],
+   "extra_keys": {
+    "edit.undo": {"keys": "cmd+z", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
+    "edit.redo": {"keys": "cmd+shift+z", "note": "Not in the guide or the release notes. One public list gives Cmd+Shift+Z and another gives Ctrl+Y for Windows. Not seen in the app yet."},
+    "file.save": {"keys": "cmd+s", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
+    "file.save_as": {"keys": "cmd+shift+s", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
+    "file.new": {"keys": "cmd+n", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
+    "file.open": {"keys": "cmd+o", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
+    "file.close_project": {"keys": "cmd+w", "note": "Release notes 2.2 name Ctrl+W for File > Close. The Mac key is not written there. Not seen in the app yet."},
+    "options.show_preferences": {"keys": "cmd+comma", "note": "Not in the guide or the release notes. Two public shortcut lists give it. Not seen in the app yet."},
+    "file.quit_app": {"keys": "cmd+q", "note": "macOS key for Quit. A public list gives Ctrl+Q for Windows. Not seen in the app yet."}
+   },
+   "no_key_note": "no keyboard shortcut for this in the Bitwig Studio User Guide 5.3 or the release notes",
+   "note": "Source: Bitwig Studio User Guide 5.3 (its text names keys, it has no table) and Bitwig's release notes, default key commands, Mac. Generated from data/coverage/bitwig.json. The preset is small because the guide names few keys. Keys are not checked in the real app. The keys in extra_keys (undo, save and so on) have no official source: see their notes. app_ids: com.bitwig.studio comes from public app lists and is not checked on a real install."
   }
  ]
 }

@@ -12,7 +12,7 @@ fn presets() -> (Preset, Preset) {
     (all[0].clone(), all[1].clone())
 }
 
-/// Live, Reaper, Logic Pro, Pro Tools, Cubase (in that order).
+/// Live, Reaper, Logic Pro, Pro Tools, Cubase, Studio Pro, FL Studio, Bitwig Studio (in that order).
 fn all_presets() -> Vec<Preset> {
     let v = ActionVocab::bundled();
     [
@@ -21,6 +21,9 @@ fn all_presets() -> Vec<Preset> {
         include_str!("../../../data/presets/logic-pro/macos.json"),
         include_str!("../../../data/presets/pro-tools/macos.json"),
         include_str!("../../../data/presets/cubase/macos.json"),
+        include_str!("../../../data/presets/studio-pro/macos.json"),
+        include_str!("../../../data/presets/fl-studio/macos.json"),
+        include_str!("../../../data/presets/bitwig/macos.json"),
     ]
     .iter()
     .map(|j| Preset::load(j, &v).unwrap())
@@ -349,5 +352,104 @@ fn typing_numbers_on_the_keypad_keeps_working() {
     let mut r = resolver_for(get("ableton-live"), get("cubase"));
     for key in ["num1", "nummultiply", "cmd+num1"] {
         assert_eq!(press_in(&mut r, "cubase", chord(key)), Outcome::PassThrough, "{key}");
+    }
+}
+
+/// Keys from Fender's Studio Pro 8 sheet and manual, against the other DAWs in both directions.
+#[test]
+fn studio_pro_keys_reach_the_other_daws_and_back() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("studio-pro", "alt+x", "ableton-live", "cmd+e"), // split at cursor
+        ("ableton-live", "cmd+e", "studio-pro", "alt+x"),
+        ("ableton-live", "cmd+d", "studio-pro", "d"),     // duplicate
+        ("ableton-live", "f9", "studio-pro", "nummultiply"), // record
+        ("studio-pro", "n", "logic-pro", "cmd+g"),        // snap
+        ("reaper", "3", "studio-pro", "num5"),            // marker 3 is keypad 5 in Studio Pro
+        ("studio-pro", "y", "reaper", "m"),               // insert marker
+        ("cubase", "f3", "studio-pro", "f3"),             // mixer: the same key
+    ] {
+        let mut r = resolver_for(get(from), get(to));
+        let want = if key == want { Outcome::PassThrough } else { Outcome::Emit(chord(want)) };
+        assert_eq!(press_in(&mut r, to, chord(key)), want, "{from} {key} in {to}");
+    }
+}
+
+/// Cmd+Tab switches apps on a Mac. Reaper lists it for its docker tabs, but with Reaper's keys it must still switch
+/// apps when another DAW is in front.
+#[test]
+fn the_app_switcher_keys_are_never_swallowed() {
+    let all = all_presets();
+    for base in &all {
+        for front in &all {
+            let mut r = resolver_for(base, front);
+            for key in ["cmd+tab", "cmd+shift+tab"] {
+                assert_eq!(press_in(&mut r, &front.daw, chord(key)), Outcome::PassThrough, "{} keys, {} in front: {key}", base.daw, front.daw);
+            }
+        }
+    }
+}
+
+/// Keys from the FL Studio manual, against the other DAWs in both directions.
+#[test]
+fn fl_studio_keys_reach_the_other_daws_and_back() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("ableton-live", "cmd+z", "fl-studio", "cmd+alt+z"), // step by step: FL's Cmd+Z would redo the second time
+        ("ableton-live", "f9", "fl-studio", "r"),            // record
+        ("ableton-live", "cmd+d", "fl-studio", "cmd+b"),     // duplicate
+        ("ableton-live", "cmd+alt+m", "fl-studio", "f9"),    // mixer
+        ("fl-studio", "f9", "ableton-live", "cmd+alt+m"),
+        ("fl-studio", "cmd+m", "logic-pro", "k"),            // metronome
+        ("fl-studio", "shift+q", "cubase", "q"),             // quantize
+    ] {
+        assert_eq!(press_in(&mut resolver_for(get(from), get(to)), to, chord(key)), Outcome::Emit(chord(want)), "{from} {key} in {to}");
+    }
+    // In FL Studio Esc closes a window. In another DAW it must stay Esc and never close the project window.
+    for front in all.iter().filter(|p| p.daw != "fl-studio") {
+        for key in ["escape", "cmd+z"] {
+            let got = press_in(&mut resolver_for(get("fl-studio"), front), &front.daw, chord(key));
+            assert_eq!(got, Outcome::PassThrough, "{key} in {}", front.daw);
+        }
+    }
+    // The Mixer's `s` (solo) is another tool in the Playlist, so it is not sent.
+    let got = press_in(&mut resolver_for(get("pro-tools"), get("fl-studio")), "fl-studio", chord("shift+s"));
+    assert_eq!(got, Outcome::Unavailable(ActionId::new("track.solo")));
+}
+
+/// Keys from the Bitwig guide, and the everyday keys that it does not list, against the other DAWs.
+#[test]
+fn bitwig_keys_reach_the_other_daws_and_back() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("ableton-live", "cmd+2", "bitwig", "comma"),          // a wider grid
+        ("ableton-live", "cmd+alt+b", "bitwig", "alt+b"),      // browser
+        ("ableton-live", "alt+shift+f", "bitwig", "shift+f"),  // follow
+        ("bitwig", "s", "ableton-live", "cmd+4"),              // snap
+        ("bitwig", "shift+down", "reaper", "cmd+alt+shift+down"),
+        ("reaper", "s", "bitwig", "cmd+e"),                    // split
+        ("fl-studio", "cmd+b", "bitwig", "cmd+d"),             // duplicate
+    ] {
+        assert_eq!(press_in(&mut resolver_for(get(from), get(to)), to, chord(key)), Outcome::Emit(chord(want)), "{from} {key} in {to}");
+    }
+    // Without the extra keys the app would swallow these in Bitwig.
+    for key in ["cmd+z", "cmd+shift+z", "cmd+s", "cmd+shift+s", "cmd+n", "cmd+o", "cmd+comma"] {
+        let got = press_in(&mut resolver_for(get("ableton-live"), get("bitwig")), "bitwig", chord(key));
+        assert_eq!(got, Outcome::PassThrough, "{key}");
+    }
+}
+
+/// Esc closes dialogs everywhere, so no DAW's keys may turn it into something else.
+#[test]
+fn escape_is_never_replaced_by_another_key() {
+    let all = all_presets();
+    for from in &all {
+        for to in &all {
+            let out = press_in(&mut resolver_for(from, to), &to.daw, chord("escape"));
+            assert!(!matches!(out, Outcome::Emit(_)), "{} keys in {}: {out:?}", from.daw, to.daw);
+        }
     }
 }

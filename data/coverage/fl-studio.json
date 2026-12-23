@@ -1,0 +1,1412 @@
+{
+ "decisions": {
+  "Browser|Collapse all expanded folders": {
+   "action": "browser.collapse_expanded_folders",
+   "context": "browser",
+   "label": "Browser: Collapse all expanded folders"
+  },
+  "Browser|Find next search match": {
+   "action": "browser.find_next_search_match",
+   "context": "browser",
+   "label": "Browser: Find next search match"
+  },
+  "Browser|Next folder/item (navigation history)": {
+   "action": "browser.next_folder_item",
+   "context": "browser",
+   "label": "Browser: Next folder/item (navigation history)"
+  },
+  "Browser|Previous folder/item (navigation history)": {
+   "action": "browser.previous_folder_item",
+   "context": "browser",
+   "label": "Browser: Previous folder/item (navigation history)"
+  },
+  "Browser|Replace channel with item from Browser": {
+   "action": "browser.replace_channel_item_browser",
+   "context": "browser",
+   "label": "Browser: Replace channel with item from Browser"
+  },
+  "Browser|Search the Browser": {
+   "action": "browser.search"
+  },
+  "Browser|Step through items with preview (down-arrow)": {
+   "action": "browser.step_through_items_preview_down",
+   "context": "browser",
+   "label": "Browser: Step through items with preview (down-arrow)"
+  },
+  "Browser|Step through items with preview (up-arrow)": {
+   "action": "browser.step_through_items_preview_up",
+   "context": "browser",
+   "label": "Browser: Step through items with preview (up-arrow)"
+  },
+  "Channel Rack & Step Sequencer|Clone selected Channels": {
+   "action": "sequencer.clone_channels",
+   "context": "channel_rack",
+   "label": "Channel Rack: Clone selected Channels"
+  },
+  "Channel Rack & Step Sequencer|Copy Channel Steps/Score": {
+   "action": "edit.copy",
+   "alias": true
+  },
+  "Channel Rack & Step Sequencer|Cut Channel Steps/Score": {
+   "action": "edit.cut",
+   "alias": true
+  },
+  "Channel Rack & Step Sequencer|Delete selected Channel/s": {
+   "action": "sequencer.delete_channel_s",
+   "context": "channel_rack",
+   "label": "Channel Rack: Delete selected Channel/s"
+  },
+  "Channel Rack & Step Sequencer|Focus Playlist": {
+   "action": "sequencer.focus_playlist",
+   "context": "channel_rack",
+   "label": "Channel Rack: Focus Playlist"
+  },
+  "Channel Rack & Step Sequencer|Force restretch of all Audio Clip Channels": {
+   "action": "sequencer.force_restretch_audio_clip_channels",
+   "context": "channel_rack",
+   "label": "Channel Rack: Force restretch of all Audio Clip Channels"
+  },
+  "Channel Rack & Step Sequencer|Group selected Channels": {
+   "action": "sequencer.group_channels",
+   "context": "channel_rack",
+   "label": "Channel Rack: Group selected Channels"
+  },
+  "Channel Rack & Step Sequencer|Moves Channel selection Down": {
+   "action": "sequencer.moves_channel_selection_down",
+   "context": "channel_rack",
+   "label": "Channel Rack: Moves Channel selection Down"
+  },
+  "Channel Rack & Step Sequencer|Moves Channel selection Up": {
+   "action": "sequencer.moves_channel_selection_up",
+   "context": "channel_rack",
+   "label": "Channel Rack: Moves Channel selection Up"
+  },
+  "Channel Rack & Step Sequencer|Moves the selected Channel/s down": {
+   "action": "sequencer.moves_channel_s_down",
+   "context": "channel_rack",
+   "label": "Channel Rack: Moves the selected Channel/s down"
+  },
+  "Channel Rack & Step Sequencer|Moves the selected Channel/s up": {
+   "action": "sequencer.moves_channel_s_up",
+   "context": "channel_rack",
+   "label": "Channel Rack: Moves the selected Channel/s up"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (0)": {
+   "action": "sequencer.mute_unmute_channel_zero",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (0)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (1)": {
+   "action": "sequencer.mute_unmute_channel_one",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (1)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (2)": {
+   "action": "sequencer.mute_unmute_channel_two",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (2)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (3)": {
+   "action": "sequencer.mute_unmute_channel_three",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (3)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (4)": {
+   "action": "sequencer.mute_unmute_channel_four",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (4)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (5)": {
+   "action": "sequencer.mute_unmute_channel_five",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (5)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (6)": {
+   "action": "sequencer.mute_unmute_channel_six",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (6)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (7)": {
+   "action": "sequencer.mute_unmute_channel_seven",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (7)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (8)": {
+   "action": "sequencer.mute_unmute_channel_eight",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (8)"
+  },
+  "Channel Rack & Step Sequencer|Mute/Unmute first 10 Channels (9)": {
+   "action": "sequencer.mute_unmute_channel_nine",
+   "context": "channel_rack",
+   "label": "Channel Rack: Mute/Unmute first 10 Channels (9)"
+  },
+  "Channel Rack & Step Sequencer|Open the Graph editor": {
+   "action": "sequencer.open_graph_editor",
+   "context": "channel_rack",
+   "label": "Channel Rack: Open the Graph editor"
+  },
+  "Channel Rack & Step Sequencer|Paste Channel Steps/Score": {
+   "action": "edit.paste",
+   "alias": true
+  },
+  "Channel Rack & Step Sequencer|Route selected Channel/s to free mixer track/s": {
+   "action": "sequencer.route_channel_s_free_mixer_track_s",
+   "context": "channel_rack",
+   "label": "Channel Rack: Route selected Channel/s to free mixer track/s"
+  },
+  "Channel Rack & Step Sequencer|Select Channel above": {
+   "action": "sequencer.select_channel_above",
+   "context": "channel_rack",
+   "label": "Channel Rack: Select Channel above"
+  },
+  "Channel Rack & Step Sequencer|Select Channel below": {
+   "action": "sequencer.select_channel_below",
+   "context": "channel_rack",
+   "label": "Channel Rack: Select Channel below"
+  },
+  "Channel Rack & Step Sequencer|Select next Channel Group": {
+   "action": "sequencer.select_next_channel_group",
+   "context": "channel_rack",
+   "label": "Channel Rack: Select next Channel Group"
+  },
+  "Channel Rack & Step Sequencer|Select previous Channel Group": {
+   "action": "sequencer.select_previous_channel_group",
+   "context": "channel_rack",
+   "label": "Channel Rack: Select previous Channel Group"
+  },
+  "Channel Rack & Step Sequencer|Shift Steps Left": {
+   "action": "sequencer.shift_steps_left",
+   "context": "channel_rack",
+   "label": "Channel Rack: Shift Steps Left"
+  },
+  "Channel Rack & Step Sequencer|Shift Steps Right": {
+   "action": "sequencer.shift_steps_right",
+   "context": "channel_rack",
+   "label": "Channel Rack: Shift Steps Right"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (0)": {
+   "action": "sequencer.solo_unsolo_channel_zero",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (0)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (1)": {
+   "action": "sequencer.solo_unsolo_channel_one",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (1)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (2)": {
+   "action": "sequencer.solo_unsolo_channel_two",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (2)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (3)": {
+   "action": "sequencer.solo_unsolo_channel_three",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (3)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (4)": {
+   "action": "sequencer.solo_unsolo_channel_four",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (4)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (5)": {
+   "action": "sequencer.solo_unsolo_channel_five",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (5)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (6)": {
+   "action": "sequencer.solo_unsolo_channel_six",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (6)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (7)": {
+   "action": "sequencer.solo_unsolo_channel_seven",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (7)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (8)": {
+   "action": "sequencer.solo_unsolo_channel_eight",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (8)"
+  },
+  "Channel Rack & Step Sequencer|Solo/UnSolo first 10 Channels (9)": {
+   "action": "sequencer.solo_unsolo_channel_nine",
+   "context": "channel_rack",
+   "label": "Channel Rack: Solo/UnSolo first 10 Channels (9)"
+  },
+  "Channel Rack & Step Sequencer|Toggle Mixer Track Selectors": {
+   "action": "sequencer.toggle_mixer_track_selectors",
+   "context": "channel_rack",
+   "label": "Channel Rack: Toggle Mixer Track Selectors"
+  },
+  "Channel Rack & Step Sequencer|Unzip selected Channel/s": {
+   "action": "sequencer.unzip_channel_s",
+   "context": "channel_rack",
+   "label": "Channel Rack: Unzip selected Channel/s"
+  },
+  "Channel Rack & Step Sequencer|Zip selected Channel/s": {
+   "action": "sequencer.zip_channel_s",
+   "context": "channel_rack",
+   "label": "Channel Rack: Zip selected Channel/s"
+  },
+  "Event Editor|Add auto time marker": {
+   "action": "marker.insert",
+   "alias": true
+  },
+  "Event Editor|Add time marker": {
+   "action": "marker.insert",
+   "alias": true
+  },
+  "Event Editor|Add time signature change": {
+   "action": "tempo.enter_time_signature",
+   "alias": true
+  },
+  "Event Editor|Background waveform (show/hide)": {
+   "action": "event.background_waveform",
+   "context": "event_editor",
+   "label": "Event Editor: Background waveform (show/hide)"
+  },
+  "Event Editor|Center the Event Editor on the play position": {
+   "action": "view.go_to_play_cursor",
+   "alias": true
+  },
+  "Event Editor|Delete space": {
+   "action": "time.delete",
+   "alias": true
+  },
+  "Event Editor|Draw tool": {
+   "action": "edit.toggle_draw_mode",
+   "alias": true
+  },
+  "Event Editor|Erase tool": {
+   "action": "edit.tool_erase",
+   "alias": true
+  },
+  "Event Editor|Import MIDI": {
+   "action": "event.import_midi",
+   "context": "event_editor",
+   "label": "Event Editor: Import MIDI"
+  },
+  "Event Editor|Insert current controller value": {
+   "action": "event.insert_current_controller_value",
+   "context": "event_editor",
+   "label": "Event Editor: Insert current controller value"
+  },
+  "Event Editor|Insert space": {
+   "action": "time.insert_silence",
+   "alias": true
+  },
+  "Event Editor|Interpolate tool": {
+   "action": "event.interpolate_tool",
+   "context": "event_editor",
+   "label": "Event Editor: Interpolate tool"
+  },
+  "Event Editor|LFO": {
+   "action": "event.lfo",
+   "context": "event_editor",
+   "label": "Event Editor: LFO"
+  },
+  "Event Editor|Paint tool": {
+   "action": "edit.tool_paint",
+   "alias": true
+  },
+  "Event Editor|Paste from MIDI clipboard": {
+   "action": "event.paste_midi_clipboard",
+   "context": "event_editor",
+   "label": "Event Editor: Paste from MIDI clipboard"
+  },
+  "Event Editor|Quick zoom 1 to 3 (1)": {
+   "action": "view.zoom_level_one",
+   "alias": true
+  },
+  "Event Editor|Quick zoom 1 to 3 (2)": {
+   "action": "view.zoom_level_two",
+   "alias": true
+  },
+  "Event Editor|Quick zoom 1 to 3 (3)": {
+   "action": "view.zoom_level_three",
+   "alias": true
+  },
+  "Event Editor|Scale levels": {
+   "action": "event.scale_levels",
+   "context": "event_editor",
+   "label": "Event Editor: Scale levels"
+  },
+  "Event Editor|Select next": {
+   "action": "edit.move_edit_right",
+   "alias": true
+  },
+  "Event Editor|Select previous": {
+   "action": "edit.move_edit_left",
+   "alias": true
+  },
+  "Event Editor|Zoom in/out (page down)": {
+   "action": "view.zoom_out",
+   "alias": true
+  },
+  "Event Editor|Zoom in/out (page up)": {
+   "action": "view.zoom_in",
+   "alias": true
+  },
+  "Event Editor|Zoom on selection": {
+   "action": "view.zoom_time_selection",
+   "alias": true
+  },
+  "Event Editor|Zoom out far": {
+   "action": "view.zoom_out_project",
+   "alias": true
+  },
+  "Event Editor|Zoom tool": {
+   "action": "edit.tool_zoomer",
+   "alias": true
+  },
+  "File Operations|(Re)arrange windows": {
+   "action": "window.arrange",
+   "label": "Arrange Windows"
+  },
+  "File Operations|Export MIDI file": {
+   "action": "file.export_midi"
+  },
+  "File Operations|Export mp3 file": {
+   "action": "file.export_compressed_audio",
+   "label": "Export as MP3"
+  },
+  "File Operations|Export wave file": {
+   "action": "file.render"
+  },
+  "File Operations|Open file": {
+   "action": "file.open"
+  },
+  "File Operations|Open recent files 0..9 (0)": {
+   "action": "file.open_recent_slot_zero",
+   "label": "Open Recent File 0"
+  },
+  "File Operations|Open recent files 0..9 (1)": {
+   "action": "file.open_recent_slot_one",
+   "label": "Open Recent File 1"
+  },
+  "File Operations|Open recent files 0..9 (2)": {
+   "action": "file.open_recent_slot_two",
+   "label": "Open Recent File 2"
+  },
+  "File Operations|Open recent files 0..9 (3)": {
+   "action": "file.open_recent_slot_three",
+   "label": "Open Recent File 3"
+  },
+  "File Operations|Open recent files 0..9 (4)": {
+   "action": "file.open_recent_slot_four",
+   "label": "Open Recent File 4"
+  },
+  "File Operations|Open recent files 0..9 (5)": {
+   "action": "file.open_recent_slot_five",
+   "label": "Open Recent File 5"
+  },
+  "File Operations|Open recent files 0..9 (6)": {
+   "action": "file.open_recent_slot_six",
+   "label": "Open Recent File 6"
+  },
+  "File Operations|Open recent files 0..9 (7)": {
+   "action": "file.open_recent_slot_seven",
+   "label": "Open Recent File 7"
+  },
+  "File Operations|Open recent files 0..9 (8)": {
+   "action": "file.open_recent_slot_eight",
+   "label": "Open Recent File 8"
+  },
+  "File Operations|Open recent files 0..9 (9)": {
+   "action": "file.open_recent_slot_nine",
+   "label": "Open Recent File 9"
+  },
+  "File Operations|Save As...": {
+   "action": "file.save_as"
+  },
+  "File Operations|Save file": {
+   "action": "file.save"
+  },
+  "File Operations|Save new version": {
+   "action": "file.save_new_version"
+  },
+  "Global|Undo step-by-step": {
+   "action": "edit.undo",
+   "doubt": "Cmd+Z in FL Studio switches between undo and redo of the last edit"
+  },
+  "Global|Undo/Redo last edit": {
+   "excluded": "Cmd+Z reaches every DAW unchanged; edit.undo uses Cmd+Opt+Z, because Cmd+Z twice is a redo in FL Studio"
+  },
+  "Mixer|Alt Solo - Activate Current track and all tracks Routed TO/FROM It": {
+   "action": "mixer.alt_solo_activate_current_track_tracks_routed",
+   "context": "mixer",
+   "label": "Mixer: Alt Solo - Activate Current track and all tracks Routed TO/FROM It"
+  },
+  "Mixer|Link selected Channels STARTING From selected Mixer Track": {
+   "action": "mixer.link_channels_starting_mixer_track",
+   "context": "mixer",
+   "label": "Mixer: Link selected Channels STARTING From selected Mixer Track"
+  },
+  "Mixer|Link selected Channels to selected Mixer Track": {
+   "action": "mixer.link_channels_mixer_track",
+   "context": "mixer",
+   "label": "Mixer: Link selected Channels to selected Mixer Track"
+  },
+  "Mixer|Load Edison in the first empty FX slot, ready to record": {
+   "action": "mixer.load_edison_first_empty_fx_slot_ready_record",
+   "context": "mixer",
+   "label": "Mixer: Load Edison in the first empty FX slot, ready to record"
+  },
+  "Mixer|Move selected mixer track/s Left/Right (left-arrow)": {
+   "action": "mixer.move_mixer_track_s_left_right_left",
+   "context": "mixer",
+   "label": "Mixer: Move selected mixer track/s Left/Right (left-arrow)"
+  },
+  "Mixer|Move selected mixer track/s Left/Right (right-arrow)": {
+   "action": "mixer.move_mixer_track_s_left_right_right",
+   "context": "mixer",
+   "label": "Mixer: Move selected mixer track/s Left/Right (right-arrow)"
+  },
+  "Mixer|Rename selected Mixer Track": {
+   "action": "edit.rename",
+   "alias": true
+  },
+  "Mixer|Render Armed tracks to .wav": {
+   "action": "mixer.render_armed_tracks_wav",
+   "context": "mixer",
+   "label": "Mixer: Render Armed tracks to .wav"
+  },
+  "Mixer|Render selected tracks to .wav": {
+   "action": "mixer.render_tracks_wav",
+   "context": "mixer",
+   "label": "Mixer: Render selected tracks to .wav"
+  },
+  "Mixer|Save Mixer track state": {
+   "action": "mixer.save_mixer_track_state",
+   "context": "mixer",
+   "label": "Mixer: Save Mixer track state"
+  },
+  "Mixer|Select all Mixer Tracks": {
+   "action": "edit.select_all",
+   "alias": true
+  },
+  "Mixer|Select the Channels Linked to the selected Mixer Track": {
+   "action": "mixer.select_channels_linked_mixer_track",
+   "context": "mixer",
+   "label": "Mixer: Select the Channels Linked to the selected Mixer Track"
+  },
+  "Mixer|Select the tracks routed to the selected Mixer Track": {
+   "action": "mixer.select_tracks_routed_mixer_track",
+   "context": "mixer",
+   "label": "Mixer: Select the tracks routed to the selected Mixer Track"
+  },
+  "Mixer|Show/hide the Mixer Track properties": {
+   "action": "mixer.show_hide_mixer_track_properties",
+   "context": "mixer",
+   "label": "Mixer: Show/hide the Mixer Track properties"
+  },
+  "Mixer|Solo Current track": {
+   "action": "track.solo",
+   "context": "mixer"
+  },
+  "Mixer|Toggle Peak-meter 'Wave' view": {
+   "action": "mixer.toggle_peak_meter_wave_view",
+   "context": "mixer",
+   "label": "Mixer: Toggle Peak-meter 'Wave' view"
+  },
+  "Operation|Add a long space when entering text": {
+   "excluded": "only for typing text"
+  },
+  "Operation|Add a short space when entering text": {
+   "excluded": "only for typing text"
+  },
+  "Operation|Change octave of typing keyboard (2)": {
+   "action": "midi.typing_keyboard_octave_two",
+   "label": "Typing Keyboard Octave 2"
+  },
+  "Operation|Change octave of typing keyboard (3)": {
+   "action": "midi.typing_keyboard_octave_three",
+   "label": "Typing Keyboard Octave 3"
+  },
+  "Operation|Change octave of typing keyboard (4)": {
+   "action": "midi.typing_keyboard_octave_four",
+   "label": "Typing Keyboard Octave 4"
+  },
+  "Operation|Change octave of typing keyboard (5)": {
+   "action": "midi.typing_keyboard_octave_five",
+   "label": "Typing Keyboard Octave 5"
+  },
+  "Operation|Change octave of typing keyboard (6)": {
+   "action": "midi.typing_keyboard_octave_six",
+   "label": "Typing Keyboard Octave 6"
+  },
+  "Operation|Open tool selector for active window": {
+   "action": "edit.show_tool_menu"
+  },
+  "Pattern Selector (Numpad)|Clone pattern": {
+   "action": "sequencer.clone_pattern"
+  },
+  "Pattern Selector (Numpad)|Delete pattern": {
+   "action": "sequencer.delete_pattern"
+  },
+  "Pattern Selector (Numpad)|Find first empty pattern": {
+   "action": "sequencer.first_empty_pattern"
+  },
+  "Pattern Selector (Numpad)|Insert empty pattern before the selected one": {
+   "action": "sequencer.insert_empty_pattern"
+  },
+  "Pattern Selector (Numpad)|Move pattern up/down in the list (down-arrow)": {
+   "action": "sequencer.move_pattern_down"
+  },
+  "Pattern Selector (Numpad)|Move pattern up/down in the list (up-arrow)": {
+   "action": "sequencer.move_pattern_up"
+  },
+  "Pattern Selector (Numpad)|Next empty pattern": {
+   "action": "sequencer.next_empty_pattern"
+  },
+  "Pattern Selector (Numpad)|Next empty pattern with naming dialog": {
+   "action": "sequencer.new_pattern",
+   "label": "New Pattern (Next Empty, with Name)"
+  },
+  "Pattern Selector (Numpad)|Next pattern": {
+   "action": "sequencer.next_pattern"
+  },
+  "Pattern Selector (Numpad)|Open name editor for selected pattern. Repeated presses randomly choose colors.": {
+   "action": "edit.rename"
+  },
+  "Pattern Selector (Numpad)|Open the pattern in the Project Browser": {
+   "action": "sequencer.show_pattern_in_browser"
+  },
+  "Pattern Selector (Numpad)|Previous pattern": {
+   "action": "sequencer.previous_pattern"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (1)": {
+   "action": "sequencer.select_pattern_one",
+   "label": "Select Pattern 1"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (2)": {
+   "action": "sequencer.select_pattern_two",
+   "label": "Select Pattern 2"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (3)": {
+   "action": "sequencer.select_pattern_three",
+   "label": "Select Pattern 3"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (4)": {
+   "action": "sequencer.select_pattern_four",
+   "label": "Select Pattern 4"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (5)": {
+   "action": "sequencer.select_pattern_five",
+   "label": "Select Pattern 5"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (6)": {
+   "action": "sequencer.select_pattern_six",
+   "label": "Select Pattern 6"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (7)": {
+   "action": "sequencer.select_pattern_seven",
+   "label": "Select Pattern 7"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (8)": {
+   "action": "sequencer.select_pattern_eight",
+   "label": "Select Pattern 8"
+  },
+  "Pattern Selector (Numpad)|Select patterns 1..9 (9)": {
+   "action": "sequencer.select_pattern_nine",
+   "label": "Select Pattern 9"
+  },
+  "Piano roll|Allow resizing from left": {
+   "action": "clip.toggle_resize_from_left",
+   "alias": true
+  },
+  "Piano roll|Arpeggiator": {
+   "action": "midi.arpeggiator",
+   "context": "piano_roll",
+   "label": "Piano Roll: Arpeggiator"
+  },
+  "Piano roll|Center the Piano roll on the play position": {
+   "action": "view.go_to_play_cursor",
+   "alias": true
+  },
+  "Piano roll|Change color of selected note/s": {
+   "action": "midi.change_color_note_s",
+   "context": "piano_roll",
+   "label": "Piano Roll: Change color of selected note/s"
+  },
+  "Piano roll|Copy selection": {
+   "action": "edit.copy",
+   "alias": true
+  },
+  "Piano roll|Cut selection": {
+   "action": "edit.cut",
+   "alias": true
+  },
+  "Piano roll|Cycle through note properties": {
+   "action": "midi.cycle_through_note_properties",
+   "context": "piano_roll",
+   "label": "Piano Roll: Cycle through note properties"
+  },
+  "Piano roll|Delete selected": {
+   "action": "clip.delete",
+   "alias": true
+  },
+  "Piano roll|Delete space equal to selection": {
+   "action": "time.delete",
+   "alias": true
+  },
+  "Piano roll|Delete tool": {
+   "action": "edit.tool_erase",
+   "alias": true
+  },
+  "Piano roll|Deselect selection": {
+   "action": "edit.deselect_all",
+   "alias": true
+  },
+  "Piano roll|Discard selected note lengths": {
+   "action": "midi.discard_note_lengths",
+   "context": "piano_roll",
+   "label": "Piano Roll: Discard selected note lengths"
+  },
+  "Piano roll|Draw tool (pencil)": {
+   "action": "edit.toggle_draw_mode",
+   "alias": true
+  },
+  "Piano roll|Duplicate selection to right": {
+   "action": "clip.duplicate",
+   "alias": true
+  },
+  "Piano roll|Editable ghosts": {
+   "action": "midi.editable_ghosts",
+   "context": "piano_roll",
+   "label": "Piano Roll: Editable ghosts"
+  },
+  "Piano roll|Export as MIDI file": {
+   "action": "file.export_midi",
+   "alias": true
+  },
+  "Piano roll|Flam": {
+   "action": "midi.flam",
+   "context": "piano_roll",
+   "label": "Piano Roll: Flam"
+  },
+  "Piano roll|Flip separator (show/hide the Event Editor panel)": {
+   "action": "midi.flip_separator",
+   "context": "piano_roll",
+   "label": "Piano Roll: Flip separator (show/hide the Event Editor panel)"
+  },
+  "Piano roll|Generate chord progression": {
+   "action": "midi.generate_chord_progression",
+   "context": "piano_roll",
+   "label": "Piano Roll: Generate chord progression"
+  },
+  "Piano roll|Ghost Channels ON/OFF": {
+   "action": "midi.ghost_channels_off",
+   "context": "piano_roll",
+   "label": "Piano Roll: Ghost Channels ON/OFF"
+  },
+  "Piano roll|Global Snap (toggle)": {
+   "action": "grid.toggle_snap",
+   "alias": true
+  },
+  "Piano roll|Glue selected notes": {
+   "action": "clip.merge_events",
+   "alias": true
+  },
+  "Piano roll|Group selected": {
+   "action": "clip.group",
+   "alias": true
+  },
+  "Piano roll|Horizontal Zoom levels 1 to 3 (1)": {
+   "action": "view.zoom_level_one",
+   "alias": true
+  },
+  "Piano roll|Horizontal Zoom levels 1 to 3 (2)": {
+   "action": "view.zoom_level_two",
+   "alias": true
+  },
+  "Piano roll|Horizontal Zoom levels 1 to 3 (3)": {
+   "action": "view.zoom_level_three",
+   "alias": true
+  },
+  "Piano roll|Horizontal Zoom, fit the notes": {
+   "action": "midi.horizontal_zoom_fit_notes",
+   "context": "piano_roll",
+   "label": "Piano Roll: Horizontal Zoom, fit the notes"
+  },
+  "Piano roll|Horizontal Zoom, show all": {
+   "action": "view.zoom_out_project",
+   "alias": true
+  },
+  "Piano roll|Import MIDI file": {
+   "action": "midi.import_midi_file",
+   "context": "piano_roll",
+   "label": "Piano Roll: Import MIDI file"
+  },
+  "Piano roll|Insert current controller value": {
+   "action": "midi.insert_current_controller_value",
+   "context": "piano_roll",
+   "label": "Piano Roll: Insert current controller value"
+  },
+  "Piano roll|Insert space equal to selection": {
+   "action": "time.insert_silence",
+   "alias": true
+  },
+  "Piano roll|Interpolate (Event Editor)": {
+   "action": "midi.interpolate",
+   "context": "piano_roll",
+   "label": "Piano Roll: Interpolate (Event Editor)"
+  },
+  "Piano roll|Invert selection": {
+   "action": "edit.invert_selection",
+   "alias": true
+  },
+  "Piano roll|Keyboard view mode (toggle)": {
+   "action": "midi.keyboard_view_mode",
+   "context": "piano_roll",
+   "label": "Piano Roll: Keyboard view mode (toggle)"
+  },
+  "Piano roll|Move selection Left/Right (l-arrow)": {
+   "action": "selection.nudge_left",
+   "alias": true
+  },
+  "Piano roll|Move selection Left/Right (r-arrow)": {
+   "action": "selection.nudge_right",
+   "alias": true
+  },
+  "Piano roll|Move selection Up/Down (down-arrow)": {
+   "action": "selection.move_down",
+   "alias": true
+  },
+  "Piano roll|Move selection Up/Down (up-arrow)": {
+   "action": "selection.move_up",
+   "alias": true
+  },
+  "Piano roll|Mute selection": {
+   "action": "clip.mute",
+   "alias": true
+  },
+  "Piano roll|Mute tool": {
+   "action": "edit.tool_mute",
+   "alias": true
+  },
+  "Piano roll|Nudge position": {
+   "excluded": "the page says \"Arrow keys\" and not what each key does"
+  },
+  "Piano roll|Open Articulate tool": {
+   "action": "midi.open_articulate_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open Articulate tool"
+  },
+  "Piano roll|Open Chop tool": {
+   "action": "midi.open_chop_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open Chop tool"
+  },
+  "Piano roll|Open Claw Machine tool": {
+   "action": "midi.open_claw_machine_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open Claw Machine tool"
+  },
+  "Piano roll|Open LFO tool": {
+   "action": "midi.open_lfo_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open LFO tool"
+  },
+  "Piano roll|Open Limit tool": {
+   "action": "midi.open_limit_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open Limit tool"
+  },
+  "Piano roll|Open Randomize tool": {
+   "action": "midi.open_randomize_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open Randomize tool"
+  },
+  "Piano roll|Open Scale Levels tool": {
+   "action": "midi.open_scale_levels_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open Scale Levels tool"
+  },
+  "Piano roll|Open Score Flipper tool": {
+   "action": "midi.open_score_flipper_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open Score Flipper tool"
+  },
+  "Piano roll|Open Strum tool": {
+   "action": "midi.open_strum_tool",
+   "context": "piano_roll",
+   "label": "Piano Roll: Open Strum tool"
+  },
+  "Piano roll|Paint drum sequencer mode": {
+   "action": "midi.paint_drum_sequencer_mode",
+   "context": "piano_roll",
+   "label": "Piano Roll: Paint drum sequencer mode"
+  },
+  "Piano roll|Paint tool": {
+   "action": "edit.tool_paint",
+   "alias": true
+  },
+  "Piano roll|Paste from MIDI clipboard": {
+   "action": "midi.paste_midi_clipboard",
+   "context": "piano_roll",
+   "label": "Piano Roll: Paste from MIDI clipboard"
+  },
+  "Piano roll|Paste selection": {
+   "action": "edit.paste",
+   "alias": true
+  },
+  "Piano roll|Playback tool": {
+   "action": "edit.tool_play",
+   "alias": true
+  },
+  "Piano roll|Portamento (toggle)": {
+   "action": "midi.portamento",
+   "context": "piano_roll",
+   "label": "Piano Roll: Portamento (toggle)"
+  },
+  "Piano roll|Quantize": {
+   "action": "midi.quantize",
+   "context": "piano_roll",
+   "label": "Piano Roll: Quantize"
+  },
+  "Piano roll|Quick Chop": {
+   "action": "midi.quick_chop",
+   "context": "piano_roll",
+   "label": "Piano Roll: Quick Chop"
+  },
+  "Piano roll|Quick legato": {
+   "action": "midi.quick_legato",
+   "context": "piano_roll",
+   "label": "Piano Roll: Quick legato"
+  },
+  "Piano roll|Quick quantize": {
+   "action": "midi.quick_quantize",
+   "context": "piano_roll",
+   "label": "Piano Roll: Quick quantize"
+  },
+  "Piano roll|Quick quantize start times": {
+   "action": "clip.quantize",
+   "alias": true
+  },
+  "Piano roll|Riff machine": {
+   "action": "midi.riff_machine",
+   "context": "piano_roll",
+   "label": "Piano Roll: Riff machine"
+  },
+  "Piano roll|Rotate notes left/right (left-arrow)": {
+   "action": "midi.rotate_notes_left_right_left",
+   "context": "piano_roll",
+   "label": "Piano Roll: Rotate notes left/right (left-arrow)"
+  },
+  "Piano roll|Rotate notes left/right (right-arrow)": {
+   "action": "midi.rotate_notes_left_right_right",
+   "context": "piano_roll",
+   "label": "Piano Roll: Rotate notes left/right (right-arrow)"
+  },
+  "Piano roll|Run last script again": {
+   "action": "midi.run_last_script_again",
+   "context": "piano_roll",
+   "label": "Piano Roll: Run last script again"
+  },
+  "Piano roll|Select All": {
+   "action": "edit.select_all",
+   "alias": true
+  },
+  "Piano roll|Select at random": {
+   "action": "midi.select_random",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select at random"
+  },
+  "Piano roll|Select by color": {
+   "action": "midi.select_by_color",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select by color"
+  },
+  "Piano roll|Select groups of notes at random": {
+   "action": "midi.select_groups_notes_random",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select groups of notes at random"
+  },
+  "Piano roll|Select next Channel with notes": {
+   "action": "midi.select_next_channel_notes",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select next Channel with notes"
+  },
+  "Piano roll|Select odd ('swung') notes": {
+   "action": "midi.select_odd_notes",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select odd ('swung') notes"
+  },
+  "Piano roll|Select the Channel above": {
+   "action": "midi.select_channel_above",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select the Channel above"
+  },
+  "Piano roll|Select the Channel above with note data": {
+   "action": "midi.select_channel_above_note_data",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select the Channel above with note data"
+  },
+  "Piano roll|Select the Channel below": {
+   "action": "midi.select_channel_below",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select the Channel below"
+  },
+  "Piano roll|Select the Channel below with note data": {
+   "action": "midi.select_channel_below_note_data",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select the Channel below with note data"
+  },
+  "Piano roll|Select the next Channel": {
+   "action": "midi.select_next_channel",
+   "context": "piano_roll",
+   "label": "Piano Roll: Select the next Channel"
+  },
+  "Piano roll|Select time around selection": {
+   "action": "loop.set_from_selection",
+   "alias": true
+  },
+  "Piano roll|Select time before or after selection (left-arrow)": {
+   "action": "edit.move_edit_left",
+   "alias": true
+  },
+  "Piano roll|Select time before or after selection (right-arrow)": {
+   "action": "edit.move_edit_right",
+   "alias": true
+  },
+  "Piano roll|Select tool": {
+   "action": "edit.tool_selector",
+   "alias": true
+  },
+  "Piano roll|Set a Time Signature": {
+   "action": "tempo.enter_time_signature",
+   "alias": true
+  },
+  "Piano roll|Show next property in event lane": {
+   "action": "midi.show_next_property_event_lane",
+   "context": "piano_roll",
+   "label": "Piano Roll: Show next property in event lane"
+  },
+  "Piano roll|Slice & insert space": {
+   "action": "time.split_and_insert",
+   "alias": true
+  },
+  "Piano roll|Slice tool": {
+   "action": "edit.tool_split",
+   "alias": true
+  },
+  "Piano roll|Slide note (toggle)": {
+   "action": "midi.slide_note",
+   "context": "piano_roll",
+   "label": "Piano Roll: Slide note (toggle)"
+  },
+  "Piano roll|Switch waveform helper view": {
+   "action": "midi.switch_waveform_helper_view",
+   "context": "piano_roll",
+   "label": "Piano Roll: Switch waveform helper view"
+  },
+  "Piano roll|Transpose selection 1 Octave (down-arrow)": {
+   "action": "midi.transpose_selection_octave_down",
+   "context": "piano_roll",
+   "label": "Piano Roll: Transpose selection 1 Octave (down-arrow)"
+  },
+  "Piano roll|Transpose selection 1 Octave (up-arrow)": {
+   "action": "midi.transpose_selection_octave_up",
+   "context": "piano_roll",
+   "label": "Piano Roll: Transpose selection 1 Octave (up-arrow)"
+  },
+  "Piano roll|Turn off selected chord": {
+   "action": "midi.turn_off_chord",
+   "context": "piano_roll",
+   "label": "Piano Roll: Turn off selected chord"
+  },
+  "Piano roll|Ungroup selected notes": {
+   "action": "clip.ungroup",
+   "alias": true
+  },
+  "Piano roll|Unmute selection": {
+   "action": "clip.unmute",
+   "alias": true
+  },
+  "Piano roll|View note helpers": {
+   "action": "midi.view_note_helpers",
+   "context": "piano_roll",
+   "label": "Piano Roll: View note helpers"
+  },
+  "Piano roll|Zoom in/Zoom out (pgdown)": {
+   "action": "view.zoom_out",
+   "alias": true
+  },
+  "Piano roll|Zoom in/Zoom out (pgup)": {
+   "action": "view.zoom_in",
+   "alias": true
+  },
+  "Piano roll|Zoom to selection": {
+   "action": "view.zoom_time_selection",
+   "alias": true
+  },
+  "Piano roll|Zoom tool": {
+   "action": "edit.tool_zoomer",
+   "alias": true
+  },
+  "Playlist|Add Time Marker": {
+   "action": "marker.insert",
+   "alias": true
+  },
+  "Playlist|Add Time marker": {
+   "action": "marker.insert"
+  },
+  "Playlist|Add space according to timeline selection": {
+   "action": "time.insert_silence",
+   "doubt": "Insert is fn+return on a Mac"
+  },
+  "Playlist|Center Playlist to play-head position": {
+   "action": "view.go_to_play_cursor"
+  },
+  "Playlist|Change the selected track (down-arrow)": {
+   "action": "track.go_to_next"
+  },
+  "Playlist|Change the selected track (up-arrow)": {
+   "action": "track.go_to_previous"
+  },
+  "Playlist|Clone selected playlist tracks": {
+   "action": "track.duplicate"
+  },
+  "Playlist|Consolidate selected Clips from start of Playlist": {
+   "action": "clip.consolidate_from_start"
+  },
+  "Playlist|Consolidate selected Clips starting from first Clip": {
+   "action": "clip.consolidate",
+   "doubt": "it renders the clips to audio"
+  },
+  "Playlist|Copy selection": {
+   "action": "edit.copy"
+  },
+  "Playlist|Cut selection": {
+   "action": "edit.cut"
+  },
+  "Playlist|Delete selected clip/pattern source data": {
+   "action": "clip.delete"
+  },
+  "Playlist|Delete space according to timeline selection": {
+   "action": "time.delete"
+  },
+  "Playlist|Delete tool": {
+   "action": "edit.tool_erase"
+  },
+  "Playlist|Deselect selection": {
+   "action": "edit.deselect_all"
+  },
+  "Playlist|Draw tool (pencil)": {
+   "action": "edit.toggle_draw_mode"
+  },
+  "Playlist|Duplicate selection to the right": {
+   "action": "clip.duplicate"
+  },
+  "Playlist|Extend the track selection (down-arrow)": {
+   "action": "track.extend_to_next"
+  },
+  "Playlist|Extend the track selection (up-arrow)": {
+   "action": "track.extend_to_previous"
+  },
+  "Playlist|Fit Performance Zone": {
+   "action": "view.zoom_performance_clips",
+   "alias": true
+  },
+  "Playlist|Group selected Clips": {
+   "action": "clip.group"
+  },
+  "Playlist|Horizontal Zoom levels 1 to 3 (1)": {
+   "action": "view.zoom_level_one",
+   "label": "Zoom Level 1"
+  },
+  "Playlist|Horizontal Zoom levels 1 to 3 (2)": {
+   "action": "view.zoom_level_two",
+   "label": "Zoom Level 2"
+  },
+  "Playlist|Horizontal Zoom levels 1 to 3 (3)": {
+   "action": "view.zoom_level_three",
+   "label": "Zoom Level 3"
+  },
+  "Playlist|Horizontal Zoom, show all": {
+   "action": "view.zoom_out_project"
+  },
+  "Playlist|Invert selection": {
+   "action": "edit.invert_selection"
+  },
+  "Playlist|Jump to Next/Previous song marker": {
+   "excluded": "the page gives \"Alt/Opt+/*\" and does not say which key is next"
+  },
+  "Playlist|Make the selected Clips unique": {
+   "action": "clip.make_unique"
+  },
+  "Playlist|Merge automation clips": {
+   "action": "clip.merge_automation"
+  },
+  "Playlist|Merge selected clips": {
+   "action": "clip.merge_events"
+  },
+  "Playlist|Merge similar pattern clips": {
+   "action": "clip.merge_similar_patterns"
+  },
+  "Playlist|Move playback marker to start": {
+   "action": "transport.rewind"
+  },
+  "Playlist|Move selection Left/Right (left-arrow)": {
+   "action": "selection.nudge_left"
+  },
+  "Playlist|Move selection Left/Right (right-arrow)": {
+   "action": "selection.nudge_right"
+  },
+  "Playlist|Move selection Up/Down (down-arrow)": {
+   "action": "selection.move_down",
+   "label": "Move Selection Down"
+  },
+  "Playlist|Move selection Up/Down (up-arrow)": {
+   "action": "selection.move_up",
+   "label": "Move Selection Up"
+  },
+  "Playlist|Mute selection": {
+   "action": "clip.mute"
+  },
+  "Playlist|Mute tool": {
+   "action": "edit.tool_mute"
+  },
+  "Playlist|Open Project Picker": {
+   "action": "window.show_project_picker"
+  },
+  "Playlist|Open the Picker Panel": {
+   "action": "window.open_picker_panel"
+  },
+  "Playlist|Paint tool": {
+   "action": "edit.tool_paint"
+  },
+  "Playlist|Paste selection": {
+   "action": "edit.paste"
+  },
+  "Playlist|Place loop (adds a loop return Time Marker)": {
+   "action": "marker.insert_loop",
+   "label": "Insert Loop Marker"
+  },
+  "Playlist|Playback tool": {
+   "action": "edit.tool_play"
+  },
+  "Playlist|Quick quantize Clip start times": {
+   "action": "clip.quantize"
+  },
+  "Playlist|Reverse (Audio Clips)": {
+   "action": "clip.reverse"
+  },
+  "Playlist|Select All": {
+   "action": "edit.select_all"
+  },
+  "Playlist|Select all Clips by source": {
+   "action": "clip.select_aliases"
+  },
+  "Playlist|Select time around selection": {
+   "action": "loop.set_from_selection",
+   "context": "playlist",
+   "doubt": "the Channel Rack uses the same key to bring the Playlist to the front"
+  },
+  "Playlist|Select time before/after selection (left-arrow)": {
+   "action": "edit.move_edit_left",
+   "doubt": "Pro Tools moves the selection by its own length"
+  },
+  "Playlist|Select time before/after selection (right-arrow)": {
+   "action": "edit.move_edit_right",
+   "doubt": "Pro Tools moves the selection by its own length"
+  },
+  "Playlist|Select tool": {
+   "action": "edit.tool_selector"
+  },
+  "Playlist|Set a Time Signature": {
+   "action": "tempo.enter_time_signature"
+  },
+  "Playlist|Slice Clip at cursor position": {
+   "action": "clip.split",
+   "doubt": "the page says Insert, and fn+return for Insert on a Mac, which is the Enter key of the keypad"
+  },
+  "Playlist|Slice and insert space": {
+   "action": "time.split_and_insert",
+   "label": "Split and Insert Time"
+  },
+  "Playlist|Slice tool": {
+   "action": "edit.tool_split"
+  },
+  "Playlist|Slip edit tool": {
+   "action": "edit.tool_slip"
+  },
+  "Playlist|Switch stretch mode": {
+   "action": "clip.toggle_stretch_mode"
+  },
+  "Playlist|Toggle Global Snap": {
+   "action": "grid.toggle_snap",
+   "alias": true
+  },
+  "Playlist|Toggle Performance Mode": {
+   "action": "view.toggle_performance_mode",
+   "context": "playlist"
+  },
+  "Playlist|Toggle Resizing from Left": {
+   "action": "clip.toggle_resize_from_left"
+  },
+  "Playlist|Transpose down": {
+   "action": "edit.transpose_down_semitone"
+  },
+  "Playlist|Transpose up": {
+   "action": "edit.transpose_up_semitone"
+  },
+  "Playlist|Ungroup selection": {
+   "action": "clip.ungroup"
+  },
+  "Playlist|Unmute selection": {
+   "action": "clip.unmute"
+  },
+  "Playlist|Zoom in/Zoom out (pgdown)": {
+   "action": "view.zoom_out"
+  },
+  "Playlist|Zoom in/Zoom out (pgup)": {
+   "action": "view.zoom_in"
+  },
+  "Playlist|Zoom on Performance Clips": {
+   "action": "view.zoom_performance_clips"
+  },
+  "Playlist|Zoom on selection": {
+   "action": "view.zoom_time_selection",
+   "alias": true
+  },
+  "Playlist|Zoom to selection": {
+   "action": "view.zoom_time_selection",
+   "alias": true
+  },
+  "Playlist|Zoom to selection [Shift+Z]": {
+   "action": "view.zoom_time_selection"
+  },
+  "Playlist|Zoom tool": {
+   "action": "edit.tool_zoomer"
+  },
+  "Record/Playback/Transport|Fast forward": {
+   "action": "transport.fast_forward_hold"
+  },
+  "Record/Playback/Transport|Next bar (Song mode)": {
+   "action": "transport.forward_bar"
+  },
+  "Record/Playback/Transport|Previous bar (Song mode)": {
+   "action": "transport.rewind_bar"
+  },
+  "Record/Playback/Transport|Start/Pause Playback": {
+   "excluded": "macOS uses Cmd+Space for Spotlight, so sending it could open Spotlight instead"
+  },
+  "Record/Playback/Transport|Start/Stop Playback": {
+   "action": "transport.play_stop"
+  },
+  "Record/Playback/Transport|Stop sound (panic)": {
+   "action": "midi.panic"
+  },
+  "Record/Playback/Transport|Switch On/Off recording": {
+   "action": "transport.record"
+  },
+  "Record/Playback/Transport|Switch Pattern/Song mode": {
+   "action": "transport.toggle_song_mode",
+   "label": "Pattern/Song Mode"
+  },
+  "Record/Playback/Transport|Toggle Line/None Snap": {
+   "action": "grid.toggle_snap",
+   "doubt": "the page calls Backspace the main delete key of a Mac"
+  },
+  "Record/Playback/Transport|Toggle Step Edit mode": {
+   "action": "midi.toggle_step_record"
+  },
+  "Record/Playback/Transport|Toggle blend notes": {
+   "action": "transport.toggle_blend_notes",
+   "context": "channel_rack"
+  },
+  "Record/Playback/Transport|Toggle metronome": {
+   "action": "transport.metronome_toggle"
+  },
+  "Record/Playback/Transport|Toggle recording metronome precount": {
+   "action": "transport.toggle_count_in"
+  },
+  "Record/Playback/Transport|Toggle typing keypad to piano keypad": {
+   "action": "midi.toggle_typing_keyboard",
+   "label": "Typing Keyboard to Piano"
+  },
+  "Record/Playback/Transport|Toggle wait for input to start recording": {
+   "action": "transport.toggle_wait_for_input"
+  },
+  "Window Navigation|Align all channel editors": {
+   "action": "window.align_channel_editors"
+  },
+  "Window Navigation|Arrange windows": {
+   "action": "window.arrange",
+   "alias": true
+  },
+  "Window Navigation|Close FL Studio": {
+   "excluded": "Alt+F4 is the Windows key for this; the preset uses the macOS key Cmd+Q (extra_keys)"
+  },
+  "Window Navigation|Close all plugin windows": {
+   "action": "window.close_plugin_windows"
+  },
+  "Window Navigation|Close all unfocused windows": {
+   "action": "window.close_unfocused"
+  },
+  "Window Navigation|Close all windows": {
+   "action": "window.close_all"
+  },
+  "Window Navigation|Closes a window": {
+   "action": "window.close_dialog",
+   "doubt": "not window.close_window, so that Esc never closes the project window of Logic or Cubase"
+  },
+  "Window Navigation|Cycle nested windows": {
+   "action": "window.cycle_nested"
+  },
+  "Window Navigation|Hide the Toolbar": {
+   "action": "window.toggle_toolbar"
+  },
+  "Window Navigation|Multilink to controllers": {
+   "action": "midi.multilink_controllers"
+  },
+  "Window Navigation|Open Gopher": {
+   "action": "help.open_gopher"
+  },
+  "Window Navigation|Open Plugin Picker": {
+   "action": "window.show_fx_browser"
+  },
+  "Window Navigation|Open the Plugin Database": {
+   "action": "window.open_plugin_database"
+  },
+  "Window Navigation|Show/hide MIDI settings": {
+   "action": "options.show_preferences",
+   "doubt": "the page says MIDI settings, which is a page of the settings window"
+  },
+  "Window Navigation|Show/hide Mixer": {
+   "action": "view.toggle_mixer"
+  },
+  "Window Navigation|Show/hide Sample Browser": {
+   "action": "view.toggle_browser"
+  },
+  "Window Navigation|Show/hide Touch controller": {
+   "action": "window.toggle_touch_controller"
+  },
+  "Window Navigation|Show/hide song info window": {
+   "action": "file.project_settings"
+  },
+  "Window Navigation|Show/hide the Windows Task Bar / macOS Dock": {
+   "action": "window.toggle_dock",
+   "label": "Show/Hide macOS Dock"
+  },
+  "Window Navigation|This Help": {
+   "action": "help.open_manual"
+  },
+  "Window Navigation|Toggle Max/Min Playlist": {
+   "action": "window.toggle_maximize_playlist"
+  },
+  "Window Navigation|Toggle Piano roll": {
+   "action": "window.open_piano_roll"
+  },
+  "Window Navigation|Toggle Playlist": {
+   "action": "window.toggle_playlist"
+  },
+  "Window Navigation|Toggle Step Sequencer": {
+   "action": "window.open_step_sequencer"
+  }
+ }
+}

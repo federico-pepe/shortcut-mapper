@@ -147,3 +147,56 @@ fn cubase_source_is_well_formed() {
     assert_eq!(row("Workspaces|Workspace 9")["chords"], serde_json::json!(["alt+num9"]));
     assert_eq!(row("Transport|Start")["chords"], serde_json::json!(["numenter"]), "Cubase writes Return for the main key and Enter for the keypad");
 }
+
+#[test]
+fn studio_pro_source_is_well_formed() {
+    let rows = well_formed_rows("studio-pro-8-mac.json", 170);
+    let chords = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}"))["chords"].clone();
+    // The sheet has 17 sections: a lost column would lose some.
+    assert_eq!(rows.iter().map(|r| r["page"].as_str().unwrap()).collect::<std::collections::HashSet<_>>().len(), 17);
+    assert_eq!(chords("Transport|Toggle Start"), serde_json::json!(["space"]));
+    assert_eq!(chords("Edit|Undo"), serde_json::json!(["cmd+z"]), "Ctrl on the sheet is Command on a Mac");
+    assert_eq!(chords("Edit|Nudge Bar Back"), serde_json::json!(["cmd+alt+left"]), "the arrows are pictures in the PDF");
+    assert_eq!(chords("File|Save New Version"), serde_json::json!(["cmd+alt+shift+s"]));
+    assert_eq!(chords("Marker|Insert"), serde_json::json!(["y"]), "a Mac has no Insert key: the manual says Y");
+    assert_eq!(chords("Zoom|Zoom to Selection Horizontally"), serde_json::json!(["alt+s"]), "the last row of the sheet");
+}
+
+#[test]
+fn fl_studio_source_is_well_formed() {
+    let rows = well_formed_rows("fl-studio-mac.json", 400);
+    let row = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}")).clone();
+    assert_eq!(rows.iter().map(|r| r["page"].as_str().unwrap()).collect::<std::collections::HashSet<_>>().len(), 12);
+    assert_eq!(row("Record/Playback/Transport|Start/Stop Playback")["chords"], serde_json::json!(["space"]));
+    assert_eq!(row("Playlist|Duplicate selection to the right")["chords"], serde_json::json!(["cmd+b"]));
+    assert_eq!(row("Pattern Selector (Numpad)|Next pattern")["chords"], serde_json::json!(["numplus"]));
+    assert_eq!(row("Playlist|Change the selected track (down-arrow)")["chords"], serde_json::json!(["cmd+down"]), "one row per key");
+    assert_eq!(row("Playlist|Zoom at the mouse cursor position")["kind"], "mouse");
+}
+
+#[test]
+fn bitwig_source_is_well_formed() {
+    let rows = well_formed_rows("bitwig-5-mac.json", 60);
+    let row = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}")).clone();
+    assert_eq!(row("User Guide p. 156|Split")["chords"], serde_json::json!(["cmd+e"]), "the Mac key, not Ctrl+E");
+    assert_eq!(row("User Guide p. 88|Extend track selection down")["chords"], serde_json::json!(["shift+down"]));
+    assert_eq!(row("Release Notes 6.0|View follows playhead")["chords"], serde_json::json!(["shift+f"]));
+}
+
+/// What every source table made by a `make_source.py` must hold: unique rows with a key text and chords that parse.
+fn well_formed_rows(file: &str, at_least: usize) -> Vec<serde_json::Value> {
+    let rows = load(file)["rows"].as_array().unwrap().clone();
+    assert!(rows.len() >= at_least, "{} rows", rows.len());
+    let mut keys = std::collections::HashSet::new();
+    for r in &rows {
+        let key = r["key"].as_str().unwrap();
+        assert!(keys.insert(key.to_string()), "duplicate {key}");
+        assert!(!r["mac_text"].as_str().unwrap().is_empty(), "{key} has no key text");
+        let chords = r["chords"].as_array().unwrap();
+        assert_eq!(r["kind"] == "keys", !chords.is_empty(), "{key}");
+        for c in chords {
+            assert!(Chord::parse(c.as_str().unwrap()).is_ok(), "{key}: {c}");
+        }
+    }
+    rows
+}
