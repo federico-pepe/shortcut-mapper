@@ -111,10 +111,10 @@ pub fn rename(dir: &Path, from: &str, to: &str) -> Result<String, String> {
         return Err(format!("a preset called \"{to}\" already exists"));
     }
     let text = with_name(&json, &to)?;
-    save_atomic(&file(dir, &to), &text).map_err(|e| format!("cannot save the preset: {e}"))?;
-    if to != from {
-        std::fs::remove_file(file(dir, &from)).map_err(|e| format!("cannot remove the old file: {e}"))?;
-    }
+    // Write under the old name, then move. Never "write the new file, delete the old one": when only the case
+    // changes, a case-insensitive disk has one file for both names, and the delete would take the preset with it.
+    save_atomic(&file(dir, &from), &text).map_err(|e| format!("cannot save the preset: {e}"))?;
+    std::fs::rename(file(dir, &from), file(dir, &to)).map_err(|e| format!("cannot rename the preset: {e}"))?;
     Ok(to)
 }
 
@@ -192,6 +192,9 @@ mod tests {
         assert!(read(&d, "Three").unwrap().contains("\"name\": \"Three\""));
         assert!(rename(&d, "Three", "two").is_err(), "a name that is taken, in any case");
         assert_eq!(rename(&d, "Three", "THREE").unwrap(), "THREE", "a change of case only is allowed");
+        // On a case-insensitive disk (the macOS default) both names are one file: it must survive.
+        assert!(read(&d, "THREE").unwrap().contains("\"THREE\""), "the preset is still there, with its new name");
+        assert_eq!(names_on_disk(&d).iter().filter(|n| n.to_lowercase() == "three").collect::<Vec<_>>(), ["THREE"]);
     }
 
     #[test]
