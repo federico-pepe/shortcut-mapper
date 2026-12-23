@@ -5,6 +5,7 @@ The main changes in each version. The [release notes](docs/releases) have the de
 ## Not released yet
 
 - New: Cubase 16.
+- New: keys on the numeric keypad.
 - New: load any DAW's keys from the **Preset** menu in the menu bar.
 - Changed: the menu bar shows a dot on the icon when an update is available, and no more messages.
 

@@ -142,6 +142,8 @@ fn cubase_source_is_well_formed() {
     assert_eq!(row("Window Zones|Show/Hide Lower Zone")["chords"], serde_json::json!(["cmd+alt+e", "cmd+alt+b"]));
     assert_eq!(row("Transport|Enter Right Locator")["chords"], serde_json::json!(["shift+r"]));
     assert_eq!(row("Transport|Exchange Time Formats")["chords"], serde_json::json!(["period"]));
-    assert_eq!(row("Transport|Record")["kind"], "keypad");
-    assert_eq!(row("Transport|Start")["kind"], "keypad", "Cubase writes Return for the main key and Enter for the keypad");
+    assert_eq!(row("Transport|Record")["chords"], serde_json::json!(["nummultiply"]));
+    assert_eq!(row("Transport|Set Marker 3")["chords"], serde_json::json!(["cmd+3", "cmd+num3"]), "the main key first");
+    assert_eq!(row("Workspaces|Workspace 9")["chords"], serde_json::json!(["alt+num9"]));
+    assert_eq!(row("Transport|Start")["chords"], serde_json::json!(["numenter"]), "Cubase writes Return for the main key and Enter for the keypad");
 }

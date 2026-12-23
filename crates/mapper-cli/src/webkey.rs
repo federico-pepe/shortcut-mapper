@@ -49,6 +49,9 @@ const FILE_HINT: &str = "this key cannot be recorded with Option or Shift on you
 
 /// The chord's key name for the page's key event.
 fn key_name(k: &WebKey, lookup: &dyn Fn(&str) -> Option<Key>) -> Result<String, String> {
+    if let Some(key) = Key::from_code(&k.code).filter(|key| key.is_keypad()) {
+        return Ok(key.name().to_string()); // its character is the same as a main key's, so look at the position
+    }
     // Keys that do not type a character are named by the browser.
     let named = match k.key.as_str() {
         " " => Some("space"),
@@ -185,6 +188,16 @@ mod tests {
         assert_eq!(chord(k("Backspace", "Backspace", "")), "backspace");
         assert_eq!(chord(k("Delete", "Delete", "")), "delete");
         assert_eq!(chord(k("Tab", "Tab", "s")), "shift+tab");
+    }
+
+    #[test]
+    fn keypad_keys_are_recorded_as_keypad_keys() {
+        assert_eq!(chord(k("1", "Numpad1", "")), "num1");
+        assert_eq!(chord(k("*", "NumpadMultiply", "m")), "cmd+nummultiply");
+        assert_eq!(chord(k("Enter", "NumpadEnter", "s")), "shift+numenter");
+        assert_eq!(chord(k(",", "NumpadDecimal", "")), "numdecimal", "some layouts type a comma there");
+        // The key is found by its position, so a layout that cannot name it does not matter.
+        assert_eq!(chord_from_web(&k("7", "Numpad7", "a"), &|_| None).unwrap().unwrap().to_string(), "alt+num7");
     }
 
     #[test]

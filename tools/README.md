@@ -34,7 +34,7 @@ python3 -I tools/cubase/make_source.py lines.tsv data/sources/cubase-16-mac.json
 python3 -I tools/cubase/make_source.py --selftest
 ```
 
-The manual writes one text for both systems: `Ctrl/Cmd` is Command on a Mac and `Alt/Opt` is Option. `Return` is the main key and `Enter` is the one on the keypad. A range such as "Set Marker 3 to 9" becomes one row per number. The tool stops when a key text has no function or a function has no key text.
+The manual writes one text for both systems: `Ctrl/Cmd` is Command on a Mac and `Alt/Opt` is Option. `Return` is the main key and `Enter` is the one on the keypad. Keypad keys become `num1`, `nummultiply` and so on. A range such as "Set Marker 3 to 9" becomes one row per number. The tool stops when a key text has no function or a function has no key text.
 
 Merging or renaming an action: change the decisions, add the old name to `data/renamed_actions.json`, then run `sync.py --final`. A Reaper command for an action with no default key goes in `data/coverage/reaper_extra_commands.json`.
 

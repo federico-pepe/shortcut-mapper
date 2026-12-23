@@ -29,8 +29,8 @@
    "app_ids": ["com.steinberg.cubase16"],
    "shift_fallback": false,
    "decide_kinds": ["keys", "other"],
-   "no_key_note": "no main-keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual",
-   "note": "Source: Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), Default Key Commands, pages 1510 to 1523. Generated from data/coverage/cubase.json. Keys come from the manual and are not checked in the real app. app_ids: com.steinberg.cubase16 is not checked on a real install. It follows the pattern of older versions (com.steinberg.cubase11 and com.steinberg.cubase13 in reports from real installs). Keys on the numeric keypad (Record, Cycle, Go to Project Start) are left out, because the app does not send keypad keys."
+   "no_key_note": "no keyboard shortcut for this in Steinberg's Cubase Pro 16 Operation Manual",
+   "note": "Source: Steinberg, Cubase Pro 16 Operation Manual (16.0.0, 2026-11-04), Default Key Commands, pages 1510 to 1523. Generated from data/coverage/cubase.json. Keys come from the manual and are not checked in the real app. app_ids: com.steinberg.cubase16 is not checked on a real install. It follows the pattern of older versions (com.steinberg.cubase11 and com.steinberg.cubase13 in reports from real installs)."
   }
  ]
 }

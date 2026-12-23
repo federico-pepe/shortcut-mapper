@@ -17,7 +17,9 @@ Cubase 16 (its keys come from the manual, and nothing is checked in the real app
 
 - [ ] Run **Copy diagnostic info** while Cubase is in front. It must show the front DAW as `cubase`. If it does not, write down the id you see (`mdls -name kMDItemCFBundleIdentifier -r "/Applications/Cubase 16.app"` in Terminal).
 - [ ] With Live's keys: Space plays, Cmd+E splits at the cursor, S solos the track, Cmd+4 turns snap on and off, and Cmd+Option+M shows the MixConsole.
-- [ ] With Live's keys: F9 (record) and Cmd+L (loop) do nothing, and **Activity** has a note.
+- [ ] With Live's keys, also on a MacBook without a keypad: F9 records, Cmd+L turns Cycle on and off, and Home goes to the start of the project.
+- [ ] With Cubase's keys, a keyboard with a keypad and Live in front: `*` on the keypad records and `/` turns the loop on and off.
+- [ ] With Cubase's keys and Live in front, click the tempo and type `120.5` on the keypad. Write down what happens: `.` on the keypad is Cubase's Go to Project Start.
 - [ ] With Cubase's keys and another DAW in front: Option+X splits, C turns the metronome on and off, and H and G zoom.
 - [ ] Press the number keys 1 to 9 and Shift+1 to Shift+9 with Cubase's keys, on your keyboard layout. Write down the layout if a key does nothing.
 - [ ] In Cubase, write down which keys the menu shows for Settings, Hide Cubase and Minimize. The manual does not list them.

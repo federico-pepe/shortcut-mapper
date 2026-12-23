@@ -272,6 +272,38 @@
   "Media|Open MediaBay": {
    "action": "view.toggle_browser"
   },
+  "Media|Open/Close Attribute Inspector": {
+   "action": "browser.toggle_attribute_inspector",
+   "label": "MediaBay: Open/Close Attribute Inspector"
+  },
+  "Media|Open/Close Favorites": {
+   "action": "browser.toggle_favorites",
+   "label": "MediaBay: Open/Close Favorites"
+  },
+  "Media|Open/Close File Browser": {
+   "action": "browser.toggle_file_browser",
+   "label": "MediaBay: Open/Close File Browser"
+  },
+  "Media|Open/Close Filters": {
+   "action": "browser.toggle_filters",
+   "label": "MediaBay: Open/Close Filters"
+  },
+  "Media|Open/Close Previewer": {
+   "action": "browser.toggle_previewer",
+   "label": "MediaBay: Open/Close Previewer"
+  },
+  "Media|Preview Cycle On/Off": {
+   "action": "browser.toggle_preview_cycle",
+   "label": "MediaBay: Preview Cycle On/Off"
+  },
+  "Media|Preview Start": {
+   "action": "browser.preview_start",
+   "label": "MediaBay: Preview Start"
+  },
+  "Media|Preview Stop": {
+   "action": "browser.preview_stop",
+   "label": "MediaBay: Preview Stop"
+  },
   "Media|Search MediaBay": {
    "action": "browser.search"
   },
@@ -488,6 +520,9 @@
   "Transport|Activate Punch Out": {
    "action": "punch.toggle_out"
   },
+  "Transport|Cycle": {
+   "action": "transport.loop_toggle"
+  },
   "Transport|Enter Left Locator": {
    "action": "loop.enter_left_locator"
   },
@@ -508,6 +543,24 @@
   },
   "Transport|Exchange Time Formats": {
    "action": "view.exchange_time_formats"
+  },
+  "Transport|Fast Forward": {
+   "action": "transport.fast_forward_hold"
+  },
+  "Transport|Fast Rewind": {
+   "action": "transport.fast_rewind_hold"
+  },
+  "Transport|Forward": {
+   "action": "transport.forward_hold"
+  },
+  "Transport|Go to Left Locator": {
+   "action": "loop.go_to_start"
+  },
+  "Transport|Go to Project Start": {
+   "action": "transport.rewind"
+  },
+  "Transport|Go to Right Locator": {
+   "action": "loop.go_to_end"
   },
   "Transport|Locate Next Event": {
    "action": "cursor.move_to_next_clip_boundary"
@@ -540,11 +593,58 @@
   "Transport|Loop Selection Solo": {
    "action": "transport.loop_selection_solo"
   },
+  "Transport|MIDI Retrospective Record: Insert from All MIDI Inputs": {
+   "excluded": "the manual's key text (\"Shift- Num -- *\") is not clear"
+  },
+  "Transport|Nudge Cursor Left": {
+   "action": "cursor.nudge_left",
+   "doubt": "may be the same as Reaper's cursor.move_left_grid"
+  },
+  "Transport|Nudge Cursor Right": {
+   "action": "cursor.nudge_right",
+   "doubt": "may be the same as Reaper's cursor.move_right_grid"
+  },
   "Transport|Play Selection Range": {
    "action": "transport.play_from_selection"
   },
   "Transport|Play Selection Solo": {
    "action": "transport.play_selection_solo"
+  },
+  "Transport|Recall Cycle Marker 1": {
+   "action": "marker.recall_cycle_one"
+  },
+  "Transport|Recall Cycle Marker 2": {
+   "action": "marker.recall_cycle_two"
+  },
+  "Transport|Recall Cycle Marker 3": {
+   "action": "marker.recall_cycle_three"
+  },
+  "Transport|Recall Cycle Marker 4": {
+   "action": "marker.recall_cycle_four"
+  },
+  "Transport|Recall Cycle Marker 5": {
+   "action": "marker.recall_cycle_five"
+  },
+  "Transport|Recall Cycle Marker 6": {
+   "action": "marker.recall_cycle_six"
+  },
+  "Transport|Recall Cycle Marker 7": {
+   "action": "marker.recall_cycle_seven"
+  },
+  "Transport|Recall Cycle Marker 8": {
+   "action": "marker.recall_cycle_eight"
+  },
+  "Transport|Recall Cycle Marker 9": {
+   "action": "marker.recall_cycle_nine"
+  },
+  "Transport|Record": {
+   "action": "transport.record"
+  },
+  "Transport|Rewind": {
+   "action": "transport.rewind_hold"
+  },
+  "Transport|Set Left Locator to Project Cursor Position": {
+   "action": "loop.set_start"
   },
   "Transport|Set Marker 1": {
    "action": "marker.add_one"
@@ -573,8 +673,18 @@
   "Transport|Set Marker 9": {
    "action": "marker.add_nine"
   },
+  "Transport|Set Right Locator to Project Cursor Position": {
+   "action": "loop.set_end"
+  },
+  "Transport|Start": {
+   "action": "transport.start",
+   "label": "Start (does not stop)"
+  },
   "Transport|Start/Stop": {
    "action": "transport.play_stop"
+  },
+  "Transport|Stop": {
+   "action": "transport.stop"
   },
   "Transport|To Marker 1": {
    "action": "marker.go_to_one"
@@ -641,8 +751,45 @@
   "Window Zones|Show/Hide Transport Zone": {
    "action": "view.toggle_transport"
   },
+  "Workspaces|New": {
+   "action": "window.new_workspace",
+   "label": "New Workspace"
+  },
+  "Workspaces|No Workspace": {
+   "action": "window.no_workspace"
+  },
   "Workspaces|Update Workspace": {
    "action": "window.update_workspace"
+  },
+  "Workspaces|Workspace 1": {
+   "action": "window.workspace_one"
+  },
+  "Workspaces|Workspace 2": {
+   "action": "window.workspace_two"
+  },
+  "Workspaces|Workspace 3": {
+   "action": "window.workspace_three"
+  },
+  "Workspaces|Workspace 4": {
+   "action": "window.workspace_four"
+  },
+  "Workspaces|Workspace 5": {
+   "action": "window.workspace_five"
+  },
+  "Workspaces|Workspace 6": {
+   "action": "window.workspace_six"
+  },
+  "Workspaces|Workspace 7": {
+   "action": "window.workspace_seven"
+  },
+  "Workspaces|Workspace 8": {
+   "action": "window.workspace_eight"
+  },
+  "Workspaces|Workspace 9": {
+   "action": "window.workspace_nine"
+  },
+  "Workspaces|Workspace X": {
+   "action": "window.workspace_x"
   },
   "Zoom|Zoom Full": {
    "action": "view.zoom_out_project"

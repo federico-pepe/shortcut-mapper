@@ -60,7 +60,7 @@ Platform decision (owner, 2026-12-22; `docs/superpowers/specs/2026-12-22-platfor
 - A key that exists on one platform only is "unavailable" on the other, which the engine already handles.
 
 Cubase notes (2026-12-23, design in `docs/superpowers/specs/2026-12-23-cubase-design.md`):
-- Record, Cycle, Go to Project Start and other functions (37 rows) have only numeric keypad keys. To reach them, the app must learn to send keypad keys: a small change in the core and the macOS layer. Useful for Logic and Pro Tools too.
+- Keypad keys work since 2026-12-23 (`num0`, `nummultiply` and so on). Still to do: the keypad rows of Logic (28) and Pro Tools (its keypad has several modes), and keypad keys in the Reaper keymap export (first read from Reaper how it writes them).
 - The bundle id `com.steinberg.cubase16` is not checked. Older versions have their own id and other keys (one preset is for one version).
 - The manual does not list macOS keys such as Settings (Cmd+,). When a tester reports them, add them to `extra_keys`.
 - Nuendo: its newest manual on steinberg.help is version 15. Compare its keys with Cubase 15 and 16 first.

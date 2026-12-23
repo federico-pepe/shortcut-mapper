@@ -3,7 +3,7 @@
 Usage: python3 -I make_source.py LINES.tsv OUT.json      (LINES.tsv comes from pdf_lines.swift; it is only parsed)
        python3 -I make_source.py --selftest
 
-A row keeps the manual's key text and, when it is a key press on the main keyboard, the cleaned chords. The manual
+A row keeps the manual's key text and, when it is a key press, the cleaned chords (a keypad key is `num1`, `nummultiply` and so on). The manual
 writes both systems in one text: "Ctrl/Cmd" is Command on a Mac and "Alt/Opt" is Option.
 """
 import collections
@@ -16,35 +16,37 @@ KEYS = {"Space": "space", "Tab": "tab", "Return": "enter", "Home": "home", "End"
         "Page Down": "pagedown", "Up Arrow": "up", "Down Arrow": "down", "Left Arrow": "left", "Right Arrow": "right",
         "Backspace": "backspace", "Delete": "delete", ".": "period", ",": "comma"}
 
+# Return is the main key and Enter the one on the keypad. The decimal key types another character per layout.
+KEYPAD = {"Enter": "numenter", "Num *": "nummultiply", "Num /": "numdivide", "Num +": "numplus", "Num -": "numminus",
+          "Num .": "numdecimal", "Num ,": "numdecimal", "Num ;": "numdecimal", **{f"Num {n}": f"num{n}" for n in range(10)}}
 ROW_GAP = 22  # points: lines of one cell are at most 20 apart, rows at least 26
 
 
 def parse_one(text):
-    """One key press: ("keys", chord), ("keypad", None) or ("other", None)."""
+    """The chord of one key press, or None for a text that is not one."""
     mods, rest = [], text.strip()
     while m := re.match(r"(Ctrl/Cmd|Alt/Opt|Shift|Ctrl)-\s*(?=\S)", rest):
         mods.append(MODS[m.group(1)])
         rest = rest[m.end():]
-    if rest.startswith("Num ") or rest == "Enter":  # Return is the main key, Enter the one on the numeric keypad
-        return "keypad", None
-    if rest in KEYS:
-        return "keys", "+".join(mods + [KEYS[rest]])
-    if re.fullmatch(r"[A-Z0-9]|F\d{1,2}", rest):
-        return "keys", "+".join(mods + [rest.lower()])
-    return "other", None
+    key = KEYS.get(rest) or KEYPAD.get(rest) or (rest.lower() if re.fullmatch(r"[A-Z0-9]|F\d{1,2}", rest) else None)
+    return "+".join(mods + [key]) if key else None
 
 
 def parse_key_text(text):
-    """(kind, chords) of a cell, which can hold alternatives with "or". A main-keyboard key wins over a keypad key."""
-    parts = [parse_one(p) for p in text.split(" or ")]
-    chords = [c for _, c in parts if c]
-    if any(k == "other" for k, _ in parts):
+    """(kind, chords) of a cell, which can hold alternatives with "or". Main keys go before keypad keys, because
+    every keyboard has them."""
+    chords = [parse_one(p) for p in text.split(" or ")]
+    if None in chords:
         return "other", []
-    return ("keys", chords) if chords else ("keypad", [])
+    chords = list(dict.fromkeys(chords))
+    return "keys", sorted(chords, key=lambda c: c.split("+")[-1] in KEYPAD.values())
 
 
 def expand(function, text):
     """A row for a range ("Set Marker 3 to 9", "Ctrl/Cmd- 3 to 9") becomes one row per number."""
+    if m := re.fullmatch(r"(.+ )1-9", function):  # "Workspace 1-9", "Alt/Opt- Num 1- Num 9"
+        text = text.replace("Num 1- Num 9", "Num 1 to Num 9")
+        function = f"{m.group(1)}1 to 9"
     f = re.search(r"\b(\d) to (\d)$", function)
     if not f:
         return [(function, text)]
@@ -128,18 +130,19 @@ def selftest():
         "T": ("keys", ["t"]), "Shift- Q": ("keys", ["shift+q"]), "Ctrl/Cmd- Shift- Down Arrow": ("keys", ["cmd+shift+down"]),
         "Delete or Backspace": ("keys", ["delete", "backspace"]), "F12": ("keys", ["f12"]), "Alt/Opt- .": ("keys", ["alt+period"]),
         "Ctrl/Cmd- Alt/Opt- Up Arrow or Page Up": ("keys", ["cmd+alt+up", "pageup"]), "Return": ("keys", ["enter"]),
-        "Enter": ("keypad", []), "Num . or Num , or Num ;": ("keypad", []), "Shift- Num -- *": ("keypad", []),
-        "Alt/Opt- Num 1- Num 9": ("keypad", []), "Num 3 or Shift- 3": ("keys", ["shift+3"]), "Insert": ("other", []),
+        "Enter": ("keys", ["numenter"]), "Num . or Num , or Num ;": ("keys", ["numdecimal"]), "Shift- Num -- *": ("other", []),
+        "Ctrl/Cmd- Num -": ("keys", ["cmd+numminus"]), "Num 3 or Shift- 3": ("keys", ["shift+3", "num3"]), "Insert": ("other", []),
     }
     for text, want in cases.items():
         assert parse_key_text(text) == want, (text, parse_key_text(text))
     assert expand("Set Marker 3 to 9", "Ctrl/Cmd- Num 3 to Num 9 or Ctrl/Cmd- 3 to 9")[6] == ("Set Marker 9", "Ctrl/Cmd- Num 9 or Ctrl/Cmd- 9")
+    assert expand("Workspace 1-9", "Alt/Opt- Num 1- Num 9")[1] == ("Workspace 2", "Alt/Opt- Num 2")
     assert expand("Undo", "Ctrl/Cmd- Z") == [("Undo", "Ctrl/Cmd- Z")]
     assert join_pieces([(632.3, 357.0, "."), (632.0, 318.0, "Alt/Opt-")]) == {632.0: "Alt/Opt- ."}
     table = ["1\t0\t57\t70\tTransport Category", "1\t0\t91\t111\tOption", "1\t1\t316\t111\tKey command",
              "1\t0\t91\t138\tDown:", "1\t1\t318\t138\tDown Arrow", "1\t0\t91\t157\tSelect next", "1\t0\t91\t184\tExchange Time Formats."]
     assert read_tables(table) == [["Transport", "Down:", ["Select next"], "Down Arrow"], ["Transport", "Exchange Time Formats", [], "."]]
-    print(f"selftest ok ({len(cases) + 4} cases)")
+    print(f"selftest ok ({len(cases) + 5} cases)")
 
 
 if __name__ == "__main__":

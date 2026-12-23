@@ -44,11 +44,25 @@ keys! {
     BracketRight => "bracketright", Comma => "comma", Period => "period",
     Slash => "slash", Backslash => "backslash", Semicolon => "semicolon",
     Quote => "quote", Backquote => "backquote",
+    Num0 => "num0", Num1 => "num1", Num2 => "num2", Num3 => "num3", Num4 => "num4",
+    Num5 => "num5", Num6 => "num6", Num7 => "num7", Num8 => "num8", Num9 => "num9",
+    NumMultiply => "nummultiply", NumDivide => "numdivide", NumPlus => "numplus", NumMinus => "numminus",
+    NumDecimal => "numdecimal", NumEnter => "numenter", NumEqual => "numequal",
 }
 
 impl Key {
+    /// A key of the numeric keypad. DAWs use these for other functions than the main keys with the same character.
+    pub fn is_keypad(self) -> bool {
+        use Key::*;
+        matches!(
+            self,
+            Num0 | Num1 | Num2 | Num3 | Num4 | Num5 | Num6 | Num7 | Num8 | Num9 | NumMultiply | NumDivide | NumPlus
+                | NumMinus | NumDecimal | NumEnter | NumEqual
+        )
+    }
+
     /// The key at the US-keyboard position a browser `KeyboardEvent.code` names (`"KeyZ"`, `"Digit3"`,
-    /// `"Minus"`), for the printable main-block keys. This is a *position*, not a typed character:
+    /// `"Minus"`), for the printable main-block keys and the numeric keypad. This is a *position*, not a typed character:
     /// on another layout the key there may type something else.
     pub fn from_code(code: &str) -> Option<Key> {
         if let Some(letter) = code.strip_prefix("Key").filter(|l| l.len() == 1) {
@@ -57,7 +71,17 @@ impl Key {
         if let Some(digit) = code.strip_prefix("Digit").filter(|d| d.len() == 1) {
             return Key::from_name(digit);
         }
+        if let Some(digit) = code.strip_prefix("Numpad").filter(|d| d.len() == 1) {
+            return Key::from_name(&format!("num{digit}"));
+        }
         Some(match code {
+            "NumpadMultiply" => Key::NumMultiply,
+            "NumpadDivide" => Key::NumDivide,
+            "NumpadAdd" => Key::NumPlus,
+            "NumpadSubtract" => Key::NumMinus,
+            "NumpadDecimal" => Key::NumDecimal,
+            "NumpadEnter" => Key::NumEnter,
+            "NumpadEqual" => Key::NumEqual,
             "Minus" => Key::Minus,
             "Equal" => Key::Equal,
             "BracketLeft" => Key::BracketLeft,
@@ -122,6 +146,21 @@ mod tests {
         assert_eq!(Key::from_char('\''), Some(Key::Quote));
         assert_eq!(Key::from_char('ò'), None);
         assert_eq!(Key::from_char('!'), None);
+    }
+
+    #[test]
+    fn keypad_keys_have_their_own_names_and_codes() {
+        for (code, name) in [("Numpad0", "num0"), ("Numpad9", "num9"), ("NumpadMultiply", "nummultiply"), ("NumpadDivide", "numdivide"),
+            ("NumpadAdd", "numplus"), ("NumpadSubtract", "numminus"), ("NumpadDecimal", "numdecimal"), ("NumpadEnter", "numenter"),
+            ("NumpadEqual", "numequal")] {
+            let key = Key::from_code(code).unwrap_or_else(|| panic!("{code}"));
+            assert_eq!(key.name(), name);
+            assert_eq!(Key::from_name(name), Some(key));
+            assert!(key.is_keypad());
+        }
+        assert_eq!(Key::ALL.iter().filter(|k| k.is_keypad()).count(), 17);
+        assert!(!Key::Digit1.is_keypad() && !Key::Enter.is_keypad());
+        assert_eq!(Key::from_char('1'), Some(Key::Digit1), "a typed character is never a keypad key");
     }
 
     #[test]

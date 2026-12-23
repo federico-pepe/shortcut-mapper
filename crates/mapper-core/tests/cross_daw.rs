@@ -71,7 +71,7 @@ fn every_global_key_resolves_in_every_other_daw() {
                     Some(Binding::Fallback(f)) => Outcome::RunFallback(f.clone()),
                     // Plain navigation keys (Tab, arrows, Enter, Esc, ...) are left alone, never swallowed.
                     // A native key that works in one window only counts as unavailable.
-                    Some(Binding::Keys { .. } | Binding::Unsupported { .. }) | None if key.is_plain_navigation() => Outcome::PassThrough,
+                    Some(Binding::Keys { .. } | Binding::Unsupported { .. }) | None if key.stays_with_the_daw() => Outcome::PassThrough,
                     Some(Binding::Keys { .. } | Binding::Unsupported { .. }) | None => Outcome::Unavailable(action.clone()),
                 };
                 assert_eq!(
@@ -319,12 +319,35 @@ fn cubase_keys_reach_the_other_daws_and_back() {
     }
 }
 
-/// Cubase has Record, Cycle and Go to Project Start only on the numeric keypad, which the app does not send.
+/// Cubase has Record, Cycle and Go to Project Start only on the numeric keypad.
 #[test]
-fn cubase_keypad_functions_are_unavailable_and_never_send_a_wrong_key() {
+fn cubase_keypad_functions_work_from_and_to_the_other_daws() {
     let all = all_presets();
-    for (daw, key, action) in [(0, "f9", "transport.record"), (0, "cmd+l", "transport.loop_toggle"), (2, "r", "transport.record")] {
-        let mut r = resolver_for(&all[daw], &all[4]);
-        assert_eq!(press_in(&mut r, "cubase", chord(key)), Outcome::Unavailable(ActionId::new(action)), "{key}");
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("ableton-live", "f9", "cubase", "nummultiply"), // record
+        ("ableton-live", "cmd+l", "cubase", "numdivide"), // loop
+        ("logic-pro", "enter", "cubase", "numdecimal"),  // go to start
+        ("cubase", "nummultiply", "ableton-live", "f9"),
+        ("cubase", "numdivide", "reaper", "r"),
+        ("cubase", "cmd+num1", "ableton-live", "cmd+f10"), // left locator / loop start
+    ] {
+        assert_eq!(press_in(&mut resolver_for(get(from), get(to)), to, chord(key)), Outcome::Emit(chord(want)), "{from} {key} in {to}");
+    }
+}
+
+#[test]
+fn typing_numbers_on_the_keypad_keeps_working() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    // No action in Live for these Cubase keys, so Live gets the number.
+    let mut r = resolver_for(get("cubase"), get("ableton-live"));
+    for key in ["num0", "num1", "num2", "num3", "num9", "numenter"] {
+        assert_eq!(press_in(&mut r, "ableton-live", chord(key)), Outcome::PassThrough, "{key}");
+    }
+    // With the keys of a DAW whose preset has no keypad keys, the keypad is never touched.
+    let mut r = resolver_for(get("ableton-live"), get("cubase"));
+    for key in ["num1", "nummultiply", "cmd+num1"] {
+        assert_eq!(press_in(&mut r, "cubase", chord(key)), Outcome::PassThrough, "{key}");
     }
 }
