@@ -65,7 +65,7 @@ So presets and user maps write printable keys as characters (`minus`, `z`). Only
 
 The layout is read again whenever it changes. macOS needs this done on the main thread, so the CLI and tray read it once at start and listen for changes.
 
-Non-printing keys (space, enter, tab, backspace, delete, escape, home, arrows, F-keys) are physical and do not depend on the layout.
+Non-printing keys (space, enter, tab, backspace, delete, escape, home, arrows, F-keys, the numeric keypad) are physical and do not depend on the layout.
 
 ## The app
 
@@ -88,7 +88,7 @@ An action that Reaper has a command for but no default key (the metronome, for e
 
 The editor's **Load Preset** drop-down has two kinds of entries. A DAW's own keys use `Edit::LoadPreset`: it sets `base` and clears the overrides, after it copies unsaved changes to `usermap.backup.json`. A saved preset is a named copy of the user map in `keymaps/<name>.json`. `usermap.json` stays the active map, and the setting `active_preset` in `settings.json` says which saved preset it belongs to. While one is active, every change is also written to its file. The tray menu has a **Preset** item with the same choices (`AppCore::preset_menu`). When a choice there would lose unsaved changes or fails, the tray opens the window and the page makes the choice again (`window.__choose`), so the question and the error show there. The menu bar itself never shows text: notices go to Activity, and a newer release adds a dot to the icon (`with_update_dot`). "Hide actions this DAW doesn't have" is a filter in the `catalogue` command, and the Activity log stamps each line with local time and can be cleared.
 
-The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (universal, ad-hoc signed) and released by the GitHub Actions workflow `release.yml` (a manual run builds and signs without publishing) when a tag such as `v0.1.0-beta` is pushed.
+The app is built into `DAW Shortcuts Mapper.app` by `tools/app/bundle.sh` (universal, signed with the project's own certificate when it is in the keychain, see [signing](signing.md)) and released by the GitHub Actions workflow `release.yml` (a manual run builds and signs without publishing) when a tag such as `v0.1.0-beta` is pushed.
 
 A press with Shift has two names: Shift and `=` on a US keyboard is `cmd+shift+equal` and also `cmd+plus`. The Resolver looks for the first name, then the second.
 
@@ -101,7 +101,7 @@ If the key listener fails soon after it starts although both permissions are gra
 | `hook.rs` | The event tap. Turns it back on after a time-out and tells the Engine to release held keys. Stops with a clear error if the permission is lost. Gives each key event its own autorelease pool. |
 | `emitter.rs` | Builds and posts key events, tagged with our marker. |
 | `layout.rs`, `layout_provider.rs` | The layout table and the live snapshot (`UCKeyTranslate`). |
-| `keymap.rs` | Key codes for the 31 physical keys, and modifier conversion. |
+| `keymap.rs` | Key codes for the 52 physical keys (17 of them on the keypad), and modifier conversion. |
 | `active_app.rs` | The front app's bundle ID. |
 | `focus.rs` | Is a text field focused? (Accessibility, with a short time-out.) |
 | `menu.rs` | Click a menu item by path (Accessibility). Runs on a worker thread. |
@@ -134,7 +134,7 @@ If the key listener fails soon after it starts although both permissions are gra
 
 1. Make a source table in `data/sources/` from the real app or its official manual, and add the DAW to `data/coverage/daws.json`. Find the bundle ID from the installed app.
 2. Record a decision for every row and run `sync.py --final`, which writes `data/presets/<daw>/macos.json` (see `CLAUDE.md`, "Changing shortcut data"). `tools/coverage/suggest.py --draft` writes a first set of decisions to review.
-3. Add the preset to the preset list in `crates/mapper-cli/src/lib.rs`.
+3. Add the preset to the preset list in `crates/mapper-cli/src/lib.rs`, its display name to `DAW_NAMES` in `crates/mapper-cli/src/app.rs`, and the DAW to the bug form in `.github/ISSUE_TEMPLATE/bug_report.yml`.
 4. Add it to the bundled-presets test in `crates/mapper-core/tests/bundled_presets.rs`.
 5. Run `cargo test --workspace`.
 
