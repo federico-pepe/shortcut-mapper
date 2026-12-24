@@ -1,6 +1,6 @@
 # tools
 
-One-off helpers that build the files in `data/sources/`. They are not part of the shipped program. Run Python with `-I`.
+`check.sh` is the check before a merge. `app/` builds, starts and releases the app (see `docs/signing.md`). The rest are one-off helpers that build the files in `data/sources/`. They are not part of the shipped program. Run Python with `-I`.
 
 | Tool | Makes | How |
 | --- | --- | --- |
