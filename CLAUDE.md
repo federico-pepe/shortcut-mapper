@@ -18,6 +18,7 @@ cargo run -p mapper-tray        # menu bar app (macOS)
 tools/check.sh                  # the check before a merge: all tests and the app start, on a fresh copy of the last commit
 tools/app/bundle.sh <folder>    # build the .app (universal, ad-hoc signed) and a zip
 tools/app/smoke.sh <binary>     # start the app with an empty config and check it stays up (CI and release run it)
+tools/app/release.sh <tag>      # build and check a release here; with --publish also publish it (only when GitHub has no free Mac)
 ```
 
 The one ignored test (`menu::tests::finder_menu_path_is_found_without_pressing`) needs Accessibility permission. Run it with `-- --ignored finder`.
@@ -76,7 +77,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 - The app is called "DAW Shortcuts Mapper" (with the s). The bundle id `io.github.federico-pepe.daw-shortcut-mapper` and the executable name `daw-shortcut-mapper` keep the old spelling on purpose and must not change: macOS ties the permissions to the id.
 - Icons live in `assets/icons/` (`app-icon-1024.png` becomes `AppIcon.icns` in `tools/app/bundle.sh`; `menu-bar-template.png`, 44x44 black on transparent, is compiled into the tray). The designer's Pixelmator sources (`*.pxd`) are git-ignored on purpose: never commit them. The icons in the window are paths from Bootstrap Icons (MIT) in `ui/app.js`. For a new one, copy it from there and add it to `NOTICE`, which `bundle.sh` puts in the app with `LICENSE`.
 - The repo is MIT licensed (`LICENSE`, holder `federico-pepe`).
-- Release: bump the version in `crates/mapper-tray/Cargo.toml` (now `0.1.4-beta`), tag `vX.Y.Z[-beta]` (the tag must equal `v` plus that version: the workflow checks) and push the tag (only when the user asks). The `release.yml` workflow tests, builds, checks the signature and publishes a pre-release; release notes come from `docs/releases/<tag>.md` if it exists. In the same pull request as the bump, add the version to `CHANGELOG.md` (a few short lines, no details), update the version in `README.md`, and put everything that needs a test by hand in `docs/beta-checklist.md` under "New in this version" (move the lines of the last version to the section where they belong). Run it by hand (Actions > Release > Run workflow) to build without publishing. Both workflows cache the cargo registry and `target/` with `actions/cache` (keyed on `Cargo.lock`; the test and release workflows keep separate caches). Walk `docs/beta-checklist.md` before a release.
+- Release: bump the version in `crates/mapper-tray/Cargo.toml` (now `0.1.4-beta`), tag `vX.Y.Z[-beta]` (the tag must equal `v` plus that version: the workflow checks) and push the tag (only when the user asks). The `release.yml` workflow tests, builds, checks the signature and publishes a pre-release; release notes come from `docs/releases/<tag>.md` if it exists. In the same pull request as the bump, add the version to `CHANGELOG.md` (a few short lines, no details), update the version in `README.md`, and put everything that needs a test by hand in `docs/beta-checklist.md` under "New in this version" (move the lines of the last version to the section where they belong). If the run says "not acquired by Runner", start it again. If GitHub still has no free Mac, ask the user, then publish from this Mac with `tools/app/release.sh <tag> --publish`, and do not start the failed run again. Run the workflow by hand (Actions > Release > Run workflow) to build without publishing. Both workflows cache the cargo registry and `target/` with `actions/cache` (keyed on `Cargo.lock`; the test and release workflows keep separate caches). Walk `docs/beta-checklist.md` before a release.
 
 ## Git and GitHub
 
@@ -109,7 +110,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 
 ## Known gaps
 
-The plan for what comes next, including the beta app and the next DAWs (Nuendo, Reason), is in `docs/roadmap.md`.
+The plan for what comes next, including the beta app and the next DAW (Reason), is in `docs/roadmap.md`.
 
 - Repeats can leak if the environment changes while a key is held.
 - The app is not signed or notarized (no Apple Developer account). an ad-hoc build makes testers grant the two permissions again after every update (confirmed); builds signed with the self-signed certificate keep them (`docs/signing.md`, `tools/app/bundle.sh`); never commit the certificate or its `.p12`; see `docs/beta-spike.md`.

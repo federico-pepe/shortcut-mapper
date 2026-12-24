@@ -20,6 +20,10 @@ The app has no Apple Developer ID, so it is not notarized (Gatekeeper warns once
 
 To test the signing in CI without releasing: Actions > Release > Run workflow (a manual run builds, signs and attaches the zip to the run as an artifact for three days, and never publishes). Download that zip to try the real signed download on another Mac or user account.
 
+## Release from this Mac
+
+GitHub sometimes has no free Mac, and then the release run fails after 15 minutes without a build. `tools/app/release.sh <tag>` does the same steps here, on a fresh copy of the tag: tests, build, signature, start check. It also removes the folder paths of this Mac from the app, because they contain the user name. It stops if the certificate is missing. With `--publish` it publishes the pre-release and compares the download with the build. Do not start the failed run on GitHub again after that.
+
 ## Check that it works
 
 Build with `tools/app/bundle.sh <folder>`, grant both permissions, rebuild into the same folder (change nothing, or bump the version), open the new app: keys should still work without granting again. Status: confirmed by the owner on 2026-12-20 on local builds (grants survive a rebuild signed with the certificate). Still to check: a build made by GitHub Actions (use the manual run above).
