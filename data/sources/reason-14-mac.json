@@ -1,0 +1,2292 @@
+{
+ "source": "Reason Studios, Reason 14 Operation Manual, Key Commands (docs.reasonstudios.com, read 2026-12-25)",
+ "rows": [
+  {
+   "key": "General|Show/Hide Main Mixer",
+   "page": "General",
+   "function": "Show/Hide Main Mixer",
+   "mac_text": "[F5]",
+   "kind": "keys",
+   "chords": [
+    "f5"
+   ]
+  },
+  {
+   "key": "General|Show/Hide Rack",
+   "page": "General",
+   "function": "Show/Hide Rack",
+   "mac_text": "[F6]",
+   "kind": "keys",
+   "chords": [
+    "f6"
+   ]
+  },
+  {
+   "key": "General|Show Sequencer Only",
+   "page": "General",
+   "function": "Show Sequencer Only",
+   "mac_text": "[F7]",
+   "kind": "keys",
+   "chords": [
+    "f7"
+   ]
+  },
+  {
+   "key": "General|Show/hide Spectrum EQ Window",
+   "page": "General",
+   "function": "Show/hide Spectrum EQ Window",
+   "mac_text": "[F2]",
+   "kind": "keys",
+   "chords": [
+    "f2"
+   ]
+  },
+  {
+   "key": "General|Show/hide Device Palette",
+   "page": "General",
+   "function": "Show/hide Device Palette",
+   "mac_text": "[F3]",
+   "kind": "keys",
+   "chords": [
+    "f3"
+   ]
+  },
+  {
+   "key": "General|Show Device Palette and set focus to the Text/Search field",
+   "page": "General",
+   "function": "Show Device Palette and set focus to the Text/Search field",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+[F]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+f"
+   ]
+  },
+  {
+   "key": "General|Show/hide Browser",
+   "page": "General",
+   "function": "Show/hide Browser",
+   "mac_text": "[F9]",
+   "kind": "keys",
+   "chords": [
+    "f9"
+   ]
+  },
+  {
+   "key": "General|Show/Hide Recording Meter",
+   "page": "General",
+   "function": "Show/Hide Recording Meter",
+   "mac_text": "[Command]/[Ctrl]+[F3]",
+   "kind": "keys",
+   "chords": [
+    "cmd+f3"
+   ]
+  },
+  {
+   "key": "General|Open Browser without Browse Focus",
+   "page": "General",
+   "function": "Open Browser without Browse Focus",
+   "mac_text": "[Command]/[Ctrl]+[F]",
+   "kind": "keys",
+   "chords": [
+    "cmd+f"
+   ]
+  },
+  {
+   "key": "General|Open Browser with Browse Focus for the selected device in the rack",
+   "page": "General",
+   "function": "Open Browser with Browse Focus for the selected device in the rack",
+   "mac_text": "[Command]/[Ctrl]+[B]",
+   "kind": "keys",
+   "chords": [
+    "cmd+b"
+   ]
+  },
+  {
+   "key": "General|Show/hide On-screen Piano Keys window",
+   "page": "General",
+   "function": "Show/hide On-screen Piano Keys window",
+   "mac_text": "[F4]",
+   "kind": "keys",
+   "chords": [
+    "f4"
+   ]
+  },
+  {
+   "key": "General|Show/hide Edit Area",
+   "page": "General",
+   "function": "Show/hide Edit Area",
+   "mac_text": "[F8]",
+   "kind": "keys",
+   "chords": [
+    "f8"
+   ]
+  },
+  {
+   "key": "General|Toggle Rack front/rear",
+   "page": "General",
+   "function": "Toggle Rack front/rear",
+   "mac_text": "[Tab]",
+   "kind": "keys",
+   "chords": [
+    "tab"
+   ]
+  },
+  {
+   "key": "General|Create new Song",
+   "page": "General",
+   "function": "Create new Song",
+   "mac_text": "[Command]/[Ctrl]+[N]",
+   "kind": "keys",
+   "chords": [
+    "cmd+n"
+   ]
+  },
+  {
+   "key": "General|Open Song",
+   "page": "General",
+   "function": "Open Song",
+   "mac_text": "[Command]/[Ctrl]+[O]",
+   "kind": "keys",
+   "chords": [
+    "cmd+o"
+   ]
+  },
+  {
+   "key": "General|Save Song",
+   "page": "General",
+   "function": "Save Song",
+   "mac_text": "[Command]/[Ctrl]+[S]",
+   "kind": "keys",
+   "chords": [
+    "cmd+s"
+   ]
+  },
+  {
+   "key": "General|Save Song As",
+   "page": "General",
+   "function": "Save Song As",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+[S]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+s"
+   ]
+  },
+  {
+   "key": "General|Close active detached Rack or Mixer window",
+   "page": "General",
+   "function": "Close active detached Rack or Mixer window",
+   "mac_text": "[Command]/[Ctrl]+[W]",
+   "kind": "keys",
+   "chords": [
+    "cmd+w"
+   ]
+  },
+  {
+   "key": "General|Close Song (if the window containing the Sequencer is active)",
+   "page": "General",
+   "function": "Close Song (if the window containing the Sequencer is active)",
+   "mac_text": "[Command]/[Ctrl]+[W]",
+   "kind": "keys",
+   "chords": [
+    "cmd+w"
+   ]
+  },
+  {
+   "key": "General|Import Audio File",
+   "page": "General",
+   "function": "Import Audio File",
+   "mac_text": "[Command]+[Option]/[Shift]+[Ctrl]+[I]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+i"
+   ]
+  },
+  {
+   "key": "General|Quit (macOS only)",
+   "page": "General",
+   "function": "Quit (macOS only)",
+   "mac_text": "[Command]+[Q]",
+   "kind": "keys",
+   "chords": [
+    "cmd+q"
+   ]
+  },
+  {
+   "key": "General|Exit (Windows only)",
+   "page": "General",
+   "function": "Exit (Windows only)",
+   "mac_text": "[Alt]+[F4]",
+   "kind": "windows",
+   "chords": []
+  },
+  {
+   "key": "General|Undo",
+   "page": "General",
+   "function": "Undo",
+   "mac_text": "[Command]/[Ctrl]+[Z]",
+   "kind": "keys",
+   "chords": [
+    "cmd+z"
+   ]
+  },
+  {
+   "key": "General|Redo",
+   "page": "General",
+   "function": "Redo",
+   "mac_text": "[Command]/[Ctrl]+[Y]",
+   "kind": "keys",
+   "chords": [
+    "cmd+y"
+   ]
+  },
+  {
+   "key": "General|Delete Devices and Tracks",
+   "page": "General",
+   "function": "Delete Devices and Tracks",
+   "mac_text": "[Del] or [Backspace]",
+   "kind": "keys",
+   "chords": [
+    "delete",
+    "backspace"
+   ]
+  },
+  {
+   "key": "General|Delete Devices and Tracks (without warning)",
+   "page": "General",
+   "function": "Delete Devices and Tracks (without warning)",
+   "mac_text": "[Command]/[Ctrl]+[Del] or [Command]/[Ctrl]+[Backspace]",
+   "kind": "keys",
+   "chords": [
+    "cmd+delete",
+    "cmd+backspace"
+   ]
+  },
+  {
+   "key": "General|Duplicate Devices and tracks, or selected clip(s), or selected comp row(s) in open audio clips, or selected note(s) in note clips, or selected automation point(s) in automation clips",
+   "page": "General",
+   "function": "Duplicate Devices and tracks, or selected clip(s), or selected comp row(s) in open audio clips, or selected note(s) in note clips, or selected automation point(s) in automation clips",
+   "mac_text": "[Command]/[Ctrl]+[D]",
+   "kind": "keys",
+   "chords": [
+    "cmd+d"
+   ]
+  },
+  {
+   "key": "General|Select All",
+   "page": "General",
+   "function": "Select All",
+   "mac_text": "[Command]/[Ctrl]+[A]",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "General|Route to > New Output Bus",
+   "page": "General",
+   "function": "Route to > New Output Bus",
+   "mac_text": "[Command]/[Ctrl]+[G]",
+   "kind": "keys",
+   "chords": [
+    "cmd+g"
+   ]
+  },
+  {
+   "key": "General|Create Audio Track",
+   "page": "General",
+   "function": "Create Audio Track",
+   "mac_text": "[Command]/[Ctrl]+[T]",
+   "kind": "keys",
+   "chords": [
+    "cmd+t"
+   ]
+  },
+  {
+   "key": "General|Create Instrument",
+   "page": "General",
+   "function": "Create Instrument",
+   "mac_text": "[Command]/[Ctrl]+[I]",
+   "kind": "keys",
+   "chords": [
+    "cmd+i"
+   ]
+  },
+  {
+   "key": "General|Create Instrument (Windows only)",
+   "page": "General",
+   "function": "Create Instrument (Windows only)",
+   "mac_text": "[Insert]",
+   "kind": "windows",
+   "chords": []
+  },
+  {
+   "key": "General|Create Effect",
+   "page": "General",
+   "function": "Create Effect",
+   "mac_text": "[Command]/[Ctrl]+[E]",
+   "kind": "keys",
+   "chords": [
+    "cmd+e"
+   ]
+  },
+  {
+   "key": "General|Create Mix Channel",
+   "page": "General",
+   "function": "Create Mix Channel",
+   "mac_text": "[Command]+[Shift]/[Ctrl]+[Shift]+[M]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+m"
+   ]
+  },
+  {
+   "key": "General|Open Browser without Browse Focus [2]",
+   "page": "General",
+   "function": "Open Browser without Browse Focus [2]",
+   "mac_text": "Command]/[Ctrl]+[F]",
+   "kind": "keys",
+   "chords": [
+    "cmd+f"
+   ]
+  },
+  {
+   "key": "General|Browse Patches for selected device",
+   "page": "General",
+   "function": "Browse Patches for selected device",
+   "mac_text": "[Command]/[Ctrl]+[B]",
+   "kind": "keys",
+   "chords": [
+    "cmd+b"
+   ]
+  },
+  {
+   "key": "General|Toggle the “Hide Cables” option",
+   "page": "General",
+   "function": "Toggle the “Hide Cables” option",
+   "mac_text": "[K]",
+   "kind": "keys",
+   "chords": [
+    "k"
+   ]
+  },
+  {
+   "key": "General|Toggle the “Auto-group Devices and Tracks” option",
+   "page": "General",
+   "function": "Toggle the “Auto-group Devices and Tracks” option",
+   "mac_text": "[Command]+[Shift]/[Ctrl]+[Shift]+[G]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+g"
+   ]
+  },
+  {
+   "key": "General|Toggle the “Follow Song” option",
+   "page": "General",
+   "function": "Toggle the “Follow Song” option",
+   "mac_text": "[F]",
+   "kind": "keys",
+   "chords": [
+    "f"
+   ]
+  },
+  {
+   "key": "General|Toggle the “Keep Events in Clip While Editing” option",
+   "page": "General",
+   "function": "Toggle the “Keep Events in Clip While Editing” option",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+[K]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+k"
+   ]
+  },
+  {
+   "key": "General|Toggle the Show Block/Song View option (when Blocks are on)",
+   "page": "General",
+   "function": "Toggle the Show Block/Song View option (when Blocks are on)",
+   "mac_text": "[B]",
+   "kind": "keys",
+   "chords": [
+    "b"
+   ]
+  },
+  {
+   "key": "General|Hide Reason (macOS only)",
+   "page": "General",
+   "function": "Hide Reason (macOS only)",
+   "mac_text": "[Command]+[H]",
+   "kind": "keys",
+   "chords": [
+    "cmd+h"
+   ]
+  },
+  {
+   "key": "General|Minimize Reason (macOS only)",
+   "page": "General",
+   "function": "Minimize Reason (macOS only)",
+   "mac_text": "[Command]+[M]",
+   "kind": "keys",
+   "chords": [
+    "cmd+m"
+   ]
+  },
+  {
+   "key": "General|Open Settings (macOS only)",
+   "page": "General",
+   "function": "Open Settings (macOS only)",
+   "mac_text": "[Command]+[,]",
+   "kind": "keys",
+   "chords": [
+    "cmd+comma"
+   ]
+  },
+  {
+   "key": "General|Cut Track & Device (track selected in Track List), Cut Clip or Event (depending on current selection)",
+   "page": "General",
+   "function": "Cut Track & Device (track selected in Track List), Cut Clip or Event (depending on current selection)",
+   "mac_text": "[Command]/[Ctrl]+[X]",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "General|Copy Track & Device (track selected in Track List), Copy Clip or Event (depending on current selection)",
+   "page": "General",
+   "function": "Copy Track & Device (track selected in Track List), Copy Clip or Event (depending on current selection)",
+   "mac_text": "[Command]/[Ctrl]+[C]",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "General|Paste Track & Device, Paste Clip or Event",
+   "page": "General",
+   "function": "Paste Track & Device, Paste Clip or Event",
+   "mac_text": "[Command]/[Ctrl]+[V]",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "General|Open Help",
+   "page": "General",
+   "function": "Open Help",
+   "mac_text": "[Command]+[?]/[F1]",
+   "kind": "other",
+   "chords": []
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (1)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (1)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+1"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (2)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (2)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+2"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (3)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (3)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+3"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (4)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (4)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+4"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (5)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (5)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+5"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (6)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (6)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+6"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (7)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (7)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+7"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (8)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (8)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+8"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (9)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (9)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+9"
+   ]
+  },
+  {
+   "key": "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (0)",
+   "page": "General",
+   "function": "Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (0)",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[1]...[0]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+0"
+   ]
+  },
+  {
+   "key": "General modifier keys|Duplicate (copy) the selected item and its corresponding components",
+   "page": "General modifier keys",
+   "function": "Duplicate (copy) the selected item and its corresponding components",
+   "mac_text": "[Option]/[Ctrl]+drag and drop device/track/mixer channel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Disable auto-routing when creating device",
+   "page": "General modifier keys",
+   "function": "Disable auto-routing when creating device",
+   "mac_text": "[Shift]+Create device",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Disable rerouting when moving device in the rack",
+   "page": "General modifier keys",
+   "function": "Disable rerouting when moving device in the rack",
+   "mac_text": "[Shift]+move device",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Fold/unfold all devices",
+   "page": "General modifier keys",
+   "function": "Fold/unfold all devices",
+   "mac_text": "[Option]/[Alt]+Fold/unfold device",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Fold/unfold all tracks",
+   "page": "General modifier keys",
+   "function": "Fold/unfold all tracks",
+   "mac_text": "[Option]/[Alt]+Fold/unfold track",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Select multiple devices/tracks/channels",
+   "page": "General modifier keys",
+   "function": "Select multiple devices/tracks/channels",
+   "mac_text": "[Command]/[Ctrl]+Select",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Select range of multiple devices/tracks/channels",
+   "page": "General modifier keys",
+   "function": "Select range of multiple devices/tracks/channels",
+   "mac_text": "[Shift]+Select",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Select multiple clips/events in the Sequencer",
+   "page": "General modifier keys",
+   "function": "Select multiple clips/events in the Sequencer",
+   "mac_text": "[Shift]/[Ctrl]+Select (Windows only: [Shift]+Select to select a range of clips/events on a single Lane in the Sequencer)",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Increase precision when making settings",
+   "page": "General modifier keys",
+   "function": "Increase precision when making settings",
+   "mac_text": "[Shift]+Move fader/knob",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Reset parameter to default value",
+   "page": "General modifier keys",
+   "function": "Reset parameter to default value",
+   "mac_text": "[Command]/[Ctrl]+Click fader/knob",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Prevent creation of Sequencer-track for devices that normally will get a track. Create Sequencer-track for devices that normally will not get a track",
+   "page": "General modifier keys",
+   "function": "Prevent creation of Sequencer-track for devices that normally will get a track. Create Sequencer-track for devices that normally will not get a track",
+   "mac_text": "[Option]/[Alt]+Create device",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "General modifier keys|Create a parameter automation lane for the parameter",
+   "page": "General modifier keys",
+   "function": "Create a parameter automation lane for the parameter",
+   "mac_text": "[Option]/[Alt]+Click device fader/knob/button",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Transport|Play",
+   "page": "Transport",
+   "function": "Play",
+   "mac_text": "Numeric keypad [Enter]",
+   "kind": "keys",
+   "chords": [
+    "numenter"
+   ]
+  },
+  {
+   "key": "Transport|Stop, Go to start position, Go to start of Song",
+   "page": "Transport",
+   "function": "Stop, Go to start position, Go to start of Song",
+   "mac_text": "[Shift]+[Return] or numeric keypad [0]",
+   "kind": "keys",
+   "chords": [
+    "shift+enter",
+    "num0"
+   ]
+  },
+  {
+   "key": "Transport|Go to start of Song",
+   "page": "Transport",
+   "function": "Go to start of Song",
+   "mac_text": "[,]/[.] on numeric keypad",
+   "kind": "keys",
+   "chords": [
+    "numdecimal"
+   ]
+  },
+  {
+   "key": "Transport|Toggle Stop/Play",
+   "page": "Transport",
+   "function": "Toggle Stop/Play",
+   "mac_text": "[Spacebar]",
+   "kind": "keys",
+   "chords": [
+    "space"
+   ]
+  },
+  {
+   "key": "Transport|Record",
+   "page": "Transport",
+   "function": "Record",
+   "mac_text": "[Command]/[Ctrl]+[Return] or numeric keypad [*]",
+   "kind": "keys",
+   "chords": [
+    "cmd+enter",
+    "nummultiply"
+   ]
+  },
+  {
+   "key": "Transport|Rewind",
+   "page": "Transport",
+   "function": "Rewind",
+   "mac_text": "Numeric keypad [4]",
+   "kind": "keys",
+   "chords": [
+    "num4"
+   ]
+  },
+  {
+   "key": "Transport|Fast Forward",
+   "page": "Transport",
+   "function": "Fast Forward",
+   "mac_text": "Numeric keypad [5]",
+   "kind": "keys",
+   "chords": [
+    "num5"
+   ]
+  },
+  {
+   "key": "Transport|Go to Loop Start",
+   "page": "Transport",
+   "function": "Go to Loop Start",
+   "mac_text": "[Option]/[Alt] and left arrow key. // Numeric keypad [1]",
+   "kind": "keys",
+   "chords": [
+    "alt+left",
+    "num1"
+   ]
+  },
+  {
+   "key": "Transport|Go to Loop End",
+   "page": "Transport",
+   "function": "Go to Loop End",
+   "mac_text": "[Option]/[Alt] and right arrow key. // Numeric keypad [2]",
+   "kind": "keys",
+   "chords": [
+    "alt+right",
+    "num2"
+   ]
+  },
+  {
+   "key": "Transport|Move forward one Bar",
+   "page": "Transport",
+   "function": "Move forward one Bar",
+   "mac_text": "Numeric keypad [8]",
+   "kind": "keys",
+   "chords": [
+    "num8"
+   ]
+  },
+  {
+   "key": "Transport|Go back one Bar",
+   "page": "Transport",
+   "function": "Go back one Bar",
+   "mac_text": "Numeric keypad [7]",
+   "kind": "keys",
+   "chords": [
+    "num7"
+   ]
+  },
+  {
+   "key": "Transport|Tempo Up",
+   "page": "Transport",
+   "function": "Tempo Up",
+   "mac_text": "Numeric keypad [+]",
+   "kind": "keys",
+   "chords": [
+    "numplus"
+   ]
+  },
+  {
+   "key": "Transport|Tempo Down",
+   "page": "Transport",
+   "function": "Tempo Down",
+   "mac_text": "Numeric keypad [-]",
+   "kind": "keys",
+   "chords": [
+    "numminus"
+   ]
+  },
+  {
+   "key": "Sequencer|Show/hide Edit Area",
+   "page": "Sequencer",
+   "function": "Show/hide Edit Area",
+   "mac_text": "[Shift]+[Tab] or [Command]/[Ctrl]+[E]",
+   "kind": "keys",
+   "chords": [
+    "shift+tab",
+    "cmd+e"
+   ]
+  },
+  {
+   "key": "Sequencer|Toggle Song/Blocks view (only if Enable Blocks is selected on the Options menu)",
+   "page": "Sequencer",
+   "function": "Toggle Song/Blocks view (only if Enable Blocks is selected on the Options menu)",
+   "mac_text": "[B]",
+   "kind": "keys",
+   "chords": [
+    "b"
+   ]
+  },
+  {
+   "key": "Sequencer|Select Arrow tool",
+   "page": "Sequencer",
+   "function": "Select Arrow tool",
+   "mac_text": "[Q]",
+   "kind": "keys",
+   "chords": [
+    "q"
+   ]
+  },
+  {
+   "key": "Sequencer|Select Pencil tool",
+   "page": "Sequencer",
+   "function": "Select Pencil tool",
+   "mac_text": "[W]",
+   "kind": "keys",
+   "chords": [
+    "w"
+   ]
+  },
+  {
+   "key": "Sequencer|Select Eraser tool",
+   "page": "Sequencer",
+   "function": "Select Eraser tool",
+   "mac_text": "[E]",
+   "kind": "keys",
+   "chords": [
+    "e"
+   ]
+  },
+  {
+   "key": "Sequencer|Select Razor tool",
+   "page": "Sequencer",
+   "function": "Select Razor tool",
+   "mac_text": "[R]",
+   "kind": "keys",
+   "chords": [
+    "r"
+   ]
+  },
+  {
+   "key": "Sequencer|Select Mute tool",
+   "page": "Sequencer",
+   "function": "Select Mute tool",
+   "mac_text": "[T]",
+   "kind": "keys",
+   "chords": [
+    "t"
+   ]
+  },
+  {
+   "key": "Sequencer|Select Magnifying Glass tool",
+   "page": "Sequencer",
+   "function": "Select Magnifying Glass tool",
+   "mac_text": "[Y]",
+   "kind": "keys",
+   "chords": [
+    "y"
+   ]
+  },
+  {
+   "key": "Sequencer|Select Hand tool",
+   "page": "Sequencer",
+   "function": "Select Hand tool",
+   "mac_text": "[U]",
+   "kind": "keys",
+   "chords": [
+    "u"
+   ]
+  },
+  {
+   "key": "Sequencer|Open selected clip for editing",
+   "page": "Sequencer",
+   "function": "Open selected clip for editing",
+   "mac_text": "[Return]",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "Sequencer|Close open clip",
+   "page": "Sequencer",
+   "function": "Close open clip",
+   "mac_text": "[Esc]",
+   "kind": "keys",
+   "chords": [
+    "escape"
+   ]
+  },
+  {
+   "key": "Sequencer|Quantize",
+   "page": "Sequencer",
+   "function": "Quantize",
+   "mac_text": "[Command]/[Ctrl]+[K]",
+   "kind": "keys",
+   "chords": [
+    "cmd+k"
+   ]
+  },
+  {
+   "key": "Sequencer|Duplicate Track & Device (device or track selected)",
+   "page": "Sequencer",
+   "function": "Duplicate Track & Device (device or track selected)",
+   "mac_text": "[Command]/[Ctrl]+[D]",
+   "kind": "keys",
+   "chords": [
+    "cmd+d"
+   ]
+  },
+  {
+   "key": "Sequencer|Join selected Clips on the same lane - or join selected notes on the same note",
+   "page": "Sequencer",
+   "function": "Join selected Clips on the same lane - or join selected notes on the same note",
+   "mac_text": "[Command]/[Ctrl]+[J]",
+   "kind": "keys",
+   "chords": [
+    "cmd+j"
+   ]
+  },
+  {
+   "key": "Sequencer|Merge Note Lanes on Tracks",
+   "page": "Sequencer",
+   "function": "Merge Note Lanes on Tracks",
+   "mac_text": "[Command]/[Ctrl]+[R]",
+   "kind": "keys",
+   "chords": [
+    "cmd+r"
+   ]
+  },
+  {
+   "key": "Sequencer|Move selected tracks to new Track Folder",
+   "page": "Sequencer",
+   "function": "Move selected tracks to new Track Folder",
+   "mac_text": "[Command]+[Shift]/[Ctrl]+[Shift]+[T]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+t"
+   ]
+  },
+  {
+   "key": "Sequencer|Mute/Unmute selected Clips or selected Notes in an open Note Clip",
+   "page": "Sequencer",
+   "function": "Mute/Unmute selected Clips or selected Notes in an open Note Clip",
+   "mac_text": "[M]",
+   "kind": "keys",
+   "chords": [
+    "m"
+   ]
+  },
+  {
+   "key": "Sequencer|Snap on/off",
+   "page": "Sequencer",
+   "function": "Snap on/off",
+   "mac_text": "[S]",
+   "kind": "keys",
+   "chords": [
+    "s"
+   ]
+  },
+  {
+   "key": "Sequencer|Toggle Metronome click on/off",
+   "page": "Sequencer",
+   "function": "Toggle Metronome click on/off",
+   "mac_text": "[C] or numeric keypad [9]",
+   "kind": "keys",
+   "chords": [
+    "c",
+    "num9"
+   ]
+  },
+  {
+   "key": "Sequencer|Toggle Metronome Pre-count on/off",
+   "page": "Sequencer",
+   "function": "Toggle Metronome Pre-count on/off",
+   "mac_text": "[Command]/[Ctrl] and [P]",
+   "kind": "keys",
+   "chords": [
+    "cmd+p"
+   ]
+  },
+  {
+   "key": "Sequencer|New Dub",
+   "page": "Sequencer",
+   "function": "New Dub",
+   "mac_text": "[,] or numeric keypad [3]",
+   "kind": "keys",
+   "chords": [
+    "comma",
+    "num3"
+   ]
+  },
+  {
+   "key": "Sequencer|New Alt",
+   "page": "Sequencer",
+   "function": "New Alt",
+   "mac_text": "[.] or numeric keypad [6]",
+   "kind": "keys",
+   "chords": [
+    "period",
+    "num6"
+   ]
+  },
+  {
+   "key": "Sequencer|Loop on/off",
+   "page": "Sequencer",
+   "function": "Loop on/off",
+   "mac_text": "[L] or numeric keypad [/]",
+   "kind": "keys",
+   "chords": [
+    "l",
+    "numdivide"
+   ]
+  },
+  {
+   "key": "Sequencer|Set Loop Locators to encompass all selected clips",
+   "page": "Sequencer",
+   "function": "Set Loop Locators to encompass all selected clips",
+   "mac_text": "[Command]/[Ctrl]+[L]",
+   "kind": "keys",
+   "chords": [
+    "cmd+l"
+   ]
+  },
+  {
+   "key": "Sequencer|Set the Left and Right Loop Locators to encompass selected clips and start playback in Loop Mode",
+   "page": "Sequencer",
+   "function": "Set the Left and Right Loop Locators to encompass selected clips and start playback in Loop Mode",
+   "mac_text": "[P]",
+   "kind": "keys",
+   "chords": [
+    "p"
+   ]
+  },
+  {
+   "key": "Sequencer|Crossfade selected (partly) overlapping audio clips",
+   "page": "Sequencer",
+   "function": "Crossfade selected (partly) overlapping audio clips",
+   "mac_text": "[X]",
+   "kind": "keys",
+   "chords": [
+    "x"
+   ]
+  },
+  {
+   "key": "Sequencer|Split selected Clips at the Song Position Marker",
+   "page": "Sequencer",
+   "function": "Split selected Clips at the Song Position Marker",
+   "mac_text": "[Option]/[Alt]+[X]",
+   "kind": "keys",
+   "chords": [
+    "alt+x"
+   ]
+  },
+  {
+   "key": "Sequencer|Transpose selected notes up/down in octave steps (up)",
+   "page": "Sequencer",
+   "function": "Transpose selected notes up/down in octave steps (up)",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl] and up/down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+up"
+   ]
+  },
+  {
+   "key": "Sequencer|Transpose selected notes up/down in octave steps (down)",
+   "page": "Sequencer",
+   "function": "Transpose selected notes up/down in octave steps (down)",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl] and up/down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+down"
+   ]
+  },
+  {
+   "key": "Sequencer|Minimize/Restore the height of selected tracks",
+   "page": "Sequencer",
+   "function": "Minimize/Restore the height of selected tracks",
+   "mac_text": "[Option]/[Alt]+[M]",
+   "kind": "keys",
+   "chords": [
+    "alt+m"
+   ]
+  },
+  {
+   "key": "Sequencer|Move Loop range one bar to the left",
+   "page": "Sequencer",
+   "function": "Move Loop range one bar to the left",
+   "mac_text": "[Option]/[Alt]+[Shift] and up arrow key",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+up"
+   ]
+  },
+  {
+   "key": "Sequencer|Move Loop range one bar to the right",
+   "page": "Sequencer",
+   "function": "Move Loop range one bar to the right",
+   "mac_text": "[Option]/[Alt]+[Shift] and down arrow key",
+   "kind": "keys",
+   "chords": [
+    "alt+shift+down"
+   ]
+  },
+  {
+   "key": "Sequencer|Move current Loop range one loop length to the left",
+   "page": "Sequencer",
+   "function": "Move current Loop range one loop length to the left",
+   "mac_text": "[Option]/[Alt] and arrow up key.",
+   "kind": "keys",
+   "chords": [
+    "alt+up"
+   ]
+  },
+  {
+   "key": "Sequencer|Move current Loop range one loop length to the right",
+   "page": "Sequencer",
+   "function": "Move current Loop range one loop length to the right",
+   "mac_text": "[Option]/[Alt] and arrow down key.",
+   "kind": "keys",
+   "chords": [
+    "alt+down"
+   ]
+  },
+  {
+   "key": "Sequencer|Horizontal zoom in",
+   "page": "Sequencer",
+   "function": "Horizontal zoom in",
+   "mac_text": "[H] or [Command]/[Ctrl]+[+]",
+   "kind": "keys",
+   "chords": [
+    "h",
+    "cmd+plus"
+   ]
+  },
+  {
+   "key": "Sequencer|Horizontal zoom out",
+   "page": "Sequencer",
+   "function": "Horizontal zoom out",
+   "mac_text": "[G] or [Command]/[Ctrl]+[–]",
+   "kind": "keys",
+   "chords": [
+    "g",
+    "cmd+minus"
+   ]
+  },
+  {
+   "key": "Sequencer|Vertical zoom in",
+   "page": "Sequencer",
+   "function": "Vertical zoom in",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[+]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+plus"
+   ]
+  },
+  {
+   "key": "Sequencer|Vertical zoom out",
+   "page": "Sequencer",
+   "function": "Vertical zoom out",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt]+[–]",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+minus"
+   ]
+  },
+  {
+   "key": "Sequencer|Zoom To Selection/Show All (e.g. selected clips) (horizontal only)",
+   "page": "Sequencer",
+   "function": "Zoom To Selection/Show All (e.g. selected clips) (horizontal only)",
+   "mac_text": "[Z] (horizontal only), [Shift]+[Z] (horizontal and vertical)",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "Sequencer|Zoom To Selection/Show All (e.g. selected clips) (horizontal and vertical)",
+   "page": "Sequencer",
+   "function": "Zoom To Selection/Show All (e.g. selected clips) (horizontal and vertical)",
+   "mac_text": "[Z] (horizontal only), [Shift]+[Z] (horizontal and vertical)",
+   "kind": "keys",
+   "chords": [
+    "shift+z"
+   ]
+  },
+  {
+   "key": "Sequencer|Follow Song on/off (auto-scrolling in Arrange/Edit panes)",
+   "page": "Sequencer",
+   "function": "Follow Song on/off (auto-scrolling in Arrange/Edit panes)",
+   "mac_text": "[F]",
+   "kind": "keys",
+   "chords": [
+    "f"
+   ]
+  },
+  {
+   "key": "Sequencer Audio Edit Mode|Select Speaker tool",
+   "page": "Sequencer Audio Edit Mode",
+   "function": "Select Speaker tool",
+   "mac_text": "[I]",
+   "kind": "keys",
+   "chords": [
+    "i"
+   ]
+  },
+  {
+   "key": "Sequencer Audio Edit Mode|Change Comp Row assignment in the segment with focus in Comp Mode (up)",
+   "page": "Sequencer Audio Edit Mode",
+   "function": "Change Comp Row assignment in the segment with focus in Comp Mode (up)",
+   "mac_text": "[Command]+[Option]+[Shift]/[Ctrl]+[Alt]+[Shift] and // up/down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+up"
+   ]
+  },
+  {
+   "key": "Sequencer Audio Edit Mode|Change Comp Row assignment in the segment with focus in Comp Mode (down)",
+   "page": "Sequencer Audio Edit Mode",
+   "function": "Change Comp Row assignment in the segment with focus in Comp Mode (down)",
+   "mac_text": "[Command]+[Option]+[Shift]/[Ctrl]+[Alt]+[Shift] and // up/down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+down"
+   ]
+  },
+  {
+   "key": "Sequencer Audio Edit Mode|Change segment focus in Comp Mode (left)",
+   "page": "Sequencer Audio Edit Mode",
+   "function": "Change segment focus in Comp Mode (left)",
+   "mac_text": "[Command]+[Option]+[Shift]/[Ctrl]+[Alt]+[Shift] and // left/right arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+left"
+   ]
+  },
+  {
+   "key": "Sequencer Audio Edit Mode|Change segment focus in Comp Mode (right)",
+   "page": "Sequencer Audio Edit Mode",
+   "function": "Change segment focus in Comp Mode (right)",
+   "mac_text": "[Command]+[Option]+[Shift]/[Ctrl]+[Alt]+[Shift] and // left/right arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+shift+right"
+   ]
+  },
+  {
+   "key": "Sequencer Audio Edit Mode|Exit Slice Edit mode for Single Take audio clips",
+   "page": "Sequencer Audio Edit Mode",
+   "function": "Exit Slice Edit mode for Single Take audio clips",
+   "mac_text": "[Esc] or [Return]",
+   "kind": "keys",
+   "chords": [
+    "escape",
+    "enter"
+   ]
+  },
+  {
+   "key": "Sequencer Audio Edit Mode|Correct note pitch(es) in Pitch Edit Mode",
+   "page": "Sequencer Audio Edit Mode",
+   "function": "Correct note pitch(es) in Pitch Edit Mode",
+   "mac_text": "[Shift]+[Cmd]/[Shift]+[Ctrl]+[C]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+c"
+   ]
+  },
+  {
+   "key": "Sequencer modifier keys|Select alternate tool in Toolbar",
+   "page": "Sequencer modifier keys",
+   "function": "Select alternate tool in Toolbar",
+   "mac_text": "[Command]/[Alt]",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Toggle Pencil/Line tool (velocity edit lane only)",
+   "page": "Sequencer modifier keys",
+   "function": "Toggle Pencil/Line tool (velocity edit lane only)",
+   "mac_text": "[Option]/[Ctrl]",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Edit velocity of selected notes only",
+   "page": "Sequencer modifier keys",
+   "function": "Edit velocity of selected notes only",
+   "mac_text": "[Shift]+click/draw with Pencil tool on Velocity lane",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Create automation lane for parameter. If device has no track, a track will also be created",
+   "page": "Sequencer modifier keys",
+   "function": "Create automation lane for parameter. If device has no track, a track will also be created",
+   "mac_text": "[Option]/[Alt]+Click knob/fader/button",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Add automation event exactly on the automation line",
+   "page": "Sequencer modifier keys",
+   "function": "Add automation event exactly on the automation line",
+   "mac_text": "[Shift]+click with Pencil tool in the open automation clip.",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Restrict movement direction to either horizontal or vertical",
+   "page": "Sequencer modifier keys",
+   "function": "Restrict movement direction to either horizontal or vertical",
+   "mac_text": "[Shift]+Move events/clips",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Zoom in/out horizontally on the Edit/Arrange pane",
+   "page": "Sequencer modifier keys",
+   "function": "Zoom in/out horizontally on the Edit/Arrange pane",
+   "mac_text": "[Shift]+Drag any of the Song Navigator handles sideways",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Zoom in/out horizontally on the Edit/Arrange pane. (Drag sideways to scroll horizontally at the same time)",
+   "page": "Sequencer modifier keys",
+   "function": "Zoom in/out horizontally on the Edit/Arrange pane. (Drag sideways to scroll horizontally at the same time)",
+   "mac_text": "[Shift]+Drag up/down in Song Navigator frame",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Copy data instead of moving it",
+   "page": "Sequencer modifier keys",
+   "function": "Copy data instead of moving it",
+   "mac_text": "[Option]/[Ctrl]+Move data",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Set Left Locator in ruler",
+   "page": "Sequencer modifier keys",
+   "function": "Set Left Locator in ruler",
+   "mac_text": "[Option]/[Ctrl]+Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Set Right Locator in ruler",
+   "page": "Sequencer modifier keys",
+   "function": "Set Right Locator in ruler",
+   "mac_text": "[Command]/[Alt]+Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Set End Marker in ruler",
+   "page": "Sequencer modifier keys",
+   "function": "Set End Marker in ruler",
+   "mac_text": "[Shift]+Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Switch to zoom out with the Magnifying Glass tool instead of zoom in (with either the Magnifying Glass- or the Hand tool selected)",
+   "page": "Sequencer modifier keys",
+   "function": "Switch to zoom out with the Magnifying Glass tool instead of zoom in (with either the Magnifying Glass- or the Hand tool selected)",
+   "mac_text": "[Option]/[Ctrl]+Click",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Limit movement to one direction only. Horizontal or vertical",
+   "page": "Sequencer modifier keys",
+   "function": "Limit movement to one direction only. Horizontal or vertical",
+   "mac_text": "[Shift]+Drag with Hand tool or Eraser tool",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys|Disable vertical zooming. Horizontal zoom only",
+   "page": "Sequencer modifier keys",
+   "function": "Disable vertical zooming. Horizontal zoom only",
+   "mac_text": "[Shift]+Zoom with Magnifying Glass tool",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys with mouse wheel|Scroll horizontally",
+   "page": "Sequencer modifier keys with mouse wheel",
+   "function": "Scroll horizontally",
+   "mac_text": "[Shift]+Mouse wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys with mouse wheel|Zoom in/out horizontally",
+   "page": "Sequencer modifier keys with mouse wheel",
+   "function": "Zoom in/out horizontally",
+   "mac_text": "[Command]/[Ctrl]+Mouse wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys with mouse wheel|Zoom in/out vertically",
+   "page": "Sequencer modifier keys with mouse wheel",
+   "function": "Zoom in/out vertically",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+Mouse wheel",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys in Audio Edit Mode|Switch from Arrow tool to Cut (Razor) tool on the comp rows in an open audio clip",
+   "page": "Sequencer modifier keys in Audio Edit Mode",
+   "function": "Switch from Arrow tool to Cut (Razor) tool on the comp rows in an open audio clip",
+   "mac_text": "[Command]/[Altl]",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys in Audio Edit Mode|Switch from Arrow tool to Speaker tool on the comp rows in an open audio clip",
+   "page": "Sequencer modifier keys in Audio Edit Mode",
+   "function": "Switch from Arrow tool to Speaker tool on the comp rows in an open audio clip",
+   "mac_text": "[Command]+[Shift]/[Alt]+[Shift]",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys in Audio Edit Mode|Duplicate the Comp Row and create a new Cut or Segment in the duplicated Comp Row",
+   "page": "Sequencer modifier keys in Audio Edit Mode",
+   "function": "Duplicate the Comp Row and create a new Cut or Segment in the duplicated Comp Row",
+   "mac_text": "[Command]+[Option]/[Ctrl]+[Alt] and click or swipe on Comp Row",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sequencer modifier keys in Audio Edit Mode|Fine-tune notes in Pitch Edit mode",
+   "page": "Sequencer modifier keys in Audio Edit Mode",
+   "function": "Fine-tune notes in Pitch Edit mode",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Alt]-drag notes up/down on the note pane.",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Arrow keys|Select next device up or down (rack selected), select next track up or down (track list selected), select clip on next/previous lane (Arrange view selected) (up)",
+   "page": "Arrow keys",
+   "function": "Select next device up or down (rack selected), select next track up or down (track list selected), select clip on next/previous lane (Arrange view selected) (up)",
+   "mac_text": "Arrow up/down keys",
+   "kind": "keys",
+   "chords": [
+    "up"
+   ]
+  },
+  {
+   "key": "Arrow keys|Select next device up or down (rack selected), select next track up or down (track list selected), select clip on next/previous lane (Arrange view selected) (down)",
+   "page": "Arrow keys",
+   "function": "Select next device up or down (rack selected), select next track up or down (track list selected), select clip on next/previous lane (Arrange view selected) (down)",
+   "mac_text": "Arrow up/down keys",
+   "kind": "keys",
+   "chords": [
+    "down"
+   ]
+  },
+  {
+   "key": "Arrow keys|Select items in the Browser Item List (up)",
+   "page": "Arrow keys",
+   "function": "Select items in the Browser Item List (up)",
+   "mac_text": "Arrow up/down keys",
+   "kind": "keys",
+   "chords": [
+    "up"
+   ]
+  },
+  {
+   "key": "Arrow keys|Select items in the Browser Item List (down)",
+   "page": "Arrow keys",
+   "function": "Select items in the Browser Item List (down)",
+   "mac_text": "Arrow up/down keys",
+   "kind": "keys",
+   "chords": [
+    "down"
+   ]
+  },
+  {
+   "key": "Arrow keys|Select next/previous clip on lane (Arrange view selected), select next/previous value field (Position displays) (left)",
+   "page": "Arrow keys",
+   "function": "Select next/previous clip on lane (Arrange view selected), select next/previous value field (Position displays) (left)",
+   "mac_text": "Arrow left/right keys",
+   "kind": "keys",
+   "chords": [
+    "left"
+   ]
+  },
+  {
+   "key": "Arrow keys|Select next/previous clip on lane (Arrange view selected), select next/previous value field (Position displays) (right)",
+   "page": "Arrow keys",
+   "function": "Select next/previous clip on lane (Arrange view selected), select next/previous value field (Position displays) (right)",
+   "mac_text": "Arrow left/right keys",
+   "kind": "keys",
+   "chords": [
+    "right"
+   ]
+  },
+  {
+   "key": "Arrow keys|Nudge selection one Snap unit back/forward in the sequencer (left)",
+   "page": "Arrow keys",
+   "function": "Nudge selection one Snap unit back/forward in the sequencer (left)",
+   "mac_text": "[Command]/[Ctrl]+Arrow left/right keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+left"
+   ]
+  },
+  {
+   "key": "Arrow keys|Nudge selection one Snap unit back/forward in the sequencer (right)",
+   "page": "Arrow keys",
+   "function": "Nudge selection one Snap unit back/forward in the sequencer (right)",
+   "mac_text": "[Command]/[Ctrl]+Arrow left/right keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+right"
+   ]
+  },
+  {
+   "key": "Arrow keys|Nudge selection one Beat back/forward in the sequencer (left)",
+   "page": "Arrow keys",
+   "function": "Nudge selection one Beat back/forward in the sequencer (left)",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+Arrow left/right keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+left"
+   ]
+  },
+  {
+   "key": "Arrow keys|Nudge selection one Beat back/forward in the sequencer (right)",
+   "page": "Arrow keys",
+   "function": "Nudge selection one Beat back/forward in the sequencer (right)",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+Arrow left/right keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+right"
+   ]
+  },
+  {
+   "key": "Arrow keys|Nudge selection one Tick back/forward in the sequencer (left)",
+   "page": "Arrow keys",
+   "function": "Nudge selection one Tick back/forward in the sequencer (left)",
+   "mac_text": "[Option]+[Command]/[Alt]+[Ctrl]+Arrow left/right keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+left"
+   ]
+  },
+  {
+   "key": "Arrow keys|Nudge selection one Tick back/forward in the sequencer (right)",
+   "page": "Arrow keys",
+   "function": "Nudge selection one Tick back/forward in the sequencer (right)",
+   "mac_text": "[Option]+[Command]/[Alt]+[Ctrl]+Arrow left/right keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+alt+right"
+   ]
+  },
+  {
+   "key": "Arrow keys|Transpose selected notes in Edit mode (up)",
+   "page": "Arrow keys",
+   "function": "Transpose selected notes in Edit mode (up)",
+   "mac_text": "[Command]/[Ctrl]+ up/down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+up"
+   ]
+  },
+  {
+   "key": "Arrow keys|Transpose selected notes in Edit mode (down)",
+   "page": "Arrow keys",
+   "function": "Transpose selected notes in Edit mode (down)",
+   "mac_text": "[Command]/[Ctrl]+ up/down arrow keys",
+   "kind": "keys",
+   "chords": [
+    "cmd+down"
+   ]
+  },
+  {
+   "key": "Save dialog|Cancel",
+   "page": "Save dialog",
+   "function": "Cancel",
+   "mac_text": "[Command]+[.]/[Esc]",
+   "kind": "keys",
+   "chords": [
+    "cmd+period"
+   ]
+  },
+  {
+   "key": "Save dialog|Yes (save song)",
+   "page": "Save dialog",
+   "function": "Yes (save song)",
+   "mac_text": "[Return]/[Y]",
+   "kind": "keys",
+   "chords": [
+    "enter"
+   ]
+  },
+  {
+   "key": "Save dialog|No (do not save song)",
+   "page": "Save dialog",
+   "function": "No (do not save song)",
+   "mac_text": "[Command]+[D]/[N]",
+   "kind": "keys",
+   "chords": [
+    "cmd+d"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Sustain",
+   "page": "On-screen Piano Keys",
+   "function": "Sustain",
+   "mac_text": "[Shift]",
+   "kind": "other",
+   "chords": []
+  },
+  {
+   "key": "On-screen Piano Keys|Octave Down",
+   "page": "On-screen Piano Keys",
+   "function": "Octave Down",
+   "mac_text": "[Z]",
+   "kind": "keys",
+   "chords": [
+    "z"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Octave Up",
+   "page": "On-screen Piano Keys",
+   "function": "Octave Up",
+   "mac_text": "[X]",
+   "kind": "keys",
+   "chords": [
+    "x"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 1",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 1",
+   "mac_text": "[1]",
+   "kind": "keys",
+   "chords": [
+    "1"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 14",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 14",
+   "mac_text": "[2]",
+   "kind": "keys",
+   "chords": [
+    "2"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 28",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 28",
+   "mac_text": "[3]",
+   "kind": "keys",
+   "chords": [
+    "3"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 42",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 42",
+   "mac_text": "[4]",
+   "kind": "keys",
+   "chords": [
+    "4"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 56",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 56",
+   "mac_text": "[5]",
+   "kind": "keys",
+   "chords": [
+    "5"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 70",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 70",
+   "mac_text": "[6]",
+   "kind": "keys",
+   "chords": [
+    "6"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 84",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 84",
+   "mac_text": "[7]",
+   "kind": "keys",
+   "chords": [
+    "7"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 98",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 98",
+   "mac_text": "[8]",
+   "kind": "keys",
+   "chords": [
+    "8"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 112",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 112",
+   "mac_text": "[9]",
+   "kind": "keys",
+   "chords": [
+    "9"
+   ]
+  },
+  {
+   "key": "On-screen Piano Keys|Velocity value = 127",
+   "page": "On-screen Piano Keys",
+   "function": "Velocity value = 127",
+   "mac_text": "[0]",
+   "kind": "keys",
+   "chords": [
+    "0"
+   ]
+  },
+  {
+   "key": "NN-19 modifier keys|Audition sample",
+   "page": "NN-19 modifier keys",
+   "function": "Audition sample",
+   "mac_text": "[Option]/[Alt]+Click in keyboard display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "NN-19 modifier keys|Edit selected sample",
+   "page": "NN-19 modifier keys",
+   "function": "Edit selected sample",
+   "mac_text": "[Option]/[Alt]+Click the Start Sampling button",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "NN-XT|Remove zone(s) from key map",
+   "page": "NN-XT",
+   "function": "Remove zone(s) from key map",
+   "mac_text": "[Delete] or [Backspace]",
+   "kind": "keys",
+   "chords": [
+    "delete",
+    "backspace"
+   ]
+  },
+  {
+   "key": "NN-XT|Select All Zones",
+   "page": "NN-XT",
+   "function": "Select All Zones",
+   "mac_text": "[Command]/[Ctrl]+[A]",
+   "kind": "keys",
+   "chords": [
+    "cmd+a"
+   ]
+  },
+  {
+   "key": "NN-XT|Copy selected Zone(s)",
+   "page": "NN-XT",
+   "function": "Copy selected Zone(s)",
+   "mac_text": "[Command]/[Ctrl]+[C]",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "NN-XT|Paste currently copied Zone(s)",
+   "page": "NN-XT",
+   "function": "Paste currently copied Zone(s)",
+   "mac_text": "[Command]/[Ctrl]+[V]",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "NN-XT modifier keys|Audition sample. In sample column, at root pitch and unprocessed. In keyboard column, at corresponding pitch and with processing applied",
+   "page": "NN-XT modifier keys",
+   "function": "Audition sample. In sample column, at root pitch and unprocessed. In keyboard column, at corresponding pitch and with processing applied",
+   "mac_text": "[Option]/[Alt]+Click in sample column or keyboard column",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "NN-XT modifier keys|Set root note of sample with edit focus",
+   "page": "NN-XT modifier keys",
+   "function": "Set root note of sample with edit focus",
+   "mac_text": "[Command]/[Ctrl]+Click in keyboard column",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "NN-XT modifier keys|Edit selected sample",
+   "page": "NN-XT modifier keys",
+   "function": "Edit selected sample",
+   "mac_text": "[Option]/[Alt]+Click the Start Sampling button",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Dr. Octo Rex|Cut Loop",
+   "page": "Dr. Octo Rex",
+   "function": "Cut Loop",
+   "mac_text": "[Command]/[Ctrl]+[X]",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "Dr. Octo Rex|Copy Loop",
+   "page": "Dr. Octo Rex",
+   "function": "Copy Loop",
+   "mac_text": "[Command]/[Ctrl]+[C]",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "Dr. Octo Rex|Paste Loop",
+   "page": "Dr. Octo Rex",
+   "function": "Paste Loop",
+   "mac_text": "[Command]/[Ctrl]+[V]",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "Dr. Octo Rex modifier keys|Audition slice",
+   "page": "Dr. Octo Rex modifier keys",
+   "function": "Audition slice",
+   "mac_text": "[Option]/[Alt]+Click slice in overview",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Dr. Octo Rex modifier keys|Reset slice(s) to default parameter value in Slice Edit Mode",
+   "page": "Dr. Octo Rex modifier keys",
+   "function": "Reset slice(s) to default parameter value in Slice Edit Mode",
+   "mac_text": "[Command]/[Ctrl]+ click/click and drag in overview.",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Redrum|Cut Pattern",
+   "page": "Redrum",
+   "function": "Cut Pattern",
+   "mac_text": "[Command]/[Ctrl]+[X]",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "Redrum|Copy Pattern",
+   "page": "Redrum",
+   "function": "Copy Pattern",
+   "mac_text": "[Command]/[Ctrl]+[C]",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "Redrum|Paste pattern",
+   "page": "Redrum",
+   "function": "Paste pattern",
+   "mac_text": "[Command]/[Ctrl]+[V]",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "Redrum|Shift Pattern Left",
+   "page": "Redrum",
+   "function": "Shift Pattern Left",
+   "mac_text": "[Command]/[Ctrl]+[J]",
+   "kind": "keys",
+   "chords": [
+    "cmd+j"
+   ]
+  },
+  {
+   "key": "Redrum|Shift Pattern Right",
+   "page": "Redrum",
+   "function": "Shift Pattern Right",
+   "mac_text": "[Command]/[Ctrl]+[K]",
+   "kind": "keys",
+   "chords": [
+    "cmd+k"
+   ]
+  },
+  {
+   "key": "Redrum|Randomize Pattern",
+   "page": "Redrum",
+   "function": "Randomize Pattern",
+   "mac_text": "[Command]/[Ctrl]+[R]",
+   "kind": "keys",
+   "chords": [
+    "cmd+r"
+   ]
+  },
+  {
+   "key": "Redrum|Alter Pattern",
+   "page": "Redrum",
+   "function": "Alter Pattern",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+[P]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+p"
+   ]
+  },
+  {
+   "key": "Redrum modifier keys|Enter “Hard” note when programming Pattern",
+   "page": "Redrum modifier keys",
+   "function": "Enter “Hard” note when programming Pattern",
+   "mac_text": "[Shift]+Click Pattern Step button",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Redrum modifier keys|Enter “Soft” note when programming Pattern",
+   "page": "Redrum modifier keys",
+   "function": "Enter “Soft” note when programming Pattern",
+   "mac_text": "[Option]/[Alt]+Click Pattern Step button",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Redrum modifier keys|Edit selected sample",
+   "page": "Redrum modifier keys",
+   "function": "Edit selected sample",
+   "mac_text": "[Option]/[Alt]+Click a Start Sampling button",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Kong modifier keys|Audition slice in Nurse Rex",
+   "page": "Kong modifier keys",
+   "function": "Audition slice in Nurse Rex",
+   "mac_text": "[Option]/[Alt]+Click slice in overview",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Kong modifier keys|Toggle “Trig” for slice(s) in Nurse Rex",
+   "page": "Kong modifier keys",
+   "function": "Toggle “Trig” for slice(s) in Nurse Rex",
+   "mac_text": "[Command]/[Ctrl]+ click in overview.",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Kong modifier keys|Edit selected sample",
+   "page": "Kong modifier keys",
+   "function": "Edit selected sample",
+   "mac_text": "[Option]/[Alt]+Click the Start Sampling button in NN-Nano",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Matrix|Cut Pattern",
+   "page": "Matrix",
+   "function": "Cut Pattern",
+   "mac_text": "[Command]/[Ctrl]+[X]",
+   "kind": "keys",
+   "chords": [
+    "cmd+x"
+   ]
+  },
+  {
+   "key": "Matrix|Copy Pattern",
+   "page": "Matrix",
+   "function": "Copy Pattern",
+   "mac_text": "[Command]/[Ctrl]+[C]",
+   "kind": "keys",
+   "chords": [
+    "cmd+c"
+   ]
+  },
+  {
+   "key": "Matrix|Paste Pattern",
+   "page": "Matrix",
+   "function": "Paste Pattern",
+   "mac_text": "[Command]/[Ctrl]+[V]",
+   "kind": "keys",
+   "chords": [
+    "cmd+v"
+   ]
+  },
+  {
+   "key": "Matrix|Shift Pattern Left",
+   "page": "Matrix",
+   "function": "Shift Pattern Left",
+   "mac_text": "[Command]/[Ctrl]+[J]",
+   "kind": "keys",
+   "chords": [
+    "cmd+j"
+   ]
+  },
+  {
+   "key": "Matrix|Shift Pattern Right",
+   "page": "Matrix",
+   "function": "Shift Pattern Right",
+   "mac_text": "[Command]/[Ctrl]+[K]",
+   "kind": "keys",
+   "chords": [
+    "cmd+k"
+   ]
+  },
+  {
+   "key": "Matrix|Shift Pattern Up",
+   "page": "Matrix",
+   "function": "Shift Pattern Up",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+[U]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+u"
+   ]
+  },
+  {
+   "key": "Matrix|Shift Pattern Down",
+   "page": "Matrix",
+   "function": "Shift Pattern Down",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+[D]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+d"
+   ]
+  },
+  {
+   "key": "Matrix|Randomize Pattern",
+   "page": "Matrix",
+   "function": "Randomize Pattern",
+   "mac_text": "[Command]/[Ctrl]+[R]",
+   "kind": "keys",
+   "chords": [
+    "cmd+r"
+   ]
+  },
+  {
+   "key": "Matrix|Alter Pattern",
+   "page": "Matrix",
+   "function": "Alter Pattern",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+[P]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+p"
+   ]
+  },
+  {
+   "key": "Matrix modifier keys|Allows you to draw lines and ramps",
+   "page": "Matrix modifier keys",
+   "function": "Allows you to draw lines and ramps",
+   "mac_text": "[Shift]+Draw Key/Curve values",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Matrix modifier keys|Temporarily toggle Tie mode on/off",
+   "page": "Matrix modifier keys",
+   "function": "Temporarily toggle Tie mode on/off",
+   "mac_text": "[Shift]+Draw Gate",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "RPG-8|Shift Pattern Left",
+   "page": "RPG-8",
+   "function": "Shift Pattern Left",
+   "mac_text": "[Command]/[Ctrl]+[J]",
+   "kind": "keys",
+   "chords": [
+    "cmd+j"
+   ]
+  },
+  {
+   "key": "RPG-8|Shift Pattern Right",
+   "page": "RPG-8",
+   "function": "Shift Pattern Right",
+   "mac_text": "[Command]/[Ctrl]+[K]",
+   "kind": "keys",
+   "chords": [
+    "cmd+k"
+   ]
+  },
+  {
+   "key": "RPG-8|Randomize Pattern",
+   "page": "RPG-8",
+   "function": "Randomize Pattern",
+   "mac_text": "[Command]/[Ctrl]+[R]",
+   "kind": "keys",
+   "chords": [
+    "cmd+r"
+   ]
+  },
+  {
+   "key": "RPG-8|Alter Pattern",
+   "page": "RPG-8",
+   "function": "Alter Pattern",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+[P]",
+   "kind": "keys",
+   "chords": [
+    "cmd+shift+p"
+   ]
+  },
+  {
+   "key": "MIDI Out Device|MIDI: Send All Notes Off",
+   "page": "MIDI Out Device",
+   "function": "MIDI: Send All Notes Off",
+   "mac_text": "[!]",
+   "kind": "other",
+   "chords": []
+  },
+  {
+   "key": "Europa modifier keys|Add/remove Envelope points",
+   "page": "Europa modifier keys",
+   "function": "Add/remove Envelope points",
+   "mac_text": "[Command]/[Ctrl]+Click in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Europa modifier keys|Freehand drawing of Envelope curves in “Edit Y-Pos” mode",
+   "page": "Europa modifier keys",
+   "function": "Freehand drawing of Envelope curves in “Edit Y-Pos” mode",
+   "mac_text": "[Command]/[Ctrl]+Click in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Europa modifier keys|Erase points in “Edit Y-Pos” mode",
+   "page": "Europa modifier keys",
+   "function": "Erase points in “Edit Y-Pos” mode",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+Drag in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Grain modifier keys|Add/remove Envelope points",
+   "page": "Grain modifier keys",
+   "function": "Add/remove Envelope points",
+   "mac_text": "[Command]/[Ctrl]+Click in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Grain modifier keys|Freehand drawing of Envelope curves in “Edit Y-Pos” mode",
+   "page": "Grain modifier keys",
+   "function": "Freehand drawing of Envelope curves in “Edit Y-Pos” mode",
+   "mac_text": "[Command]/[Ctrl]+Click in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Grain modifier keys|Erase points in “Edit Y-Pos” mode",
+   "page": "Grain modifier keys",
+   "function": "Erase points in “Edit Y-Pos” mode",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+Drag in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sweeper modifier keys|Add/remove Envelope points",
+   "page": "Sweeper modifier keys",
+   "function": "Add/remove Envelope points",
+   "mac_text": "[Command]/[Ctrl]+Click in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sweeper modifier keys|Freehand drawing of Envelope curves in “Edit” mode",
+   "page": "Sweeper modifier keys",
+   "function": "Freehand drawing of Envelope curves in “Edit” mode",
+   "mac_text": "[Command]/[Ctrl]+Click in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Sweeper modifier keys|Erase Envelope points in “Edit” mode",
+   "page": "Sweeper modifier keys",
+   "function": "Erase Envelope points in “Edit” mode",
+   "mac_text": "[Shift]+[Command]/[Shift]+[Ctrl]+Drag in the Envelope display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Mimic modifier keys|Set Start Marker",
+   "page": "Mimic modifier keys",
+   "function": "Set Start Marker",
+   "mac_text": "Double click in the Waveform Display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Mimic modifier keys|Set End Marker",
+   "page": "Mimic modifier keys",
+   "function": "Set End Marker",
+   "mac_text": "[Shift]+Double click in the Waveform Display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Mimic modifier keys|Preview Sample",
+   "page": "Mimic modifier keys",
+   "function": "Preview Sample",
+   "mac_text": "[Option]/[Alt]+Click and hold in the Waveform Display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Mimic modifier keys|Set Loop Point (when Loop is active)",
+   "page": "Mimic modifier keys",
+   "function": "Set Loop Point (when Loop is active)",
+   "mac_text": "[Command]/[Ctrl]+Click in the Waveform Display",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Mimic modifier keys|Set Root Note",
+   "page": "Mimic modifier keys",
+   "function": "Set Root Note",
+   "mac_text": "[Shift]+Click a key in the Note/range indicator",
+   "kind": "mouse",
+   "chords": []
+  },
+  {
+   "key": "Mimic modifier keys|Edit selected sample",
+   "page": "Mimic modifier keys",
+   "function": "Edit selected sample",
+   "mac_text": "[Option]/[Alt]+Click the Start Sampling button",
+   "kind": "mouse",
+   "chords": []
+  }
+ ]
+}

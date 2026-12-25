@@ -4,14 +4,27 @@ For the person who builds the app and for testers. Tick each line. Write what yo
 
 Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases).
 
-## New in this version (0.1.4-beta)
+## New in this version (not released yet)
 
 Everything in this version that automatic tests cannot prove. Do these first.
 
+Reason 14 (its keys come from the manual, and nothing is checked in the real app):
+
+- [ ] Run **Copy diagnostic info** while Reason is in front. It must show the front DAW as `reason`. If it does not, write down the id you see (`mdls -name kMDItemCFBundleIdentifier -r "/Applications/Reason 14.app"` in Terminal, with the name of your app).
+- [ ] With Live's keys: Space plays, F9 records, O turns the metronome on and off, Cmd+4 turns snap on and off, and Cmd+Option+M shows the Main Mixer.
+- [ ] With Live's keys: Cmd+E splits the selected clip at the song position, Cmd+U quantizes, Cmd+D duplicates, and Cmd and + zooms in.
+- [ ] With Live's keys: Cmd+S saves, Cmd+Z undoes, Cmd+Shift+Z redoes, and Cmd+Q quits.
+- [ ] With Logic's keys, Cmd+Shift+period moves the loop to the right by its own length. The manual gives the down arrow for right, so write down the direction.
+- [ ] With Reason's keys and another DAW in front: Option+X splits, C turns the metronome on and off, L turns the loop on and off, and H and G zoom.
+- [ ] In Reason, press Cmd and + with Shift, if your layout needs it. Write down whether it zooms in.
+- [ ] Reason 13 or 12, if you have it: write down which keys do something else, and the front DAW in **Copy diagnostic info**.
+
+## From 0.1.4-beta
+
 - [ ] With Reaper's keys and another DAW in front, Cmd+Tab and Cmd+Shift+Tab switch apps.
-- [ ] The DAWs in **Load Preset** and in the **Preset** menu are in alphabetical order: Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper.
+- [ ] The DAWs in **Load Preset** and in the **Preset** menu are in alphabetical order: Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper, Reason.
 - [ ] Install this version over 0.1.3-beta. Your keys and saved presets are still there, and the keys work without allowing the permissions again.
-- [ ] **Send feedback**, then the form for something that does not work: the list of DAWs has all eight.
+- [ ] **Send feedback**, then the form for something that does not work: the list of DAWs has all nine.
 
 Fender Studio Pro, FL Studio and Bitwig Studio (the keys of Studio Pro and FL Studio come from the manuals, and Bitwig's come from the app. In Bitwig 6 the owner tried the common keys with Live's keys on 2026-12-23, and they work). For each one that you have:
 
@@ -105,7 +118,7 @@ Keys and presets:
 - [ ] **Load Preset** drop-down: pick Reaper. The keys you press are now Reaper's own. Change one key: the label becomes "My preset (based on Reaper)".
 - [ ] With changes made, pick a DAW in **Load Preset**: the page asks first, then reloads that DAW's original keys. `usermap.backup.json` in the config folder holds your old keys.
 - [ ] "Hide actions this DAW doesn't have" removes the rows that say "not available" (also when searching).
-- [ ] The drop-down "Show Reaper / Live / Logic Pro / Pro Tools / Cubase / Fender Studio Pro / FL Studio / Bitwig Studio" changes the text under each action (the key that DAW receives, or "not available").
+- [ ] The drop-down "Show Reaper / Live / Logic Pro / Pro Tools / Cubase / Fender Studio Pro / FL Studio / Bitwig Studio / Reason" changes the text under each action (the key that DAW receives, or "not available").
 - [ ] Pressing Cmd+W, Cmd+Q or Cmd+C while recording a key: write down what happened (the window may not receive these).
 - [ ] Copy text, then paste it with Cmd+V in the search box. Cmd+A, Cmd+C and Cmd+X work there too. The menu bar shows an **Edit** menu while the window is in front.
 
@@ -170,7 +183,7 @@ The roadmap asks for facts from more setups before the next phases. Each tester 
 | Question | Write down |
 | --- | --- |
 | Keyboard layout | US, UK, German, French, Italian, other. For Italian, expect `[`, `]` and backquote to say "unavailable". In every DAW except Live, Reaper and Logic, keys that the layout types with Shift (such as `Cmd+=`, the Mix window) say "unavailable" with the Italian layout, and work with the US layout. |
-| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version), Cubase (edition and version), Fender Studio Pro, FL Studio or Bitwig Studio (version). |
+| DAW and version | Live 12 or Live 11, Reaper 7 or Reaper 6, Logic Pro (version), Pro Tools or Pro Tools First (version), Cubase (edition and version), Fender Studio Pro, FL Studio, Bitwig Studio or Reason (version). |
 | Mac | Apple Silicon or Intel, and the macOS version. |
 | Your main DAW and your start | Which DAW has your keys, and which DAW you work in most. |
 | Days used | How many days, and about how many hours a day. |

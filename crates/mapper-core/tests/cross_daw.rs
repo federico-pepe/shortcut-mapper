@@ -12,7 +12,7 @@ fn presets() -> (Preset, Preset) {
     (all[0].clone(), all[1].clone())
 }
 
-/// Live, Reaper, Logic Pro, Pro Tools, Cubase, Studio Pro, FL Studio, Bitwig Studio (in that order).
+/// Live, Reaper, Logic Pro, Pro Tools, Cubase, Studio Pro, FL Studio, Bitwig Studio, Reason (in that order).
 fn all_presets() -> Vec<Preset> {
     let v = ActionVocab::bundled();
     [
@@ -24,6 +24,7 @@ fn all_presets() -> Vec<Preset> {
         include_str!("../../../data/presets/studio-pro/macos.json"),
         include_str!("../../../data/presets/fl-studio/macos.json"),
         include_str!("../../../data/presets/bitwig/macos.json"),
+        include_str!("../../../data/presets/reason/macos.json"),
     ]
     .iter()
     .map(|j| Preset::load(j, &v).unwrap())
@@ -442,6 +443,32 @@ fn bitwig_keys_reach_the_other_daws_and_back() {
     }
     for key in ["cmd+h", "cmd+shift+x", "cmd+z", "cmd+shift+z", "cmd+s", "cmd+shift+s", "cmd+n", "cmd+o", "cmd+comma"] {
         let got = press_in(&mut resolver_for(get("ableton-live"), get("bitwig")), "bitwig", chord(key));
+        assert_eq!(got, Outcome::PassThrough, "{key}");
+    }
+}
+
+/// Keys from the Reason 14 manual, against the other DAWs in both directions.
+#[test]
+fn reason_keys_reach_the_other_daws_and_back() {
+    let all = all_presets();
+    let get = |id: &str| all.iter().find(|p| p.daw == id).unwrap();
+    for (from, key, to, want) in [
+        ("ableton-live", "f9", "reason", "cmd+enter"),        // record: works without a keypad
+        ("ableton-live", "cmd+e", "reason", "alt+x"),         // split: Cmd+E creates an effect in Reason
+        ("ableton-live", "cmd+u", "reason", "cmd+k"),         // quantize
+        ("ableton-live", "cmd+plus", "reason", "h"),          // zoom in: Cmd and + needs Shift on many layouts
+        ("ableton-live", "cmd+shift+z", "reason", "cmd+y"),   // redo
+        ("ableton-live", "cmd+alt+m", "reason", "f5"),        // mixer
+        ("cubase", "num0", "reason", "shift+enter"),          // stop
+        ("logic-pro", "shift+cmd+period", "reason", "alt+down"), // loop to the right: the page gives the down arrow
+        ("reason", "alt+x", "ableton-live", "cmd+e"),
+        ("reason", "c", "logic-pro", "k"),                    // metronome
+        ("reason", "e", "bitwig", "6"),                       // eraser
+    ] {
+        assert_eq!(press_in(&mut resolver_for(get(from), get(to)), to, chord(key)), Outcome::Emit(chord(want)), "{from} {key} in {to}");
+    }
+    for key in ["cmd+z", "cmd+s", "cmd+q", "cmd+h", "cmd+d", "cmd+t", "cmd+comma"] {
+        let got = press_in(&mut resolver_for(get("ableton-live"), get("reason")), "reason", chord(key));
         assert_eq!(got, Outcome::PassThrough, "{key}");
     }
 }

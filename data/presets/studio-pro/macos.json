@@ -31,6 +31,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "audio.correct_pitch": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "audio.drum_replacement": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -479,6 +483,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "browser.browse_patches": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "browser.clear_filter": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -555,6 +563,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "browser.open": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "browser.open_folder": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -592,6 +604,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "browser.search": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "browser.search_devices": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -740,6 +756,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "clip.clear_gain": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "clip.close_open": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -1010,6 +1030,10 @@
     "clip.nudge_gain_up_fine": {
       "keys": "alt+shift+numplus",
       "note": "Audio|Increase Volume Fine"
+    },
+    "clip.open_for_editing": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "clip.open_in_external_editor": {
       "unsupported": true,
@@ -1283,6 +1307,22 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "comping.next_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "comping.next_segment": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "comping.previous_row": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "comping.previous_segment": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "comping.show_take_lanes": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -1436,6 +1476,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "device.compare_ab": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "device.create_effect": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -1934,6 +1978,10 @@
     "edit.tool_grabber": {
       "keys": "1",
       "note": "Toolbar|Tool 1"
+    },
+    "edit.tool_hand": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "edit.tool_mute": {
       "keys": "6",
@@ -2751,6 +2799,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "loop.move_left_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "loop.move_right_bar": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "loop.move_up": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -2772,6 +2828,10 @@
       "note": "Transport|Loop Selection"
     },
     "loop.set_from_selection_and_enable": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "loop.set_from_selection_and_play": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -3603,6 +3663,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "mixer.new_mix_channel": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "mixer.next_bank": {
       "keys": "shift+bracketright",
       "note": "Console|Next Bank"
@@ -3628,6 +3692,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "mixer.render_tracks_wav": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "mixer.route_to_new_bus": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -3831,7 +3899,15 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "options.toggle_auto_group": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "options.toggle_grouping": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "options.toggle_keep_events_in_clip": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -3932,6 +4008,46 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "region.insert_from_time_selection": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_eight": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_five": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_four": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_nine": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_one": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_seven": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_six": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_ten": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_three": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "remote.select_variation_two": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -4347,6 +4463,14 @@
       "keys": "cmd+alt+left",
       "note": "Edit|Nudge Bar Back"
     },
+    "selection.nudge_left_beat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "selection.nudge_left_tick": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "selection.nudge_length_left": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -4362,6 +4486,14 @@
     "selection.nudge_right_bar": {
       "keys": "cmd+alt+right",
       "note": "Edit|Nudge Bar"
+    },
+    "selection.nudge_right_beat": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "selection.nudge_right_tick": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "selection.nudge_start_left": {
       "unsupported": true,
@@ -4380,6 +4512,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "selection.right_side_to_cursor": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "sequencer.alter_pattern": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -4703,6 +4839,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "sequencer.randomize_pattern": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "sequencer.randomize_selected_rows": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -4860,6 +5000,22 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "sequencer.select_step_previous": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "sequencer.shift_pattern_down": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "sequencer.shift_pattern_left": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "sequencer.shift_pattern_right": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "sequencer.shift_pattern_up": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -5127,6 +5283,14 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "take.new_alt": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "take.new_dub": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "take.pack_folder": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -5171,6 +5335,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "tempo.decrease": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "tempo.double": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -5196,6 +5364,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "tempo.half": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "tempo.increase": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -5380,6 +5552,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "track.hide_grouped": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "track.merge_note_lanes": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -6075,6 +6251,10 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "view.show_sequencer_only": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "view.store_snapshot": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -6103,9 +6283,17 @@
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
+    "view.toggle_blocks": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "view.toggle_browser": {
       "keys": "f5",
       "note": "View|Browser"
+    },
+    "view.toggle_cables": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "view.toggle_channel_section": {
       "unsupported": true,
@@ -6264,6 +6452,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "view.toggle_performance_mode": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "view.toggle_rack_rear": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
@@ -6863,6 +7055,10 @@
       "keys": "alt+shift+r",
       "note": "View|Record Panel"
     },
+    "window.toggle_recording_meter": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
     "window.toggle_score_editor": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
@@ -6880,6 +7076,10 @@
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },
     "window.toggle_smart_controls": {
+      "unsupported": true,
+      "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
+    },
+    "window.toggle_spectrum_eq": {
       "unsupported": true,
       "note": "no keyboard shortcut for this in Fender's Studio Pro 8 key sheet or in the manual pages we read"
     },

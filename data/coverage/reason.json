@@ -1,0 +1,630 @@
+{
+ "decisions": {
+  "Arrow keys|Nudge selection one Beat back/forward in the sequencer (left)": {
+   "action": "selection.nudge_left_beat",
+   "label": "Nudge Selection One Beat Left"
+  },
+  "Arrow keys|Nudge selection one Beat back/forward in the sequencer (right)": {
+   "action": "selection.nudge_right_beat",
+   "label": "Nudge Selection One Beat Right"
+  },
+  "Arrow keys|Nudge selection one Snap unit back/forward in the sequencer (left)": {
+   "action": "selection.nudge_left"
+  },
+  "Arrow keys|Nudge selection one Snap unit back/forward in the sequencer (right)": {
+   "action": "selection.nudge_right"
+  },
+  "Arrow keys|Nudge selection one Tick back/forward in the sequencer (left)": {
+   "action": "selection.nudge_left_tick",
+   "label": "Nudge Selection One Tick Left"
+  },
+  "Arrow keys|Nudge selection one Tick back/forward in the sequencer (right)": {
+   "action": "selection.nudge_right_tick",
+   "label": "Nudge Selection One Tick Right"
+  },
+  "Arrow keys|Select items in the Browser Item List (down)": {
+   "excluded": "a navigation key: what it selects depends on the panel in focus"
+  },
+  "Arrow keys|Select items in the Browser Item List (up)": {
+   "excluded": "a navigation key: what it selects depends on the panel in focus"
+  },
+  "Arrow keys|Select next device up or down (rack selected), select next track up or down (track list selected), select clip on next/previous lane (Arrange view selected) (down)": {
+   "excluded": "a navigation key: what it selects depends on the panel in focus"
+  },
+  "Arrow keys|Select next device up or down (rack selected), select next track up or down (track list selected), select clip on next/previous lane (Arrange view selected) (up)": {
+   "excluded": "a navigation key: what it selects depends on the panel in focus"
+  },
+  "Arrow keys|Select next/previous clip on lane (Arrange view selected), select next/previous value field (Position displays) (left)": {
+   "excluded": "a navigation key: what it selects depends on the panel in focus"
+  },
+  "Arrow keys|Select next/previous clip on lane (Arrange view selected), select next/previous value field (Position displays) (right)": {
+   "excluded": "a navigation key: what it selects depends on the panel in focus"
+  },
+  "Arrow keys|Transpose selected notes in Edit mode (down)": {
+   "action": "edit.transpose_down_semitone"
+  },
+  "Arrow keys|Transpose selected notes in Edit mode (up)": {
+   "action": "edit.transpose_up_semitone"
+  },
+  "Dr. Octo Rex|Copy Loop": {
+   "action": "edit.copy",
+   "alias": true
+  },
+  "Dr. Octo Rex|Cut Loop": {
+   "action": "edit.cut",
+   "alias": true
+  },
+  "Dr. Octo Rex|Paste Loop": {
+   "action": "edit.paste",
+   "alias": true
+  },
+  "General|Browse Patches for selected device": {
+   "action": "browser.browse_patches",
+   "alias": true
+  },
+  "General|Close Song (if the window containing the Sequencer is active)": {
+   "action": "file.close_project",
+   "context": "sequencer_window"
+  },
+  "General|Close active detached Rack or Mixer window": {
+   "action": "window.close_window"
+  },
+  "General|Copy Track & Device (track selected in Track List), Copy Clip or Event (depending on current selection)": {
+   "action": "edit.copy"
+  },
+  "General|Create Audio Track": {
+   "action": "track.new_audio"
+  },
+  "General|Create Effect": {
+   "action": "device.create_effect",
+   "label": "Create Effect"
+  },
+  "General|Create Instrument": {
+   "action": "track.new_midi",
+   "doubt": "creates an instrument with its track"
+  },
+  "General|Create Mix Channel": {
+   "action": "mixer.new_mix_channel",
+   "label": "Create Mix Channel"
+  },
+  "General|Create new Song": {
+   "action": "file.new"
+  },
+  "General|Cut Track & Device (track selected in Track List), Cut Clip or Event (depending on current selection)": {
+   "action": "edit.cut"
+  },
+  "General|Delete Devices and Tracks": {
+   "action": "clip.delete",
+   "use": 1,
+   "doubt": "deletes the selection; the sequencer chapter gives the same keys for clips"
+  },
+  "General|Delete Devices and Tracks (without warning)": {
+   "action": "track.delete",
+   "use": 1,
+   "doubt": "also deletes selected devices"
+  },
+  "General|Duplicate Devices and tracks, or selected clip(s), or selected comp row(s) in open audio clips, or selected note(s) in note clips, or selected automation point(s) in automation clips": {
+   "action": "clip.duplicate"
+  },
+  "General|Hide Reason (macOS only)": {
+   "action": "window.minimize"
+  },
+  "General|Import Audio File": {
+   "action": "file.import_audio"
+  },
+  "General|Minimize Reason (macOS only)": {
+   "action": "window.minimize_window"
+  },
+  "General|Open Browser with Browse Focus for the selected device in the rack": {
+   "action": "browser.browse_patches",
+   "label": "Browse Patches for Selected Device"
+  },
+  "General|Open Browser without Browse Focus": {
+   "action": "browser.open",
+   "label": "Open Browser (No Browse Focus)"
+  },
+  "General|Open Browser without Browse Focus [2]": {
+   "action": "browser.open",
+   "alias": true
+  },
+  "General|Open Help": {
+   "excluded": "Cmd+? has no key name that is the same on every layout"
+  },
+  "General|Open Settings (macOS only)": {
+   "action": "options.show_preferences"
+  },
+  "General|Open Song": {
+   "action": "file.open"
+  },
+  "General|Paste Track & Device, Paste Clip or Event": {
+   "action": "edit.paste"
+  },
+  "General|Quit (macOS only)": {
+   "action": "file.quit_app"
+  },
+  "General|Redo": {
+   "action": "edit.redo"
+  },
+  "General|Route to > New Output Bus": {
+   "action": "mixer.route_to_new_bus",
+   "label": "Route to New Output Bus"
+  },
+  "General|Save Song": {
+   "action": "file.save"
+  },
+  "General|Save Song As": {
+   "action": "file.save_as"
+  },
+  "General|Select All": {
+   "action": "edit.select_all"
+  },
+  "General|Show Device Palette and set focus to the Text/Search field": {
+   "action": "browser.search_devices",
+   "label": "Show Device Palette and Search"
+  },
+  "General|Show Sequencer Only": {
+   "action": "view.show_sequencer_only",
+   "label": "Show Sequencer Only"
+  },
+  "General|Show/Hide Main Mixer": {
+   "action": "view.toggle_mixer"
+  },
+  "General|Show/Hide Rack": {
+   "action": "view.toggle_device_view",
+   "doubt": "the Rack holds all devices; Live's Device View shows those of one track"
+  },
+  "General|Show/Hide Recording Meter": {
+   "action": "window.toggle_recording_meter",
+   "label": "Show/Hide Recording Meter"
+  },
+  "General|Show/hide Browser": {
+   "action": "view.toggle_browser"
+  },
+  "General|Show/hide Device Palette": {
+   "action": "window.show_fx_browser",
+   "doubt": "the palette lists instruments and effects"
+  },
+  "General|Show/hide Edit Area": {
+   "action": "view.toggle_clip_view"
+  },
+  "General|Show/hide On-screen Piano Keys window": {
+   "action": "window.show_virtual_keyboard"
+  },
+  "General|Show/hide Spectrum EQ Window": {
+   "action": "window.toggle_spectrum_eq",
+   "label": "Show/Hide Spectrum EQ Window"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (0)": {
+   "action": "remote.select_variation_ten",
+   "label": "Select Remote Variation 10"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (1)": {
+   "action": "remote.select_variation_one",
+   "label": "Select Remote Variation 1"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (2)": {
+   "action": "remote.select_variation_two",
+   "label": "Select Remote Variation 2"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (3)": {
+   "action": "remote.select_variation_three",
+   "label": "Select Remote Variation 3"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (4)": {
+   "action": "remote.select_variation_four",
+   "label": "Select Remote Variation 4"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (5)": {
+   "action": "remote.select_variation_five",
+   "label": "Select Remote Variation 5"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (6)": {
+   "action": "remote.select_variation_six",
+   "label": "Select Remote Variation 6"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (7)": {
+   "action": "remote.select_variation_seven",
+   "label": "Select Remote Variation 7"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (8)": {
+   "action": "remote.select_variation_eight",
+   "label": "Select Remote Variation 8"
+  },
+  "General|Switch to one of the 10 corresponding global Remote variations (or \"keyboard shortcut variations\") (9)": {
+   "action": "remote.select_variation_nine",
+   "label": "Select Remote Variation 9"
+  },
+  "General|Toggle Rack front/rear": {
+   "action": "view.toggle_rack_rear",
+   "label": "Toggle Rack Front/Rear"
+  },
+  "General|Toggle the Show Block/Song View option (when Blocks are on)": {
+   "action": "view.toggle_blocks",
+   "label": "Toggle Song/Blocks View"
+  },
+  "General|Toggle the “Auto-group Devices and Tracks” option": {
+   "action": "options.toggle_auto_group",
+   "label": "Auto-group Devices and Tracks"
+  },
+  "General|Toggle the “Follow Song” option": {
+   "action": "view.toggle_follow"
+  },
+  "General|Toggle the “Hide Cables” option": {
+   "action": "view.toggle_cables",
+   "label": "Hide Cables"
+  },
+  "General|Toggle the “Keep Events in Clip While Editing” option": {
+   "action": "options.toggle_keep_events_in_clip",
+   "label": "Keep Events in Clip While Editing"
+  },
+  "General|Undo": {
+   "action": "edit.undo"
+  },
+  "MIDI Out Device|MIDI: Send All Notes Off": {
+   "excluded": "the key ! has no name that is the same on every layout"
+  },
+  "Matrix|Alter Pattern": {
+   "action": "sequencer.alter_pattern",
+   "alias": true
+  },
+  "Matrix|Copy Pattern": {
+   "action": "edit.copy",
+   "alias": true
+  },
+  "Matrix|Cut Pattern": {
+   "action": "edit.cut",
+   "alias": true
+  },
+  "Matrix|Paste Pattern": {
+   "action": "edit.paste",
+   "alias": true
+  },
+  "Matrix|Randomize Pattern": {
+   "action": "sequencer.randomize_pattern",
+   "alias": true
+  },
+  "Matrix|Shift Pattern Down": {
+   "action": "sequencer.shift_pattern_down",
+   "context": "pattern_device",
+   "label": "Pattern Device: Shift Pattern Down"
+  },
+  "Matrix|Shift Pattern Left": {
+   "action": "sequencer.shift_pattern_left",
+   "alias": true
+  },
+  "Matrix|Shift Pattern Right": {
+   "action": "sequencer.shift_pattern_right",
+   "alias": true
+  },
+  "Matrix|Shift Pattern Up": {
+   "action": "sequencer.shift_pattern_up",
+   "context": "pattern_device",
+   "label": "Pattern Device: Shift Pattern Up"
+  },
+  "NN-XT|Copy selected Zone(s)": {
+   "action": "edit.copy",
+   "alias": true
+  },
+  "NN-XT|Paste currently copied Zone(s)": {
+   "action": "edit.paste",
+   "alias": true
+  },
+  "NN-XT|Remove zone(s) from key map": {
+   "action": "clip.delete",
+   "alias": true
+  },
+  "NN-XT|Select All Zones": {
+   "action": "edit.select_all",
+   "alias": true
+  },
+  "On-screen Piano Keys|Octave Down": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Octave Up": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Sustain": {
+   "excluded": "a single modifier key"
+  },
+  "On-screen Piano Keys|Velocity value = 1": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 112": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 127": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 14": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 28": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 42": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 56": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 70": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 84": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "On-screen Piano Keys|Velocity value = 98": {
+   "excluded": "plays notes in the On-screen Piano Keys window"
+  },
+  "RPG-8|Alter Pattern": {
+   "action": "sequencer.alter_pattern",
+   "alias": true
+  },
+  "RPG-8|Randomize Pattern": {
+   "action": "sequencer.randomize_pattern",
+   "alias": true
+  },
+  "RPG-8|Shift Pattern Left": {
+   "action": "sequencer.shift_pattern_left",
+   "alias": true
+  },
+  "RPG-8|Shift Pattern Right": {
+   "action": "sequencer.shift_pattern_right",
+   "alias": true
+  },
+  "Redrum|Alter Pattern": {
+   "action": "sequencer.alter_pattern",
+   "context": "pattern_device",
+   "label": "Pattern Device: Alter Pattern"
+  },
+  "Redrum|Copy Pattern": {
+   "action": "edit.copy",
+   "alias": true
+  },
+  "Redrum|Cut Pattern": {
+   "action": "edit.cut",
+   "alias": true
+  },
+  "Redrum|Paste pattern": {
+   "action": "edit.paste",
+   "alias": true
+  },
+  "Redrum|Randomize Pattern": {
+   "action": "sequencer.randomize_pattern",
+   "context": "pattern_device",
+   "label": "Pattern Device: Randomize Pattern"
+  },
+  "Redrum|Shift Pattern Left": {
+   "action": "sequencer.shift_pattern_left",
+   "context": "pattern_device",
+   "label": "Pattern Device: Shift Pattern Left"
+  },
+  "Redrum|Shift Pattern Right": {
+   "action": "sequencer.shift_pattern_right",
+   "context": "pattern_device",
+   "label": "Pattern Device: Shift Pattern Right"
+  },
+  "Save dialog|Cancel": {
+   "excluded": "a button of a dialog"
+  },
+  "Save dialog|No (do not save song)": {
+   "excluded": "a button of a dialog"
+  },
+  "Save dialog|Yes (save song)": {
+   "excluded": "a button of a dialog"
+  },
+  "Sequencer Audio Edit Mode|Change Comp Row assignment in the segment with focus in Comp Mode (down)": {
+   "action": "comping.next_row",
+   "context": "audio_edit",
+   "label": "Comp: Next Row for Segment"
+  },
+  "Sequencer Audio Edit Mode|Change Comp Row assignment in the segment with focus in Comp Mode (up)": {
+   "action": "comping.previous_row",
+   "context": "audio_edit",
+   "label": "Comp: Previous Row for Segment"
+  },
+  "Sequencer Audio Edit Mode|Change segment focus in Comp Mode (left)": {
+   "action": "comping.previous_segment",
+   "context": "audio_edit",
+   "label": "Comp: Previous Segment"
+  },
+  "Sequencer Audio Edit Mode|Change segment focus in Comp Mode (right)": {
+   "action": "comping.next_segment",
+   "context": "audio_edit",
+   "label": "Comp: Next Segment"
+  },
+  "Sequencer Audio Edit Mode|Correct note pitch(es) in Pitch Edit Mode": {
+   "action": "audio.correct_pitch",
+   "context": "audio_edit",
+   "label": "Correct Note Pitch"
+  },
+  "Sequencer Audio Edit Mode|Exit Slice Edit mode for Single Take audio clips": {
+   "action": "clip.close_open",
+   "alias": true
+  },
+  "Sequencer Audio Edit Mode|Select Speaker tool": {
+   "action": "edit.tool_play",
+   "context": "audio_edit"
+  },
+  "Sequencer|Close open clip": {
+   "action": "clip.close_open",
+   "label": "Close Open Clip"
+  },
+  "Sequencer|Crossfade selected (partly) overlapping audio clips": {
+   "action": "clip.create_fade"
+  },
+  "Sequencer|Duplicate Track & Device (device or track selected)": {
+   "action": "track.duplicate",
+   "context": "track_list"
+  },
+  "Sequencer|Follow Song on/off (auto-scrolling in Arrange/Edit panes)": {
+   "action": "view.toggle_follow",
+   "alias": true
+  },
+  "Sequencer|Horizontal zoom in": {
+   "action": "view.zoom_in"
+  },
+  "Sequencer|Horizontal zoom out": {
+   "action": "view.zoom_out"
+  },
+  "Sequencer|Join selected Clips on the same lane - or join selected notes on the same note": {
+   "action": "clip.consolidate"
+  },
+  "Sequencer|Loop on/off": {
+   "action": "transport.loop_toggle"
+  },
+  "Sequencer|Merge Note Lanes on Tracks": {
+   "action": "track.merge_note_lanes",
+   "label": "Merge Note Lanes on Tracks"
+  },
+  "Sequencer|Minimize/Restore the height of selected tracks": {
+   "action": "view.toggle_track_height_minimum"
+  },
+  "Sequencer|Move Loop range one bar to the left": {
+   "action": "loop.move_left_bar",
+   "label": "Move Loop One Bar Left"
+  },
+  "Sequencer|Move Loop range one bar to the right": {
+   "action": "loop.move_right_bar",
+   "label": "Move Loop One Bar Right"
+  },
+  "Sequencer|Move current Loop range one loop length to the left": {
+   "action": "loop.move_down",
+   "doubt": "the page gives the up arrow for left"
+  },
+  "Sequencer|Move current Loop range one loop length to the right": {
+   "action": "loop.move_up",
+   "doubt": "the page gives the down arrow for right"
+  },
+  "Sequencer|Move selected tracks to new Track Folder": {
+   "action": "track.new_group_track"
+  },
+  "Sequencer|Mute/Unmute selected Clips or selected Notes in an open Note Clip": {
+   "action": "clip.toggle_mute"
+  },
+  "Sequencer|New Alt": {
+   "action": "take.new_alt",
+   "label": "New Alt"
+  },
+  "Sequencer|New Dub": {
+   "action": "take.new_dub",
+   "label": "New Dub"
+  },
+  "Sequencer|Open selected clip for editing": {
+   "action": "clip.open_for_editing",
+   "label": "Open Selected Clip for Editing"
+  },
+  "Sequencer|Quantize": {
+   "action": "clip.quantize"
+  },
+  "Sequencer|Select Arrow tool": {
+   "action": "edit.tool_grabber"
+  },
+  "Sequencer|Select Eraser tool": {
+   "action": "edit.tool_erase"
+  },
+  "Sequencer|Select Hand tool": {
+   "action": "edit.tool_hand",
+   "label": "Hand Tool"
+  },
+  "Sequencer|Select Magnifying Glass tool": {
+   "action": "edit.tool_zoomer"
+  },
+  "Sequencer|Select Mute tool": {
+   "action": "edit.tool_mute"
+  },
+  "Sequencer|Select Pencil tool": {
+   "action": "edit.toggle_draw_mode"
+  },
+  "Sequencer|Select Razor tool": {
+   "action": "edit.tool_split"
+  },
+  "Sequencer|Set Loop Locators to encompass all selected clips": {
+   "action": "loop.set_from_selection"
+  },
+  "Sequencer|Set the Left and Right Loop Locators to encompass selected clips and start playback in Loop Mode": {
+   "action": "loop.set_from_selection_and_play",
+   "label": "Set Loop to Selection and Play"
+  },
+  "Sequencer|Show/hide Edit Area": {
+   "action": "view.toggle_clip_view",
+   "alias": true
+  },
+  "Sequencer|Snap on/off": {
+   "action": "grid.toggle_snap"
+  },
+  "Sequencer|Split selected Clips at the Song Position Marker": {
+   "action": "clip.split"
+  },
+  "Sequencer|Toggle Metronome Pre-count on/off": {
+   "action": "transport.toggle_count_in"
+  },
+  "Sequencer|Toggle Metronome click on/off": {
+   "action": "transport.metronome_toggle"
+  },
+  "Sequencer|Toggle Song/Blocks view (only if Enable Blocks is selected on the Options menu)": {
+   "action": "view.toggle_blocks",
+   "alias": true
+  },
+  "Sequencer|Transpose selected notes up/down in octave steps (down)": {
+   "action": "edit.transpose_down_octave"
+  },
+  "Sequencer|Transpose selected notes up/down in octave steps (up)": {
+   "action": "edit.transpose_up_octave"
+  },
+  "Sequencer|Vertical zoom in": {
+   "action": "view.zoom_in_vertical"
+  },
+  "Sequencer|Vertical zoom out": {
+   "action": "view.zoom_out_vertical"
+  },
+  "Sequencer|Zoom To Selection/Show All (e.g. selected clips) (horizontal and vertical)": {
+   "action": "view.zoom_to_selection_both"
+  },
+  "Sequencer|Zoom To Selection/Show All (e.g. selected clips) (horizontal only)": {
+   "action": "view.zoom_time_selection"
+  },
+  "Transport|Fast Forward": {
+   "action": "transport.forward_hold"
+  },
+  "Transport|Go back one Bar": {
+   "action": "transport.rewind_bar"
+  },
+  "Transport|Go to Loop End": {
+   "action": "loop.go_to_end"
+  },
+  "Transport|Go to Loop Start": {
+   "action": "loop.go_to_start"
+  },
+  "Transport|Go to start of Song": {
+   "action": "transport.rewind"
+  },
+  "Transport|Move forward one Bar": {
+   "action": "transport.forward_bar"
+  },
+  "Transport|Play": {
+   "action": "transport.start"
+  },
+  "Transport|Record": {
+   "action": "transport.record"
+  },
+  "Transport|Rewind": {
+   "action": "transport.rewind_hold"
+  },
+  "Transport|Stop, Go to start position, Go to start of Song": {
+   "action": "transport.stop",
+   "doubt": "pressed again it goes to the start"
+  },
+  "Transport|Tempo Down": {
+   "action": "tempo.decrease",
+   "label": "Tempo Down"
+  },
+  "Transport|Tempo Up": {
+   "action": "tempo.increase",
+   "label": "Tempo Up"
+  },
+  "Transport|Toggle Stop/Play": {
+   "action": "transport.play_stop"
+  }
+ }
+}

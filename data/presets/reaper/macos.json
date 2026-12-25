@@ -32,6 +32,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "audio.correct_pitch": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "audio.drum_replacement": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -480,6 +484,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "browser.browse_patches": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "browser.clear_filter": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -556,6 +564,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "browser.open": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "browser.open_folder": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -593,6 +605,10 @@
       "note": "no equivalent in Reaper"
     },
     "browser.search": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "browser.search_devices": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -741,6 +757,10 @@
       "note": "no equivalent in Reaper"
     },
     "clip.clear_gain": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.close_open": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -1009,6 +1029,10 @@
       "note": "no default key in Reaper; command 41925: Item: Nudge items volume +1dB"
     },
     "clip.nudge_gain_up_fine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "clip.open_for_editing": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -1284,6 +1308,22 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "comping.next_row": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "comping.next_segment": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "comping.previous_row": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "comping.previous_segment": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "comping.show_take_lanes": {
       "keys": "cmd+l",
       "note": "Options: Show all takes (when room) (40435)"
@@ -1437,6 +1477,10 @@
       "note": "no equivalent in Reaper"
     },
     "device.compare_ab": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "device.create_effect": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -1933,6 +1977,10 @@
       "note": "no equivalent in Reaper"
     },
     "edit.tool_grabber": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "edit.tool_hand": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -2752,6 +2800,14 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "loop.move_left_bar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.move_right_bar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "loop.move_up": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -2773,6 +2829,10 @@
       "note": "no equivalent in Reaper"
     },
     "loop.set_from_selection_and_enable": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "loop.set_from_selection_and_play": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -3604,6 +3664,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "mixer.new_mix_channel": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "mixer.next_bank": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -3629,6 +3693,10 @@
       "note": "no equivalent in Reaper"
     },
     "mixer.render_tracks_wav": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "mixer.route_to_new_bus": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -3832,9 +3900,17 @@
       "keys": "alt+x",
       "note": "Options: Auto-crossfade media items when editing (40041)"
     },
+    "options.toggle_auto_group": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "options.toggle_grouping": {
       "keys": "alt+shift+g",
       "note": "Options: Toggle item grouping and track media/razor edit grouping (1156)"
+    },
+    "options.toggle_keep_events_in_clip": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
     "options.toggle_locking": {
       "keys": "l",
@@ -3935,6 +4011,46 @@
     "region.insert_from_time_selection": {
       "keys": "shift+r",
       "note": "Markers: Insert region from time selection (40174)"
+    },
+    "remote.select_variation_eight": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_five": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_four": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_nine": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_one": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_seven": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_six": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_ten": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_three": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "remote.select_variation_two": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
     "sample.return_to_reference": {
       "unsupported": true,
@@ -4348,6 +4464,14 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "selection.nudge_left_beat": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "selection.nudge_left_tick": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "selection.nudge_length_left": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -4361,6 +4485,14 @@
       "note": "Time selection: Nudge right (40040)"
     },
     "selection.nudge_right_bar": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "selection.nudge_right_beat": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "selection.nudge_right_tick": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -4381,6 +4513,10 @@
       "note": "no equivalent in Reaper"
     },
     "selection.right_side_to_cursor": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sequencer.alter_pattern": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -4704,6 +4840,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "sequencer.randomize_pattern": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "sequencer.randomize_selected_rows": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -4861,6 +5001,22 @@
       "note": "no equivalent in Reaper"
     },
     "sequencer.select_step_previous": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sequencer.shift_pattern_down": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sequencer.shift_pattern_left": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sequencer.shift_pattern_right": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "sequencer.shift_pattern_up": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -5128,6 +5284,14 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "take.new_alt": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "take.new_dub": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "take.pack_folder": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -5172,6 +5336,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "tempo.decrease": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "tempo.double": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -5197,6 +5365,10 @@
       "note": "no equivalent in Reaper"
     },
     "tempo.half": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "tempo.increase": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -5381,6 +5553,10 @@
       "note": "Track: Go to previous track (40286)"
     },
     "track.hide_grouped": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "track.merge_note_lanes": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -6076,6 +6252,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "view.show_sequencer_only": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "view.store_snapshot": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -6104,9 +6284,17 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "view.toggle_blocks": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "view.toggle_browser": {
       "keys": "cmd+alt+x",
       "note": "Media explorer: Show/hide media explorer (50124)"
+    },
+    "view.toggle_cables": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
     },
     "view.toggle_channel_section": {
       "unsupported": true,
@@ -6265,6 +6453,10 @@
       "note": "View: Show navigator window (40268)"
     },
     "view.toggle_performance_mode": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "view.toggle_rack_rear": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
@@ -6864,6 +7056,10 @@
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },
+    "window.toggle_recording_meter": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
     "window.toggle_score_editor": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
@@ -6881,6 +7077,10 @@
       "note": "no equivalent in Reaper"
     },
     "window.toggle_smart_controls": {
+      "unsupported": true,
+      "note": "no equivalent in Reaper"
+    },
+    "window.toggle_spectrum_eq": {
       "unsupported": true,
       "note": "no equivalent in Reaper"
     },

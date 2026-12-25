@@ -22,7 +22,7 @@ import re
 import sys
 
 ROOT = __file__.rsplit("/tools/", 1)[0]
-DAWS = ["ableton-live", "reaper", "logic-pro", "pro-tools", "cubase", "studio-pro", "fl-studio", "bitwig"]
+DAWS = ["ableton-live", "reaper", "logic-pro", "pro-tools", "cubase", "studio-pro", "fl-studio", "bitwig", "reason"]
 
 # One form for words that DAWs use for the same thing. "" drops the word.
 WORDS = {
