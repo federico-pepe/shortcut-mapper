@@ -2,7 +2,7 @@
 
 The main changes in each version. The [release notes](docs/releases) have the details.
 
-## Not released yet
+## 0.1.5-beta (2026-12-25)
 
 - New: Reason 14.
 

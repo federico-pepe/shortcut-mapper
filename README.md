@@ -6,7 +6,7 @@ Every DAW has its own shortcuts. If you know Ableton Live well, switching to Log
 
 Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
 
-> **Status: beta (0.1.4-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Cubase 16, Fender Studio Pro 8 (formerly Studio One), FL Studio, Bitwig Studio 6 and Reason 14 are new, and nobody has worked with them for long yet. Windows and Linux are planned but not built yet.
+> **Status: beta (0.1.5-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Cubase 16, Fender Studio Pro 8 (formerly Studio One), FL Studio, Bitwig Studio 6 and Reason 14 are new, and nobody has worked with them for long yet. Windows and Linux are planned but not built yet.
 
 ## For testers: the app
 
