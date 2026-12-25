@@ -8685,6 +8685,256 @@
       "id": "browser.focus_files",
       "label": "Browser: File List",
       "category": "browser"
+    },
+    {
+      "id": "selection.nudge_left_beat",
+      "label": "Nudge Selection One Beat Left",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_right_beat",
+      "label": "Nudge Selection One Beat Right",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_left_tick",
+      "label": "Nudge Selection One Tick Left",
+      "category": "selection"
+    },
+    {
+      "id": "selection.nudge_right_tick",
+      "label": "Nudge Selection One Tick Right",
+      "category": "selection"
+    },
+    {
+      "id": "device.create_effect",
+      "label": "Create Effect",
+      "category": "device"
+    },
+    {
+      "id": "mixer.new_mix_channel",
+      "label": "Create Mix Channel",
+      "category": "mixer"
+    },
+    {
+      "id": "browser.browse_patches",
+      "label": "Browse Patches for Selected Device",
+      "category": "browser"
+    },
+    {
+      "id": "browser.open",
+      "label": "Open Browser (No Browse Focus)",
+      "category": "browser"
+    },
+    {
+      "id": "mixer.route_to_new_bus",
+      "label": "Route to New Output Bus",
+      "category": "mixer"
+    },
+    {
+      "id": "browser.search_devices",
+      "label": "Show Device Palette and Search",
+      "category": "browser"
+    },
+    {
+      "id": "view.show_sequencer_only",
+      "label": "Show Sequencer Only",
+      "category": "view"
+    },
+    {
+      "id": "window.toggle_recording_meter",
+      "label": "Show/Hide Recording Meter",
+      "category": "window"
+    },
+    {
+      "id": "window.toggle_spectrum_eq",
+      "label": "Show/Hide Spectrum EQ Window",
+      "category": "window"
+    },
+    {
+      "id": "remote.select_variation_ten",
+      "label": "Select Remote Variation 10",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_one",
+      "label": "Select Remote Variation 1",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_two",
+      "label": "Select Remote Variation 2",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_three",
+      "label": "Select Remote Variation 3",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_four",
+      "label": "Select Remote Variation 4",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_five",
+      "label": "Select Remote Variation 5",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_six",
+      "label": "Select Remote Variation 6",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_seven",
+      "label": "Select Remote Variation 7",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_eight",
+      "label": "Select Remote Variation 8",
+      "category": "remote"
+    },
+    {
+      "id": "remote.select_variation_nine",
+      "label": "Select Remote Variation 9",
+      "category": "remote"
+    },
+    {
+      "id": "view.toggle_rack_rear",
+      "label": "Toggle Rack Front/Rear",
+      "category": "view"
+    },
+    {
+      "id": "view.toggle_blocks",
+      "label": "Toggle Song/Blocks View",
+      "category": "view"
+    },
+    {
+      "id": "options.toggle_auto_group",
+      "label": "Auto-group Devices and Tracks",
+      "category": "options"
+    },
+    {
+      "id": "view.toggle_cables",
+      "label": "Hide Cables",
+      "category": "view"
+    },
+    {
+      "id": "options.toggle_keep_events_in_clip",
+      "label": "Keep Events in Clip While Editing",
+      "category": "options"
+    },
+    {
+      "id": "sequencer.shift_pattern_down",
+      "label": "Pattern Device: Shift Pattern Down",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.shift_pattern_up",
+      "label": "Pattern Device: Shift Pattern Up",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.alter_pattern",
+      "label": "Pattern Device: Alter Pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.randomize_pattern",
+      "label": "Pattern Device: Randomize Pattern",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.shift_pattern_left",
+      "label": "Pattern Device: Shift Pattern Left",
+      "category": "sequencer"
+    },
+    {
+      "id": "sequencer.shift_pattern_right",
+      "label": "Pattern Device: Shift Pattern Right",
+      "category": "sequencer"
+    },
+    {
+      "id": "comping.next_row",
+      "label": "Comp: Next Row for Segment",
+      "category": "comping"
+    },
+    {
+      "id": "comping.previous_row",
+      "label": "Comp: Previous Row for Segment",
+      "category": "comping"
+    },
+    {
+      "id": "comping.previous_segment",
+      "label": "Comp: Previous Segment",
+      "category": "comping"
+    },
+    {
+      "id": "comping.next_segment",
+      "label": "Comp: Next Segment",
+      "category": "comping"
+    },
+    {
+      "id": "audio.correct_pitch",
+      "label": "Correct Note Pitch",
+      "category": "audio"
+    },
+    {
+      "id": "clip.close_open",
+      "label": "Close Open Clip",
+      "category": "clip"
+    },
+    {
+      "id": "track.merge_note_lanes",
+      "label": "Merge Note Lanes on Tracks",
+      "category": "track"
+    },
+    {
+      "id": "loop.move_left_bar",
+      "label": "Move Loop One Bar Left",
+      "category": "loop"
+    },
+    {
+      "id": "loop.move_right_bar",
+      "label": "Move Loop One Bar Right",
+      "category": "loop"
+    },
+    {
+      "id": "take.new_alt",
+      "label": "New Alt",
+      "category": "take"
+    },
+    {
+      "id": "take.new_dub",
+      "label": "New Dub",
+      "category": "take"
+    },
+    {
+      "id": "clip.open_for_editing",
+      "label": "Open Selected Clip for Editing",
+      "category": "clip"
+    },
+    {
+      "id": "edit.tool_hand",
+      "label": "Hand Tool",
+      "category": "edit"
+    },
+    {
+      "id": "loop.set_from_selection_and_play",
+      "label": "Set Loop to Selection and Play",
+      "category": "loop"
+    },
+    {
+      "id": "tempo.decrease",
+      "label": "Tempo Down",
+      "category": "tempo"
+    },
+    {
+      "id": "tempo.increase",
+      "label": "Tempo Up",
+      "category": "tempo"
     }
   ]
 }

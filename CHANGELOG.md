@@ -2,6 +2,10 @@
 
 The main changes in each version. The [release notes](docs/releases) have the details.
 
+## Not released yet
+
+- New: Reason 14.
+
 ## 0.1.4-beta (2026-12-24)
 
 - New: Fender Studio Pro 8 (formerly Studio One), FL Studio and Bitwig Studio 6.

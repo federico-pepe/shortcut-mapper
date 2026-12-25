@@ -48,7 +48,9 @@ FL Studio: save the "Keyboard & Mouse Shortcuts" page of the online manual in it
 
 Bitwig: `bitwig/default-keys-6.1.10.txt` is a copy by hand of the app's own Shortcuts page. `python3 -I tools/bitwig/make_source.py data/sources/bitwig-6-mac.json` turns it into the source table.
 
-All three have `--selftest`.
+Reason: save the Key Commands page of the Reason 14 manual (https://docs.reasonstudios.com/reason14/key-commands) in its own folder, then `python3 -I tools/reason/make_source.py PAGE.html data/sources/reason-14-mac.json`. A cell has the Mac keys left of the slash and the Windows keys right of it. The mouse tables are kept as `mouse` rows with no chord.
+
+All four have `--selftest`.
 
 Merging or renaming an action: change the decisions, add the old name to `data/renamed_actions.json`, then run `sync.py --final`. A Reaper command for an action with no default key goes in `data/coverage/reaper_extra_commands.json`.
 

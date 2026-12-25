@@ -6,7 +6,7 @@ Every DAW has its own shortcuts. If you know Ableton Live well, switching to Log
 
 Shortcut Mapper fixes this. You keep your own keys. The tool turns each key into an *action* (like "split clip"). Then it sends the shortcut that the DAW in front of you really uses.
 
-> **Status: beta (0.1.4-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Cubase 16, Fender Studio Pro 8 (formerly Studio One), FL Studio and Bitwig Studio 6 are new, and nobody has worked with them for long yet. Windows and Linux are planned but not built yet.
+> **Status: beta (0.1.4-beta).** It works on macOS with Ableton Live, Logic Pro, Pro Tools and Reaper. Cubase 16, Fender Studio Pro 8 (formerly Studio One), FL Studio, Bitwig Studio 6 and Reason 14 are new, and nobody has worked with them for long yet. Windows and Linux are planned but not built yet.
 
 ## For testers: the app
 
@@ -130,9 +130,9 @@ Read the full guide: [Customizing your shortcuts](docs/customizing.md).
 
 ## How much is covered
 
-The tool knows **1737 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, the Pro Tools 2025.6 shortcuts guide, the default key commands in the Cubase Pro 16 manual, Fender's key sheet for Studio Pro 8, the shortcuts page of the FL Studio manual, and the default keyboard mappings of Bitwig Studio 6.1.10. Where DAWs do the same or nearly the same thing, they share one action name. These matches were made by comparing names, and most were [not tried in the DAWs yet](docs/reviews/2026-12-23-action-matches.md). Where a DAW has no such function, it marks the action `unsupported`: the key does nothing, and the editor has a note under **Activity**.
+The tool knows **1787 actions**. They come from every keyboard shortcut in the Ableton Live 12 manual (Mac), every default shortcut in Reaper 7.86, every key command in Apple's Logic Pro key-command tables, the Pro Tools 2025.6 shortcuts guide, the default key commands in the Cubase Pro 16 manual, Fender's key sheet for Studio Pro 8, the shortcuts page of the FL Studio manual, the default keyboard mappings of Bitwig Studio 6.1.10, and the Key Commands chapter of the Reason 14 manual. Where DAWs do the same or nearly the same thing, they share one action name. These matches were made by comparing names, and most were [not tried in the DAWs yet](docs/reviews/2026-12-23-action-matches.md). Where a DAW has no such function, it marks the action `unsupported`: the key does nothing, and the editor has a note under **Activity**.
 
-Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live, about 220 in Logic, 110 in Pro Tools, 120 in FL Studio and 40 in Bitwig). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
+Many keys do different jobs in different views or windows. The tool does not know which view is open, so one function holds the key and the others are stored but not used yet (about 70 in Live, about 220 in Logic, 110 in Pro Tools, 120 in FL Studio, 40 in Bitwig and 14 in Reason). See the [coverage report](docs/coverage.md) for the numbers, what was left out and why.
 
 ## Supported DAWs
 
@@ -146,6 +146,7 @@ Many keys do different jobs in different views or windows. The tool does not kno
 | Fender Studio Pro | 8 key sheet | Formerly PreSonus Studio One. Every key in Fender's Key Command Sheet with a clear Mac key, corrected with the online manual. Not tested in the real app yet. |
 | FL Studio | Online manual, December 2026 | Every key on the manual's shortcuts page with a clear Mac key. Keys of the Mixer, Channel Rack, Piano roll, Browser and Event Editor are stored but not used yet, unless the Playlist has the same function. If "Typing keyboard to piano keyboard" is on in FL Studio, single letters play notes. Not tested in the real app yet. |
 | Bitwig Studio | 6.1.10 | Every default key on the Shortcuts page of the installed app, except keys that only move a selection. The most common ones were also tried with Live's keys. Version 5 has some other keys. |
+| Reason | 14 manual | Every Mac key in the Key Commands chapter of the manual, except keys that only move a selection, dialog buttons and the On-screen Piano Keys. Keys of single devices are stored but not used yet. Not tested in the real app yet. |
 
 Some actions have no shortcut in a DAW. When you press such a key, the key is ignored and a note appears once under **Activity** in the editor. The exception is plain navigation keys (Tab, Enter, Esc, the arrows, Page Up/Down, Home and End) the numeric keypad without a modifier, and Cmd+Tab and Cmd+Shift+Tab: these are left alone by default, so the front DAW keeps its own use of them. You can change this per key in your user map (see [customizing](docs/customizing.md#keys-the-front-daw-cannot-handle)).
 
@@ -153,7 +154,7 @@ Some actions have no shortcut in a DAW. When you press such a key, the key is ig
 
 Key names are **characters**, not key positions. So `minus` means "the key that types `-` on your keyboard". The tool reads your active layout and follows it when you switch layouts. It is tested on *Italian – Pro*.
 
-One limit: characters that need the Option key (for example `[` on the Italian layout) cannot be sent. The tool tells you once and ignores the key. The same happens in Pro Tools, Cubase, Studio Pro, FL Studio and Bitwig for keys that the layout types only with Shift (for example `Cmd+=` on the Italian layout): Pro Tools reads the added Shift as another shortcut, and the others probably do too, so the tool sends nothing. Those keys cannot be pressed by hand on that layout either.
+One limit: characters that need the Option key (for example `[` on the Italian layout) cannot be sent. The tool tells you once and ignores the key. The same happens in Pro Tools, Cubase, Studio Pro, FL Studio, Bitwig and Reason for keys that the layout types only with Shift (for example `Cmd+=` on the Italian layout): Pro Tools reads the added Shift as another shortcut, and the others probably do too, so the tool sends nothing. Those keys cannot be pressed by hand on that layout either.
 
 ## More documentation
 
@@ -179,7 +180,7 @@ One test is marked *ignored*. It needs a real Accessibility permission. Run it b
 - macOS only.
 - View-specific keys (for example "only in Session View") are stored but not used yet. The tool cannot tell which view is open.
 - You cannot remove a Reaper default key with a keymap file. Delete it in Reaper's action list.
-- The bundle IDs of Logic Pro, Pro Tools (`com.avid.ProTools`), Cubase (`com.steinberg.cubase16`), Fender Studio Pro (`com.presonus.studioone2`), and FL Studio (`com.image-line.flstudio`) are not checked against a real install.
+- The bundle IDs of Logic Pro, Pro Tools (`com.avid.ProTools`), Cubase (`com.steinberg.cubase16`), Fender Studio Pro (`com.presonus.studioone2`), FL Studio (`com.image-line.flstudio`) and Reason (`se.propellerheads.reason`) are not checked against a real install.
 
 ## Privacy
 
@@ -194,6 +195,6 @@ The app has to see your key presses, so here is exactly what it does with them.
 
 ## License
 
-The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro, Pro Tools, Cubase, Fender Studio Pro, FL Studio, Bitwig Studio) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation. Names and trademarks belong to their owners, and this project is not affiliated with them. Where each table comes from is in [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md), and the notice is in [`NOTICE`](NOTICE).
+The code and original files in this repository are under the [MIT License](LICENSE). The shortcut names and keys in `data/` describe other companies' products (Ableton Live, Reaper, Logic Pro, Pro Tools, Cubase, Fender Studio Pro, FL Studio, Bitwig Studio, Reason) and come from their public documentation (for Reaper, from the app's own action list); the MIT license does not give you rights to those products or their documentation. Names and trademarks belong to their owners, and this project is not affiliated with them. Where each table comes from is in [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md), and the notice is in [`NOTICE`](NOTICE).
 
 The icons in the app window come from [Bootstrap Icons](https://icons.getbootstrap.com), Copyright (c) 2019-2024 The Bootstrap Authors, under the MIT License. The full license text is in [`NOTICE`](NOTICE).

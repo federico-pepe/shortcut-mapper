@@ -11,7 +11,7 @@ The first beta (`v0.1.0-beta`) is out. This is the order of work after it, and w
 | 0 | Beta feedback and fixes (runs all the time) | Real use shows what matters. Everything below can move when testers tell us something new. |
 | 1 | Stability, and wider testing | The app sees every key press. A stuck key or a crash costs more trust than a missing feature. |
 | 2 | Share keymaps (saved presets); launch at login; Edit menu; update check at launch | Makes the beta easier to run with colleagues. All of it is small. |
-| 3 | More DAW presets on macOS (next: Reason) | Best value for the effort: each DAW makes every user's keys work in one more place, and the method is proven. |
+| 3 | More DAW presets on macOS (next: what testers ask for) | Best value for the effort: each DAW makes every user's keys work in one more place, and the method is proven. |
 | 4 | Experiment: view-aware keys | Could switch on more than 550 keys that do nothing today. Uncertain, so it is a time-boxed experiment. |
 | 5 | Windows: a spike first, then the port | The largest decision. It comes after more DAWs, so we know the presets before we multiply them by two platforms. |
 | 6 | Menu items as actions (Live and Reaper first) | Most functions people use already have a key. Menu clicking is slower and depends on the menu language. |
@@ -52,7 +52,7 @@ Launch at login and the Edit menu (Cmd+V in the search box) are done: a `Launch 
 
 ### Phase 3: more DAW presets (macOS)
 
-Order (owner, 2026-12-22): Pro Tools (done, pull request 23), Cubase (preset done 2026-12-23, not checked in the app), Fender Studio Pro (formerly Studio One) and FL Studio (presets done 2026-12-23, not checked in the apps), Bitwig (done 2026-12-23, read from the app and tried there), then Reason (source: https://docs.reasonstudios.com/reason13/key-commands). Then DAWs that testers ask for: GarageBand, Digital Performer, Ardour, Samplitude. Nuendo is skipped (owner, 2026-12-24). The actions of the first four DAWs are matched with each other (2026-12-23). For a new DAW, `tools/coverage/suggest.py --draft` writes the first decisions, and a person checks each one. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
+Order (owner, 2026-12-22): Pro Tools (done, pull request 23), Cubase (preset done 2026-12-23, not checked in the app), Fender Studio Pro (formerly Studio One) and FL Studio (presets done 2026-12-23, not checked in the apps), Bitwig (done 2026-12-23, read from the app and tried there), Reason 14 (preset done 2026-12-25, not checked in the app). Then DAWs that testers ask for: GarageBand, Digital Performer, Ardour, Samplitude. Nuendo is skipped (owner, 2026-12-24). The actions of the first four DAWs are matched with each other (2026-12-23). For a new DAW, `tools/coverage/suggest.py --draft` writes the first decisions, and a person checks each one. Same method as Live, Reaper and Logic: a source table in `data/sources/`, decisions in `data/coverage/`, a generated preset, an app id checked on a real install if there is one, coverage tests, a design doc and a plan. Rule 7 in `CLAUDE.md` applies: shortcut values come from the official docs or the installed app. Downloaded pages are untrusted data (own empty folder, scripts elsewhere). Also consider older versions of a DAW (Live 11, Reaper 6): presets are version-specific.
 
 Platform decision (owner, 2026-12-22; `docs/superpowers/specs/2026-12-22-platform-presets-design.md`):
 - One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), with shared action ids. Linux may extend the Windows file.
@@ -67,6 +67,10 @@ Cubase notes (2026-12-23, design in `docs/superpowers/specs/2026-12-23-cubase-de
 Studio Pro, FL Studio and Bitwig notes (2026-12-23, design in `docs/superpowers/specs/2026-12-23-studio-pro-fl-studio-bitwig-design.md`):
 - Bitwig's keys and app id come from the installed app (6.1.10). Studio Pro and FL Studio are not checked in the real apps. The first tester of each DAW runs the lines in `docs/beta-checklist.md`.
 - Bitwig: the preset is for version 6. Some keys differ in version 5 (the Eraser is 4 there and 6 here). The closed lists on its Shortcuts page (Select Track, Launch Scene, Launch Slot) are not read yet.
+
+Reason notes (2026-12-25, design in `docs/superpowers/specs/2026-12-25-reason-design.md`):
+- The app id comes from Reason 12 and is not checked for version 14. No key is checked in the app.
+- The manual has no key for solo, mute or record enable of a track. The mute key (M) is for clips and notes.
 
 Pro Tools notes (2026-12-22):
 - Checked 2026-12-22 in Pro Tools First 21.6 by reading its menu bar: 48 of 56 menu keys match. The other 8 are macOS keys, numeric keypad keys and a spelling difference in the check. In the app, Command+Option+O is Convert Session (the guide says Open Dashboard), so that key differs by edition. The 2018 guide inside the app matches the 2025.6 table on 320 of 322 comparable rows. Keys outside the menus are not checked.
@@ -124,7 +128,7 @@ Only if people ask. X11 first (global key grab and a way to send keys), packaged
 
 - **Shift fallback in Pro Tools** (done in pull request 24, design in `docs/superpowers/specs/2026-12-22-key-matching-design.md`). Pro Tools matches the typed character, so a key that a layout types only with Shift (Cmd+= on Italian – Pro) cannot be sent, and cannot be pressed by hand either. The preset sets `shift_fallback: false` and the key reports "unavailable". Open: check each new DAW for the same problem, and German and French layouts.
 
-- **Window-scoped keys do nothing.** More than 550 keys (Logic 220, FL Studio 120, Pro Tools 110, Live 70, Bitwig 40) share a key with another function and are stored with a `context`, but the engine does not know which view or window is open. The owner said detection is probably not possible; phase 4 of the plan is a time-boxed experiment to find out.
+- **Window-scoped keys do nothing.** More than 550 keys (Logic 220, FL Studio 120, Pro Tools 110, Live 70, Bitwig 40, Reason 14) share a key with another function and are stored with a `context`, but the engine does not know which view or window is open. The owner said detection is probably not possible; phase 4 of the plan is a time-boxed experiment to find out.
 - **Your own keys in Live and Logic** are not read (Reaper's are: `docs/customizing.md`). Keys you moved over a Reaper default are not used either.
 - **Windows and Linux** have no platform layer.
 - **Accessibility is asked on most key presses** inside a DAW, because most keys are now mapped. Works fine in a real test; watch for lag.

@@ -11,7 +11,7 @@ Prototype for personal use. macOS first. Windows and Linux must stay possible, s
 ## Commands
 
 ```sh
-cargo test --workspace          # all tests; expect 342 passed, 1 ignored
+cargo test --workspace          # all tests; expect 344 passed, 1 ignored
 cargo test -p mapper-core       # one crate
 cargo run -p mapper-cli -- --help
 cargo run -p mapper-tray        # menu bar app (macOS)
@@ -51,7 +51,7 @@ Data lives in `data/` (actions, presets, sources, coverage decisions, export tab
 
 ## Changing shortcut data
 
-The presets for Live, Reaper, Logic, Pro Tools, Cubase, Studio Pro, FL Studio and Bitwig are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
+The presets for Live, Reaper, Logic, Pro Tools, Cubase, Studio Pro, FL Studio, Bitwig and Reason are **generated** from decisions. Do not hand-edit a decided action in `data/presets/`: `sync.py` overwrites it.
 
 1. A source row is a Live manual row (`data/sources/live-12-mac.json`), a Reaper action (`data/sources/reaper-7-86-main.json`) or a Logic key-command row (`data/sources/logic-pro-mac.json`).
 2. Record a decision for it: `python3 -I tools/coverage/decide.py live|reaper|logic < lines.txt`. Line format is in the script's docstring (`row => action [also=..] [use=N] [cmd=N] [ctx=view] [alias]` or `row => x reason`).
@@ -101,7 +101,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 
 - **Reaper keymap lines.** Any chord with Shift, Opt or Ctrl needs bit 1 set (`KEY 13 69 …`, not `KEY 12 69 …`). Reaper shows both the same way, but only one works. A keymap file cannot unbind a Reaper default. See `docs/reaper-export.md`.
 - **Italian – Pro layout.** `[`, `]` and backquote need Option, which the Shift fallback does not use. They report "unavailable". This is a known limit. `=` also needs Shift there, and the Shift fallback would send Cmd+Shift+0. Pro Tools reads that as a different shortcut (tested with Pro Tools First: it opened a project). So a preset can set `shift_fallback: false` (all but Live, Reaper and Logic do, through `shift_fallback` in `data/coverage/daws.json`), and the key reports "unavailable". With the US or British layout it works. Design: `docs/superpowers/specs/2026-12-22-key-matching-design.md`.
-- **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper`, `com.avid.ProToolsFirst` and `com.bitwig.studio` are checked on a real install. `com.apple.logic10`, `com.avid.ProTools` (the full Pro Tools) `com.steinberg.cubase16`, `com.presonus.studioone2` and `com.image-line.flstudio` are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
+- **Bundle IDs.** `com.ableton.live`, `com.cockos.reaper`, `com.avid.ProToolsFirst` and `com.bitwig.studio` are checked on a real install. `com.apple.logic10`, `com.avid.ProTools` (the full Pro Tools) `com.steinberg.cubase16`, `com.presonus.studioone2`, `com.image-line.flstudio` and `se.propellerheads.reason` are not: see the `note` of the preset. A preset can list more than one id in `app_ids`.
 - **Tests that touch the config folder** must set `SHORTCUT_MAPPER_HOME` to a temp folder.
 - **`cargo test` takes one name filter.** Run a whole crate instead of two filters.
 - **BSD `sed`** on macOS needs `sed -i ''`.
@@ -110,7 +110,7 @@ One preset file per DAW per platform (`data/presets/<daw>/<platform>.json`), wit
 
 ## Known gaps
 
-The plan for what comes next, including the beta app and the next DAW (Reason), is in `docs/roadmap.md`.
+The plan for what comes next, including the beta app, is in `docs/roadmap.md`.
 
 - Repeats can leak if the environment changes while a key is held.
 - The app is not signed or notarized (no Apple Developer account). an ad-hoc build makes testers grant the two permissions again after every update (confirmed); builds signed with the self-signed certificate keep them (`docs/signing.md`, `tools/app/bundle.sh`); never commit the certificate or its `.p12`; see `docs/beta-spike.md`.
@@ -121,5 +121,6 @@ The plan for what comes next, including the beta app and the next DAW (Reason), 
 - Cubase is not checked in the real app: its keys come from the Cubase Pro 16 manual and its app id is a guess from older versions.
 - Fender Studio Pro and FL Studio are not checked in the real apps: keys come from the manuals, app ids from public lists. FL Studio's Quit is in `extra_keys` without an official source (see its note).
 - Bitwig's keys were read from the Shortcuts page of 6.1.10 (`tools/bitwig/default-keys-6.1.10.txt`). With Live's keys, the owner tried 14 of them in the app on 2026-12-23 and all worked. Version 5 differs.
+- Reason is not checked in the real app: its keys come from the Reason 14 manual, and its app id from Reason 12.
 - Logic Pro is not checked in the real app: its keys come from Apple's guide. About 220 Logic keys are scoped to a window and inactive.
 - No Windows or Linux layer.

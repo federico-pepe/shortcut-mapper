@@ -18,7 +18,7 @@ body:
     id: daw
     attributes:
       label: Which DAW was in front?
-      options: [Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper, Other / none]
+      options: [Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper, Reason, Other / none]
     validations:
       required: true
   - type: textarea

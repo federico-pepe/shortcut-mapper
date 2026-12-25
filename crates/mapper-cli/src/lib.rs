@@ -30,7 +30,7 @@ pub const PLATFORM: &str = if cfg!(target_os = "macos") {
     "linux"
 };
 
-const BUNDLED_PRESETS: [&str; 8] = [
+const BUNDLED_PRESETS: [&str; 9] = [
     include_str!("../../../data/presets/ableton-live/macos.json"),
     include_str!("../../../data/presets/cubase/macos.json"),
     include_str!("../../../data/presets/studio-pro/macos.json"),
@@ -39,6 +39,7 @@ const BUNDLED_PRESETS: [&str; 8] = [
     include_str!("../../../data/presets/logic-pro/macos.json"),
     include_str!("../../../data/presets/pro-tools/macos.json"),
     include_str!("../../../data/presets/reaper/macos.json"),
+    include_str!("../../../data/presets/reason/macos.json"),
 ];
 
 /// Where config lives; `SHORTCUT_MAPPER_HOME` overrides it (used by tests).
@@ -236,7 +237,7 @@ mod tests {
         // Tested 2026-12-22 on the Italian layout: Pro Tools reads Cmd+Shift+0 as another shortcut. Cubase is not
         // tested, but it has other functions on Shift and a number (Shift+1 to 9 go to a marker).
         // Studio Pro is not tested either: it has a function on nearly every key, also with Shift.
-        assert_eq!(off, std::collections::HashSet::from(["cubase", "pro-tools", "studio-pro", "fl-studio", "bitwig"].map(String::from)));
+        assert_eq!(off, std::collections::HashSet::from(["cubase", "pro-tools", "studio-pro", "fl-studio", "bitwig", "reason"].map(String::from)));
     }
 
     #[test]

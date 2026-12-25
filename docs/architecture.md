@@ -61,7 +61,7 @@ Shortcuts in manuals are written as characters (`Cmd+-`). DAWs also match charac
 So presets and user maps write printable keys as characters (`minus`, `z`). Only the macOS layer knows about key codes:
 
 - **In:** key code → the character it types with no modifiers (using the active layout) → key name.
-- **Out:** key name → key code on the active layout. If the character needs Shift, Shift is added, unless the front DAW's preset sets `shift_fallback` to `false` (Pro Tools, Cubase, Studio Pro, FL Studio and Bitwig do: Pro Tools reads the added Shift as another shortcut). Then the action is reported unavailable. If it cannot be typed even with Shift (for example `[` on Italian – Pro, which needs Option), the action is reported unavailable.
+- **Out:** key name → key code on the active layout. If the character needs Shift, Shift is added, unless the front DAW's preset sets `shift_fallback` to `false` (Pro Tools, Cubase, Studio Pro, FL Studio, Bitwig and Reason do: Pro Tools reads the added Shift as another shortcut). Then the action is reported unavailable. If it cannot be typed even with Shift (for example `[` on Italian – Pro, which needs Option), the action is reported unavailable.
 
 The layout is read again whenever it changes. macOS needs this done on the main thread, so the CLI and tray read it once at start and listen for changes.
 
@@ -112,10 +112,10 @@ If the key listener fails soon after it starts although both permissions are gra
 
 ## Data and checks
 
-- `data/actions.json`: the list of action names (1737).
+- `data/actions.json`: the list of action names (1787).
 - `data/renamed_actions.json`: old action names and what replaced them. `replace_old_names` (in `actions.rs`) applies it when a user map is loaded or edited, so an old map keeps working.
-- `data/sources/`: the eight source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list, Apple's Logic Pro key-command tables, Avid's Pro Tools 2025.6 shortcuts guide, Steinberg's Cubase Pro 16 manual, Fender's Studio Pro 8 key sheet, the FL Studio online manual, the Shortcuts page of Bitwig Studio 6.1.10). Not used at run time.
-- `data/coverage/{live,reaper,logic,pro-tools,cubase,studio-pro,fl-studio,bitwig}.json`: one decision per source row: the action it maps to, or why it was left out. See [coverage](coverage.md).
+- `data/sources/`: the nine source tables the presets are built from (Live 12 manual rows, Reaper 7.86 action list, Apple's Logic Pro key-command tables, Avid's Pro Tools 2025.6 shortcuts guide, Steinberg's Cubase Pro 16 manual, Fender's Studio Pro 8 key sheet, the FL Studio online manual, the Shortcuts page of Bitwig Studio 6.1.10, the Reason 14 manual). Not used at run time.
+- `data/coverage/{live,reaper,logic,pro-tools,cubase,studio-pro,fl-studio,bitwig,reason}.json`: one decision per source row: the action it maps to, or why it was left out. See [coverage](coverage.md).
 - `data/presets/<daw>/<platform>.json`: one file per DAW and platform. Compiled into the program, and can be replaced with `--presets DIR`.
 - `schemas/*.schema.json`: JSON Schemas for the action list, presets and user maps. Files are checked on load.
 - `data/export/reaper_actions.json`: Reaper command IDs for the [export](reaper-export.md).

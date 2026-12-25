@@ -184,6 +184,17 @@ fn bitwig_source_is_well_formed() {
     assert_eq!(row("Browser|Toggle Show Favorites")["kind"], "other", "no key name for *");
 }
 
+#[test]
+fn reason_source_is_well_formed() {
+    let rows = well_formed_rows("reason-14-mac.json", 240);
+    let row = |key: &str| rows.iter().find(|r| r["key"] == key).unwrap_or_else(|| panic!("no row {key}")).clone();
+    assert_eq!(row("General|Import Audio File")["chords"], serde_json::json!(["cmd+alt+i"]), "the Mac keys, not Shift+Ctrl+I");
+    assert_eq!(row("Sequencer|Move Loop range one bar to the left")["chords"], serde_json::json!(["alt+shift+up"]));
+    assert_eq!(row("Transport|Record")["chords"], serde_json::json!(["cmd+enter", "nummultiply"]));
+    assert_eq!(row("Sequencer Audio Edit Mode|Select Speaker tool")["chords"], serde_json::json!(["i"]));
+    assert_eq!(row("General|Exit (Windows only)")["kind"], "windows");
+}
+
 /// What every source table made by a `make_source.py` must hold: unique rows with a key text and chords that parse.
 fn well_formed_rows(file: &str, at_least: usize) -> Vec<serde_json::Value> {
     let rows = load(file)["rows"].as_array().unwrap().clone();

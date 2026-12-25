@@ -27,7 +27,7 @@ Use `--usermap FILE` to load a map from somewhere else. Set `SHORTCUT_MAPPER_HOM
 | Field | Needed | Meaning |
 | --- | --- | --- |
 | `name` | yes | A label for your map. |
-| `base` | yes | The DAW whose default keys you start from: `ableton-live`, `bitwig`, `cubase`, `fl-studio`, `logic-pro`, `pro-tools`, `reaper` or `studio-pro`. Use `none` to start with no keys at all. |
+| `base` | yes | The DAW whose default keys you start from: `ableton-live`, `bitwig`, `cubase`, `fl-studio`, `logic-pro`, `pro-tools`, `reaper`, `reason` or `studio-pro`. Use `none` to start with no keys at all. |
 | `overrides` | no | Actions you want on a different key. A value of `null` means the action has no key. |
 | `note` | no | Text for you. The tool ignores it. |
 
@@ -91,9 +91,9 @@ A keypad key is not the same as the main key with that character: `num1` is not 
 
 ## Actions
 
-There are **1737 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
+There are **1787 actions**. Run `mapper-cli list-actions` for the full list. The names come from `data/actions.json`. The first part of a name is its group:
 
-`arrangement` (3), `audio` (11), `audiofile` (41), `audiofiles` (15), `automation` (48), `browser` (45), `channel` (7), `clip` (149), `comping` (1), `cursor` (15), `curve` (6), `dashboard` (16), `device` (6), `docker` (1), `edit` (141), `editor` (6), `environment` (22), `event` (18), `file` (38), `focus` (23), `grid` (12), `group` (12), `help` (7), `lane` (29), `library` (5), `loop` (19), `lyrics` (1), `marker` (63), `midi` (127), `mixer` (52), `mode` (2), `nudge` (9), `options` (8), `punch` (8), `quantize` (5), `region` (11), `sample` (4), `sampler` (19), `score` (46), `screenset` (27), `selection` (16), `sequencer` (146), `session` (32), `take` (17), `tempo` (20), `time` (10), `toolbar` (1), `track` (86), `transient` (3), `transport` (61), `value` (12), `view` (125), `warp` (6), `window` (124).
+`arrangement` (3), `audio` (12), `audiofile` (41), `audiofiles` (15), `automation` (48), `browser` (48), `channel` (7), `clip` (151), `comping` (5), `cursor` (15), `curve` (6), `dashboard` (16), `device` (7), `docker` (1), `edit` (142), `editor` (6), `environment` (22), `event` (18), `file` (38), `focus` (23), `grid` (12), `group` (12), `help` (7), `lane` (29), `library` (5), `loop` (22), `lyrics` (1), `marker` (63), `midi` (127), `mixer` (54), `mode` (2), `nudge` (9), `options` (10), `punch` (8), `quantize` (5), `region` (11), `remote` (10), `sample` (4), `sampler` (19), `score` (46), `screenset` (27), `selection` (20), `sequencer` (152), `session` (32), `take` (19), `tempo` (22), `time` (10), `toolbar` (1), `track` (87), `transient` (3), `transport` (61), `value` (12), `view` (129), `warp` (6), `window` (126).
 
 Examples: `clip.split`, `transport.play_stop`, `track.new_audio`, `edit.undo`, `view.toggle_mixer`, `marker.go_to_one`, `session.launch_clip`.
 
@@ -163,7 +163,7 @@ The menu bar app has a window, **Edit shortcuts…**, that writes this file for 
 
 What the buttons write: **Change** adds an entry to `overrides`; **Reset** deletes the entry; **Remove** writes `null`. The first setup writes `base` (your DAW, another DAW, or `none`). The editor never changes the built-in presets.
 
-The **Load Preset** drop-down at the top picks whose keys you press. It lists your saved presets first (see "Saved presets and sharing" below). Then it lists the DAW keys: Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper or Empty.
+The **Load Preset** drop-down at the top picks whose keys you press. It lists your saved presets first (see "Saved presets and sharing" below). Then it lists the DAW keys: Ableton Live, Bitwig Studio, Cubase, Fender Studio Pro, FL Studio, Logic Pro, Pro Tools, Reaper, Reason or Empty.
 
 A DAW's own keys write `base` and remove every override. Once you change a key, the drop-down reads "My preset (based on …)". If you pick a DAW again, its original keys come back. This discards your overrides, so the editor asks first if no saved preset holds them. It copies your old file to `usermap.backup.json` in the config folder. The app keeps one backup and overwrites it each time. To get your keys back, copy the backup over `usermap.json` while the app is closed. Your `on_unavailable`, `pass_keys` and `swallow_keys` settings stay.
 

@@ -29,7 +29,7 @@ fn file_stamp(path: &std::path::Path) -> Option<(std::time::SystemTime, u64)> {
 }
 
 /// How each DAW is called in the menu and on the page.
-const DAW_NAMES: [(&str, &str); 8] = [
+const DAW_NAMES: [(&str, &str); 9] = [
     ("ableton-live", "Ableton Live"),
     ("bitwig", "Bitwig Studio"),
     ("cubase", "Cubase"),
@@ -38,6 +38,7 @@ const DAW_NAMES: [(&str, &str); 8] = [
     ("logic-pro", "Logic Pro"),
     ("pro-tools", "Pro Tools"),
     ("reaper", "Reaper"),
+    ("reason", "Reason"),
 ];
 
 /// The display name of a DAW id (the id itself when it has none).
@@ -1141,7 +1142,7 @@ mod tests {
         assert_eq!(checked(&f), None, "no user map yet");
         setup(&mut f);
         let labels: Vec<String> = f.core.preset_menu().daws.into_iter().map(|c| c.label).collect();
-        assert_eq!(labels, ["Ableton Live", "Bitwig Studio", "Cubase", "Fender Studio Pro", "FL Studio", "Logic Pro", "Pro Tools", "Reaper", "Empty (no keys)"]);
+        assert_eq!(labels, ["Ableton Live", "Bitwig Studio", "Cubase", "Fender Studio Pro", "FL Studio", "Logic Pro", "Pro Tools", "Reaper", "Reason", "Empty (no keys)"]);
         assert_eq!(checked(&f).as_deref(), Some("Ableton Live"));
         edit_split(&mut f);
         assert_eq!(checked(&f), None, "changed keys are no longer Live's own");
