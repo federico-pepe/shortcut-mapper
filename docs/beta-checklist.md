@@ -4,9 +4,12 @@ For the person who builds the app and for testers. Tick each line. Write what yo
 
 Build the app yourself with `tools/app/bundle.sh <folder>`, or download it from the [Releases page](https://github.com/federico-pepe/shortcut-mapper/releases).
 
-## New in this version (not released yet)
+## New in this version (0.1.5-beta)
 
 Everything in this version that automatic tests cannot prove. Do these first.
+
+- [ ] Install this version over 0.1.4-beta. Your keys and saved presets are still there, and the keys work without allowing the permissions again.
+- [ ] **Load Preset** and the **Preset** menu show Reason, after Reaper.
 
 Reason 14 (its keys come from the manual, and nothing is checked in the real app):
 
